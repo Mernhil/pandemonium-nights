@@ -1,0 +1,92 @@
+class_name Phoenix
+extends Node2D
+## Fire subclass (companion): a phoenix circles the hero and dives at enemies.
+##   L3 each dive ends in a small explosion; L5 +1 dive per attack; L6 every 12 s it bursts and is reborn.
+
+const PART := "fire_companion"
+const FLY_HEIGHT := Vector2(0, -22)
+
+var combat: Combat
+var _sprite: AnimatedSprite2D
+var _angle := 0.0
+var _attack_left := 1.0
+var _burst_left := 0.0
+var _dives: Array[EnemyManager.Enemy] = []  # targets still to dive at this attack
+var _diving := false
+
+
+func _m(level: int, key: String) -> float:
+	return float(GameData.mech(PART, level)[key])
+
+
+func _ready() -> void:
+	z_index = 6
+	_sprite = combat.sprite("fx_phoenix", combat.player.position, self, 0)
+	_burst_left = _m(6, "tune_every")
+
+
+func _process(delta: float) -> void:
+	var player := combat.player
+	var speed := _m(1, "tune_speed") * GameState.spct(PART, "speed")
+	if _diving and not _dives.is_empty():
+		var target := _dives[0]
+		if target.dying:
+			_dives.pop_front()
+		else:
+			var to := target.center() - _sprite.position
+			_sprite.flip_h = to.x < 0.0
+			_sprite.position += to.limit_length(speed * 1.6 * delta)
+			if to.length() <= _m(1, "tune_hit_radius"):
+				_strike(target)
+				_dives.pop_front()
+		if _dives.is_empty():
+			_diving = false
+	else:
+		_diving = false
+		_angle += delta * 2.2
+		var home := player.position + FLY_HEIGHT + Vector2.from_angle(_angle) * _m(1, "tune_orbit")
+		var to_home := home - _sprite.position
+		_sprite.flip_h = to_home.x < 0.0
+		_sprite.position += to_home.limit_length(speed * delta)
+		_attack_left -= delta
+		if _attack_left <= 0.0:
+			_attack_left = _m(1, "tune_every") / GameState.spct(PART, "attack_speed")
+			_start_dives()
+	if GameState.has(PART, 6):
+		_burst_left -= delta
+		if _burst_left <= 0.0:
+			_burst_left = _m(6, "tune_every")
+			_rebirth()
+
+
+func _start_dives() -> void:
+	var from := combat.player.position
+	var n := 1 + int(GameState.sstat(PART, "dives"))
+	var skip: Array = []
+	for i in n:
+		var e := combat.enemies.nearest(from, _m(1, "tune_range"), skip)
+		if e == null:
+			break
+		_dives.append(e)
+		skip.append(e)
+		from = e.pos
+	_diving = not _dives.is_empty()
+
+
+func _strike(e: EnemyManager.Enemy) -> void:
+	var damage := _m(1, "tune_damage") * GameState.spct(PART, "damage")
+	if GameState.has(PART, 3):
+		var r := _m(3, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct")
+		combat.hit(e, damage, "phoenix", "", true)
+		combat.area(e.pos, r, damage * _m(3, "tune_ratio"), "phoenix", "fx_fire_explosion", r / 24.0, true)
+	else:
+		combat.hit(e, damage, "phoenix", "fx_fire_explosion", true)
+
+
+func _rebirth() -> void:
+	var r := _m(6, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct")
+	combat.area(_sprite.position - FLY_HEIGHT, r, _m(6, "tune_damage") * GameState.spct(PART, "damage"), "phoenix", "fx_fire_explosion", r / 24.0, true)
+	combat.sfx.play("mage_fire_explosion", -6.0)
+	# Reborn from the ashes: a short flash.
+	_sprite.modulate = Color(3, 2, 1)
+	create_tween().tween_property(_sprite, "modulate", Color.WHITE, 0.5)

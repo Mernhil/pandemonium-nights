@@ -127,12 +127,23 @@ func _process(delta: float) -> void:
 
 ## The weapon of the active line, then the subclasses of its family.
 func _add_weapons() -> void:
-	var weapon := RuneBolt.new()
-	weapon.combat = combat
-	weapon.player = player
-	weapon.enemies = enemies
-	add_child(weapon)
-	weapon.setup(player.def["weapon"])
+	var line: String = Upgrades.part(GameState.hero_id, GameState.weapon_part).get("line", "arcane")
+	match line:
+		"fire":
+			var f := Fireball.new()
+			f.combat = combat
+			f.player = player
+			f.enemies = enemies
+			add_child(f)
+			f.setup(player.def["weapon"])
+			FireSubclasses.add_all(self, combat, ground_layer)
+		_:
+			var weapon := RuneBolt.new()
+			weapon.combat = combat
+			weapon.player = player
+			weapon.enemies = enemies
+			add_child(weapon)
+			weapon.setup(player.def["weapon"])
 
 
 func _unhandled_input(event: InputEvent) -> void:

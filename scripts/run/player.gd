@@ -16,6 +16,7 @@ var _invulnerable := 0.0
 var _busy_anim := ""  # attack or hurt playing; walk/idle wait for it
 var _revived := false
 var _autopilot_angle := 0.0
+var _layers: Array[AnimatedSprite2D] = []
 var arena_center := Vector2.ZERO
 var arena_radius := 0.0  # > 0 while the boss arena is closed
 
@@ -25,10 +26,17 @@ func setup(id: String) -> void:
 	def = GameData.hero(id)
 	hit_radius = float(def["tune_hit_radius"])
 	sprite = AnimatedSprite2D.new()
-	sprite.sprite_frames = GameData.sprite_frames(def["art"])
+	# The active family recolours the hero; each owned subclass adds its accessory layer on top.
+	sprite.sprite_frames = GameData.sprite_frames(Upgrades.look(id))
 	sprite.offset = Vector2(0, -17)
 	sprite.animation_finished.connect(_on_animation_finished)
 	add_child(sprite)
+	for acc in Upgrades.accessories(id):
+		var layer := AnimatedSprite2D.new()
+		layer.sprite_frames = GameData.sprite_frames(acc)
+		layer.offset = sprite.offset
+		add_child(layer)
+		_layers.append(layer)
 	max_health = _max_health()
 	health = max_health
 	sprite.play("idle")
@@ -50,6 +58,7 @@ func _process(delta: float) -> void:
 		var anim := "walk" if dir != Vector2.ZERO else "idle"
 		if sprite.animation != anim:
 			sprite.play(anim)
+	_sync_layers()
 	_invulnerable = maxf(_invulnerable - delta, 0.0)
 	if not GameState.has_jackpot("blood_price"):
 		heal(GameState.mod("regen_per_sec") * delta)
@@ -68,8 +77,12 @@ func take_damage(amount: float) -> void:
 	amount = maxf(1.0, amount + GameState.mod("flat_damage_taken"))
 	health -= amount
 	_invulnerable = float(def["tune_invulnerable_after_hit"])
-	_busy_anim = "hurt"
-	sprite.play("hurt")
+	if sprite.sprite_frames.has_animation("hurt"):
+		_busy_anim = "hurt"
+		sprite.play("hurt")
+	else:
+		sprite.modulate = Color(1.8, 0.6, 0.6)
+		create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.2)
 	if health <= 0.0:
 		if GameState.has_jackpot("second_wind") and not _revived:
 			_revived = true
@@ -98,6 +111,18 @@ func _on_boons_changed() -> void:
 	health = clampf(health + (new_max - max_health), 1.0, new_max)
 	max_health = new_max
 	health_changed.emit(health, max_health)
+
+
+func _sync_layers() -> void:
+	for layer in _layers:
+		if layer.sprite_frames.has_animation(sprite.animation):
+			layer.visible = true
+			if layer.animation != sprite.animation:
+				layer.play(sprite.animation)
+			layer.frame = sprite.frame
+			layer.flip_h = sprite.flip_h
+		else:
+			layer.visible = false
 
 
 func _on_animation_finished() -> void:
