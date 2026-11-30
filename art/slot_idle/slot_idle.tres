@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/slot_idle/slot_idle_0.png" id="1_72638"]
+[ext_resource type="Texture2D" path="res://art/slot_idle/slot_idle_1.png" id="2_47573"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 4.00,
+"texture": ExtResource("1_72638")
+},
+{
+"duration": 4.00,
+"texture": ExtResource("2_47573")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

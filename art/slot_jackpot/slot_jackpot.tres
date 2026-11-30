@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/slot_jackpot/slot_jackpot_0.png" id="1_57559"]
+[ext_resource type="Texture2D" path="res://art/slot_jackpot/slot_jackpot_1.png" id="2_69028"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("1_57559")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("2_69028")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

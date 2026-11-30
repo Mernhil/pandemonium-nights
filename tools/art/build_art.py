@@ -1,0 +1,74 @@
+"""Regenerate every asset into ../../art and write Godot SpriteFrames (.tres).
+
+    python tools/art/build_art.py
+
+Never edit the PNGs by hand: change the generator scripts and run this again.
+"""
+import json, os, shutil, sys, zlib
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from heroes import build_all
+from fx import build_fx
+from tiers import build_tiers
+from variants import build_variants
+
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+ART = os.path.join(ROOT, "art")
+HERO_KEYS = ["mage_fire_acc_companion_feather", "mage_fire_acc_zone_hem", "mage_fire_acc_barrage_meteor",
+             "mage_fire", "paladin", "mage", "demon_butler", "skeleton"]
+
+
+def split(anim):
+    """animation name -> (sprite-frames key, animation name inside it)"""
+    for h in HERO_KEYS:
+        if anim.startswith(h + "_"): return h, anim[len(h) + 1:]
+    for prefix, key in (("fx_slash_t2_d", "holy_cleave_t2"), ("fx_slash_t3_d", "holy_cleave_t3"),
+                        ("fx_slash_d", "holy_cleave"), ("evo_dawn_wave_d", "dawn_wave")):
+        if anim.startswith(prefix): return key, "d" + anim[len(prefix):]
+    return anim, "default"
+
+
+def tres(key, anims, files):
+    """anims: {anim: (frame_names, ms_list, loop)}; files: frame name -> res:// path."""
+    ids, lines = {}, []
+    for name in sorted({f for fr, _, _ in anims.values() for f in fr}):
+        ids[name] = f"{len(ids) + 1}_{zlib.crc32(name.encode()) % 99999:05d}"
+        lines.append(f'[ext_resource type="Texture2D" path="{files[name]}" id="{ids[name]}"]')
+    blocks = []
+    for anim, (frames, ms, loop) in sorted(anims.items()):
+        fr = ",\n".join('{\n"duration": %.2f,\n"texture": ExtResource("%s")\n}' % (m / 100, ids[f]) for f, m in zip(frames, ms))
+        blocks.append('{\n"frames": [%s],\n"loop": %s,\n"name": &"%s",\n"speed": 10.0\n}' % (fr, "true" if loop else "false", anim))
+    return (f'[gd_resource type="SpriteFrames" load_steps={len(ids) + 1} format=3]\n\n' + "\n".join(lines) +
+            "\n\n[resource]\nanimations = [" + ", ".join(blocks) + "]\n")
+
+
+def main():
+    S, A = {}, {}
+    for fn in (build_all, build_fx, build_tiers, build_variants):
+        s, a = fn(); S.update(s); A.update(a)
+    for hero in ("paladin", "mage", "demon_butler"):          # single-frame hurt flash as an animation
+        A[f"{hero}_hurt"] = dict(frames=[f"{hero}_hurt"], ms=[100], loop=False)
+    if os.path.isdir(ART):
+        for d in os.listdir(ART):
+            if d not in ("sfx",) and os.path.isdir(os.path.join(ART, d)): shutil.rmtree(os.path.join(ART, d))
+    groups, owner = {}, {}
+    for anim, meta in A.items():
+        key, sub = split(anim)
+        groups.setdefault(key, {})[sub] = (meta["frames"], meta["ms"], meta["loop"])
+        for f in meta["frames"]: owner.setdefault(f, key)
+    files = {}
+    for name, img in S.items():
+        key = owner.get(name)
+        folder = key if key else ("icons" if name.startswith("icon_") else "font" if name.startswith("font_")
+                                  else "tiles" if name.startswith("tile_") else "props")
+        d = os.path.join(ART, folder); os.makedirs(d, exist_ok=True)
+        img.save(os.path.join(d, name + ".png")); files[name] = f"res://art/{folder}/{name}.png"
+    for key, anims in groups.items():
+        with open(os.path.join(ART, key, key + ".tres"), "w") as fh: fh.write(tres(key, anims, files))
+    index = {k: {"tres": f"res://art/{k}/{k}.tres", "animations": sorted(v)} for k, v in sorted(groups.items())}
+    with open(os.path.join(ART, "index.json"), "w") as fh: json.dump(index, fh, indent=1)
+    print(f"{len(S)} sprites, {len(groups)} SpriteFrames -> {ART}")
+
+
+if __name__ == "__main__":
+    main()

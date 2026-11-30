@@ -1,0 +1,183 @@
+{
+  "_doc": "The Mage's evolution tree (prototype). ALL names are placeholders: code must use ids, display names come later. forms: bullet, beam, area, summon, melee_arc.",
+  "hero": "mage",
+  "starting_weapon": {
+    "id": "rune_bolt",
+    "form": "bullet",
+    "art": "fx_rune_bolt"
+  },
+  "trunk": {
+    "id": "arcane",
+    "evolutions": [
+      "arcane_1",
+      "arcane_2",
+      "arcane_3"
+    ],
+    "adds": "homing bolts, rune marks, splitting shards"
+  },
+  "families": [
+    {
+      "id": "fire",
+      "opens_at": "arcane_1",
+      "line": {
+        "evolutions": [
+          "fire_1",
+          "fire_2",
+          "fire_3"
+        ],
+        "form": "area",
+        "adds": "fireballs and explosions: burst, not damage over time"
+      },
+      "art": {
+        "palette": "mage_fire",
+        "base": "mage_fire"
+      },
+      "subclasses": [
+        {
+          "id": "fire_companion",
+          "role": "companion",
+          "adds": "a phoenix that flies around and attacks",
+          "accessory": "mage_fire_acc_companion_feather"
+        },
+        {
+          "id": "fire_zone",
+          "role": "zone",
+          "adds": "a trail of scorched ground that burns",
+          "accessory": "mage_fire_acc_zone_hem"
+        },
+        {
+          "id": "fire_barrage",
+          "role": "barrage",
+          "adds": "a meteor shower on the densest group",
+          "accessory": "mage_fire_acc_barrage_meteor"
+        }
+      ],
+      "final_class": {
+        "id": "fire_final",
+        "name_proposed": "to be named",
+        "is": "a designed mash-up of the line and all three subclasses"
+      }
+    },
+    {
+      "id": "necromancy",
+      "opens_at": "arcane_2",
+      "line": {
+        "evolutions": [
+          "necro_1",
+          "necro_2",
+          "necro_3"
+        ],
+        "form": "beam",
+        "steps": [
+          "the projectile becomes a constant beam; an enemy the beam kills spawns a minion",
+          "a kill opens a magic circle that summons 2 minions and one stronger zombie",
+          "the circle consumes enemies inside when it pops and spawns minions based on what it ate; enemies with too much health take damage instead and spawn fewer minions"
+        ],
+        "minion_cap": "required (readability and performance)",
+        "visuals": {
+          "summoning_circle": "perspective ellipse, runes on the rim, its own summoning animation",
+          "eating": "an eaten enemy sinks into the circle with a flash of light"
+        },
+        "on_kill": "a kill by the beam summons a minion"
+      },
+      "art": {
+        "palette": "to be drawn",
+        "base": "to be drawn"
+      },
+      "subclasses": [
+        {
+          "id": "necro_doctor",
+          "role": "companion",
+          "adds": "a big stitched summon, Frankenstein style",
+          "open_question": "replaces the small minions or fights beside them?"
+        },
+        {
+          "id": "necro_poison",
+          "role": "zone",
+          "adds": "thrown flasks that leave poison zones with debuffs",
+          "open_question": "thrown by the Mage or by minions? different flask types, or changing with level?"
+        },
+        {
+          "id": "necro_ghost",
+          "role": "swarm",
+          "adds": "a portal that moves around and releases ghosts that swarm enemies for tick damage",
+          "open_question": "does the portal wander on its own or follow the Mage?"
+        }
+      ],
+      "final_class": {
+        "id": "lich",
+        "is": "a designed mash-up of the line and all three subclasses"
+      }
+    },
+    {
+      "id": "blood",
+      "status": "proposed",
+      "opens_at": "arcane_3 (proposed)",
+      "line": {
+        "evolutions": [
+          "blood_1",
+          "blood_2",
+          "blood_3"
+        ],
+        "form": "to decide",
+        "adds": "blood magic, lifesteal theme"
+      },
+      "art": {
+        "palette": "to be drawn",
+        "base": "to be drawn"
+      },
+      "subclasses": [
+        {
+          "id": "blood_bones",
+          "role": "to decide",
+          "adds": "bones"
+        },
+        {
+          "id": "blood_big_blood",
+          "role": "to decide",
+          "adds": "big blood"
+        },
+        {
+          "id": "blood_lifesteal",
+          "role": "to decide",
+          "adds": "lifesteal"
+        }
+      ],
+      "final_class": {
+        "id": "blood_final",
+        "is": "a designed mash-up of the line and all three subclasses"
+      }
+    }
+  ],
+  "stat_conversion": {
+    "_doc": "When the form changes, stats without a home convert at equal value. damage and cooldown always carry over.",
+    "speed": {
+      "beam": "tick_rate",
+      "area": "expansion_speed",
+      "summon": "minion_speed",
+      "melee_arc": "swing_speed"
+    },
+    "size": {
+      "beam": "ray_width",
+      "area": "radius",
+      "summon": "minion_health",
+      "melee_arc": "arc_width"
+    },
+    "count": {
+      "beam": "extra_rays_or_bounces",
+      "area": "extra_zones",
+      "summon": "max_minions",
+      "melee_arc": "extra_slashes"
+    },
+    "pierce": {
+      "beam": "ray_length",
+      "area": "duration",
+      "summon": "minion_damage",
+      "melee_arc": "knockback"
+    }
+  },
+  "rules": {
+    "classes": "a family line CHANGES the base projectile into a new form; levels carry over via stat_conversion",
+    "subclasses": "add effects ON TOP, never replace"
+  }
+}

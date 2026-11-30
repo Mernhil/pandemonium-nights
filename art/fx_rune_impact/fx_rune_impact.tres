@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_rune_impact/fx_rune_impact_0.png" id="1_17693"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_impact/fx_rune_impact_1.png" id="2_71076"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_impact/fx_rune_impact_2.png" id="3_98052"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_impact/fx_rune_impact_3.png" id="4_43585"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.60,
+"texture": ExtResource("1_17693")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("2_71076")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("3_98052")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("4_43585")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

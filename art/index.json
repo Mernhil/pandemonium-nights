@@ -1,0 +1,255 @@
+{
+ "dawn_wave": {
+  "tres": "res://art/dawn_wave/dawn_wave.tres",
+  "animations": [
+   "d0",
+   "d1",
+   "d10",
+   "d11",
+   "d12",
+   "d13",
+   "d14",
+   "d15",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9"
+  ]
+ },
+ "demon_butler": {
+  "tres": "res://art/demon_butler/demon_butler.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "dummy_hit": {
+  "tres": "res://art/dummy_hit/dummy_hit.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "evo_banquet_ring": {
+  "tres": "res://art/evo_banquet_ring/evo_banquet_ring.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "evo_dawn_burst": {
+  "tres": "res://art/evo_dawn_burst/evo_dawn_burst.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "evo_hex_burst": {
+  "tres": "res://art/evo_hex_burst/evo_hex_burst.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "evo_runestorm_blast": {
+  "tres": "res://art/evo_runestorm_blast/evo_runestorm_blast.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "evo_runestorm_sigil": {
+  "tres": "res://art/evo_runestorm_sigil/evo_runestorm_sigil.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_burn": {
+  "tres": "res://art/fx_burn/fx_burn.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool": {
+  "tres": "res://art/fx_hellfire_pool/fx_hellfire_pool.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2": {
+  "tres": "res://art/fx_hellfire_pool_t2/fx_hellfire_pool_t2.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3": {
+  "tres": "res://art/fx_hellfire_pool_t3/fx_hellfire_pool_t3.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt": {
+  "tres": "res://art/fx_rune_bolt/fx_rune_bolt.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t2": {
+  "tres": "res://art/fx_rune_bolt_t2/fx_rune_bolt_t2.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t3": {
+  "tres": "res://art/fx_rune_bolt_t3/fx_rune_bolt_t3.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_impact": {
+  "tres": "res://art/fx_rune_impact/fx_rune_impact.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_shard": {
+  "tres": "res://art/fx_rune_shard/fx_rune_shard.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "holy_cleave": {
+  "tres": "res://art/holy_cleave/holy_cleave.tres",
+  "animations": [
+   "d0",
+   "d1",
+   "d10",
+   "d11",
+   "d12",
+   "d13",
+   "d14",
+   "d15",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9"
+  ]
+ },
+ "holy_cleave_t2": {
+  "tres": "res://art/holy_cleave_t2/holy_cleave_t2.tres",
+  "animations": [
+   "d0",
+   "d1",
+   "d10",
+   "d11",
+   "d12",
+   "d13",
+   "d14",
+   "d15",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9"
+  ]
+ },
+ "holy_cleave_t3": {
+  "tres": "res://art/holy_cleave_t3/holy_cleave_t3.tres",
+  "animations": [
+   "d0",
+   "d1",
+   "d10",
+   "d11",
+   "d12",
+   "d13",
+   "d14",
+   "d15",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7",
+   "d8",
+   "d9"
+  ]
+ },
+ "mage": {
+  "tres": "res://art/mage/mage.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "mage_fire": {
+  "tres": "res://art/mage_fire/mage_fire.tres",
+  "animations": [
+   "attack",
+   "idle",
+   "walk"
+  ]
+ },
+ "mage_fire_acc_barrage_meteor": {
+  "tres": "res://art/mage_fire_acc_barrage_meteor/mage_fire_acc_barrage_meteor.tres",
+  "animations": [
+   "attack",
+   "idle",
+   "walk"
+  ]
+ },
+ "mage_fire_acc_companion_feather": {
+  "tres": "res://art/mage_fire_acc_companion_feather/mage_fire_acc_companion_feather.tres",
+  "animations": [
+   "attack",
+   "idle",
+   "walk"
+  ]
+ },
+ "mage_fire_acc_zone_hem": {
+  "tres": "res://art/mage_fire_acc_zone_hem/mage_fire_acc_zone_hem.tres",
+  "animations": [
+   "attack",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin": {
+  "tres": "res://art/paladin/paladin.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "slot_idle": {
+  "tres": "res://art/slot_idle/slot_idle.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "slot_jackpot": {
+  "tres": "res://art/slot_jackpot/slot_jackpot.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "slot_spin": {
+  "tres": "res://art/slot_spin/slot_spin.tres",
+  "animations": [
+   "default"
+  ]
+ }
+}

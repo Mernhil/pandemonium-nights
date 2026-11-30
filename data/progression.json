@@ -1,0 +1,51 @@
+{
+  "_doc": "Progression rules from docs/design.md. Numbers marked tune_ are starting values to balance in playtests.",
+  "hero_rank": {
+    "skill_points_per_rank": 1,
+    "rank_cap_start": 15,
+    "tune_rank_cap_per_new_level_beaten": 10,
+    "catch_up_xp_multiplier": 2.0,
+    "catch_up_rule": "applies to heroes whose rank is below the highest-ranked hero",
+    "tune_target_runs_for_full_tree": 25
+  },
+  "costs": {
+    "weapon_level": 1,
+    "evolution": 3
+  },
+  "weapon_levels": {
+    "max": 6,
+    "early_cap": 3,
+    "stats_per_level": ["projectile_speed", "size", "count", "pierce", "damage", "cooldown"]
+  },
+  "subclass_tokens": {
+    "earned_by": "maxing the family line or any subclass",
+    "spent_on": "any subclass of the same family, any order",
+    "family_line_first": true,
+    "final_class_requires": "family line and all subclasses at max"
+  },
+  "run": {
+    "length_seconds": 600,
+    "coins_kept_on_death": 0.5
+  },
+  "boon_slot": {
+    "first_after_kills": 50,
+    "each_next_adds_kills": 25,
+    "choices": 3,
+    "keep": 1
+  },
+  "field_slots": {
+    "dropped_by": ["elite", "boss"],
+    "reward": {"skill_points": 1, "materials": "tune"},
+    "cursed": {"enemy_health_multiplier": 1.25, "materials_multiplier": 2.0, "lasts": "until the run ends"}
+  },
+  "hero_slot_machine": {
+    "cost_boss_coins": 1,
+    "tune_win_chance": 0.25,
+    "rolls_only_unowned_heroes": true,
+    "fragments_to_pick_any_hero": 4
+  },
+  "boss": {
+    "telegraph": "red ground markings before every attack",
+    "phase_two_at_health": 0.5
+  }
+}

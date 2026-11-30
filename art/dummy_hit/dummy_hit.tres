@@ -1,0 +1,24 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://art/dummy_hit/dummy_hit_0.png" id="1_37242"]
+[ext_resource type="Texture2D" path="res://art/dummy_hit/dummy_hit_1.png" id="2_12421"]
+[ext_resource type="Texture2D" path="res://art/dummy_hit/dummy_hit_2.png" id="3_56722"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.80,
+"texture": ExtResource("1_37242")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_12421")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_56722")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

@@ -1,0 +1,71 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_attack_0.png" id="1_32195"]
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_attack_1.png" id="2_55394"]
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_attack_2.png" id="3_00408"]
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_hurt.png" id="4_66720"]
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_idle_0.png" id="5_81073"]
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_idle_1.png" id="6_48670"]
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_walk_0.png" id="7_79746"]
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_walk_1.png" id="8_40250"]
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_walk_2.png" id="9_92553"]
+[ext_resource type="Texture2D" path="res://art/demon_butler/demon_butler_walk_3.png" id="10_39983"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_32195")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_55394")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_00408")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("4_66720")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("5_81073")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("6_48670")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("7_79746")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("8_40250")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("9_92553")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("10_39983")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

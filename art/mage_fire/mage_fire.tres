@@ -1,0 +1,62 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/mage_fire/mage_fire_attack_0.png" id="1_17175"]
+[ext_resource type="Texture2D" path="res://art/mage_fire/mage_fire_attack_1.png" id="2_02161"]
+[ext_resource type="Texture2D" path="res://art/mage_fire/mage_fire_attack_2.png" id="3_41902"]
+[ext_resource type="Texture2D" path="res://art/mage_fire/mage_fire_idle_0.png" id="4_93189"]
+[ext_resource type="Texture2D" path="res://art/mage_fire/mage_fire_idle_1.png" id="5_98443"]
+[ext_resource type="Texture2D" path="res://art/mage_fire/mage_fire_walk_0.png" id="6_63181"]
+[ext_resource type="Texture2D" path="res://art/mage_fire/mage_fire_walk_1.png" id="7_94797"]
+[ext_resource type="Texture2D" path="res://art/mage_fire/mage_fire_walk_2.png" id="8_41267"]
+[ext_resource type="Texture2D" path="res://art/mage_fire/mage_fire_walk_3.png" id="9_08055"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_17175")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_02161")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_41902")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("4_93189")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("5_98443")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("6_63181")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("7_94797")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("8_41267")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("9_08055")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

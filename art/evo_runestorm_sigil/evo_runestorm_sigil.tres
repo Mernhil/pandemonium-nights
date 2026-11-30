@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/evo_runestorm_sigil/evo_runestorm_sigil_0.png" id="1_48179"]
+[ext_resource type="Texture2D" path="res://art/evo_runestorm_sigil/evo_runestorm_sigil_1.png" id="2_59941"]
+[ext_resource type="Texture2D" path="res://art/evo_runestorm_sigil/evo_runestorm_sigil_2.png" id="3_85387"]
+[ext_resource type="Texture2D" path="res://art/evo_runestorm_sigil/evo_runestorm_sigil_3.png" id="4_56165"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.10,
+"texture": ExtResource("1_48179")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("2_59941")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("3_85387")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("4_56165")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
