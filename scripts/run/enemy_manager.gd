@@ -63,6 +63,7 @@ class Enemy:
 
 
 var player: Player
+var world_map: WorldMap  # walkers stop at water and blockers
 var active: Array[Enemy] = []
 var despawn_distance := 700.0
 var spawn_distance := 360.0
@@ -76,7 +77,7 @@ func _ready() -> void:
 
 func spawn(id: String, pos: Vector2, health_multiplier: float) -> Enemy:
 	var e := _take(id)
-	e.pos = pos
+	e.pos = free_spot(pos, bool(e.def.get("flying", false)))
 	e.vel = Vector2.ZERO
 	e.max_hp = float(e.def["tune_health"]) * health_multiplier
 	e.hp = e.max_hp
@@ -144,6 +145,21 @@ func clear_outside(center: Vector2, radius: float) -> void:
 			e.sprite.play("death")
 
 
+## A spawn point near `at` that is inside the map and, for walkers, not in water or a blocker.
+func free_spot(at: Vector2, flying := false) -> Vector2:
+	if world_map == null:
+		return at
+	var b := world_map.bounds.grow(-24)
+	var p := at.clamp(b.position, b.end)
+	if flying:
+		return p
+	for i in 12:
+		if not world_map.is_blocked(p):
+			return p
+		p = (at + Vector2.from_angle(randf() * TAU) * (20.0 + i * 12.0)).clamp(b.position, b.end)
+	return p
+
+
 func alive_count() -> int:
 	var n := 0
 	for e in active:
@@ -204,10 +220,14 @@ func _process(delta: float) -> void:
 			i -= 1
 			continue
 		_tick_status(e, delta)
+		var step := e.push * delta
 		if e.stun_left <= 0.0:
 			_steer(e, target, delta)
-			e.pos += e.vel * (1.0 - e.slow) * delta
-		e.pos += e.push * delta
+			step += e.vel * (1.0 - e.slow) * delta
+		if world_map != null and not e.flying:
+			e.pos = world_map.slide(e.pos, step)
+		else:
+			e.pos += step
 		# Spacing as a position fix: overlapping enemies step apart, so the horde spreads instead of
 		# stacking. Walkers keep apart from walkers (and the boss), flyers from flyers.
 		e.pos += _separation(e).limit_length(e.space)
@@ -216,7 +236,7 @@ func _process(delta: float) -> void:
 		if dist > despawn_distance:
 			# Fell far behind: bring it back on the ring ahead of the hero instead of losing it.
 			var ahead := player.velocity.normalized() if player.velocity != Vector2.ZERO else -to_player / dist
-			e.pos = target + ahead.rotated(randf_range(-0.8, 0.8)) * spawn_distance
+			e.pos = free_spot(target + ahead.rotated(randf_range(-0.8, 0.8)) * spawn_distance, e.flying)
 		elif dist < e.radius + player.hit_radius:
 			player.take_damage(e.damage * (1.0 - e.weak))
 		e.sprite.position = e.pos

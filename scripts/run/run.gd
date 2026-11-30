@@ -20,6 +20,7 @@ var picker: BoonPicker
 var slot: BoonSlotProp  # the boon slot waiting on the field, if any
 var boss: Boss
 var events: EventDirector
+var world_map: WorldMap
 var living_sun: LivingSun
 var lich_king: LichKing
 var fx: FxPool
@@ -53,30 +54,37 @@ func _ready() -> void:
 		var night := CanvasModulate.new()
 		night.color = Color(tint[0], tint[1], tint[2])
 		add_child(night)
-	var ground := MeadowGround.new()
-	add_child(ground)
 	ground_layer = Node2D.new()
 	ground_layer.z_index = -2  # telegraphs and fire patches: on the grass, under everything else
 	add_child(ground_layer)
 
+	world_map = WorldMap.new()
+	add_child(world_map)
 	world = Node2D.new()
 	world.y_sort_enabled = true
 	add_child(world)
+	world_map.props_parent = world
+	world_map.generate(randi())
 
 	player = Player.new()
 	player.setup(GameState.hero_id)
 	world.add_child(player)
 	var camera := Camera2D.new()
+	var b := world_map.bounds
+	camera.limit_left = int(b.position.x)
+	camera.limit_top = int(b.position.y)
+	camera.limit_right = int(b.end.x)
+	camera.limit_bottom = int(b.end.y)
 	player.add_child(camera)
-	ground.follow = player
+	player.world_map = world_map
 
 	decor = Decor.new()
-	decor.follow = player
-	decor.parent_for_props = world
+	decor.parent_for_props = world  # no random scatter any more: the world map places the props
 	add_child(decor)
 
 	enemies = EnemyManager.new()
 	enemies.player = player
+	enemies.world_map = world_map
 	world.add_child(enemies)
 
 	fx = FxPool.new()
@@ -125,6 +133,7 @@ func _ready() -> void:
 	events.sfx = sfx
 	events.world = world
 	events.ground_layer = ground_layer
+	events.world_map = world_map
 	add_child(events)
 	events.setup()
 	events.banner.connect(hud.show_banner)

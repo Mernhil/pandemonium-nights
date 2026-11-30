@@ -19,6 +19,7 @@ var pickups: Pickups
 var sfx: SfxPlayer
 var world: Node2D
 var ground_layer: Node2D
+var world_map: WorldMap
 var def: Dictionary
 var pois: Array[Dictionary] = []  # {kind, pos, state, ...}; read by the HUD arrows
 var _poi_left := 0.0
@@ -91,7 +92,9 @@ func _place_poi() -> void:
 	var kind := _pick(def["pois"]["weights"])
 	var dist: Array = def["pois"]["tune_distance"]
 	var at := Vector2.ZERO
-	for attempt in 12:
+	if world_map != null:
+		at = world_map.spot_for(kind, player.position, float(dist[0]), float(dist[1]) + 250.0)
+	for attempt in (0 if world_map != null else 12):
 		var ahead := player.velocity.normalized() if player.velocity != Vector2.ZERO else Vector2.from_angle(randf() * TAU)
 		at = player.position + ahead.rotated(randf_range(-1.4, 1.4)) * randf_range(float(dist[0]), float(dist[1]))
 		var clear := true

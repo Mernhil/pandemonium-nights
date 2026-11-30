@@ -18,7 +18,8 @@ var _revived := false
 var _autopilot_angle := 0.0
 var _layers: Array[AnimatedSprite2D] = []
 var death_guard: Callable  # Lich King: returns true when it takes over a death (ghost form)
-var ghost := false  # Lich King ghost form: cannot be hurt
+var ghost := false
+var world_map: WorldMap  # Lich King ghost form: cannot be hurt
 var arena_center := Vector2.ZERO
 var arena_radius := 0.0  # > 0 while the boss arena is closed
 
@@ -51,7 +52,10 @@ func _process(delta: float) -> void:
 		_autopilot_angle += delta * 0.35
 		dir = Vector2.from_angle(_autopilot_angle)
 	velocity = dir * float(def["tune_move_speed"]) * GameState.pct("move_speed_pct")
-	position += velocity * delta
+	if world_map != null:
+		position = world_map.slide(position, velocity * delta)
+	else:
+		position += velocity * delta
 	if arena_radius > 0.0 and position.distance_to(arena_center) > arena_radius:
 		position = arena_center + (position - arena_center).limit_length(arena_radius)
 	if absf(dir.x) > 0.01:
