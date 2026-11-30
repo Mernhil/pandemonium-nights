@@ -147,7 +147,7 @@ let treeId = null;
 let selected = null;
 let mode = "part";     // part | add-part | add-family | new-tree
 let unsubParts = null;
-const pending = {}, writing = {};
+const pending = {}, writing = {}, inflight = {};
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids); return e; };
@@ -280,7 +280,7 @@ function partSheet(sheet) {
   const n = levelCount(p);
   for (let i = 1; i <= n; i++) {
     const ph = i === 1 ? "On unlock / evolve" + (p.proposal ? ": " + p.proposal : "") : "e.g. +25% damage, or a new effect";
-    sheet.append(textField("Lv " + i, p.levelText?.[i], ph, v => edit(p.id, { levelText: { ...(p.levelText || {}), [i]: v } }), false, "f-lv" + i));
+    sheet.append(textField("Lv " + i, p.levelText?.[i], ph, v => edit(p.id, { levelText: { ...(parts[p.id]?.levelText || {}), [i]: v } }), false, "f-lv" + i));
   }
   sheet.append(textField("Notes for Claude", p.notes, "Numbers, feel, art, questions", v => edit(p.id, { notes: v }), true, "f-notes"));
   sheet.append(el("div", { className: "saved", id: "saved" }));
@@ -415,10 +415,12 @@ function writeNow(id) {
   if (!db) return Promise.resolve();
   const body = JSON.parse(JSON.stringify(parts[id]));
   body.updated = new Date().toISOString();
+  inflight[id] = (inflight[id] || 0) + 1;
   writing[id] = (writing[id] || Promise.resolve())
     .then(() => db.doc(`trees/${treeId}/parts/${id}`).set(body))
     .then(() => { if (selected === id) setSaved("Saved"); })
-    .catch(e => { if (selected === id) setSaved(e?.code === "invalid_argument" ? "You can read this tree but not edit it" : "Could not save: try again in a moment"); });
+    .catch(e => { if (selected === id) setSaved(e?.code === "invalid_argument" ? "You can read this tree but not edit it" : "Could not save: try again in a moment"); })
+    .finally(() => { inflight[id] -= 1; if (!inflight[id]) delete inflight[id]; });
   return writing[id];
 }
 
@@ -446,7 +448,10 @@ function switchTree(id) {
     for (const ch of snap.docChanges()) {
       const pid = ch.doc.id;
       if (ch.type === "removed") { delete parts[pid]; continue; }
-      if (pending[pid]) continue; // keep what is being typed
+      // Never overwrite what is being typed: skip a part with a save waiting or in flight,
+      // or the open part while a box in it has focus.
+      const typingHere = pid === selected && $("sheet").contains(document.activeElement);
+      if (pending[pid] || inflight[pid] || typingHere) continue;
       parts[pid] = { id: pid, ...ch.doc.data() };
     }
     if (!selected) { const first = Object.values(parts).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))[0]; selected = first?.id || null; }

@@ -17,3 +17,4 @@ Use ids as in `data/upgrades.json`; when the user adds a part, give it the same 
 - Entries are **general directions**, often incomplete. Claude interprets and expands them into full mechanics, staying true to the idea.
 - "x%" or "x" means **Claude picks the number**. Balancing is Claude's job (values go in `data/` as `tune_`); the user reports balance problems from playtests.
 - Flag any interpretation that changes a decided design rule or has big impact, per the usual WARNING line.
+- **Empty levels** in a part the user has filled in are general stat boosts that Claude picks, in the same style as the user's own levels and following the logic of that part. Only stats that matter for it: a beam that locks onto targets gets no area increase, for example.
