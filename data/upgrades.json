@@ -17,7 +17,44 @@
           "icon": "icon_rune_bolt",
           "line": "arcane",
           "step": 0,
-          "tune_cap_materials": 3
+          "tune_cap_materials": 3,
+          "summary": "A homing bolt fired at the nearest enemy.",
+          "levels": [
+            {
+              "text": "x% damage and projectile speed",
+              "stats": {
+                "damage": 20,
+                "speed": 15
+              },
+              "stats_text": "+20% damage, +15% speed"
+            },
+            {
+              "text": "+1 bolt per cast",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -12
+              },
+              "stats_text": "-12% cooldown"
+            },
+            {
+              "text": "+1 pierce",
+              "stats": {
+                "pierce": 1
+              },
+              "stats_text": "+1 pierce"
+            },
+            {
+              "text": "every 5th cast fires a big rune bolt that explodes on hit for x area damage",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "arcane_1",
@@ -28,7 +65,43 @@
           "after": "rune_bolt",
           "tune_evolve_sp": 3,
           "tune_evolve_materials": 4,
-          "tune_cap_materials": 3
+          "tune_cap_materials": 3,
+          "summary": "Sharper homing; hits leave a rune mark that bursts after 1 s for 50% damage.",
+          "levels": [
+            {
+              "text": "x% damage and mark burst damage",
+              "stats": {
+                "damage": 15,
+                "mark_damage": 25
+              },
+              "stats_text": "+15% damage, +25% mark damage"
+            },
+            {
+              "text": "marked enemies are slowed x% until the mark bursts",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% cooldown reduction and projectile speed",
+              "stats": {
+                "cooldown": -10,
+                "speed": 15
+              },
+              "stats_text": "-10% cooldown, +15% speed"
+            },
+            {
+              "text": "+1 bolt",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "a mark burst that kills an enemy leaves a new mark on the nearest enemy (chains)",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "arcane_2",
@@ -39,7 +112,44 @@
           "after": "arcane_1",
           "tune_evolve_sp": 3,
           "tune_evolve_materials": 4,
-          "tune_cap_materials": 3
+          "tune_cap_materials": 3,
+          "summary": "Bolts split into 3 shards on their last hit.",
+          "levels": [
+            {
+              "text": "x% shard damage",
+              "stats": {
+                "shard_damage": 30
+              },
+              "stats_text": "+30% shard damage"
+            },
+            {
+              "text": "+2 shards",
+              "stats": {
+                "shards": 2
+              },
+              "stats_text": "+2 shards"
+            },
+            {
+              "text": "x% cooldown reduction and projectile speed",
+              "stats": {
+                "cooldown": -10,
+                "speed": 15
+              },
+              "stats_text": "-10% cooldown, +15% speed"
+            },
+            {
+              "text": "shards pierce 1 enemy",
+              "stats": {
+                "shard_pierce": 1
+              },
+              "stats_text": "+1 shard pierce"
+            },
+            {
+              "text": "a shard that hits a marked enemy bursts the mark at once for x% more damage",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "arcane_3",
@@ -50,7 +160,43 @@
           "after": "arcane_2",
           "tune_evolve_sp": 3,
           "tune_evolve_materials": 4,
-          "tune_cap_materials": 3
+          "tune_cap_materials": 3,
+          "summary": "Shards also leave rune marks; marks chain to a nearby enemy.",
+          "levels": [
+            {
+              "text": "x% damage and mark burst area",
+              "stats": {
+                "damage": 15,
+                "mark_area": 25
+              },
+              "stats_text": "+15% damage, +25% mark area"
+            },
+            {
+              "text": "every x seconds a rune circle bursts around you and marks every enemy inside",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "+1 bolt and x% cooldown reduction",
+              "stats": {
+                "count": 1,
+                "cooldown": -10
+              },
+              "stats_text": "+1 projectile, -10% cooldown"
+            },
+            {
+              "text": "x% mark burst damage",
+              "stats": {
+                "mark_damage": 30
+              },
+              "stats_text": "+30% mark damage"
+            },
+            {
+              "text": "marks that burst close together link up and burst again together (chain reaction)",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "fire_1",
@@ -61,7 +207,42 @@
           "after": "arcane_1",
           "tune_evolve_sp": 3,
           "tune_evolve_materials": 6,
-          "tune_cap_materials": 5
+          "tune_cap_materials": 5,
+          "summary": "The bolt becomes a fireball that explodes on impact (burst, not burn).",
+          "levels": [
+            {
+              "text": "x% explosion area and damage",
+              "stats": {
+                "size": 20,
+                "damage": 15
+              },
+              "stats_text": "+20% area, +15% damage"
+            },
+            {
+              "text": "explosions knock enemies back a little",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -12
+              },
+              "stats_text": "-12% cooldown"
+            },
+            {
+              "text": "+1 fireball",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "an enemy killed by an explosion bursts itself for a small explosion (chain)",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "fire_2",
@@ -72,7 +253,43 @@
           "after": "fire_1",
           "tune_evolve_sp": 3,
           "tune_evolve_materials": 6,
-          "tune_cap_materials": 5
+          "tune_cap_materials": 5,
+          "summary": "A second, delayed blast in the same spot.",
+          "levels": [
+            {
+              "text": "x% area and damage",
+              "stats": {
+                "size": 15,
+                "damage": 15
+              },
+              "stats_text": "+15% area, +15% damage"
+            },
+            {
+              "text": "the delayed blast pulls enemies toward its centre just before it goes off",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% cooldown reduction and fireball speed",
+              "stats": {
+                "cooldown": -10,
+                "speed": 15
+              },
+              "stats_text": "-10% cooldown, +15% speed"
+            },
+            {
+              "text": "+1 fireball",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "the delayed blast goes off twice",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "fire_3",
@@ -84,7 +301,42 @@
           "tune_evolve_sp": 3,
           "tune_evolve_materials": 6,
           "tune_cap_materials": 5,
-          "gives_token": "fire"
+          "gives_token": "fire",
+          "summary": "Each explosion throws 3 small fireballs outward.",
+          "levels": [
+            {
+              "text": "x% damage of the small fireballs",
+              "stats": {
+                "small_damage": 30
+              },
+              "stats_text": "+30% small fireball damage"
+            },
+            {
+              "text": "small fireballs explode too (small area)",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% area and cooldown reduction",
+              "stats": {
+                "size": 15,
+                "cooldown": -10
+              },
+              "stats_text": "+15% area, -10% cooldown"
+            },
+            {
+              "text": "+2 small fireballs per explosion",
+              "stats": {
+                "small_count": 2
+              },
+              "stats_text": "+2 small fireballs"
+            },
+            {
+              "text": "every x seconds a giant fireball that throws 8 small fireballs",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "fire_companion",
@@ -93,7 +345,43 @@
           "subclass_of": "fire",
           "tune_cap_materials": 6,
           "gives_token": "fire",
-          "accessory": "mage_fire_acc_companion_feather"
+          "accessory": "mage_fire_acc_companion_feather",
+          "summary": "A phoenix circles you and dives at enemies.",
+          "levels": [
+            {
+              "text": "x% damage and attack speed",
+              "stats": {
+                "damage": 20,
+                "attack_speed": 15
+              },
+              "stats_text": "+20% damage, +15% attack speed"
+            },
+            {
+              "text": "each dive ends in a small explosion",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% flight speed and dive area",
+              "stats": {
+                "speed": 20,
+                "size": 20
+              },
+              "stats_text": "+20% speed, +20% area"
+            },
+            {
+              "text": "+1 dive per attack",
+              "stats": {
+                "dives": 1
+              },
+              "stats_text": "+1 dive"
+            },
+            {
+              "text": "every x seconds the phoenix bursts into a big explosion and is reborn from the ashes",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "fire_zone",
@@ -102,7 +390,42 @@
           "subclass_of": "fire",
           "tune_cap_materials": 6,
           "gives_token": "fire",
-          "accessory": "mage_fire_acc_zone_hem"
+          "accessory": "mage_fire_acc_zone_hem",
+          "summary": "You leave a trail of scorched ground that burns.",
+          "levels": [
+            {
+              "text": "x% trail damage and duration",
+              "stats": {
+                "damage": 20,
+                "duration": 20
+              },
+              "stats_text": "+20% damage, +20% duration"
+            },
+            {
+              "text": "enemies on scorched ground take x% more damage from your fire",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% trail width",
+              "stats": {
+                "size": 25
+              },
+              "stats_text": "+25% area"
+            },
+            {
+              "text": "x% duration",
+              "stats": {
+                "duration": 25
+              },
+              "stats_text": "+25% duration"
+            },
+            {
+              "text": "scorched ground explodes when it fades",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "fire_barrage",
@@ -111,7 +434,44 @@
           "subclass_of": "fire",
           "tune_cap_materials": 6,
           "gives_token": "fire",
-          "accessory": "mage_fire_acc_barrage_meteor"
+          "accessory": "mage_fire_acc_barrage_meteor",
+          "summary": "Every few seconds a meteor falls on the densest group.",
+          "levels": [
+            {
+              "text": "x% damage and impact area",
+              "stats": {
+                "damage": 20,
+                "size": 15
+              },
+              "stats_text": "+20% damage, +15% area"
+            },
+            {
+              "text": "+1 meteor per shower",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "x% impact area",
+              "stats": {
+                "size": 20
+              },
+              "stats_text": "+20% area"
+            },
+            {
+              "text": "the last meteor of each shower is a giant one that stuns enemies it hits for a moment",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "necro_1",
@@ -120,28 +480,175 @@
           "line": "necromancy",
           "step": 1,
           "after": "arcane_2",
-          "locked": "Coming in phase D"
+          "summary": "on unloack turns basic attack into a green ray that deals tick damage",
+          "levels": [
+            {
+              "text": "x% beam damage",
+              "stats": {
+                "damage": 20
+              },
+              "stats_text": "+20% damage"
+            },
+            {
+              "text": "on kill summons minion",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% beam damage and tick rate",
+              "stats": {
+                "damage": 15,
+                "tick_rate": 15
+              },
+              "stats_text": "+15% damage, +15% tick rate"
+            },
+            {
+              "text": "adds another 2 rays that locks to other targets",
+              "stats": {
+                "rays": 2
+              },
+              "stats_text": "+2 rays"
+            },
+            {
+              "text": "summon more minions per kill and minions gain x% damge attack speed health defense",
+              "stats": {
+                "minions_per_kill": 1,
+                "minion_damage": 20,
+                "minion_attack_speed": 15,
+                "minion_health": 20,
+                "minion_defense": 1
+              },
+              "stats_text": "+1 minion per kill, +20% minion damage, +15% minion attack speed, +20% minion health, +1 minion defense"
+            }
+          ]
         },
         {
           "id": "necro_doctor",
           "name": "Doctor",
           "icon": "icon_sub_necro_doctor",
           "subclass_of": "necromancy",
-          "locked": "Coming in phase D"
+          "summary": "on unlock summon frankeinstein, x health once dead x seconds cooldown before resummon",
+          "levels": [
+            {
+              "text": "+x%damage and attack speed",
+              "stats": {
+                "damage": 25,
+                "attack_speed": 15
+              },
+              "stats_text": "+25% damage, +15% attack speed"
+            },
+            {
+              "text": "add a small aoe slam to the minion moove set xseconds cooldown quite fast",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "+X% health and defense",
+              "stats": {
+                "health": 30,
+                "defense": 2
+              },
+              "stats_text": "+30% health, +2 defense"
+            },
+            {
+              "text": "enemies killed by the minion drop souls the minion eats to healò himself x% of health",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "add a 'summoning circle' under the minion that does tick damage",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         },
         {
           "id": "necro_poison",
           "name": "Poison",
           "icon": "icon_sub_necro_poison",
           "subclass_of": "necromancy",
-          "locked": "Coming in phase D"
+          "summary": "on unclock 1 flying minion that carries and drops slow debuffing glass flasks",
+          "levels": [
+            {
+              "text": "x% area and area damge",
+              "stats": {
+                "size": 20,
+                "damage": 20
+              },
+              "stats_text": "+20% area, +20% damage"
+            },
+            {
+              "text": "add a poison flask to the rotation that leaves behiund a poison pool",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x%attackl speed",
+              "stats": {
+                "attack_speed": 20
+              },
+              "stats_text": "+20% attack speed"
+            },
+            {
+              "text": "add 1 minion",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "add another minion (3rd minion) and add a new flask to the rotation that drops a red poison that  reduce damage done by the one afflicted",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            }
+          ]
         },
         {
           "id": "necro_ghost",
           "name": "Ghosts",
           "icon": "icon_sub_necro_ghost",
           "subclass_of": "necromancy",
-          "locked": "Coming in phase D"
+          "summary": "on unlock every x seconds spawn a  portal on top of a random anemy and start spawning ghosts that travel throught the enemy into the floor like a beam dealing tick damage",
+          "levels": [
+            {
+              "text": "spawn x mopre random beams",
+              "stats": {
+                "beams": 1
+              },
+              "stats_text": "+1 beam"
+            },
+            {
+              "text": "x%duration and damage",
+              "stats": {
+                "duration": 20,
+                "damage": 20
+              },
+              "stats_text": "+20% duration, +20% damage"
+            },
+            {
+              "text": "spawn x more random beams",
+              "stats": {
+                "beams": 1
+              },
+              "stats_text": "+1 beam"
+            },
+            {
+              "text": "x% iuncreased  cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "beams now after killing an anemy instead of despawning travel to the nearest enemy until the duration ends, x%inreased duratioin (big)",
+              "stats": {
+                "duration": 40
+              },
+              "stats_text": "+40% duration"
+            }
+          ]
         }
       ],
       "line_looks": {

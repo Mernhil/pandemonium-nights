@@ -1,0 +1,84 @@
+{
+  "_doc": "Numbers for the tree's mechanics, per part and level (the level where the mechanic arrives). display = what the game shows for that level. tune_ values are starting points; balancing is Claude's job, the user reports issues from playtests. Times in seconds, distances in px, ratios of the weapon's damage unless named.",
+  "rune_bolt": {
+    "6": {"display": "Every 5th cast: a big bolt that explodes", "tune_every": 5, "tune_area": 28, "tune_damage_mult": 2.0, "tune_scale": 1.8}
+  },
+  "arcane_1": {
+    "1": {"display": "Sharper homing; hits leave a rune mark that bursts", "tune_homing_mult": 1.8, "tune_delay": 1.0, "tune_damage_ratio": 0.5, "tune_area": 18},
+    "3": {"display": "Marked enemies are slowed 30%", "tune_slow": 0.3},
+    "6": {"display": "A mark that kills passes a new mark on", "tune_range": 80}
+  },
+  "arcane_2": {
+    "1": {"display": "Bolts split into 3 shards on their last hit", "tune_shards": 3, "tune_damage_ratio": 0.4, "tune_speed": 200, "tune_life": 0.45},
+    "6": {"display": "Shards burst marks at once for +50% damage", "tune_bonus": 0.5}
+  },
+  "arcane_3": {
+    "1": {"display": "Shards leave rune marks too"},
+    "3": {"display": "Every 6 s a rune circle marks every enemy near you", "tune_every": 6, "tune_radius": 70},
+    "6": {"display": "Marks that burst close together burst again", "tune_link_range": 40, "tune_ratio": 0.5}
+  },
+  "fire_1": {
+    "1": {"display": "Fireball that explodes on impact", "tune_area": 24, "tune_damage_mult": 1.6, "tune_cooldown_mult": 1.25, "tune_scale": 0.6},
+    "3": {"display": "Explosions knock enemies back", "tune_push": 140},
+    "6": {"display": "Enemies killed by an explosion explode too", "tune_ratio": 0.4, "tune_area_ratio": 0.6}
+  },
+  "fire_2": {
+    "1": {"display": "A second, delayed blast in the same spot", "tune_delay": 0.6, "tune_ratio": 0.6},
+    "3": {"display": "The delayed blast pulls enemies in first", "tune_pull": 110},
+    "6": {"display": "The delayed blast goes off twice"}
+  },
+  "fire_3": {
+    "1": {"display": "Explosions throw 3 small fireballs", "tune_count": 3, "tune_ratio": 0.35, "tune_speed": 160, "tune_life": 0.45},
+    "3": {"display": "Small fireballs explode too", "tune_area": 12},
+    "6": {"display": "Every 8 s a giant fireball throws 8 small ones", "tune_every": 8, "tune_scale": 2.0, "tune_damage_mult": 3.0, "tune_small": 8}
+  },
+  "fire_companion": {
+    "1": {"display": "A phoenix circles you and dives at enemies", "tune_damage": 12, "tune_every": 2.0, "tune_orbit": 40, "tune_speed": 190, "tune_hit_radius": 10, "tune_range": 160},
+    "3": {"display": "Each dive ends in a small explosion", "tune_area": 18, "tune_ratio": 0.6},
+    "6": {"display": "Every 12 s the phoenix bursts and is reborn", "tune_every": 12, "tune_area": 70, "tune_damage": 60}
+  },
+  "fire_zone": {
+    "1": {"display": "You leave a trail of scorched ground that burns", "tune_damage_per_sec": 8, "tune_duration": 2.5, "tune_every": 0.2, "tune_radii": [12, 6]},
+    "3": {"display": "Enemies on scorched ground take 25% more fire damage", "tune_vulnerable": 0.25},
+    "6": {"display": "Scorched ground explodes when it fades", "tune_damage": 10, "tune_area": 14}
+  },
+  "fire_barrage": {
+    "1": {"display": "Every 7 s a meteor shower hits the densest group", "tune_every": 7, "tune_count": 3, "tune_damage": 30, "tune_area": 26, "tune_fall": 0.5, "tune_spread": 30, "tune_gap": 0.2},
+    "6": {"display": "The last meteor is a giant one that stuns", "tune_scale": 1.6, "tune_damage_mult": 2.5, "tune_stun": 1.0}
+  },
+  "necro_1": {
+    "1": {"display": "Your attack becomes a green beam that ticks damage", "tune_dps": 24, "tune_tick": 0.2, "tune_range": 150},
+    "3": {"display": "Enemies the beam kills rise as minions", "tune_minions_per_kill": 1},
+    "5": {"display": "+2 beams that lock onto other targets"},
+    "6": {"display": "+1 minion per kill; minions grow stronger"}
+  },
+  "necro_2": {
+    "1": {"display": "A kill opens a magic circle: 2 minions and a zombie", "tune_cooldown": 6, "tune_radius": 32, "tune_life": 2.5, "tune_minions": 2, "tune_brutes": 1},
+    "6": {"display": "Enemies in the circle are slowed and deal 30% less damage", "tune_slow": 0.4, "tune_weaken": 0.3}
+  },
+  "necro_3": {
+    "1": {"display": "The circle pops: eats the weak, hurts the strong, makes minions", "tune_eat_health": 60, "tune_damage": 80, "tune_minions_per_eaten": 0.5},
+    "3": {"display": "Adds a big minion with more health"},
+    "6": {"display": "A pop that eats 5 or more pops again (up to 3 times)", "tune_threshold": 5, "tune_max": 3}
+  },
+  "minions": {
+    "tune_cap": 14,
+    "skeleton": {"art": "minion_skeleton", "ground_offset": [0, -13], "tune_health": 20, "tune_damage": 6, "tune_attack_every": 0.8, "tune_speed": 62, "tune_radius": 5, "tune_reach": 14, "tune_life": 20},
+    "brute": {"art": "minion_brute", "ground_offset": [0, -17], "tune_health": 60, "tune_damage": 12, "tune_attack_every": 1.1, "tune_speed": 46, "tune_radius": 8, "tune_reach": 18, "tune_life": 25}
+  },
+  "necro_doctor": {
+    "1": {"display": "A stitched golem fights beside you; it revives after 10 s", "art": "summon_doctor_golem", "ground_offset": [0, -26], "tune_health": 220, "tune_damage": 18, "tune_attack_every": 1.0, "tune_speed": 56, "tune_radius": 12, "tune_reach": 24, "tune_revive": 10},
+    "3": {"display": "Adds a fast slam that hits all around it", "tune_every": 3, "tune_area": 32, "tune_damage_ratio": 1.0},
+    "5": {"display": "Its kills drop souls it eats to heal 5%", "tune_heal": 0.05},
+    "6": {"display": "A summoning circle under it ticks damage", "tune_dps": 10, "tune_radius": 30}
+  },
+  "necro_poison": {
+    "1": {"display": "Flasks fall on enemies: area damage and a 35% slow", "tune_every": 1.6, "tune_damage": 10, "tune_area": 22, "tune_slow": 0.35, "tune_slow_time": 2.0, "tune_fall": 0.45, "tune_range": 170},
+    "3": {"display": "Adds a poison flask that leaves a pool", "tune_dps": 8, "tune_duration": 3},
+    "6": {"display": "+1 carrier; adds a red flask: hit enemies deal 30% less damage", "tune_weaken": 0.3, "tune_weaken_time": 4}
+  },
+  "necro_ghost": {
+    "1": {"display": "Every 5 s a ghost portal opens on an enemy; ghosts pour down through it", "tune_every": 5, "tune_beams": 1, "tune_dps": 20, "tune_duration": 3, "tune_radius": 12, "tune_range": 200},
+    "6": {"display": "A beam that kills moves on to the nearest enemy", "tune_range": 90}
+  }
+}

@@ -5,6 +5,7 @@ extends Node2D
 
 signal enemy_killed(enemy: Enemy)
 signal enemy_damaged(enemy: Enemy, amount: float)
+signal enemy_released(enemy: Enemy)  # back in the pool: anything holding it must let go
 
 const CELL := 32.0
 const MAX_NEIGHBOURS := 16  # overlapping neighbours resolved per enemy per frame
@@ -31,6 +32,25 @@ class Enemy:
 	var hurt_left := 0.0
 	var phase := 0.0
 	var controlled := false  # a boss: its own script moves and animates it
+	var serial := 0  # changes every time the pooled enemy is reused
+	# Statuses from the hero's weapons.
+	var slow_left := 0.0
+	var slow := 0.0  # 0.3 = 30% slower
+	var weak_left := 0.0
+	var weak := 0.0  # 0.3 = deals 30% less damage
+	var stun_left := 0.0
+	var push := Vector2.ZERO  # knockback / pull, decays
+	var last_source := ""  # what dealt the last hit ("bolt", "explosion", "beam", ...)
+
+	func apply_slow(amount: float, time: float) -> void:
+		if amount >= slow or slow_left <= 0.0:
+			slow = amount
+		slow_left = maxf(slow_left, time)
+
+	func apply_weak(amount: float, time: float) -> void:
+		if amount >= weak or weak_left <= 0.0:
+			weak = amount
+		weak_left = maxf(weak_left, time)
 
 	func center() -> Vector2:
 		return pos + body_offset
@@ -59,6 +79,12 @@ func spawn(id: String, pos: Vector2, health_multiplier: float) -> Enemy:
 	e.hp = e.max_hp
 	e.dying = false
 	e.hurt_left = 0.0
+	e.serial += 1
+	e.slow_left = 0.0
+	e.weak_left = 0.0
+	e.stun_left = 0.0
+	e.push = Vector2.ZERO
+	e.last_source = ""
 	e.phase = randf() * TAU
 	e.sprite.position = pos
 	e.sprite.visible = true
@@ -140,6 +166,7 @@ func _take(id: String) -> Enemy:
 
 
 func _release(e: Enemy) -> void:
+	enemy_released.emit(e)
 	e.sprite.visible = false
 	e.sprite.stop()
 	if not _pool.has(e.id):
@@ -167,8 +194,11 @@ func _process(delta: float) -> void:
 				_release(e)
 			i -= 1
 			continue
-		_steer(e, target, delta)
-		e.pos += e.vel * delta
+		_tick_status(e, delta)
+		if e.stun_left <= 0.0:
+			_steer(e, target, delta)
+			e.pos += e.vel * (1.0 - e.slow) * delta
+		e.pos += e.push * delta
 		# Spacing as a position fix: overlapping enemies step apart, so the horde spreads instead of
 		# stacking. Walkers keep apart from walkers (and the boss), flyers from flyers.
 		e.pos += _separation(e).limit_length(e.space)
@@ -179,7 +209,7 @@ func _process(delta: float) -> void:
 			var ahead := player.velocity.normalized() if player.velocity != Vector2.ZERO else -to_player / dist
 			e.pos = target + ahead.rotated(randf_range(-0.8, 0.8)) * spawn_distance
 		elif dist < e.radius + player.hit_radius:
-			player.take_damage(e.damage)
+			player.take_damage(e.damage * (1.0 - e.weak))
 		e.sprite.position = e.pos
 		if absf(e.vel.x) > 1.0:
 			e.sprite.flip_h = e.vel.x < 0.0
@@ -188,6 +218,29 @@ func _process(delta: float) -> void:
 			if e.hurt_left <= 0.0:
 				e.sprite.play("walk")
 		i -= 1
+
+
+func _tick_status(e: Enemy, delta: float) -> void:
+	if e.slow_left > 0.0:
+		e.slow_left -= delta
+		if e.slow_left <= 0.0:
+			e.slow = 0.0
+	if e.weak_left > 0.0:
+		e.weak_left -= delta
+		if e.weak_left <= 0.0:
+			e.weak = 0.0
+	if e.stun_left > 0.0:
+		e.stun_left -= delta
+	if e.push != Vector2.ZERO:
+		e.push = e.push.move_toward(Vector2.ZERO, 600.0 * delta)
+	var tint := Color.WHITE
+	if e.stun_left > 0.0:
+		tint = Color(1.3, 1.3, 0.7)
+	elif e.slow_left > 0.0:
+		tint = Color(0.75, 0.9, 1.25)
+	if e.weak_left > 0.0:
+		tint = tint * Color(1.2, 0.75, 0.75)
+	e.sprite.modulate = tint
 
 
 func _steer(e: Enemy, target: Vector2, delta: float) -> void:
@@ -264,6 +317,31 @@ func query_circle(center: Vector2, r: float) -> Array[Enemy]:
 	return out
 
 
+## Living enemies within range, any order.
+func in_range(from: Vector2, max_range: float) -> Array[Enemy]:
+	var out: Array[Enemy] = []
+	var r2 := max_range * max_range
+	for e in active:
+		if not e.dying and from.distance_squared_to(e.center()) <= r2:
+			out.append(e)
+	return out
+
+
+## The spot within range with the most enemies around it (for meteors and the like).
+func densest(from: Vector2, max_range: float, radius: float) -> Vector2:
+	var best := Vector2.INF
+	var best_n := 0
+	var candidates := in_range(from, max_range)
+	var step := maxi(1, candidates.size() / 40)  # sample at most ~40 centres
+	for i in range(0, candidates.size(), step):
+		var c := candidates[i].pos
+		var n := query_circle(c + candidates[i].body_offset, radius).size()
+		if n > best_n:
+			best_n = n
+			best = c
+	return best
+
+
 func nearest(from: Vector2, max_range: float, skip: Array = []) -> Enemy:
 	var best: Enemy = null
 	var best_d := max_range * max_range
@@ -277,9 +355,10 @@ func nearest(from: Vector2, max_range: float, skip: Array = []) -> Enemy:
 	return best
 
 
-func damage(e: Enemy, amount: float) -> void:
+func damage(e: Enemy, amount: float, source := "") -> void:
 	if e.dying:
 		return
+	e.last_source = source
 	e.hp -= amount
 	enemy_damaged.emit(e, amount)
 	if e.controlled:

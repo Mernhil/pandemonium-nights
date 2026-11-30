@@ -44,6 +44,9 @@ func _ready() -> void:
 	if args.has("--smoke") and GameState.last_result.is_empty():
 		GameState.autopilot = true
 		GameState.god_mode = args.has("--smoke-god")
+		for a in args:
+			if a.begins_with("--smoke-line="):
+				Upgrades.debug_max_line(GameState.hero_id, a.trim_prefix("--smoke-line="))
 		_play.call_deferred()
 		return
 	_options = GameData.file("hub")["options"]

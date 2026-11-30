@@ -49,6 +49,11 @@ static func decor() -> Dictionary:
 	return file("decor")
 
 
+## Numbers for a tree mechanic: mech("arcane_1", 3) -> {"display": ..., "tune_slow": 0.3}.
+static func mech(part: String, level: int) -> Dictionary:
+	return file("mechanics").get(part, {}).get(str(level), {})
+
+
 static func jackpot(id: String) -> Dictionary:
 	for j: Dictionary in jackpots():
 		if j["id"] == id:

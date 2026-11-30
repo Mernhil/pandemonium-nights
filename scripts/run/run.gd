@@ -20,6 +20,7 @@ var picker: BoonPicker
 var slot: BoonSlotProp  # the boon slot waiting on the field, if any
 var boss: Boss
 var fx: FxPool
+var combat: Combat
 var sfx: SfxPlayer
 var world: Node2D
 var ground_layer: Node2D
@@ -82,14 +83,14 @@ func _ready() -> void:
 	pickups.sfx = sfx
 	add_child(pickups)
 
-	var weapon := RuneBolt.new()
-	weapon.player = player
-	weapon.enemies = enemies
-	weapon.fx = fx
-	weapon.numbers = numbers
-	weapon.sfx = sfx
-	weapon.setup(player.def["weapon"])
-	add_child(weapon)
+	combat = Combat.new()
+	combat.enemies = enemies
+	combat.fx = fx
+	combat.numbers = numbers
+	combat.sfx = sfx
+	combat.player = player
+	add_child(combat)
+	_add_weapons()
 
 	director = HordeDirector.new()
 	director.enemies = enemies
@@ -122,6 +123,16 @@ func _process(delta: float) -> void:
 		Shots.take(self, "run_%03d" % int(_shot_times.pop_front()))
 	if not _boss_started and GameState.time >= _length:
 		_start_boss()
+
+
+## The weapon of the active line, then the subclasses of its family.
+func _add_weapons() -> void:
+	var weapon := RuneBolt.new()
+	weapon.combat = combat
+	weapon.player = player
+	weapon.enemies = enemies
+	add_child(weapon)
+	weapon.setup(player.def["weapon"])
 
 
 func _unhandled_input(event: InputEvent) -> void:

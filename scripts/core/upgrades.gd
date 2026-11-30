@@ -227,6 +227,26 @@ static func weapon_bonus(hero: String) -> Dictionary:
 	return out
 
 
+## Stats one part gives at its current level.
+static func part_stats(hero: String, id: String) -> Dictionary:
+	var out := {}
+	for n in range(2, level(hero, id) + 1):
+		var stats: Dictionary = level_effect(hero, id, n)["stats"]
+		for k: String in stats:
+			out[k] = float(out.get(k, 0.0)) + float(stats[k])
+	return out
+
+
+## Every part that works in a run with its level: the weapon chain and the active family's subclasses.
+static func run_levels(hero: String) -> Dictionary:
+	var out := {}
+	for id in chain(hero):
+		out[id] = level(hero, id)
+	for id: String in subclasses(hero):
+		out[id] = level(hero, id)
+	return out
+
+
 ## Owned subclasses of the active line's family, with their levels.
 static func subclasses(hero: String) -> Dictionary:
 	var out := {}
@@ -288,3 +308,22 @@ static func buff_mods() -> Dictionary:
 		var b := GameData.boon(id)
 		out[b["stat"]] = float(out.get(b["stat"], 0.0)) + float(b["hub_per_tier"]) * t
 	return out
+
+
+## Test only: owns a line up to its end with every part (and the family's subclasses) at max level.
+static func debug_max_line(hero: String, line: String) -> void:
+	var t := tree(hero)
+	var want: Array[String] = []
+	var id := ""
+	for p: Dictionary in parts(hero):
+		if p.get("line", "") == line and not p.has("locked"):
+			id = p["id"] if id == "" or int(p["step"]) > int(part(hero, id)["step"]) else id
+	while id != "":
+		want.append(id)
+		id = part(hero, id).get("after", "")
+	for p: Dictionary in parts(hero):
+		if p.get("subclass_of", "") == line and not p.has("locked"):
+			want.append(p["id"])
+	for pid in want:
+		t["parts"][pid] = {"level": max_level(), "cap": max_level()}
+	t["active_line"] = line
