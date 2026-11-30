@@ -167,13 +167,7 @@ func _add_weapons() -> void:
 			_add_paladin()
 			return
 		"hellfire_pool":
-			var h := HellfirePool.new()
-			h.combat = combat
-			h.player = player
-			h.enemies = enemies
-			h.ground_layer = ground_layer
-			add_child(h)
-			h.setup("hellfire_pool")
+			_add_butler()
 			return
 	var line: String = Upgrades.part(GameState.hero_id, GameState.weapon_part).get("line", "arcane")
 	match line:
@@ -205,6 +199,38 @@ func _add_weapons() -> void:
 			weapon.enemies = enemies
 			add_child(weapon)
 			weapon.setup(player.def["weapon"])
+
+
+## The Demon Butler: hellfire pools on the Hellfire trunk, imp servants on Service, the pocket watch on Timekeeping.
+func _add_butler() -> void:
+	var line: String = Upgrades.part(GameState.hero_id, GameState.weapon_part).get("line", "hellfire")
+	var pools := HellfirePool.new()
+	pools.combat = combat
+	pools.player = player
+	pools.enemies = enemies
+	pools.ground_layer = ground_layer
+	pools.auto_cast = line == "hellfire"
+	add_child(pools)
+	pools.setup("hellfire_pool")
+	match line:
+		"service":
+			var minions := Minions.new()
+			minions.combat = combat
+			world.add_child(minions)
+			var staff := ServiceStaff.new()
+			staff.combat = combat
+			staff.minions = minions
+			staff.pools = pools
+			staff.ground_layer = ground_layer
+			add_child(staff)
+		"timekeeping":
+			var watch := PocketWatch.new()
+			watch.combat = combat
+			watch.player = player
+			watch.enemies = enemies
+			watch.ground_layer = ground_layer
+			add_child(watch)
+			watch.setup("hellfire_pool")
 
 
 ## The Paladin: Holy Cleave on the Radiance trunk, hammer slams on Crusader, orbiting shields on Bastion.

@@ -701,5 +701,316 @@
       "tune_every": 2,
       "tune_damage": 30
     }
+  },
+  "hellfire_pool": {
+    "3": {
+      "display": "Every pool opens on a dense group"
+    },
+    "6": {
+      "display": "Pools burst when they end",
+      "tune_damage": 18,
+      "tune_radius_mult": 1.1
+    }
+  },
+  "hellfire_1": {
+    "1": {
+      "display": "An enemy that dies in a pool spreads it to a neighbour",
+      "tune_range": 60,
+      "tune_scale": 0.7,
+      "tune_life": 0.7
+    },
+    "3": {
+      "display": "Spread pools are as big as the first",
+      "tune_scale": 1.0
+    },
+    "6": {
+      "display": "A spread chain can jump twice",
+      "tune_jumps": 2
+    }
+  },
+  "hellfire_2": {
+    "1": {
+      "display": "Pools leave smoke that slows",
+      "tune_slow": 0.3,
+      "tune_life": 3.0,
+      "tune_radius": 26
+    },
+    "3": {
+      "display": "Enemies in the smoke deal 30% less damage",
+      "tune_weaken": 0.3
+    },
+    "6": {
+      "display": "Smoke drifts toward enemies",
+      "tune_speed": 25
+    }
+  },
+  "hellfire_3": {
+    "1": {
+      "display": "Pools that touch merge into a bigger inferno",
+      "tune_scale": 1.6,
+      "tune_damage_mult": 1.5
+    },
+    "3": {
+      "display": "Infernos pull enemies in",
+      "tune_pull": 50
+    },
+    "6": {
+      "display": "An inferno that burns out erupts",
+      "tune_damage": 45
+    }
+  },
+  "service_1": {
+    "1": {
+      "display": "Imp servants carry your fire to enemies",
+      "tune_imps": 2,
+      "tune_health": 30,
+      "tune_damage": 7,
+      "tune_attack_every": 0.8,
+      "tune_speed": 75,
+      "tune_radius": 5,
+      "tune_reach": 12,
+      "tune_respawn": 4
+    },
+    "3": {
+      "display": "Imp hits set enemies on fire",
+      "tune_burn_dps": 6,
+      "tune_burn_time": 2.5
+    },
+    "6": {
+      "display": "Fallen imps leave a small hellfire pool",
+      "tune_scale": 0.6,
+      "tune_life": 2.0
+    }
+  },
+  "service_2": {
+    "1": {
+      "display": "Imps throw burning plates",
+      "tune_every": 1.8,
+      "tune_damage": 10,
+      "tune_speed": 170,
+      "tune_range": 140
+    },
+    "3": {
+      "display": "Plates bounce to a second enemy"
+    },
+    "6": {
+      "display": "A plate that kills shatters into burning shards",
+      "tune_shards": 3,
+      "tune_ratio": 0.5
+    }
+  },
+  "service_3": {
+    "1": {
+      "display": "The Infernal Banquet: a ring of fire around a table where imps feast",
+      "tune_every": 10,
+      "tune_life": 4,
+      "tune_radius": 50,
+      "tune_dps": 16,
+      "tune_imp_bonus": 0.4
+    },
+    "6": {
+      "display": "The banquet ends with the table exploding",
+      "tune_damage": 50
+    }
+  },
+  "service_footman": {
+    "1": {
+      "display": "A big imp footman blocks enemies and burns them",
+      "tune_health": 180,
+      "tune_damage": 14,
+      "tune_attack_every": 1.0,
+      "tune_speed": 55,
+      "tune_radius": 10,
+      "tune_reach": 18,
+      "tune_revive": 8
+    },
+    "3": {
+      "display": "The footman taunts enemies around it",
+      "tune_taunt": 70
+    },
+    "5": {
+      "display": "The footman slams and stuns",
+      "tune_stun": 0.5
+    },
+    "6": {
+      "display": "Enemies it passes catch fire",
+      "tune_burn_dps": 8,
+      "tune_burn_time": 2
+    }
+  },
+  "service_sommelier": {
+    "1": {
+      "display": "Bottles of burning wine lobbed in arcs",
+      "tune_every": 3,
+      "tune_count": 1,
+      "tune_damage": 18,
+      "tune_radius": 22,
+      "tune_flight": 0.55,
+      "tune_range": 180
+    },
+    "5": {
+      "display": "Bottles leave burning puddles",
+      "tune_scale": 0.6,
+      "tune_life": 2.0
+    },
+    "6": {
+      "display": "Every 4th throw is a vintage: a big explosion",
+      "tune_every": 4,
+      "tune_mult": 2.5
+    }
+  },
+  "service_valet": {
+    "1": {
+      "display": "You blink away from danger, leaving fire behind",
+      "tune_every": 7,
+      "tune_distance": 70,
+      "tune_scale": 0.8,
+      "tune_life": 2.5
+    },
+    "3": {
+      "display": "Fire at both ends of the blink"
+    },
+    "6": {
+      "display": "You are untouchable for 1 s after a blink",
+      "tune_time": 1.0
+    }
+  },
+  "service_final": {
+    "1": {
+      "display": "The whole staff at once: more imps, plates and bottles",
+      "tune_extra_imps": 2
+    },
+    "3": {
+      "display": "Imps carry bottles too",
+      "tune_every": 4
+    },
+    "5": {
+      "display": "The footman lays the banquet where it stands"
+    },
+    "6": {
+      "display": "A dinner bell sends every servant at one enemy",
+      "tune_every": 12,
+      "tune_bonus": 0.5,
+      "tune_time": 3
+    }
+  },
+  "time_1": {
+    "1": {
+      "display": "A pocket-watch beam ticks damage and slows",
+      "tune_dps": 22,
+      "tune_tick": 0.2,
+      "tune_range": 150,
+      "tune_slow": 0.2
+    },
+    "3": {
+      "display": "The slow grows the longer the beam holds",
+      "tune_growth": 0.25,
+      "tune_max": 0.6
+    },
+    "6": {
+      "display": "Enemies slowed to a crawl take 30% more damage",
+      "tune_vuln": 0.3,
+      "tune_threshold": 0.5
+    }
+  },
+  "time_2": {
+    "1": {
+      "display": "Every 8 s time stops for nearby enemies",
+      "tune_every": 8,
+      "tune_time": 1.2,
+      "tune_radius": 110
+    },
+    "3": {
+      "display": "Stopped enemies take 25% more damage",
+      "tune_vuln": 0.25
+    },
+    "6": {
+      "display": "You move 40% faster while time is stopped",
+      "tune_speed": 40
+    }
+  },
+  "time_3": {
+    "1": {
+      "display": "Delayed burns: beam damage is stored, then released at once",
+      "tune_ratio": 0.6,
+      "tune_delay": 2.0
+    },
+    "3": {
+      "display": "A release spreads to nearby enemies",
+      "tune_radius": 30
+    },
+    "6": {
+      "display": "A release that kills stores damage on the next enemy",
+      "tune_range": 80
+    }
+  },
+  "time_chime": {
+    "1": {
+      "display": "Bells chime and stun enemies around you",
+      "tune_every": 5,
+      "tune_radius": 50,
+      "tune_stun": 0.6,
+      "tune_damage": 8
+    },
+    "3": {
+      "display": "Each chime stuns longer than the last",
+      "tune_growth": 0.1,
+      "tune_max": 0.6
+    },
+    "6": {
+      "display": "Every 4th chime tolls for the whole screen",
+      "tune_every": 4
+    }
+  },
+  "time_rewind": {
+    "1": {
+      "display": "When badly hurt, you rewind a few seconds of health",
+      "tune_threshold": 0.35,
+      "tune_seconds": 4,
+      "tune_cooldown": 30
+    },
+    "3": {
+      "display": "A rewind also makes you untouchable for 1 s",
+      "tune_time": 1.0
+    },
+    "6": {
+      "display": "A rewind releases a burst of fire",
+      "tune_radius": 60,
+      "tune_damage": 40
+    }
+  },
+  "time_hourglass": {
+    "1": {
+      "display": "Hourglasses drop on groups; inside, enemies crawl",
+      "tune_every": 6,
+      "tune_count": 1,
+      "tune_slow": 0.5,
+      "tune_life": 4,
+      "tune_radius": 28
+    },
+    "5": {
+      "display": "Enemies inside take 25% more damage",
+      "tune_vuln": 0.25
+    },
+    "6": {
+      "display": "When the sand runs out it shatters and burns everything inside",
+      "tune_damage": 40
+    }
+  },
+  "time_final": {
+    "1": {
+      "display": "Time and fire: stops come more often, stored damage doubles",
+      "tune_every_mult": 0.6,
+      "tune_stored_mult": 2.0
+    },
+    "3": {
+      "display": "The beam freezes enemies outright for a moment",
+      "tune_every": 3,
+      "tune_freeze": 0.6
+    },
+    "6": {
+      "display": "When time resumes, every stopped enemy burns at once",
+      "tune_damage": 30
+    }
   }
 }

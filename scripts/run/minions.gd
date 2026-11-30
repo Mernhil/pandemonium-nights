@@ -5,6 +5,7 @@ extends Node2D
 ## a cap keeps the screen readable. Pooled like enemies; no physics bodies.
 
 signal minion_died(m: Minion)
+signal minion_hit(m: Minion, e: EnemyManager.Enemy)  # after a minion lands a melee hit
 
 const RETARGET := 0.3
 const FOLLOW_DISTANCE := 50.0
@@ -165,6 +166,7 @@ func _process(delta: float) -> void:
 			m.attack_left = m.attack_every
 			m.sprite.play("attack")
 			combat.hit(m.target, m.damage * (1.0 + GameState.mod("minion_ghost_bonus")), m.source, "", false, m.kind == "doctor")
+			minion_hit.emit(m, m.target)
 		elif m.sprite.animation == "attack" and not m.sprite.is_playing():
 			m.sprite.play("idle" if near_goal and m.sprite.sprite_frames.has_animation("idle") else "walk")
 		# Enemies touching a minion wear it down.

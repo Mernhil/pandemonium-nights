@@ -1731,7 +1731,7 @@
         {
           "id": "hellfire_1",
           "name": "Hellfire I",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_line_hellfire_1",
           "line": "hellfire",
           "step": 1,
           "after": "hellfire_pool",
@@ -1777,7 +1777,7 @@
         {
           "id": "hellfire_2",
           "name": "Hellfire II",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_line_hellfire_2",
           "line": "hellfire",
           "step": 2,
           "after": "hellfire_1",
@@ -1822,7 +1822,7 @@
         {
           "id": "hellfire_3",
           "name": "Hellfire III",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_line_hellfire_3",
           "line": "hellfire",
           "step": 3,
           "after": "hellfire_2",
@@ -1867,7 +1867,7 @@
         {
           "id": "service_1",
           "name": "Service I",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_line_service_1",
           "line": "service",
           "step": 1,
           "after": "hellfire_1",
@@ -1913,7 +1913,7 @@
         {
           "id": "service_2",
           "name": "Service II",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_line_service_2",
           "line": "service",
           "step": 2,
           "after": "service_1",
@@ -1958,7 +1958,7 @@
         {
           "id": "service_3",
           "name": "Service III",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_line_service_3",
           "line": "service",
           "step": 3,
           "after": "service_2",
@@ -2004,7 +2004,7 @@
         {
           "id": "service_footman",
           "name": "Footman",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_sub_service_footman",
           "subclass_of": "service",
           "tune_cap_materials": 6,
           "gives_token": "service",
@@ -2041,12 +2041,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "demon_butler_service_acc_footman"
         },
         {
           "id": "service_sommelier",
           "name": "Sommelier",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_sub_service_sommelier",
           "subclass_of": "service",
           "tune_cap_materials": 6,
           "gives_token": "service",
@@ -2084,12 +2085,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "demon_butler_service_acc_sommelier"
         },
         {
           "id": "service_valet",
           "name": "Valet",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_sub_service_valet",
           "subclass_of": "service",
           "tune_cap_materials": 6,
           "gives_token": "service",
@@ -2126,12 +2128,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "demon_butler_service_acc_valet"
         },
         {
           "id": "service_final",
           "name": "Lord of the Manor",
-          "icon": "icon_infernal_banquet",
+          "icon": "icon_line_service_3",
           "line": "service",
           "step": 4,
           "after": "service_3",
@@ -2170,12 +2173,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "look": "demon_butler_lord"
         },
         {
           "id": "time_1",
           "name": "Timekeeping I",
-          "icon": "icon_pocket_watch",
+          "icon": "icon_line_timekeeping_1",
           "line": "timekeeping",
           "step": 1,
           "after": "hellfire_2",
@@ -2221,7 +2225,7 @@
         {
           "id": "time_2",
           "name": "Timekeeping II",
-          "icon": "icon_pocket_watch",
+          "icon": "icon_line_timekeeping_2",
           "line": "timekeeping",
           "step": 2,
           "after": "time_1",
@@ -2266,7 +2270,7 @@
         {
           "id": "time_3",
           "name": "Timekeeping III",
-          "icon": "icon_pocket_watch",
+          "icon": "icon_line_timekeeping_3",
           "line": "timekeeping",
           "step": 3,
           "after": "time_2",
@@ -2312,7 +2316,7 @@
         {
           "id": "time_chime",
           "name": "Chime",
-          "icon": "icon_pocket_watch",
+          "icon": "icon_sub_time_chime",
           "subclass_of": "timekeeping",
           "tune_cap_materials": 6,
           "gives_token": "timekeeping",
@@ -2350,12 +2354,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "demon_butler_time_acc_chime"
         },
         {
           "id": "time_rewind",
           "name": "Rewind",
-          "icon": "icon_pocket_watch",
+          "icon": "icon_sub_time_rewind",
           "subclass_of": "timekeeping",
           "tune_cap_materials": 6,
           "gives_token": "timekeeping",
@@ -2390,12 +2395,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "demon_butler_time_acc_rewind"
         },
         {
           "id": "time_hourglass",
           "name": "Hourglass",
-          "icon": "icon_pocket_watch",
+          "icon": "icon_sub_time_hourglass",
           "subclass_of": "timekeeping",
           "tune_cap_materials": 6,
           "gives_token": "timekeeping",
@@ -2433,12 +2439,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "demon_butler_time_acc_hourglass"
         },
         {
           "id": "time_final",
           "name": "Master of the House",
-          "icon": "icon_pocket_watch",
+          "icon": "icon_line_timekeeping_3",
           "line": "timekeeping",
           "step": 4,
           "after": "time_3",
@@ -2477,11 +2484,14 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "look": "demon_butler_master"
         }
       ],
       "line_looks": {
-        "hellfire": "demon_butler"
+        "hellfire": "demon_butler",
+        "service": "demon_butler_service",
+        "timekeeping": "demon_butler_time"
       }
     }
   },

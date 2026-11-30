@@ -9,6 +9,8 @@ var numbers: DamageNumbers
 var sfx: SfxPlayer
 var player: Player
 var scorch: Node  # ScorchTrail; set when the Scorch subclass is working (fire bonus on scorched ground)
+var _burns: Array[Dictionary] = []  # {e, serial, dps, left, source}
+var _burn_tick := 0.0
 
 
 ## Hits one enemy. amount is before boons. Returns true when it died from this hit.
@@ -46,3 +48,32 @@ func sprite(art: String, pos: Vector2, parent: Node, z := 5) -> AnimatedSprite2D
 	parent.add_child(s)
 	s.play("default")
 	return s
+
+
+## Sets an enemy on fire: damage over time (the strongest burn wins, the longest time is kept).
+func burn(e: EnemyManager.Enemy, dps: float, time: float, source := "burn") -> void:
+	if e == null or e.dying:
+		return
+	for b in _burns:
+		if b["e"] == e and int(b["serial"]) == e.serial:
+			b["dps"] = maxf(float(b["dps"]), dps)
+			b["left"] = maxf(float(b["left"]), time)
+			return
+	_burns.append({"e": e, "serial": e.serial, "dps": dps, "left": time, "source": source})
+
+
+func _process(delta: float) -> void:
+	if _burns.is_empty():
+		return
+	_burn_tick -= delta
+	var tick := _burn_tick <= 0.0
+	if tick:
+		_burn_tick = 0.25
+	for i in range(_burns.size() - 1, -1, -1):
+		var b := _burns[i]
+		var e: EnemyManager.Enemy = b["e"]
+		b["left"] = float(b["left"]) - delta
+		if e.dying or e.serial != int(b["serial"]) or float(b["left"]) <= 0.0:
+			_burns.remove_at(i)
+		elif tick:
+			hit(e, float(b["dps"]) * 0.25, b["source"], "", true, false)
