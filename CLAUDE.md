@@ -5,6 +5,8 @@ Read `docs/design.md` before designing any system. Numbers live in `data/*.json`
 
 ## Art: use what exists, never invent it
 
+- **Claude Code never makes sprites.** All sprites and art generators (`tools/art/`) are made in the normal Claude chat, not here. Do not draw, generate or edit art, and do not change `tools/art/`. When art is missing or wrong, list it in `docs/missing_art.md` and tell the user what to ask the chat for.
+
 - **All sprites come from `art/`.** Load them through the generated SpriteFrames: `res://art/<key>/<key>.tres`. The list of keys and their animations is in `art/index.json`.
 - **Never draw, generate or download placeholder art** (no coloured rectangles, no Godot icon, no stock assets). If an asset is missing, stop and ask for it, and list it in `docs/missing_art.md`. A temporary stand-in is allowed only when the user agrees, and its file name must start with `TEMP_`.
 - **Never edit PNGs or `.tres` files in `art/` by hand.** They are generated. To change art, edit the Python generators in `tools/art/` and run `python tools/art/build_art.py` (needs Python 3 + Pillow). Then run the validator (below).
