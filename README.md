@@ -38,3 +38,15 @@ Double-click `Play.bat` (finds the winget Godot 4.7). Test keys during a run: **
 ## Designing skill trees
 
 Every skill tree starts in the Skill Tree Designer: see `docs/skill_tree_designer.md`.
+
+## Dev version
+
+Double-click `Play Dev.bat`: its own save (`user://save_dev.json`) with everything unlocked, and **Dev loadout** in the hub to pick the line, the weapon part, its level and each subclass's level. `Play.bat` keeps the real save for balance tests.
+
+## Tests
+
+```
+godot --headless --path . res://tools/tests/test_upgrades.tscn -- --test
+godot --headless --path . res://tools/tests/test_screens.tscn -- --test
+godot --headless --path . res://tools/tests/test_dev.tscn -- --dev
+```

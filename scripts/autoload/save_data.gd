@@ -14,11 +14,39 @@ var buffs: Dictionary = {}  # boon id -> tier bought with coins
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.has("--smoke") or args.has("--test"):
+	if args.has("--dev"):
+		path = "user://save_dev.json"  # the dev version: its own save, everything unlocked
+	elif args.has("--smoke") or args.has("--test"):
 		path = "user://save_smoke.json"  # smoke runs and tests never touch the real save
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	load_save()
+	if args.has("--dev"):
+		_unlock_everything()
+
+
+func is_dev() -> bool:
+	return OS.get_cmdline_user_args().has("--dev")
+
+
+## Dev version: plenty of everything, every level beaten, every part owned at max level
+## (the dev loadout screen then picks what a run uses).
+func _unlock_everything() -> void:
+	coins = maxi(coins, 99999)
+	materials = maxi(materials, 9999)
+	boss_coins = maxi(boss_coins, 99)
+	if not levels_beaten.has("haunted_meadow"):
+		levels_beaten.append("haunted_meadow")
+	var h := hero("mage")
+	h["rank"] = maxi(int(h["rank"]), rank_cap())
+	h["skill_points"] = maxi(int(h["skill_points"]), 999)
+	var first_time := not h.has("tree")
+	var t := Upgrades.tree("mage")
+	if first_time:
+		for p: Dictionary in Upgrades.parts("mage"):
+			if not p.has("locked") and p.get("line", "") == "arcane":
+				t["parts"][p["id"]] = {"level": Upgrades.max_level(), "cap": Upgrades.max_level()}
+	save()
 
 
 func hero(id: String) -> Dictionary:

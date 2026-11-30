@@ -34,7 +34,7 @@ func _ready() -> void:
 		SaveData.coins = 600
 		Upgrades.level_up(GameState.hero_id, "rune_bolt")
 		Upgrades.buy_buff("might")
-		_options = GameData.file("hub")["options"]
+		_options = _visible_options()
 		_build()
 		for i in 3:
 			await get_tree().process_frame
@@ -49,7 +49,7 @@ func _ready() -> void:
 				Upgrades.debug_max_line(GameState.hero_id, a.trim_prefix("--smoke-line="))
 		_play.call_deferred()
 		return
-	_options = GameData.file("hub")["options"]
+	_options = _visible_options()
 	_build()
 	if args.has("--smoke"):
 		_print_result()
@@ -62,6 +62,15 @@ func _ready() -> void:
 	_celebrate()
 
 
+## Options for this version: the dev loadout only shows in the dev version.
+func _visible_options() -> Array:
+	var out: Array = []
+	for o: Dictionary in GameData.file("hub")["options"]:
+		if not o.get("dev_only", false) or SaveData.is_dev():
+			out.append(o)
+	return out
+
+
 func _build() -> void:
 	_sfx = SfxPlayer.new()
 	add_child(_sfx)
@@ -69,7 +78,8 @@ func _build() -> void:
 	bg.color = Color(0.11, 0.09, 0.13)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	add_child(_label("MEDIEVAL SURVIVOR", Rect2(0, 14, 640, 10), Color(1, 0.85, 0.5)))
+	add_child(_label("MEDIEVAL SURVIVOR" + ("   [DEV VERSION]" if SaveData.is_dev() else ""), Rect2(0, 14, 640, 10),
+		Color(1, 0.4, 0.8) if SaveData.is_dev() else Color(1, 0.85, 0.5)))
 
 	# Reel strip behind the machine: three copies of the options so it can wrap.
 	var clip := Control.new()
@@ -82,7 +92,7 @@ func _build() -> void:
 	for copy in 3:
 		for i in _options.size():
 			var icon := TextureRect.new()
-			icon.texture = load("res://art/hub/hub_option_%s.png" % _options[i]["id"])
+			icon.texture = load("res://art/hub/hub_option_%s.png" % _options[i].get("icon", _options[i]["id"]))
 			icon.position = Vector2((WINDOW.size.x - 32.0) / 2.0, (copy * _options.size() + i) * ICON_STEP)
 			_strip.add_child(icon)
 	_place_strip()
