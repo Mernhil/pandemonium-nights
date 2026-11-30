@@ -46,8 +46,8 @@ func _tick_fire(delta: float) -> void:
 		return
 	if enemies.nearest(player.position + MUZZLE, float(def["tune_range"])) == null:
 		return
-	_cooldown_left = maxf(MIN_COOLDOWN, float(def["tune_cooldown"]) * GameState.pct("cooldown_pct"))
-	var count := int(def["tune_count"]) + int(GameState.mod("count"))
+	_cooldown_left = maxf(MIN_COOLDOWN, float(def["tune_cooldown"]) * GameState.pct("cooldown_pct") * GameState.weapon_pct("cooldown"))
+	var count := int(def["tune_count"]) + int(GameState.mod("count")) + GameState.weapon_add("count")
 	if GameState.has_jackpot("overcharge") and _overcharge_left <= 0.0:
 		_overcharge_left = _overcharge_every()
 		count *= 2
@@ -73,20 +73,20 @@ func _fire_one() -> void:
 	var s := _take_sprite()
 	s.position = origin
 	s.rotation = dir.angle()
-	var size := float(def["tune_size"]) * GameState.pct("area_pct")
+	var size := float(def["tune_size"]) * GameState.pct("area_pct") * GameState.weapon_pct("size")
 	s.scale = Vector2.ONE * size
 	_bolts.append({
 		"sprite": s, "pos": origin,
-		"vel": dir * float(def["tune_projectile_speed"]),
+		"vel": dir * float(def["tune_projectile_speed"]) * GameState.weapon_pct("speed"),
 		"target": target, "age": 0.0,
-		"pierce": int(def["tune_pierce"]), "hit": [],
+		"pierce": int(def["tune_pierce"]) + GameState.weapon_add("pierce"), "hit": [],
 		"radius": float(def["tune_hit_radius"]) * size,
 	})
 	sfx.play(def["sfx_fire"], -10.0)
 
 
 func _tick_bolts(delta: float) -> void:
-	var damage := float(def["tune_damage"]) * GameState.pct("damage_pct")
+	var damage := float(def["tune_damage"]) * GameState.pct("damage_pct") * GameState.weapon_pct("damage")
 	var turn := float(def["tune_homing_turn_rate"])
 	var life := float(def["tune_lifetime"])
 	var i := _bolts.size() - 1

@@ -34,3 +34,7 @@ godot --headless --path . --fixed-fps 60 -- --smoke --smoke-short   # 2-minute r
 ## Play and test
 
 Double-click `Play.bat` (finds the winget Godot 4.7). Test keys during a run: **F1** boss now, **F2** boon slot, **F3** god mode, **F4** +1 minute, **F5** back to the hub.
+
+## Designing skill trees
+
+Every skill tree starts in the Skill Tree Designer: see `docs/skill_tree_designer.md`.

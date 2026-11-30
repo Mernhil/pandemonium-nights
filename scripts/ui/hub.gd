@@ -26,6 +26,21 @@ func _ready() -> void:
 	Controls.ensure()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var args := OS.get_cmdline_user_args()
+	if args.has("--shot-screens"):
+		# Screenshot tour of the hub screens on the smoke save: hub, tree, upgrades.
+		var h := SaveData.hero(GameState.hero_id)
+		h["skill_points"] = 12
+		SaveData.materials = 20
+		SaveData.coins = 600
+		Upgrades.level_up(GameState.hero_id, "rune_bolt")
+		Upgrades.buy_buff("might")
+		_options = GameData.file("hub")["options"]
+		_build()
+		for i in 3:
+			await get_tree().process_frame
+		await Shots.take(self, "screen_hub")
+		get_tree().change_scene_to_file("res://scenes/tree.tscn")
+		return
 	if args.has("--smoke") and GameState.last_result.is_empty():
 		GameState.autopilot = true
 		GameState.god_mode = args.has("--smoke-god")
@@ -88,7 +103,7 @@ func _build() -> void:
 	_message = _label("", Rect2(0, 322, 640, 10), Color(1, 0.8, 0.4))
 	add_child(_message)
 	if OS.is_debug_build():
-		add_child(_label("Test keys in a run: F1 boss  F2 boon slot  F3 god mode  F4 +1 min  F5 hub",
+		add_child(_label("Test keys: F6 here = +10 skill pts, +30 mats, +1000 coins.  In a run: F1 boss  F2 slot  F3 god  F4 +1 min  F5 hub",
 			Rect2(0, 344, 640, 10), Color(1, 1, 1, 0.3)))
 	_build_hero_panel()
 	_build_last_run_panel()
@@ -209,6 +224,15 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _options.is_empty():
 		return
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and (event as InputEventKey).keycode == KEY_F6:
+		# Test grant: skill points, materials and coins to try the tree and Upgrades.
+		var h := SaveData.hero(GameState.hero_id)
+		h["skill_points"] = int(h["skill_points"]) + 10
+		SaveData.materials += 30
+		SaveData.coins += 1000
+		SaveData.save()
+		get_tree().reload_current_scene()
+		return
 	if event.is_action_pressed("ui_up") or event.is_action_pressed("move_up"):
 		_move(-1)
 	elif event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
@@ -259,6 +283,8 @@ func _select() -> void:
 			_play()
 		"quit":
 			get_tree().quit()
+		_ when option.has("scene"):
+			get_tree().change_scene_to_file(option["scene"])
 		_:
 			_show_message("%s: coming later" % option["name"])
 

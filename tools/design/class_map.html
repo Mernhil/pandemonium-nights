@@ -1,0 +1,482 @@
+<title>Skill Tree Designer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: tree picker + toolbar on top; auto-laid-out tree map (scrolls sideways) beside the selected part's sheet. One dark "hub at night" look, matching the game. */
+:root {
+  color-scheme: dark;
+  --bg: #15121b;
+  --panel: #1f1a28;
+  --panel-2: #2a2336;
+  --line: #3d3450;
+  --fg: #ece6f5;
+  --muted: #9d93b0;
+  --faint: #6c6380;
+  --gold: #f2c25b;
+  --ok: #8be07a;
+  --warn: #f2c25b;
+  --danger: #ff6b6b;
+  --font-display: "Silkscreen", "Courier New", monospace;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: .04em; color: var(--gold); margin: 0; }
+.sub { color: var(--muted); margin: 4px 0 0; max-width: 66ch; }
+.status { font-size: 12px; color: var(--muted); }
+.status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; margin-right: 6px; }
+.status.live .dot { background: var(--ok); }
+.status.off .dot { background: var(--warn); }
+.banner { background: var(--panel-2); border: 1px solid var(--warn); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.toolbar .spacer { flex: 1; }
+select, input[type="text"], input[type="number"], textarea {
+  background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 13px;
+}
+select, input[type="text"], input[type="number"] { padding: 6px 8px; }
+select:focus, input:focus, textarea:focus { outline: none; border-color: var(--c, var(--gold)); }
+button.btn {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+  background: var(--panel-2); color: var(--fg); border: 1px solid var(--line);
+}
+button.btn:hover { border-color: var(--gold); }
+button.btn.primary { background: var(--gold); color: #1b1408; border-color: var(--gold); font-weight: 600; }
+button.btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 50%, var(--line)); }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#tree-pick { font-family: var(--font-display); font-size: 13px; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+.map-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+.map { position: relative; min-height: 200px; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map svg line { stroke: var(--line); stroke-width: 2; }
+.map svg .dash { stroke-dasharray: 4 4; }
+.row-label { position: absolute; left: 10px; font-family: var(--font-display); font-size: 10px; letter-spacing: .06em; color: var(--faint); }
+.empty { padding: 32px; color: var(--muted); }
+
+.node {
+  position: absolute; width: 124px; min-height: 50px; padding: 6px 8px; border-radius: 6px;
+  background: var(--panel-2); border: 2px solid var(--c, var(--line)); color: var(--fg);
+  font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+  transform: translate(-50%, -50%);
+}
+.node:hover { background: #342b43; }
+.node.selected { background: #3c3150; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); }
+.node.subclass { border-style: dashed; }
+.node.final { border-style: double; border-width: 4px; }
+.node .name { font-family: var(--font-display); font-size: 11px; letter-spacing: .03em; color: var(--c); }
+.node .fill { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.node .bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.node .bar i { display: block; height: 100%; background: var(--c); width: 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+.legend .sw::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sheet h2 { font-family: var(--font-display); font-weight: 400; font-size: 16px; margin: 0; color: var(--c, var(--gold)); }
+.sheet h3 { font-family: var(--font-display); font-weight: 400; font-size: 12px; margin: 0; color: var(--muted); letter-spacing: .05em; }
+.kind { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.proposal { font-size: 13px; color: var(--muted); background: var(--panel-2); border-radius: 6px; padding: 8px 10px; }
+.proposal b { color: var(--fg); font-weight: 600; }
+.field { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: start; }
+.field > label { font-family: var(--font-display); font-size: 11px; color: var(--muted); padding-top: 8px; letter-spacing: .04em; }
+.field.wide { grid-template-columns: minmax(0, 1fr); }
+.field.wide > label { padding-top: 0; }
+textarea { width: 100%; min-height: 40px; resize: vertical; padding: 7px 9px; line-height: 1.4; }
+textarea::placeholder, input::placeholder { color: var(--faint); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.grid2 label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.grid2 label.span { grid-column: 1 / -1; }
+details { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+details summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+details[open] summary { margin-bottom: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.saved { font-size: 12px; color: var(--muted); min-height: 18px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatches button { width: 24px; height: 24px; border-radius: 4px; border: 2px solid transparent; background: var(--sw); cursor: pointer; }
+.swatches button[aria-pressed="true"] { border-color: var(--fg); }
+.confirm { background: var(--panel-2); border: 1px solid var(--danger); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+@media (prefers-reduced-motion: no-preference) { .node { transition: background .12s; } }
+</style>
+
+<header>
+  <div>
+    <h1>Skill Tree Designer</h1>
+    <p class="sub">Pick a tree, click a part, write what it does at each level. Add families, parts, subclasses and final classes as the design grows. Everything saves as you type, and Claude builds the game from it.</p>
+  </div>
+  <div class="status" id="status"><span class="dot"></span><span id="status-text">Connecting…</span></div>
+</header>
+<div class="banner" id="banner" hidden>Saving is not available in this view, so nothing you type will be kept. Open the page on claude.ai while signed in.</div>
+
+<div class="toolbar">
+  <label for="tree-pick" class="kind">Tree</label>
+  <select id="tree-pick"></select>
+  <button class="btn" id="btn-new-tree" type="button">New tree</button>
+  <span class="spacer"></span>
+  <span class="kind">Typing saves by itself. These buttons create new things:</span>
+  <button class="btn" id="btn-add-family" type="button">New family…</button>
+  <button class="btn" id="btn-add-part" type="button">New part…</button>
+</div>
+
+<div class="layout">
+  <div>
+    <div class="map-wrap"><div class="map" id="map"></div></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <section class="sheet" id="sheet" aria-live="polite"></section>
+</div>
+
+<script>
+const COLORS = ["#5fd0e6", "#ff8a3d", "#8be07a", "#d79cff", "#f2c25b", "#ff6b9a", "#7aa2ff", "#e0e0e0"];
+const TYPES = { start: "Starting weapon", line: "Line evolution", subclass: "Subclass (token)", final: "Final class" };
+const COL_W = 150, ROW_H = 92, X0 = 140, Y0 = 52;
+
+let db = null;
+let trees = {};        // treeId -> tree doc {name, hero, families:[{id,name,color}], order}
+let parts = {};        // partId -> part doc (for the open tree)
+let treeId = null;
+let selected = null;
+let mode = "part";     // part | add-part | add-family | new-tree
+let unsubParts = null;
+const pending = {}, writing = {};
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids); return e; };
+const slug = s => (s || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60) || "part";
+const tree = () => trees[treeId];
+const fam = id => (tree()?.families || []).find(f => f.id === id);
+const famColor = id => fam(id)?.color || "#9d93b0";
+const levelCount = p => Math.max(1, Math.min(12, parseInt(p.levels, 10) || 6));
+
+function setStatus(kind, text) { $("status").className = "status " + kind; $("status-text").textContent = text; }
+function setSaved(text) {
+  const s = $("saved"); if (s) s.textContent = text;
+  if (text === "Saved") setStatus("live", "All changes saved · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+  else if (text === "Saving…") setStatus("live", "Saving…");
+}
+function cancelButton() {
+  const b = el("button", { type: "button", className: "btn", textContent: "Cancel" });
+  b.addEventListener("click", () => { mode = "part"; renderSheet(); });
+  return b;
+}
+
+// ---------- Layout ----------------------------------------------------------------------------
+function layout() {
+  const t = tree(); if (!t) return { pos: {}, rows: [], w: 600, h: 200 };
+  const list = Object.values(parts);
+  const col = {};
+  const colOf = (p, guard = 0) => {
+    if (col[p.id] !== undefined) return col[p.id];
+    if (guard > 50) return 0;
+    let c = 0;
+    if (p.type === "start") c = 0;
+    else if (p.type === "line" && p.from && parts[p.from]) c = colOf(parts[p.from], guard + 1) + 1;
+    else if (p.type === "line") c = 1;
+    col[p.id] = c; return c;
+  };
+  list.forEach(p => colOf(p));
+  const rows = []; const pos = {};
+  for (const f of t.families) {
+    const mine = list.filter(p => p.family === f.id).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    const main = mine.filter(p => p.type === "start" || p.type === "line");
+    const subs = mine.filter(p => p.type === "subclass");
+    const finals = mine.filter(p => p.type === "final");
+    if (!mine.length) { rows.push({ label: f.name, y: Y0 + rows.length * ROW_H, empty: true }); continue; }
+    const y = Y0 + rows.length * ROW_H;
+    rows.push({ label: f.name, y });
+    // Same-column parts in one row (two lines from one part) get nudged apart.
+    const used = {};
+    let maxCol = 0, minCol = 99;
+    for (const p of main) {
+      let c = col[p.id]; while (used[c]) c++; used[c] = true; col[p.id] = c;
+      pos[p.id] = { x: X0 + c * COL_W, y }; maxCol = Math.max(maxCol, c); minCol = Math.min(minCol, c);
+    }
+    if (minCol === 99) minCol = 0;
+    finals.forEach((p, i) => { pos[p.id] = { x: X0 + (maxCol + 1 + i) * COL_W, y }; });
+    if (subs.length) {
+      const sy = Y0 + rows.length * ROW_H;
+      rows.push({ label: f.name + " subclasses", y: sy });
+      subs.forEach((p, i) => { pos[p.id] = { x: X0 + (minCol + i) * COL_W + COL_W / 2, y: sy }; });
+    }
+  }
+  const xs = Object.values(pos).map(p => p.x);
+  return { pos, rows, w: Math.max(640, (xs.length ? Math.max(...xs) : 0) + 100), h: Math.max(200, Y0 + rows.length * ROW_H) };
+}
+
+function renderMap() {
+  const map = $("map");
+  map.replaceChildren();
+  const t = tree();
+  if (!t) { map.append(el("div", { className: "empty", textContent: "No tree yet. Create one with New tree." })); return; }
+  const L = layout();
+  map.style.width = L.w + "px"; map.style.height = L.h + "px";
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  const wire = (a, b, dash) => {
+    if (!a || !b) return;
+    const l = document.createElementNS(ns, "line");
+    l.setAttribute("x1", a.x); l.setAttribute("y1", a.y); l.setAttribute("x2", b.x); l.setAttribute("y2", b.y);
+    if (dash) l.setAttribute("class", "dash");
+    svg.appendChild(l);
+  };
+  for (const p of Object.values(parts)) {
+    if (p.from && parts[p.from]) wire(L.pos[p.from], L.pos[p.id], p.type !== "line");
+  }
+  map.append(svg);
+  for (const r of L.rows) map.append(el("div", { className: "row-label", textContent: r.label.toUpperCase(), style: `top:${r.y - 6}px` }));
+  for (const p of Object.values(parts)) {
+    const at = L.pos[p.id]; if (!at) continue;
+    const n = levelCount(p);
+    const filled = (p.summary?.trim() ? 1 : 0) + Array.from({ length: n }, (_, i) => (p.levelText?.[i + 1] || "").trim() ? 1 : 0).reduce((a, b) => a + b, 0);
+    const b = el("button", { type: "button", className: `node ${p.type}${p.id === selected ? " selected" : ""}` });
+    b.style.left = at.x + "px"; b.style.top = at.y + "px"; b.style.setProperty("--c", famColor(p.family));
+    b.setAttribute("aria-pressed", String(p.id === selected));
+    const bar = el("span", { className: "bar" }, el("i", { style: `width:${filled / (n + 1) * 100}%` }));
+    b.append(el("span", { className: "name", textContent: p.name }),
+             el("span", { className: "fill", textContent: filled ? `${filled} of ${n + 1} written` : (p.proposal ? "Proposal only" : "Empty") }), bar);
+    b.addEventListener("click", () => { selected = p.id; mode = "part"; renderAll(); });
+    map.append(b);
+  }
+}
+
+function renderLegend() {
+  const lg = $("legend"); lg.replaceChildren();
+  for (const f of tree()?.families || []) { const s = el("span", { className: "sw", textContent: f.name }); s.style.setProperty("--c", f.color); lg.append(s); }
+  lg.append(el("span", { textContent: "Solid: evolves from · Dashed border: subclass · Double border: final class" }));
+}
+
+function renderTreePick() {
+  const sel = $("tree-pick"); sel.replaceChildren();
+  const ids = Object.keys(trees).sort((a, b) => (trees[a].order ?? 0) - (trees[b].order ?? 0));
+  for (const id of ids) sel.append(el("option", { value: id, textContent: trees[id].name }));
+  if (treeId) sel.value = treeId;
+}
+
+// ---------- Sheet -----------------------------------------------------------------------------
+function textField(label, value, placeholder, onInput, wide, id) {
+  const ta = el("textarea", { id, value: value || "", placeholder, rows: wide ? 3 : 2 });
+  ta.addEventListener("input", () => onInput(ta.value));
+  const lab = el("label", { htmlFor: id, textContent: label });
+  return el("div", { className: "field" + (wide ? " wide" : "") }, lab, ta);
+}
+
+function partSheet(sheet) {
+  const p = parts[selected];
+  if (!p) { sheet.append(el("h2", { textContent: "Pick a part" }), el("p", { className: "kind", textContent: "Click a part on the map, or add one." })); return; }
+  sheet.style.setProperty("--c", famColor(p.family));
+  sheet.append(el("div", {}, el("h2", { textContent: p.name }),
+    el("div", { className: "kind", textContent: `${TYPES[p.type] || p.type} · ${fam(p.family)?.name || "no family"}${p.note ? " · " + p.note : ""}` })));
+  if (p.proposal) sheet.append(el("div", { className: "proposal" }, el("b", { textContent: "Claude's proposal: " }), document.createTextNode(p.proposal)));
+  sheet.append(textField("What this part does overall", p.summary, p.proposal || "Describe the part", v => edit(p.id, { summary: v }), true, "f-summary"));
+  const n = levelCount(p);
+  for (let i = 1; i <= n; i++) {
+    const ph = i === 1 ? "On unlock / evolve" + (p.proposal ? ": " + p.proposal : "") : "e.g. +25% damage, or a new effect";
+    sheet.append(textField("Lv " + i, p.levelText?.[i], ph, v => edit(p.id, { levelText: { ...(p.levelText || {}), [i]: v } }), false, "f-lv" + i));
+  }
+  sheet.append(textField("Notes for Claude", p.notes, "Numbers, feel, art, questions", v => edit(p.id, { notes: v }), true, "f-notes"));
+  sheet.append(el("div", { className: "saved", id: "saved" }));
+
+  // Settings: rename, family, type, parent, level count, delete.
+  const d = el("details", {}, el("summary", { textContent: "Part settings" }));
+  const g = el("div", { className: "grid2" });
+  const name = el("input", { type: "text", id: "s-name", value: p.name });
+  name.addEventListener("change", () => edit(p.id, { name: name.value.trim() || p.name }, true));
+  const famSel = el("select", { id: "s-fam" });
+  for (const f of tree().families) famSel.append(el("option", { value: f.id, textContent: f.name }));
+  famSel.value = p.family; famSel.addEventListener("change", () => edit(p.id, { family: famSel.value }, true));
+  const typeSel = el("select", { id: "s-type" });
+  for (const [k, v] of Object.entries(TYPES)) typeSel.append(el("option", { value: k, textContent: v }));
+  typeSel.value = p.type; typeSel.addEventListener("change", () => edit(p.id, { type: typeSel.value }, true));
+  const fromSel = el("select", { id: "s-from" }, el("option", { value: "", textContent: "Nothing (top)" }));
+  for (const q of Object.values(parts)) if (q.id !== p.id) fromSel.append(el("option", { value: q.id, textContent: q.name }));
+  fromSel.value = p.from || ""; fromSel.addEventListener("change", () => edit(p.id, { from: fromSel.value }, true));
+  const lv = el("input", { type: "number", id: "s-levels", min: 1, max: 12, value: levelCount(p) });
+  lv.addEventListener("change", () => edit(p.id, { levels: Math.max(1, Math.min(12, parseInt(lv.value, 10) || 6)) }, true));
+  const note = el("input", { type: "text", id: "s-note", value: p.note || "", placeholder: "e.g. form becomes beam" });
+  note.addEventListener("change", () => edit(p.id, { note: note.value }, true));
+  g.append(el("label", { className: "span" }, "Name", name), el("label", {}, "Family", famSel), el("label", {}, "Type", typeSel),
+           el("label", {}, "Comes from", fromSel), el("label", {}, "Levels", lv), el("label", { className: "span" }, "Short note", note));
+  const del = el("button", { type: "button", className: "btn danger", textContent: "Delete part" });
+  const confirmBox = el("div", { className: "confirm", hidden: true },
+    el("span", { textContent: `Delete ${p.name} and everything written in it? This cannot be undone.` }));
+  const yes = el("button", { type: "button", className: "btn danger", textContent: "Yes, delete" });
+  const no = el("button", { type: "button", className: "btn", textContent: "Keep it" });
+  confirmBox.append(el("div", { className: "row" }, yes, no));
+  del.addEventListener("click", () => { confirmBox.hidden = false; });
+  no.addEventListener("click", () => { confirmBox.hidden = true; });
+  yes.addEventListener("click", () => deletePart(p.id));
+  d.append(g, el("div", { className: "row", style: "margin-top:10px" }, del), confirmBox);
+  sheet.append(d);
+}
+
+function addPartSheet(sheet) {
+  sheet.style.removeProperty("--c");
+  sheet.append(el("h2", { textContent: "Add part" }));
+  if (!tree()?.families.length) { sheet.append(el("p", { className: "kind", textContent: "Add a family first." })); return; }
+  const g = el("div", { className: "grid2" });
+  const name = el("input", { type: "text", id: "n-name", placeholder: "e.g. Frost II" });
+  const famSel = el("select", { id: "n-fam" });
+  for (const f of tree().families) famSel.append(el("option", { value: f.id, textContent: f.name }));
+  const typeSel = el("select", { id: "n-type" });
+  for (const [k, v] of Object.entries(TYPES)) typeSel.append(el("option", { value: k, textContent: v }));
+  typeSel.value = "line";
+  const fromSel = el("select", { id: "n-from" }, el("option", { value: "", textContent: "Nothing (top)" }));
+  for (const q of Object.values(parts)) fromSel.append(el("option", { value: q.id, textContent: q.name }));
+  if (selected && parts[selected]) { fromSel.value = selected; famSel.value = parts[selected].family; }
+  const lv = el("input", { type: "number", id: "n-levels", min: 1, max: 12, value: 6 });
+  g.append(el("label", { className: "span" }, "Name", name), el("label", {}, "Family", famSel), el("label", {}, "Type", typeSel),
+           el("label", {}, "Comes from", fromSel), el("label", {}, "Levels", lv));
+  const err = el("div", { className: "saved" });
+  const go = el("button", { type: "button", className: "btn primary", textContent: "Add part" });
+  go.addEventListener("click", async () => {
+    const n = name.value.trim(); if (!n) { err.textContent = "Give the part a name."; return; }
+    let id = slug(n); while (parts[id]) id += "_2";
+    const order = Object.keys(parts).length;
+    const body = { id, name: n, family: famSel.value, type: typeSel.value, from: fromSel.value, levels: parseInt(lv.value, 10) || 6,
+                   summary: "", levelText: {}, notes: "", proposal: "", note: "", order };
+    parts[id] = body; selected = id; mode = "part"; renderAll();
+    await writeNow(id);
+  });
+  sheet.append(el("p", { className: "kind", textContent: "Creates a new, empty part on the map. To write effects for an existing part, click it on the map instead." }),
+               g, el("div", { className: "row" }, go, cancelButton()), err);
+}
+
+function addFamilySheet(sheet) {
+  sheet.style.removeProperty("--c");
+  sheet.append(el("h2", { textContent: "Add family" }));
+  const name = el("input", { type: "text", id: "fam-name", placeholder: "e.g. Frost" });
+  let color = COLORS[(tree()?.families.length || 0) % COLORS.length];
+  const sw = el("div", { className: "swatches" });
+  const paint = () => sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === color)));
+  for (const c of COLORS) { const b = el("button", { type: "button", title: c }); b.dataset.c = c; b.style.setProperty("--sw", c); b.addEventListener("click", () => { color = c; paint(); }); sw.append(b); }
+  paint();
+  const err = el("div", { className: "saved" });
+  const go = el("button", { type: "button", className: "btn primary", textContent: "Add family" });
+  go.addEventListener("click", async () => {
+    const n = name.value.trim(); if (!n) { err.textContent = "Give the family a name."; return; }
+    let id = slug(n); while (fam(id)) id += "_2";
+    tree().families.push({ id, name: n, color });
+    mode = "part"; renderAll(); await saveTree();
+  });
+  sheet.append(el("label", { className: "kind", htmlFor: "fam-name", textContent: "Name" }), name, el("div", { className: "kind", textContent: "Colour" }), sw, el("div", { className: "row" }, go, cancelButton()), err);
+}
+
+function newTreeSheet(sheet) {
+  sheet.style.removeProperty("--c");
+  sheet.append(el("h2", { textContent: "New tree" }), el("p", { className: "kind", textContent: "One tree per hero (or anything else with a skill tree). It starts with one family and a starting part." }));
+  const name = el("input", { type: "text", id: "t-name", placeholder: "e.g. Paladin" });
+  const start = el("input", { type: "text", id: "t-start", placeholder: "Starting weapon, e.g. Holy Cleave" });
+  const err = el("div", { className: "saved" });
+  const go = el("button", { type: "button", className: "btn primary", textContent: "Create tree" });
+  go.addEventListener("click", async () => {
+    const n = name.value.trim(); if (!n) { err.textContent = "Give the tree a name."; return; }
+    let id = slug(n); while (trees[id]) id += "_2";
+    trees[id] = { name: n, hero: id, families: [{ id: "base", name: "Base", color: COLORS[0] }], order: Object.keys(trees).length };
+    await saveTree(id);
+    const s = start.value.trim();
+    switchTree(id);
+    if (s) { const pid = slug(s); parts[pid] = { id: pid, name: s, family: "base", type: "start", from: "", levels: 6, summary: "", levelText: {}, notes: "", proposal: "", note: "", order: 0 }; selected = pid; renderAll(); await writeNow(pid); }
+  });
+  sheet.append(el("label", { className: "kind", htmlFor: "t-name", textContent: "Tree name" }), name,
+               el("label", { className: "kind", htmlFor: "t-start", textContent: "Starting part (optional)" }), start, el("div", { className: "row" }, go, cancelButton()), err);
+}
+
+function renderSheet() {
+  const sheet = $("sheet"); sheet.replaceChildren();
+  if (mode === "add-part") addPartSheet(sheet);
+  else if (mode === "add-family") addFamilySheet(sheet);
+  else if (mode === "new-tree") newTreeSheet(sheet);
+  else partSheet(sheet);
+}
+
+function renderAll(keepSheet) { renderTreePick(); renderMap(); renderLegend(); if (!keepSheet) renderSheet(); }
+
+// ---------- Saving ----------------------------------------------------------------------------
+function edit(id, patch, structural) {
+  Object.assign(parts[id], patch);
+  renderMap();
+  if (structural) renderSheet();
+  if (!db) { setSaved("Not saved: saving is unavailable here"); return; }
+  setSaved("Saving…");
+  clearTimeout(pending[id]);
+  pending[id] = setTimeout(() => { delete pending[id]; writeNow(id); }, structural ? 0 : 700);
+}
+
+function writeNow(id) {
+  if (!db) return Promise.resolve();
+  const body = JSON.parse(JSON.stringify(parts[id]));
+  body.updated = new Date().toISOString();
+  writing[id] = (writing[id] || Promise.resolve())
+    .then(() => db.doc(`trees/${treeId}/parts/${id}`).set(body))
+    .then(() => { if (selected === id) setSaved("Saved"); })
+    .catch(e => { if (selected === id) setSaved(e?.code === "invalid_argument" ? "You can read this tree but not edit it" : "Could not save: try again in a moment"); });
+  return writing[id];
+}
+
+async function saveTree(id = treeId) {
+  if (!db) return;
+  const t = trees[id];
+  try { await db.doc(`trees/${id}`).set({ name: t.name, hero: t.hero || id, families: t.families, order: t.order ?? 0 }); }
+  catch (e) { setStatus("off", "Could not save the tree"); }
+}
+
+async function deletePart(id) {
+  for (const q of Object.values(parts)) if (q.from === id) { q.from = parts[id].from || ""; await writeNow(q.id); }
+  delete parts[id]; selected = null; renderAll();
+  if (db) { try { await db.doc(`trees/${treeId}/parts/${id}`).delete(); } catch (e) { setStatus("off", "Could not delete"); } }
+}
+
+// ---------- Loading ---------------------------------------------------------------------------
+function switchTree(id) {
+  treeId = id; parts = {}; selected = null; mode = "part";
+  try { localStorage.setItem("std-tree", id); } catch (e) {}
+  if (unsubParts) unsubParts();
+  renderAll();
+  if (!db) return;
+  unsubParts = db.collection(`trees/${id}/parts`).onSnapshot(snap => {
+    for (const ch of snap.docChanges()) {
+      const pid = ch.doc.id;
+      if (ch.type === "removed") { delete parts[pid]; continue; }
+      if (pending[pid]) continue; // keep what is being typed
+      parts[pid] = { id: pid, ...ch.doc.data() };
+    }
+    if (!selected) { const first = Object.values(parts).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))[0]; selected = first?.id || null; }
+    const typing = $("sheet").contains(document.activeElement);
+    renderAll(typing);
+  }, () => setStatus("off", "Saving stopped: reload later"));
+}
+
+$("tree-pick").addEventListener("change", e => switchTree(e.target.value));
+$("btn-add-part").addEventListener("click", () => { mode = "add-part"; renderSheet(); });
+$("btn-add-family").addEventListener("click", () => { mode = "add-family"; renderSheet(); });
+$("btn-new-tree").addEventListener("click", () => { mode = "new-tree"; renderSheet(); });
+
+renderAll();
+
+(async () => {
+  db = window.claude ? await window.claude.use("db") : null;
+  if (!db) { setStatus("off", "Saving off"); $("banner").hidden = false; return; }
+  const timer = setTimeout(() => setStatus("off", "Can't reach saved trees yet"), 10000);
+  let first = true;
+  db.collection("trees").onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); setStatus("live", "Autosaves as you type"); }
+    for (const d of snap.docs) { const v = d.data(); if (v) trees[d.id] = { ...v, families: Array.isArray(v.families) ? v.families.map(f => ({ ...f })) : [] }; }
+    for (const id of Object.keys(trees)) if (!snap.docs.some(d => d.id === id) && !snap.metadata.fromCache) delete trees[id];
+    if (first || !trees[treeId]) {
+      let want = null; try { want = localStorage.getItem("std-tree"); } catch (e) {}
+      const ids = Object.keys(trees);
+      if (ids.length) { first = false; switchTree(trees[want] ? want : (trees.mage ? "mage" : ids[0])); }
+      else renderAll();
+    } else renderAll(true);
+  }, () => { clearTimeout(timer); setStatus("off", "Saving stopped: reload later"); });
+})();
+</script>

@@ -1,0 +1,13 @@
+# Skill Tree Designer (the starting point for every skill tree)
+
+**Link:** https://claude.ai/artifact/9jzwLmdyQMJyQDuT6wv8DX (private to the owner). Source: `tools/design/class_map.html`.
+
+Rule (decided 30 Nov 2026): every new skill tree (a hero, a class, subclasses, final classes) **starts in this tool**. The user adds trees, families, parts and what each level does there; Claude reads it and builds the game data and code from it. Claude adds its own proposals as the grey "proposal" text; what the user writes wins.
+
+## How Claude reads it
+
+With the ArtifactData tool on the link above:
+- `trees` collection: one doc per tree (`mage`, ...): `name`, `hero`, `families` [{id, name, color}].
+- `trees/<tree>/parts` collection: one doc per part: `id`, `name`, `family`, `type` (start | line | subclass | final), `from` (the part it evolves from or hangs off), `levels` (count), `note`, `proposal` (Claude's), `summary` (user's), `levelText` {"1": ..., "2": ...} (user's), `notes` (user's).
+
+Use ids as in `data/upgrades.json`; when the user adds a part, give it the same id in the game data. To start a new tree for the user, write the `trees/<id>` doc and its first part with ArtifactData (or the user clicks New tree).

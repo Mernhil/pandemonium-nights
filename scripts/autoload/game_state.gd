@@ -18,6 +18,9 @@ var mods: Dictionary = {}  # stat id -> summed value (e.g. "damage_pct" -> 20.0)
 var next_boon_at: int = 0
 var boon_slots_opened: int = 0
 var last_result: Dictionary = {}  # filled when a run ends, read by the hub
+var weapon_part: String = ""  # tree part the hero fights with this run
+var weapon_bonus: Dictionary = {}  # level stats baked along the tree
+var subclasses: Dictionary = {}  # owned subclasses of the active family -> level
 var autopilot: bool = false  # headless smoke test: the hero moves and picks boons by itself
 var god_mode: bool = false  # smoke test only: the hero takes no damage
 
@@ -32,13 +35,25 @@ func start_run(hero: String) -> void:
 	boss_coins = 0
 	boon_stacks = {}
 	jackpots = []
-	mods = {}
+	mods = Upgrades.buff_mods()  # permanent Upgrades bought with coins
+	weapon_part = Upgrades.current_part(hero)
+	weapon_bonus = Upgrades.weapon_bonus(hero)
+	subclasses = Upgrades.subclasses(hero)
 	boon_slots_opened = 0
 	next_boon_at = int(GameData.progression()["boon_slot"]["first_after_kills"])
 
 
 func mod(stat: String) -> float:
 	return float(mods.get(stat, 0.0))
+
+
+## Weapon multiplier from tree level stats: weapon_pct("damage") -> 1.25 after one damage pick.
+func weapon_pct(stat: String) -> float:
+	return 1.0 + float(weapon_bonus.get(stat, 0.0)) / 100.0
+
+
+func weapon_add(stat: String) -> int:
+	return int(weapon_bonus.get(stat, 0.0))
 
 
 func pct(stat: String) -> float:

@@ -9,6 +9,7 @@ var coins: int = 0
 var materials: int = 0
 var boss_coins: int = 0
 var levels_beaten: Array = []
+var buffs: Dictionary = {}  # boon id -> tier bought with coins
 
 
 func _ready() -> void:
@@ -82,7 +83,7 @@ func save() -> void:
 	if f == null:
 		push_error("cannot write %s" % path)
 		return
-	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "materials": materials, "boss_coins": boss_coins, "levels_beaten": levels_beaten}, "\t"))
+	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "materials": materials, "boss_coins": boss_coins, "levels_beaten": levels_beaten, "buffs": buffs}, "\t"))
 
 
 func load_save() -> void:
@@ -95,3 +96,4 @@ func load_save() -> void:
 		materials = int(parsed.get("materials", 0))
 		boss_coins = int(parsed.get("boss_coins", 0))
 		levels_beaten = parsed.get("levels_beaten", [])
+		buffs = parsed.get("buffs", {})

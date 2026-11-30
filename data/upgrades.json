@@ -1,0 +1,216 @@
+{
+  "_doc": "Weapon tree (skill points + materials) and permanent Upgrades (coins). Designed in the Skill Tree Designer (docs/skill_tree_designer.md); levels[] holds what levels 2..6 add (text + stats), filled from the designer. Parts without levels use default_levels (placeholders). after = the part you evolve from (it must be at max level); subclasses need a token of their family. Names are placeholders. tune_ values are starting points.",
+  "max_level": 6,
+  "start_cap": 3,
+  "tune_level_cost_sp": 1,
+  "heroes": {
+    "mage": {
+      "lines": [
+        "arcane",
+        "fire",
+        "necromancy"
+      ],
+      "parts": [
+        {
+          "id": "rune_bolt",
+          "name": "Rune Bolt",
+          "icon": "icon_rune_bolt",
+          "line": "arcane",
+          "step": 0,
+          "tune_cap_materials": 3
+        },
+        {
+          "id": "arcane_1",
+          "name": "Arcane I",
+          "icon": "icon_family_arcane",
+          "line": "arcane",
+          "step": 1,
+          "after": "rune_bolt",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 4,
+          "tune_cap_materials": 3
+        },
+        {
+          "id": "arcane_2",
+          "name": "Arcane II",
+          "icon": "icon_family_arcane",
+          "line": "arcane",
+          "step": 2,
+          "after": "arcane_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 4,
+          "tune_cap_materials": 3
+        },
+        {
+          "id": "arcane_3",
+          "name": "Arcane III",
+          "icon": "icon_family_arcane",
+          "line": "arcane",
+          "step": 3,
+          "after": "arcane_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 4,
+          "tune_cap_materials": 3
+        },
+        {
+          "id": "fire_1",
+          "name": "Fire I",
+          "icon": "icon_family_fire",
+          "line": "fire",
+          "step": 1,
+          "after": "arcane_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5
+        },
+        {
+          "id": "fire_2",
+          "name": "Fire II",
+          "icon": "icon_family_fire",
+          "line": "fire",
+          "step": 2,
+          "after": "fire_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5
+        },
+        {
+          "id": "fire_3",
+          "name": "Fire III",
+          "icon": "icon_family_fire",
+          "line": "fire",
+          "step": 3,
+          "after": "fire_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "fire"
+        },
+        {
+          "id": "fire_companion",
+          "name": "Phoenix",
+          "icon": "icon_sub_fire_companion",
+          "subclass_of": "fire",
+          "tune_cap_materials": 6,
+          "gives_token": "fire",
+          "accessory": "mage_fire_acc_companion_feather"
+        },
+        {
+          "id": "fire_zone",
+          "name": "Scorch",
+          "icon": "icon_sub_fire_zone",
+          "subclass_of": "fire",
+          "tune_cap_materials": 6,
+          "gives_token": "fire",
+          "accessory": "mage_fire_acc_zone_hem"
+        },
+        {
+          "id": "fire_barrage",
+          "name": "Meteors",
+          "icon": "icon_sub_fire_barrage",
+          "subclass_of": "fire",
+          "tune_cap_materials": 6,
+          "gives_token": "fire",
+          "accessory": "mage_fire_acc_barrage_meteor"
+        },
+        {
+          "id": "necro_1",
+          "name": "Necromancy I",
+          "icon": "icon_family_necromancy",
+          "line": "necromancy",
+          "step": 1,
+          "after": "arcane_2",
+          "locked": "Coming in phase D"
+        },
+        {
+          "id": "necro_doctor",
+          "name": "Doctor",
+          "icon": "icon_sub_necro_doctor",
+          "subclass_of": "necromancy",
+          "locked": "Coming in phase D"
+        },
+        {
+          "id": "necro_poison",
+          "name": "Poison",
+          "icon": "icon_sub_necro_poison",
+          "subclass_of": "necromancy",
+          "locked": "Coming in phase D"
+        },
+        {
+          "id": "necro_ghost",
+          "name": "Ghosts",
+          "icon": "icon_sub_necro_ghost",
+          "subclass_of": "necromancy",
+          "locked": "Coming in phase D"
+        }
+      ],
+      "line_looks": {
+        "arcane": "mage",
+        "fire": "mage_fire",
+        "necromancy": "mage_necro"
+      }
+    }
+  },
+  "buffs": {
+    "tune_tiers": 5,
+    "tune_costs": [
+      50,
+      100,
+      200,
+      400,
+      800
+    ],
+    "boons": [
+      "might",
+      "haste",
+      "reach",
+      "swiftness",
+      "vigor",
+      "mending",
+      "lodestone",
+      "scholar",
+      "greed"
+    ]
+  },
+  "default_levels": [
+    {
+      "text": "+20% damage (placeholder)",
+      "stats": {
+        "damage": 20
+      }
+    },
+    {
+      "text": "-10% cooldown (placeholder)",
+      "stats": {
+        "cooldown": -10
+      }
+    },
+    {
+      "text": "+20% size (placeholder)",
+      "stats": {
+        "size": 20
+      }
+    },
+    {
+      "text": "+1 count (placeholder)",
+      "stats": {
+        "count": 1
+      }
+    },
+    {
+      "text": "+20% damage, +1 pierce (placeholder)",
+      "stats": {
+        "damage": 20,
+        "pierce": 1
+      }
+    }
+  ],
+  "stat_names": {
+    "damage": "damage %",
+    "cooldown": "cooldown %",
+    "size": "size %",
+    "speed": "speed %",
+    "count": "count",
+    "pierce": "pierce"
+  }
+}
