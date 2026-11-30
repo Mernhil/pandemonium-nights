@@ -4,6 +4,7 @@ extends Node2D
 
 signal health_changed(health: float, max_health: float)
 signal died
+signal dashed  # a dash started (stamina pips in the HUD read dash_charges / dash_max)
 
 var hero_id: String
 var def: Dictionary
@@ -24,6 +25,15 @@ var ghost := false
 var world_map: WorldMap  # Lich King ghost form: cannot be hurt
 var arena_center := Vector2.ZERO
 var arena_radius := 0.0  # > 0 while the boss arena is closed
+var enemies: EnemyManager  # autopilot dodges with it
+# Dash: a short burst in the move direction, untouchable for a moment. Charges refill one at a time.
+var dash_max := 1
+var dash_charges := 1.0  # fractional while a pip refills
+var _dash_left := 0.0
+var _dash_dir := Vector2.ZERO
+var _ghost_left := 0.0
+var _facing := Vector2.RIGHT
+var dash_count := 0  # smoke test report
 
 
 func setup(id: String) -> void:
@@ -44,6 +54,8 @@ func setup(id: String) -> void:
 		_layers.append(layer)
 	max_health = _max_health()
 	health = max_health
+	dash_max = int(def["tune_dash_charges"])
+	dash_charges = dash_max
 	sprite.play("idle")
 	GameState.boons_changed.connect(_on_boons_changed)
 
@@ -53,7 +65,14 @@ func _process(delta: float) -> void:
 	if GameState.autopilot:
 		_autopilot_angle += delta * 0.35
 		dir = Vector2.from_angle(_autopilot_angle)
+	if dir != Vector2.ZERO:
+		_facing = dir.normalized()
+	_tick_dash(delta)
+	if (Input.is_action_just_pressed("dash") or (GameState.autopilot and _autopilot_wants_dash())) and dash_charges >= 1.0 and _dash_left <= 0.0:
+		_start_dash()
 	velocity = dir * float(def["tune_move_speed"]) * GameState.pct("move_speed_pct")
+	if _dash_left > 0.0:
+		velocity = _dash_dir * float(def["tune_dash_distance"]) / float(def["tune_dash_time"])
 	if world_map != null:
 		position = world_map.slide(position, velocity * delta)
 	else:
@@ -86,6 +105,77 @@ func play_attack(anim := "attack", face := 0.0) -> void:
 		_face_lock = 0.3
 	_busy_anim = anim
 	sprite.play(anim)
+
+
+# --- Dash -------------------------------------------------------------------------------------
+
+func _start_dash() -> void:
+	dash_charges -= 1.0
+	_dash_dir = _facing
+	_dash_left = float(def["tune_dash_time"])
+	_invulnerable = maxf(_invulnerable, float(def["tune_dash_invulnerable"]))
+	_ghost_left = 0.0
+	var dust := AnimatedSprite2D.new()
+	dust.sprite_frames = GameData.sprite_frames("fx_dash_dust")
+	dust.offset = Vector2(0, -3)  # 24x12, ground centre (12, 9)
+	dust.position = position
+	dust.flip_h = _dash_dir.x < 0.0
+	dust.z_index = -1
+	dust.animation_finished.connect(dust.queue_free)
+	get_parent().add_child(dust)
+	dust.play("default")
+	dash_count += 1
+	dashed.emit()
+
+
+func _tick_dash(delta: float) -> void:
+	if dash_charges < dash_max:
+		dash_charges = minf(dash_max, dash_charges + delta / float(def["tune_dash_recharge"]))
+	if _dash_left <= 0.0:
+		return
+	_dash_left -= delta
+	_ghost_left -= delta
+	if _ghost_left <= 0.0:
+		_ghost_left = 0.035
+		_after_image()
+
+
+## A fading copy of the hero's current frame, tinted in the hero's colour.
+func _after_image() -> void:
+	var tex := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	if tex == null:
+		return
+	var g := Sprite2D.new()
+	g.texture = tex
+	g.offset = sprite.offset
+	g.flip_h = sprite.flip_h
+	g.position = position
+	var glow := CanvasItemMaterial.new()
+	glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	g.material = glow
+	g.modulate = Color(def["dash_tint"])
+	g.modulate.a = 0.75
+	get_parent().add_child(g)
+	var tw := g.create_tween()
+	tw.tween_property(g, "modulate:a", 0.0, 0.22)
+	tw.tween_callback(g.queue_free)
+
+
+## Smoke tests: dash away when enemies crowd the hero.
+func _autopilot_wants_dash() -> bool:
+	if enemies == null or dash_charges < 1.0:
+		return false
+	if Shots.enabled() and dash_count == 0 and GameState.time >= 3.88:
+		return true  # the 4 s screenshot catches a dash in flight
+	var close := enemies.query_circle(position, 22.0)
+	if close.size() < 3:
+		return false
+	var away := Vector2.ZERO
+	for e in close:
+		away += position - e.pos
+	if away != Vector2.ZERO:
+		_facing = away.normalized()
+	return true
 
 
 func take_damage(amount: float) -> void:

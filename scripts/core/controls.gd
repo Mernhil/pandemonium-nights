@@ -1,6 +1,7 @@
 class_name Controls
 extends RefCounted
-## Registers the movement actions at runtime: WASD, arrows, gamepad left stick and d-pad.
+## Registers the movement actions at runtime: WASD, arrows, gamepad left stick and d-pad;
+## dash: Space, Shift, gamepad shoulders.
 
 
 const MOVES := {
@@ -28,3 +29,13 @@ static func ensure() -> void:
 		stick.axis = m[3]
 		stick.axis_value = m[4]
 		InputMap.action_add_event(action, stick)
+	if not InputMap.has_action("dash"):
+		InputMap.add_action("dash")
+		for keycode: int in [KEY_SPACE, KEY_SHIFT]:
+			var key := InputEventKey.new()
+			key.physical_keycode = keycode
+			InputMap.action_add_event("dash", key)
+		for b: int in [JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_SHOULDER]:
+			var pad := InputEventJoypadButton.new()
+			pad.button_index = b
+			InputMap.action_add_event("dash", pad)

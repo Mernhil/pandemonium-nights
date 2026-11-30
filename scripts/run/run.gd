@@ -84,6 +84,7 @@ func _ready() -> void:
 
 	enemies = EnemyManager.new()
 	enemies.player = player
+	player.enemies = enemies
 	enemies.world_map = world_map
 	world.add_child(enemies)
 
@@ -417,11 +418,11 @@ func _smoke_report() -> void:
 	if GameState.time < _smoke_next_report:
 		return
 	_smoke_next_report += _smoke_report_every
-	print("smoke t=%ds alive=%d kills=%d hp=%d/%d xp=%d coins=%d boons=%s jackpots=%s slots=%d cursed=%s boss=%s frame_ms avg=%.2f worst=%.2f" % [
+	print("smoke t=%ds alive=%d kills=%d hp=%d/%d xp=%d coins=%d boons=%s jackpots=%s slots=%d cursed=%s boss=%s dashes=%d frame_ms avg=%.2f worst=%.2f" % [
 		GameState.time, enemies.alive_count(), GameState.kills, player.health, player.max_health,
 		GameState.rank_xp, GameState.coins, GameState.boon_stacks, GameState.jackpots,
 		GameState.field_slots, GameState.cursed, ("%d/%d" % [boss.e.hp, boss.e.max_hp]) if boss and boss.e else "-",
-		_sum_ms / maxi(_frames, 1), _worst_ms])
+		player.dash_count, _sum_ms / maxi(_frames, 1), _worst_ms])
 	_worst_ms = 0.0
 	_sum_ms = 0.0
 	_frames = 0

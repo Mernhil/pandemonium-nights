@@ -279,6 +279,12 @@
    "default"
   ]
  },
+ "fx_dash_dust": {
+  "tres": "res://art/fx_dash_dust/fx_dash_dust.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_elite_armored": {
   "tres": "res://art/fx_elite_armored/fx_elite_armored.tres",
   "animations": [

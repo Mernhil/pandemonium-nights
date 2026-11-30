@@ -20,7 +20,7 @@ Numbers are `tune_` values I choose (balancing comes last). Art from the generat
 8. **Trees can have 4 lines.** The Poker demon gets one line per suit. The tree screen, the Skill Tree
    Designer and the tree data learn to handle 4 lines; Mage, Paladin and Butler keep 3 for now (they may
    grow later).
-9. **New game name** (you pick it); the window title, save folder and Start Menu shortcut follow it. The
+9. **New game name: Pandemonium Nights** (picked 1 Dec 2026), applied in phase 2; the window title, save folder and Start Menu shortcut follow it. The
    save folder moves, so I copy the old saves across.
 
 ## Phases (each ends tested and committed)
