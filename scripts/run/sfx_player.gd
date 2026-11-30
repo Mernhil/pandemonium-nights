@@ -18,6 +18,8 @@ func _ready() -> void:
 		_players.append(p)
 
 
+## Plays a sound at its volume from data/audio.json (balanced by loudness, plus master_db).
+## volume_db is only used for a sound the file does not list.
 func play(sound: String, volume_db: float = -6.0) -> void:
 	var now := Time.get_ticks_msec() / 1000.0
 	if now - float(_last.get(sound, -1.0)) < MIN_GAP:
@@ -28,5 +30,7 @@ func play(sound: String, volume_db: float = -6.0) -> void:
 	var p := _players[_next]
 	_next = (_next + 1) % VOICES
 	p.stream = _streams[sound]
-	p.volume_db = volume_db
+	var audio := GameData.file("audio")
+	var entry: Dictionary = audio["sounds"].get(sound, {})
+	p.volume_db = float(entry.get("volume_db", volume_db)) + float(audio.get("master_db", 0.0))
 	p.play()

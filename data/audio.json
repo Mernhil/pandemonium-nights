@@ -1,0 +1,133 @@
+{
+  "_doc": "Volume of every sound in art/sfx (dB). Balanced by measured loudness so each lands at its category's level: frequent combat sounds quiet, boss and big moments a little louder. master_db moves everything. Lower a number to make one quieter.",
+  "master_db": 0.0,
+  "categories_target_rms_db": {
+    "frequent": -40,
+    "combat": -36,
+    "boss": -33,
+    "moments": -33,
+    "ui": -34
+  },
+  "sounds": {
+    "mage_rune_bolt": {
+      "volume_db": -21.8,
+      "category": "frequent"
+    },
+    "mage_rune_impact": {
+      "volume_db": -14.6,
+      "category": "frequent"
+    },
+    "enemy_hit": {
+      "volume_db": -16.6,
+      "category": "frequent"
+    },
+    "enemy_death": {
+      "volume_db": -21.5,
+      "category": "frequent"
+    },
+    "pickup_xp": {
+      "volume_db": -19.2,
+      "category": "frequent"
+    },
+    "pickup_coin": {
+      "volume_db": -22.3,
+      "category": "frequent"
+    },
+    "reel_tick": {
+      "volume_db": -11.8,
+      "category": "frequent"
+    },
+    "mage_fireball_cast": {
+      "volume_db": -21.5,
+      "category": "frequent"
+    },
+    "dummy_hit": {
+      "volume_db": -21.0,
+      "category": "frequent"
+    },
+    "crow_caw": {
+      "volume_db": -20.3,
+      "category": "frequent"
+    },
+    "mage_fire_explosion": {
+      "volume_db": -15.5,
+      "category": "combat"
+    },
+    "mage_flask_shatter": {
+      "volume_db": -8.5,
+      "category": "combat"
+    },
+    "mage_necro_summon": {
+      "volume_db": -21.0,
+      "category": "combat"
+    },
+    "mage_necro_eat": {
+      "volume_db": -19.3,
+      "category": "combat"
+    },
+    "mage_ghost_wail": {
+      "volume_db": -18.7,
+      "category": "combat"
+    },
+    "mage_necro_beam_loop": {
+      "volume_db": -18.7,
+      "category": "combat"
+    },
+    "paladin_holy_cleave": {
+      "volume_db": -17.3,
+      "category": "combat"
+    },
+    "demon_hellfire": {
+      "volume_db": -19.3,
+      "category": "combat"
+    },
+    "boss_telegraph": {
+      "volume_db": -21.3,
+      "category": "boss"
+    },
+    "boss_sweep": {
+      "volume_db": -15.8,
+      "category": "boss"
+    },
+    "boss_summon": {
+      "volume_db": -19.7,
+      "category": "boss"
+    },
+    "boss_death": {
+      "volume_db": -16.1,
+      "category": "boss"
+    },
+    "slot_drop": {
+      "volume_db": -14.8,
+      "category": "moments"
+    },
+    "slot_win": {
+      "volume_db": -20.5,
+      "category": "moments"
+    },
+    "slot_jackpot": {
+      "volume_db": -21.7,
+      "category": "moments"
+    },
+    "rank_up": {
+      "volume_db": -20.7,
+      "category": "moments"
+    },
+    "hero_slot_lose": {
+      "volume_db": -18.5,
+      "category": "moments"
+    },
+    "lever_pull": {
+      "volume_db": -11.7,
+      "category": "moments"
+    },
+    "ui_select": {
+      "volume_db": -19.6,
+      "category": "ui"
+    },
+    "ui_confirm": {
+      "volume_db": -19.3,
+      "category": "ui"
+    }
+  }
+}
