@@ -35,5 +35,5 @@ func play(sound: String, volume_db: float = -6.0) -> void:
 	var setting := SaveData.volume(String(entry.get("category", "combat")))
 	if setting <= 0.001:
 		return  # muted in Settings
-	p.volume_db = float(entry.get("volume_db", volume_db)) + float(audio.get("master_db", 0.0)) + linear_to_db(setting)
+	p.volume_db = float(entry.get("volume_db", volume_db)) + float(audio.get("master_db", 0.0)) + linear_to_db(setting * setting)  # squared: sliders follow how loud it sounds
 	p.play()

@@ -1,6 +1,6 @@
 {
-  "_doc": "Volume of every sound in art/sfx (dB). Balanced by measured loudness so each lands at its category's level: frequent combat sounds quiet, boss and big moments a little louder. master_db moves everything. Lower a number to make one quieter.",
-  "master_db": 0.0,
+  "_doc": "Volume of every sound in art/sfx (dB). Balanced by measured loudness so each lands at its category's level: frequent combat sounds quiet, boss and big moments a little louder. master_db moves everything. Lower a number to make one quieter. Settings sliders use a squared curve (10% = -40 dB, 50% = -12 dB).",
+  "master_db": -12.0,
   "categories_target_rms_db": {
     "frequent": -40,
     "combat": -36,
