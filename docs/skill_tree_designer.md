@@ -19,3 +19,4 @@ Use ids as in `data/upgrades.json`; when the user adds a part, give it the same 
 - Flag any interpretation that changes a decided design rule or has big impact, per the usual WARNING line.
 - **Empty levels** in a part the user has filled in are general stat boosts that Claude picks, in the same style as the user's own levels and following the logic of that part. Only stats that matter for it: a beam that locks onto targets gets no area increase, for example.
 - **Empty level 1** (and an empty "what this part does overall") means Claude's proposal for that part is accepted as written.
+- The grey hint text in empty level boxes (e.g. "+25% damage") is only an example, never an instruction. Empty levels 2+ get the fitting stat upgrades (damage, area, speed, ...) that balance the part.
