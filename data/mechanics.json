@@ -366,5 +366,340 @@
       "tune_revives": 2,
       "tune_ghost_minion_damage": 0.4
     }
+  },
+  "holy_cleave": {
+    "3": {
+      "display": "A second, smaller arc hits behind you",
+      "tune_reach": 0.6,
+      "tune_damage": 0.5
+    },
+    "6": {
+      "display": "Every 6th swing is a heavy cleave that knocks enemies back",
+      "tune_every": 6,
+      "tune_damage": 2.0,
+      "tune_reach": 1.2,
+      "tune_knockback": 3.0
+    }
+  },
+  "radiance_1": {
+    "1": {
+      "display": "Each cleave leaves a band of light that hits again",
+      "tune_delay": 0.35,
+      "tune_ratio": 0.5
+    },
+    "3": {
+      "display": "Light bands slow enemies 30%",
+      "tune_slow": 0.3,
+      "tune_time": 1.2
+    },
+    "6": {
+      "display": "Light band kills heal you a little",
+      "tune_heal": 0.01
+    }
+  },
+  "radiance_2": {
+    "1": {
+      "display": "Every 3rd cleave sends a Dawn Wave rolling forward",
+      "tune_every": 3,
+      "tune_speed": 170,
+      "tune_life": 0.8,
+      "tune_ratio": 0.8,
+      "tune_radius": 22
+    },
+    "3": {
+      "display": "The Dawn Wave pierces and rolls further",
+      "tune_life_mult": 1.7
+    },
+    "5": {
+      "display": "A Dawn Wave every 2nd cleave",
+      "tune_every": 2
+    },
+    "6": {
+      "display": "Two Dawn Waves fan out in a V",
+      "tune_spread_deg": 22
+    }
+  },
+  "radiance_3": {
+    "1": {
+      "display": "Every 5th swing is a spin cleave all around you; bands heal",
+      "tune_every": 5,
+      "tune_ratio": 1.2,
+      "tune_reach": 1.15,
+      "tune_heal_per_hit": 0.6
+    },
+    "3": {
+      "display": "The spin pulls enemies in before it hits",
+      "tune_pull": 150
+    },
+    "6": {
+      "display": "The spin leaves a ring of light for 3 s",
+      "tune_life": 3.0,
+      "tune_dps": 18
+    }
+  },
+  "crusader_1": {
+    "1": {
+      "display": "Your cleave becomes a hammer slam: shockwave rings",
+      "tune_damage_mult": 1.4,
+      "tune_radius": 44,
+      "tune_cooldown_mult": 1.35,
+      "tune_ring_gap": 0.15
+    },
+    "3": {
+      "display": "Slams stun what they hit at the centre",
+      "tune_stun": 0.6,
+      "tune_core": 0.45
+    },
+    "6": {
+      "display": "You leap onto the densest group nearby",
+      "tune_range": 90,
+      "tune_leap_time": 0.25
+    }
+  },
+  "crusader_2": {
+    "1": {
+      "display": "Slams crack the ground; the cracks erupt",
+      "tune_cracks": 3,
+      "tune_delay": 0.5,
+      "tune_ratio": 0.6,
+      "tune_radius": 16,
+      "tune_length": 34
+    },
+    "3": {
+      "display": "Cracks spread in a line ahead",
+      "tune_line": 4
+    },
+    "6": {
+      "display": "Eruptions throw enemies up: stunned, then take 25% more damage",
+      "tune_stun": 0.5,
+      "tune_vuln": 0.25,
+      "tune_vuln_time": 3
+    }
+  },
+  "crusader_3": {
+    "1": {
+      "display": "A second, larger shockwave follows",
+      "tune_delay": 0.3,
+      "tune_radius": 1.5,
+      "tune_ratio": 0.7
+    },
+    "3": {
+      "display": "The second shockwave drags enemies in",
+      "tune_pull": 160
+    },
+    "6": {
+      "display": "Every 4th slam is a triple shockwave",
+      "tune_every": 4
+    }
+  },
+  "crusader_banner": {
+    "1": {
+      "display": "A war banner strikes nearby enemies and pulls them in",
+      "tune_every": 12,
+      "tune_life": 10,
+      "tune_radius": 52,
+      "tune_damage": 10,
+      "tune_attack_every": 1.0,
+      "tune_pull": 40
+    },
+    "3": {
+      "display": "The banner pulses and slows enemies near it",
+      "tune_slow": 0.35
+    },
+    "6": {
+      "display": "Near your banner you deal 40% more damage",
+      "tune_bonus": 40
+    }
+  },
+  "crusader_hammers": {
+    "1": {
+      "display": "Holy hammers fall on the densest group",
+      "tune_every": 6,
+      "tune_count": 1,
+      "tune_damage": 26,
+      "tune_radius": 26,
+      "tune_fall": 0.4,
+      "tune_spread": 26
+    },
+    "5": {
+      "display": "Hammers stun",
+      "tune_stun": 0.6
+    },
+    "6": {
+      "display": "The last hammer is a giant that leaves holy fire",
+      "tune_scale": 1.8,
+      "tune_fire_life": 3,
+      "tune_fire_dps": 14
+    }
+  },
+  "crusader_charge": {
+    "1": {
+      "display": "Every few seconds you charge through enemies",
+      "tune_every": 5,
+      "tune_distance": 80,
+      "tune_time": 0.22,
+      "tune_damage": 18,
+      "tune_radius": 14
+    },
+    "3": {
+      "display": "The charge leaves a trail of holy fire",
+      "tune_fire_life": 2.5,
+      "tune_fire_dps": 10
+    },
+    "6": {
+      "display": "Enemies you charge through take 25% more damage",
+      "tune_vuln": 0.25,
+      "tune_time": 3
+    }
+  },
+  "crusader_final": {
+    "1": {
+      "display": "Wings of light: every slam is a dive from above",
+      "tune_range": 140,
+      "tune_damage_mult": 1.5,
+      "tune_radius_mult": 1.3
+    },
+    "3": {
+      "display": "Each dive plants a banner"
+    },
+    "5": {
+      "display": "Hammers fall after every dive",
+      "tune_hammers": 3
+    },
+    "6": {
+      "display": "You take 30% less damage",
+      "tune_reduction": -30
+    }
+  },
+  "bastion_1": {
+    "1": {
+      "display": "Your cleave becomes shields orbiting you that bash",
+      "tune_shields": 2,
+      "tune_radius": 30,
+      "tune_speed": 3.2,
+      "tune_damage_mult": 0.7,
+      "tune_hit_every": 0.45,
+      "tune_hit_radius": 8
+    },
+    "3": {
+      "display": "Shields knock enemies back",
+      "tune_push": 120
+    },
+    "6": {
+      "display": "Shields leave a trail of light",
+      "tune_every": 0.3,
+      "tune_life": 1.0,
+      "tune_dps": 8
+    }
+  },
+  "bastion_2": {
+    "1": {
+      "display": "Each shield can block a hit, then recharges",
+      "tune_recharge": 4.0
+    },
+    "3": {
+      "display": "A block releases a burst of light",
+      "tune_radius": 40,
+      "tune_damage": 20
+    },
+    "6": {
+      "display": "A block gives you +30% damage for 3 s",
+      "tune_bonus": 30,
+      "tune_time": 3
+    }
+  },
+  "bastion_3": {
+    "1": {
+      "display": "Shields fly out at the nearest enemies and come back",
+      "tune_every": 2.5,
+      "tune_speed": 230,
+      "tune_range": 150
+    },
+    "3": {
+      "display": "Returning shields bounce to a second enemy"
+    },
+    "6": {
+      "display": "Every 3rd throw the shields spin on the spot for 2 s",
+      "tune_every": 3,
+      "tune_spin": 2.0
+    }
+  },
+  "bastion_guardian": {
+    "1": {
+      "display": "A spectral knight fights at your side",
+      "tune_health": 160,
+      "tune_damage": 16,
+      "tune_attack_every": 0.9,
+      "tune_speed": 60,
+      "tune_radius": 8,
+      "tune_reach": 20,
+      "tune_revive": 8
+    },
+    "3": {
+      "display": "The guardian taunts enemies around it",
+      "tune_taunt": 70
+    },
+    "5": {
+      "display": "Its shield bash stuns",
+      "tune_stun": 0.5
+    },
+    "6": {
+      "display": "When it falls it explodes in light and returns",
+      "tune_radius": 50,
+      "tune_damage": 40
+    }
+  },
+  "bastion_aura": {
+    "1": {
+      "display": "An aura: you take 15% less damage and nearby enemies burn",
+      "tune_reduction": -15,
+      "tune_radius": 40,
+      "tune_dps": 10
+    },
+    "3": {
+      "display": "Enemies in the aura are slowed",
+      "tune_slow": 0.3
+    },
+    "6": {
+      "display": "Enemies that die in the aura heal you a little",
+      "tune_heal": 0.01
+    }
+  },
+  "bastion_judgment": {
+    "1": {
+      "display": "Pillars of light strike random enemies",
+      "tune_every": 3,
+      "tune_count": 1,
+      "tune_damage": 30,
+      "tune_radius": 14,
+      "tune_range": 200
+    },
+    "5": {
+      "display": "Struck enemies take 25% more damage",
+      "tune_vuln": 0.25,
+      "tune_time": 3
+    },
+    "6": {
+      "display": "A pillar that kills calls another on the nearest enemy",
+      "tune_range": 90
+    }
+  },
+  "bastion_final": {
+    "1": {
+      "display": "A halo of shields: +2 shields that grow with every block",
+      "tune_extra_shields": 2,
+      "tune_growth_per_block": 5,
+      "tune_growth_max": 50
+    },
+    "5": {
+      "display": "The guardian gets a halo: +30% damage",
+      "tune_bonus": 0.3
+    },
+    "6": {
+      "display": "Judgment strikes everything that touched you in the last 3 s",
+      "tune_window": 3,
+      "tune_every": 2,
+      "tune_damage": 30
+    }
   }
 }

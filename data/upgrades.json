@@ -909,7 +909,7 @@
         {
           "id": "radiance_1",
           "name": "Radiance I",
-          "icon": "icon_judgement_of_dawn",
+          "icon": "icon_line_radiance_1",
           "line": "radiance",
           "step": 1,
           "after": "holy_cleave",
@@ -955,7 +955,7 @@
         {
           "id": "radiance_2",
           "name": "Radiance II",
-          "icon": "icon_judgement_of_dawn",
+          "icon": "icon_line_radiance_2",
           "line": "radiance",
           "step": 2,
           "after": "radiance_1",
@@ -999,7 +999,7 @@
         {
           "id": "radiance_3",
           "name": "Radiance III",
-          "icon": "icon_judgement_of_dawn",
+          "icon": "icon_line_radiance_3",
           "line": "radiance",
           "step": 3,
           "after": "radiance_2",
@@ -1044,7 +1044,7 @@
         {
           "id": "crusader_1",
           "name": "Crusader I",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_line_crusader_1",
           "line": "crusader",
           "step": 1,
           "after": "radiance_1",
@@ -1090,7 +1090,7 @@
         {
           "id": "crusader_2",
           "name": "Crusader II",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_line_crusader_2",
           "line": "crusader",
           "step": 2,
           "after": "crusader_1",
@@ -1135,7 +1135,7 @@
         {
           "id": "crusader_3",
           "name": "Crusader III",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_line_crusader_3",
           "line": "crusader",
           "step": 3,
           "after": "crusader_2",
@@ -1181,7 +1181,7 @@
         {
           "id": "crusader_banner",
           "name": "War Banner",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_sub_crusader_banner",
           "subclass_of": "crusader",
           "tune_cap_materials": 6,
           "gives_token": "crusader",
@@ -1220,12 +1220,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "paladin_crusader_acc_banner"
         },
         {
           "id": "crusader_hammers",
           "name": "Holy Hammers",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_sub_crusader_hammers",
           "subclass_of": "crusader",
           "tune_cap_materials": 6,
           "gives_token": "crusader",
@@ -1263,12 +1264,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "paladin_crusader_acc_hammers"
         },
         {
           "id": "crusader_charge",
           "name": "Charge",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_sub_crusader_charge",
           "subclass_of": "crusader",
           "tune_cap_materials": 6,
           "gives_token": "crusader",
@@ -1306,12 +1308,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "paladin_crusader_acc_charge"
         },
         {
           "id": "crusader_final",
           "name": "Avenging Angel",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_line_crusader_3",
           "line": "crusader",
           "step": 4,
           "after": "crusader_3",
@@ -1352,12 +1355,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "look": "paladin_angel"
         },
         {
           "id": "bastion_1",
           "name": "Bastion I",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_line_bastion_1",
           "line": "bastion",
           "step": 1,
           "after": "radiance_2",
@@ -1403,7 +1407,7 @@
         {
           "id": "bastion_2",
           "name": "Bastion II",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_line_bastion_2",
           "line": "bastion",
           "step": 2,
           "after": "bastion_1",
@@ -1448,7 +1452,7 @@
         {
           "id": "bastion_3",
           "name": "Bastion III",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_line_bastion_3",
           "line": "bastion",
           "step": 3,
           "after": "bastion_2",
@@ -1495,7 +1499,7 @@
         {
           "id": "bastion_guardian",
           "name": "Guardian",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_sub_bastion_guardian",
           "subclass_of": "bastion",
           "tune_cap_materials": 6,
           "gives_token": "bastion",
@@ -1532,12 +1536,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "paladin_bastion_acc_guardian"
         },
         {
           "id": "bastion_aura",
           "name": "Aegis",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_sub_bastion_aura",
           "subclass_of": "bastion",
           "tune_cap_materials": 6,
           "gives_token": "bastion",
@@ -1574,12 +1579,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "paladin_bastion_acc_aura"
         },
         {
           "id": "bastion_judgment",
           "name": "Judgment",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_sub_bastion_judgment",
           "subclass_of": "bastion",
           "tune_cap_materials": 6,
           "gives_token": "bastion",
@@ -1617,12 +1623,13 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "paladin_bastion_acc_judgment"
         },
         {
           "id": "bastion_final",
           "name": "Saint",
-          "icon": "icon_oath_of_light",
+          "icon": "icon_line_bastion_3",
           "line": "bastion",
           "step": 4,
           "after": "bastion_3",
@@ -1661,11 +1668,14 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "look": "paladin_saint"
         }
       ],
       "line_looks": {
-        "radiance": "paladin"
+        "radiance": "paladin",
+        "crusader": "paladin_crusader",
+        "bastion": "paladin_bastion"
       }
     },
     "demon_butler": {

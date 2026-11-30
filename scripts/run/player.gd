@@ -18,6 +18,7 @@ var _revived := false
 var _autopilot_angle := 0.0
 var _layers: Array[AnimatedSprite2D] = []
 var _face_lock := 0.0  # keep facing the swing for a moment
+var block_guard: Callable  # Bastion: returns true when a shield takes the hit
 var death_guard: Callable  # Lich King: returns true when it takes over a death (ghost form)
 var ghost := false
 var world_map: WorldMap  # Lich King ghost form: cannot be hurt
@@ -90,7 +91,10 @@ func play_attack(anim := "attack", face := 0.0) -> void:
 func take_damage(amount: float) -> void:
 	if _invulnerable > 0.0 or health <= 0.0 or GameState.god_mode or ghost:
 		return
-	amount = maxf(1.0, amount + GameState.mod("flat_damage_taken"))
+	if block_guard.is_valid() and block_guard.call():
+		_invulnerable = float(def["tune_invulnerable_after_hit"])
+		return
+	amount = maxf(1.0, (amount + GameState.mod("flat_damage_taken")) * GameState.pct("damage_taken_pct"))
 	health -= amount
 	_invulnerable = float(def["tune_invulnerable_after_hit"])
 	if sprite.sprite_frames.has_animation("hurt"):

@@ -164,12 +164,7 @@ func _process(delta: float) -> void:
 func _add_weapons() -> void:
 	match player.def["weapon"]:
 		"holy_cleave":
-			var c := HolyCleave.new()
-			c.combat = combat
-			c.player = player
-			c.enemies = enemies
-			add_child(c)
-			c.setup("holy_cleave")
+			_add_paladin()
 			return
 		"hellfire_pool":
 			var h := HellfirePool.new()
@@ -210,6 +205,57 @@ func _add_weapons() -> void:
 			weapon.enemies = enemies
 			add_child(weapon)
 			weapon.setup(player.def["weapon"])
+
+
+## The Paladin: Holy Cleave on the Radiance trunk, hammer slams on Crusader, orbiting shields on Bastion.
+func _add_paladin() -> void:
+	var line: String = Upgrades.part(GameState.hero_id, GameState.weapon_part).get("line", "radiance")
+	match line:
+		"crusader":
+			var slam := HammerSlam.new()
+			slam.combat = combat
+			slam.player = player
+			slam.enemies = enemies
+			slam.ground_layer = ground_layer
+			add_child(slam)
+			slam.setup("holy_cleave")
+			var banner := WarBanner.new()
+			banner.combat = combat
+			add_child(banner)
+			var hammers := HolyHammers.new()
+			hammers.combat = combat
+			hammers.ground_layer = ground_layer
+			add_child(hammers)
+			slam.banner = banner
+			slam.hammers = hammers
+			if GameState.has("crusader_charge"):
+				var charge := HolyCharge.new()
+				charge.combat = combat
+				charge.ground_layer = ground_layer
+				add_child(charge)
+		"bastion":
+			var shields := OrbitShields.new()
+			shields.combat = combat
+			shields.player = player
+			shields.enemies = enemies
+			shields.ground_layer = ground_layer
+			add_child(shields)
+			shields.setup("holy_cleave")
+			var minions := Minions.new()
+			minions.combat = combat
+			world.add_child(minions)
+			var subs := BastionSubclasses.new()
+			subs.combat = combat
+			subs.minions = minions
+			subs.ground_layer = ground_layer
+			add_child(subs)
+		_:
+			var c := HolyCleave.new()
+			c.combat = combat
+			c.player = player
+			c.enemies = enemies
+			add_child(c)
+			c.setup("holy_cleave")
 
 
 func _unhandled_input(event: InputEvent) -> void:

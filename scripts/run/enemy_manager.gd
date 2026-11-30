@@ -39,6 +39,8 @@ class Enemy:
 	var weak_left := 0.0
 	var weak := 0.0  # 0.3 = deals 30% less damage
 	var stun_left := 0.0
+	var vuln_left := 0.0
+	var vuln := 0.0  # 0.25 = takes 25% more damage
 	var push := Vector2.ZERO  # knockback / pull, decays
 	var last_source := ""  # what dealt the last hit ("bolt", "explosion", "beam", ...)
 	var damage_taken := 1.0  # armored elites take less
@@ -49,6 +51,11 @@ class Enemy:
 		if amount >= slow or slow_left <= 0.0:
 			slow = amount
 		slow_left = maxf(slow_left, time)
+
+	func apply_vuln(amount: float, time: float) -> void:
+		if amount >= vuln or vuln_left <= 0.0:
+			vuln = amount
+		vuln_left = maxf(vuln_left, time)
 
 	func apply_weak(amount: float, time: float) -> void:
 		if amount >= weak or weak_left <= 0.0:
@@ -64,6 +71,8 @@ class Enemy:
 
 var player: Player
 var world_map: WorldMap  # walkers stop at water and blockers
+var taunts: Array[Dictionary] = []  # {node: Node2D, radius}: enemies that close steer to it (the Guardian)
+var recent_contacts: Dictionary = {}  # Enemy -> seconds since it last touched the hero (Saint's judgment)
 var active: Array[Enemy] = []
 var despawn_distance := 700.0
 var spawn_distance := 360.0
@@ -87,6 +96,7 @@ func spawn(id: String, pos: Vector2, health_multiplier: float) -> Enemy:
 	e.slow_left = 0.0
 	e.weak_left = 0.0
 	e.stun_left = 0.0
+	e.vuln_left = 0.0
 	e.push = Vector2.ZERO
 	e.last_source = ""
 	e.speed = float(e.def["tune_speed"])
@@ -221,8 +231,14 @@ func _process(delta: float) -> void:
 			continue
 		_tick_status(e, delta)
 		var step := e.push * delta
+		var goal := target
+		for t in taunts:
+			var tn: Node2D = t["node"]
+			if is_instance_valid(tn) and tn.visible and e.pos.distance_to(tn.position) < float(t["radius"]):
+				goal = tn.position
+				break
 		if e.stun_left <= 0.0:
-			_steer(e, target, delta)
+			_steer(e, goal, delta)
 			step += e.vel * (1.0 - e.slow) * delta
 		if world_map != null and not e.flying:
 			e.pos = world_map.slide(e.pos, step)
@@ -239,6 +255,7 @@ func _process(delta: float) -> void:
 			e.pos = free_spot(target + ahead.rotated(randf_range(-0.8, 0.8)) * spawn_distance, e.flying)
 		elif dist < e.radius + player.hit_radius:
 			player.take_damage(e.damage * (1.0 - e.weak))
+			recent_contacts[e] = 0.0
 		e.sprite.position = e.pos
 		if absf(e.vel.x) > 1.0:
 			e.sprite.flip_h = e.vel.x < 0.0
@@ -260,6 +277,10 @@ func _tick_status(e: Enemy, delta: float) -> void:
 			e.weak = 0.0
 	if e.stun_left > 0.0:
 		e.stun_left -= delta
+	if e.vuln_left > 0.0:
+		e.vuln_left -= delta
+		if e.vuln_left <= 0.0:
+			e.vuln = 0.0
 	if e.push != Vector2.ZERO:
 		e.push = e.push.move_toward(Vector2.ZERO, 600.0 * delta)
 	var tint := e.tint
@@ -389,7 +410,7 @@ func damage(e: Enemy, amount: float, source := "") -> void:
 	if e.dying:
 		return
 	e.last_source = source
-	amount *= e.damage_taken
+	amount *= e.damage_taken * (1.0 + e.vuln)
 	e.hp -= amount
 	enemy_damaged.emit(e, amount)
 	if e.controlled:
