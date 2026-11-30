@@ -272,15 +272,25 @@ def eat(f):
 def humanoid(W, H, foot, f, kind, cfg):
     """generic side-view body. kind: walk (4) | attack (3)."""
     img = new(W, H); fx, fy = foot
-    bob = [0, -1, 0, -1][f] if kind == "walk" else [0, 0, 1][f]
-    legs = [(-3, 3), (0, 0), (3, -3), (0, 0)][f] if kind == "walk" else [(-1, 1), (-3, 3), (-2, 2)][f]
+    if kind == "idle":
+        bob, legs = [0, 1][f], (0, 0)
+    else:
+        bob = [0, -1, 0, -1][f] if kind == "walk" else [0, 0, 1][f]
+        legs = [(-3, 3), (0, 0), (3, -3), (0, 0)][f] if kind == "walk" else [(-1, 1), (-3, 3), (-2, 2)][f]
     hip = (fx, fy - cfg["leg"] + bob)
     for off, col in ((legs[0], cfg["leg_c"][1]), (legs[1], cfg["leg_c"][0])):
-        thick(img, hip[0] + (1 if col == cfg["leg_c"][0] else -1), hip[1], fx + off, fy - 1, [col] * cfg["leg_w"])
+        if cfg.get("leg_r"):
+            st = cfg.get("stance", 0) * (1 if col == cfg["leg_c"][0] else -1)
+            limb(img, (hip[0] + st * .6, hip[1]), (fx + off + st, fy - 2), cfg["leg_r"], [col, col, cfg["foot"]])
+            for k in range(-3, 4): put(img, fx + off + st + k, fy, cfg["foot"]); put(img, fx + off + st + k, fy - 1, cfg["foot"])
+            continue
+        else:
+            thick(img, hip[0] + (1 if col == cfg["leg_c"][0] else -1), hip[1], fx + off, fy - 1, [col] * cfg["leg_w"])
         for k in range(cfg["leg_w"] + 2): put(img, fx + off - 1 + k, fy, cfg["foot"])
     cfg["torso"](img, hip, bob, f, kind)
     sh = (hip[0] + cfg["shoulder"][0], hip[1] + cfg["shoulder"][1])
-    reach = [(5, 4), (6, 3), (5, 5), (6, 3)][f] if kind == "walk" else [(-2, -4), (9, -2), (8, 3)][f]
+    reach = ([(3, 6), (3, 6)][f] if kind == "idle" else [(5, 4), (6, 3), (5, 5), (6, 3)][f] if kind == "walk"
+             else [(-2, -4), (9, -2), (8, 3)][f])
     hand = (sh[0] + reach[0] * cfg["arm"], sh[1] + reach[1] * cfg["arm"])
     limb(img, sh, hand, cfg["arm_r"], cfg["arm_c"])
     blob(img, hand[0] + .5, hand[1] + .5, cfg["arm_r"] + .8, cfg["arm_r"] + .8, [cfg["hand"], cfg["arm_c"][-1]])
@@ -373,7 +383,8 @@ def death_of(base, W, H, foot, f, tint):
 def creature(S, A, key, W, H, foot, cfg, ms_walk):
     walk = [humanoid(W, H, foot, f, "walk", cfg) for f in range(4)]
     atk = [humanoid(W, H, foot, f, "attack", cfg) for f in range(3)]
-    for name, frames, ms, loop in (("walk", walk, ms_walk, True), ("attack", atk, [180, 90, 200], False),
+    idle = [humanoid(W, H, foot, f, "idle", cfg) for f in range(2)]
+    for name, frames, ms, loop in (("idle", idle, [500, 500], True), ("walk", walk, ms_walk, True), ("attack", atk, [180, 90, 200], False),
                                    ("death", [death_of(walk[1], W, H, foot, f, NEC[1]) for f in range(4)], [120, 140, 160, 200], False),
                                    ("hurt", [hurt(walk[0])], [100], False)):
         names = []
@@ -383,7 +394,7 @@ def creature(S, A, key, W, H, foot, cfg, ms_walk):
 
 # ---------------------------------------------------------------- Poison and Ghost
 FLASKS = {"green": ["#e8ffe8", "#7dff9a", "#3cc46a", "#1d6a3c"], "purple": ["#f4e0ff", "#c86bff", "#8a3cc4", "#4a1d6a"],
-          "yellow": ["#fffbe0", "#fee761", "#c4a23c", "#6a5a1d"]}
+          "yellow": ["#fffbe0", "#fee761", "#c4a23c", "#6a5a1d"], "red": ["#ffe0e0", "#ff6a6a", "#c42c3c", "#6a1420"]}
 
 
 def flask(cols, f):
@@ -490,6 +501,8 @@ def build_mage_tree():
             names = []
             for i in range(n): nm = f"mage_necro_acc_{acc}_{kind}_{i}"; S[nm] = fn(kind, i); names.append(nm)
             A[f"mage_necro_acc_{acc}_{kind}"] = dict(frames=names, ms=ms[kind], loop=kind != "attack")
+    for key in ["mage_necro"] + [f"mage_necro_acc_{a}" for a in NECRO_ACC]:
+        S[f"{key}_hurt_0"] = hurt(S[f"{key}_idle_0"]); A[f"{key}_hurt"] = dict(frames=[f"{key}_hurt_0"], ms=[100], loop=False)
     anim(S, A, "fx_rune_mark", rune_mark, 4, [80, 300, 300, 120], False)
     anim(S, A, "fx_fireball", fireball, 4, 80, True)
     anim(S, A, "fx_fire_explosion", explosion, 6, [40, 50, 60, 70, 80, 90], False)

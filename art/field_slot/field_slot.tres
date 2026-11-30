@@ -1,0 +1,85 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_drop_0.png" id="1_69548"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_drop_1.png" id="2_18316"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_drop_2.png" id="3_89054"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_drop_3.png" id="4_31842"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_idle_0.png" id="5_85882"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_idle_1.png" id="6_77693"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_jackpot_0.png" id="7_26060"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_jackpot_1.png" id="8_59932"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_spin_0.png" id="9_62386"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_spin_1.png" id="10_48695"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_spin_2.png" id="11_42098"]
+[ext_resource type="Texture2D" path="res://art/field_slot/field_slot_used_0.png" id="12_74881"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.80,
+"texture": ExtResource("1_69548")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("2_18316")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("3_89054")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("4_31842")
+}],
+"loop": false,
+"name": &"drop",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 4.00,
+"texture": ExtResource("5_85882")
+},
+{
+"duration": 4.00,
+"texture": ExtResource("6_77693")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("7_26060")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("8_59932")
+}],
+"loop": true,
+"name": &"jackpot",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.60,
+"texture": ExtResource("9_62386")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("10_48695")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("11_42098")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("12_74881")
+}],
+"loop": false,
+"name": &"used",
+"speed": 10.0
+}]

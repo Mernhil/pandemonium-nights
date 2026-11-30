@@ -1,0 +1,43 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://art/mage_lich_ghost/mage_lich_ghost_idle_0.png" id="1_21868"]
+[ext_resource type="Texture2D" path="res://art/mage_lich_ghost/mage_lich_ghost_idle_1.png" id="2_07611"]
+[ext_resource type="Texture2D" path="res://art/mage_lich_ghost/mage_lich_ghost_walk_0.png" id="3_65050"]
+[ext_resource type="Texture2D" path="res://art/mage_lich_ghost/mage_lich_ghost_walk_1.png" id="4_67009"]
+[ext_resource type="Texture2D" path="res://art/mage_lich_ghost/mage_lich_ghost_walk_2.png" id="5_81757"]
+[ext_resource type="Texture2D" path="res://art/mage_lich_ghost/mage_lich_ghost_walk_3.png" id="6_61818"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("1_21868")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("2_07611")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("3_65050")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("4_67009")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("5_81757")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("6_61818")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

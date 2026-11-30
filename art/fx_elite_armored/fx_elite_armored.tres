@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_elite_armored/fx_elite_armored_0.png" id="1_22593"]
+[ext_resource type="Texture2D" path="res://art/fx_elite_armored/fx_elite_armored_1.png" id="2_65916"]
+[ext_resource type="Texture2D" path="res://art/fx_elite_armored/fx_elite_armored_2.png" id="3_95441"]
+[ext_resource type="Texture2D" path="res://art/fx_elite_armored/fx_elite_armored_3.png" id="4_60563"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.10,
+"texture": ExtResource("1_22593")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("2_65916")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("3_95441")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("4_60563")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

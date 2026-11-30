@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/prop_tall_grass_2/prop_tall_grass_2_0.png" id="1_36561"]
+[ext_resource type="Texture2D" path="res://art/prop_tall_grass_2/prop_tall_grass_2_1.png" id="2_94540"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("1_36561")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("2_94540")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

@@ -1,0 +1,38 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/prop_shrine/prop_shrine_idle_0.png" id="1_90413"]
+[ext_resource type="Texture2D" path="res://art/prop_shrine/prop_shrine_idle_1.png" id="2_29882"]
+[ext_resource type="Texture2D" path="res://art/prop_shrine/prop_shrine_idle_2.png" id="3_06029"]
+[ext_resource type="Texture2D" path="res://art/prop_shrine/prop_shrine_idle_3.png" id="4_58571"]
+[ext_resource type="Texture2D" path="res://art/prop_shrine/prop_shrine_used_0.png" id="5_57023"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_90413")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("2_29882")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("3_06029")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("4_58571")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("5_57023")
+}],
+"loop": false,
+"name": &"used",
+"speed": 10.0
+}]

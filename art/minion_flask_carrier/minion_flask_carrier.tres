@@ -1,0 +1,43 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://art/minion_flask_carrier/minion_flask_carrier_drop_0.png" id="1_60051"]
+[ext_resource type="Texture2D" path="res://art/minion_flask_carrier/minion_flask_carrier_drop_1.png" id="2_36347"]
+[ext_resource type="Texture2D" path="res://art/minion_flask_carrier/minion_flask_carrier_fly_0.png" id="3_11407"]
+[ext_resource type="Texture2D" path="res://art/minion_flask_carrier/minion_flask_carrier_fly_1.png" id="4_07624"]
+[ext_resource type="Texture2D" path="res://art/minion_flask_carrier/minion_flask_carrier_fly_2.png" id="5_36698"]
+[ext_resource type="Texture2D" path="res://art/minion_flask_carrier/minion_flask_carrier_fly_3.png" id="6_48932"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_60051")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("2_36347")
+}],
+"loop": false,
+"name": &"drop",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.90,
+"texture": ExtResource("3_11407")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("4_07624")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("5_36698")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("6_48932")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 10.0
+}]

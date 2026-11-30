@@ -1,0 +1,48 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_living_sun/fx_living_sun_fire_0.png" id="1_75895"]
+[ext_resource type="Texture2D" path="res://art/fx_living_sun/fx_living_sun_fire_1.png" id="2_38235"]
+[ext_resource type="Texture2D" path="res://art/fx_living_sun/fx_living_sun_fire_2.png" id="3_00781"]
+[ext_resource type="Texture2D" path="res://art/fx_living_sun/fx_living_sun_idle_0.png" id="4_34659"]
+[ext_resource type="Texture2D" path="res://art/fx_living_sun/fx_living_sun_idle_1.png" id="5_67037"]
+[ext_resource type="Texture2D" path="res://art/fx_living_sun/fx_living_sun_idle_2.png" id="6_22617"]
+[ext_resource type="Texture2D" path="res://art/fx_living_sun/fx_living_sun_idle_3.png" id="7_43876"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.60,
+"texture": ExtResource("1_75895")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("2_38235")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("3_00781")
+}],
+"loop": false,
+"name": &"fire",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("4_34659")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("5_67037")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("6_22617")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("7_43876")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]

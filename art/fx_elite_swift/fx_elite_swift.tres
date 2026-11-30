@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_elite_swift/fx_elite_swift_0.png" id="1_30160"]
+[ext_resource type="Texture2D" path="res://art/fx_elite_swift/fx_elite_swift_1.png" id="2_26604"]
+[ext_resource type="Texture2D" path="res://art/fx_elite_swift/fx_elite_swift_2.png" id="3_36359"]
+[ext_resource type="Texture2D" path="res://art/fx_elite_swift/fx_elite_swift_3.png" id="4_84017"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.10,
+"texture": ExtResource("1_30160")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("2_26604")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("3_36359")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("4_84017")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

@@ -1,0 +1,38 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/prop_cursed_altar/prop_cursed_altar_idle_0.png" id="1_75990"]
+[ext_resource type="Texture2D" path="res://art/prop_cursed_altar/prop_cursed_altar_idle_1.png" id="2_47088"]
+[ext_resource type="Texture2D" path="res://art/prop_cursed_altar/prop_cursed_altar_idle_2.png" id="3_30270"]
+[ext_resource type="Texture2D" path="res://art/prop_cursed_altar/prop_cursed_altar_idle_3.png" id="4_60832"]
+[ext_resource type="Texture2D" path="res://art/prop_cursed_altar/prop_cursed_altar_used_0.png" id="5_39317"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_75990")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("2_47088")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("3_30270")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("4_60832")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("5_39317")
+}],
+"loop": false,
+"name": &"used",
+"speed": 10.0
+}]

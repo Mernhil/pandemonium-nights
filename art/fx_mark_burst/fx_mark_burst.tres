@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_mark_burst/fx_mark_burst_0.png" id="1_82118"]
+[ext_resource type="Texture2D" path="res://art/fx_mark_burst/fx_mark_burst_1.png" id="2_90831"]
+[ext_resource type="Texture2D" path="res://art/fx_mark_burst/fx_mark_burst_2.png" id="3_06806"]
+[ext_resource type="Texture2D" path="res://art/fx_mark_burst/fx_mark_burst_3.png" id="4_99176"]
+[ext_resource type="Texture2D" path="res://art/fx_mark_burst/fx_mark_burst_4.png" id="5_73122"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.40,
+"texture": ExtResource("1_82118")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_90831")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("3_06806")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("4_99176")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("5_73122")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

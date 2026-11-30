@@ -104,6 +104,9 @@ def build_variants():
             for i in range(n):
                 nm = f"mage_fire_acc_{acc}_{kind}_{i}"; S[nm] = fn(kind, i); names.append(nm)
             A[f"mage_fire_acc_{acc}_{kind}"] = dict(frames=names, ms=ms[kind], loop=kind != "attack")
+    from heroes import hurt
+    for key in ["mage_fire"] + [f"mage_fire_acc_{a}" for a in ACCESSORIES]:      # 1-frame hurt flash, layers flash too
+        S[f"{key}_hurt_0"] = hurt(S[f"{key}_idle_0"]); A[f"{key}_hurt"] = dict(frames=[f"{key}_hurt_0"], ms=[100], loop=False)
     return S, A
 
 

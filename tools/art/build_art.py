@@ -17,16 +17,23 @@ from decor import build_decor
 from hud import build_hud
 from mage_tree import build_mage_tree
 from hub import build_hub
+from world import build_world
+from events import build_events
+from final_classes import build_final_classes
+from extras import build_extras
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ART = os.path.join(ROOT, "art")
 HERO_KEYS = [  # multi-animation keys; longer prefixes first
+    "mage_lich_ghost", "mage_lich", "mage_sun", "fx_living_sun", "prop_phylactery", "summon_bone_colossus",
+    "minion_flask_carrier", "field_slot", "prop_cursed_altar", "prop_shrine",
     "mage_necro_acc_doctor_apron", "mage_necro_acc_poison_flasks", "mage_necro_acc_ghost_spirits", "mage_necro",
     "mage_fire_acc_companion_feather", "mage_fire_acc_zone_hem", "mage_fire_acc_barrage_meteor", "mage_fire",
     "paladin", "mage", "demon_butler", "skeleton",
     "enemy_peasant", "enemy_crow", "enemy_wisp", "enemy_scarecrow_elite",
     "boss_scarecrow_lord_p2", "boss_scarecrow_lord",
     "minion_skeleton", "minion_brute", "summon_doctor_golem", "hub_machine", "hero_machine"]
+# animated props named <key>_<frame> without an animation name are handled as single-animation keys
 
 
 def split(anim):
@@ -55,7 +62,7 @@ def tres(key, anims, files):
 
 def main():
     S, A = {}, {}
-    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub):
+    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras):
         s, a = fn(); S.update(s); A.update(a)
     for hero in ("paladin", "mage", "demon_butler"):          # single-frame hurt flash as an animation
         A[f"{hero}_hurt"] = dict(frames=[f"{hero}_hurt"], ms=[100], loop=False)
@@ -71,7 +78,7 @@ def main():
     for name, img in S.items():
         key = owner.get(name)
         folder = key if key else ("icons" if name.startswith("icon_") else "font" if name.startswith("font_")
-                                  else "tiles" if name.startswith("tile_") else "hud" if name.startswith("hud_")
+                                  else "tiles" if name.startswith(("tile_", "terrain_")) else "hud" if name.startswith(("hud_", "tree_node_", "poi_arrow"))
                                   else "hub" if name.startswith("hub_") else "props")
         d = os.path.join(ART, folder); os.makedirs(d, exist_ok=True)
         img.save(os.path.join(d, name + ".png")); files[name] = f"res://art/{folder}/{name}.png"

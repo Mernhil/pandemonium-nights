@@ -1,0 +1,87 @@
+[gd_resource type="SpriteFrames" load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_drain_0.png" id="1_26423"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_drain_1.png" id="2_43901"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_drain_2.png" id="3_37044"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_drain_3.png" id="4_65416"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_idle_0.png" id="5_03472"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_idle_1.png" id="6_01253"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_idle_2.png" id="7_57113"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_idle_3.png" id="8_76792"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_revive_0.png" id="9_49176"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_revive_1.png" id="10_15369"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_revive_2.png" id="11_01218"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_revive_3.png" id="12_27100"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_revive_4.png" id="13_13591"]
+[ext_resource type="Texture2D" path="res://art/prop_phylactery/prop_phylactery_revive_5.png" id="14_08956"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.90,
+"texture": ExtResource("1_26423")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_43901")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("3_37044")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("4_65416")
+}],
+"loop": true,
+"name": &"drain",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 2.00,
+"texture": ExtResource("5_03472")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("6_01253")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("7_57113")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("8_76792")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.60,
+"texture": ExtResource("9_49176")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("10_15369")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("11_01218")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("12_27100")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("13_13591")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("14_08956")
+}],
+"loop": false,
+"name": &"revive",
+"speed": 10.0
+}]

@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/poi_icon_cursed_altar/poi_icon_cursed_altar_0.png" id="1_83327"]
+[ext_resource type="Texture2D" path="res://art/poi_icon_cursed_altar/poi_icon_cursed_altar_1.png" id="2_79550"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 4.50,
+"texture": ExtResource("1_83327")
+},
+{
+"duration": 4.50,
+"texture": ExtResource("2_79550")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

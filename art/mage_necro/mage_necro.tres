@@ -1,14 +1,15 @@
-[gd_resource type="SpriteFrames" load_steps=10 format=3]
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
 
 [ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_attack_0.png" id="1_38413"]
 [ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_attack_1.png" id="2_54468"]
 [ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_attack_2.png" id="3_25223"]
-[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_idle_0.png" id="4_82846"]
-[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_idle_1.png" id="5_74997"]
-[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_0.png" id="6_73564"]
-[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_1.png" id="7_25906"]
-[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_2.png" id="8_22621"]
-[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_3.png" id="9_23981"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_hurt_0.png" id="4_95925"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_idle_0.png" id="5_82846"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_idle_1.png" id="6_74997"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_0.png" id="7_73564"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_1.png" id="8_25906"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_2.png" id="9_22621"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_3.png" id="10_23981"]
 
 [resource]
 animations = [{
@@ -29,12 +30,20 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 1.00,
+"texture": ExtResource("4_95925")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
 "duration": 5.00,
-"texture": ExtResource("4_82846")
+"texture": ExtResource("5_82846")
 },
 {
 "duration": 5.00,
-"texture": ExtResource("5_74997")
+"texture": ExtResource("6_74997")
 }],
 "loop": true,
 "name": &"idle",
@@ -42,19 +51,19 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.30,
-"texture": ExtResource("6_73564")
+"texture": ExtResource("7_73564")
 },
 {
 "duration": 1.30,
-"texture": ExtResource("7_25906")
+"texture": ExtResource("8_25906")
 },
 {
 "duration": 1.30,
-"texture": ExtResource("8_22621")
+"texture": ExtResource("9_22621")
 },
 {
 "duration": 1.30,
-"texture": ExtResource("9_23981")
+"texture": ExtResource("10_23981")
 }],
 "loop": true,
 "name": &"walk",
