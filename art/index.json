@@ -129,6 +129,12 @@
    "used"
   ]
  },
+ "fx_aegis_aura": {
+  "tres": "res://art/fx_aegis_aura/fx_aegis_aura.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_boss_fire_patch": {
   "tres": "res://art/fx_boss_fire_patch/fx_boss_fire_patch.tres",
   "animations": [
@@ -149,6 +155,18 @@
  },
  "fx_comet": {
   "tres": "res://art/fx_comet/fx_comet.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_crack": {
+  "tres": "res://art/fx_crack/fx_crack.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_crack_erupt": {
+  "tres": "res://art/fx_crack_erupt/fx_crack_erupt.tres",
   "animations": [
    "default"
   ]
@@ -231,6 +249,12 @@
    "default"
   ]
  },
+ "fx_halo": {
+  "tres": "res://art/fx_halo/fx_halo.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_hellfire_pool": {
   "tres": "res://art/fx_hellfire_pool/fx_hellfire_pool.tres",
   "animations": [
@@ -245,6 +269,30 @@
  },
  "fx_hellfire_pool_t3": {
   "tres": "res://art/fx_hellfire_pool_t3/fx_hellfire_pool_t3.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire": {
+  "tres": "res://art/fx_holy_fire/fx_holy_fire.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_hammer": {
+  "tres": "res://art/fx_holy_hammer/fx_holy_hammer.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_pillar": {
+  "tres": "res://art/fx_light_pillar/fx_light_pillar.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring": {
+  "tres": "res://art/fx_light_ring/fx_light_ring.tres",
   "animations": [
    "default"
   ]
@@ -312,6 +360,12 @@
  },
  "fx_nest_awaken": {
   "tres": "res://art/fx_nest_awaken/fx_nest_awaken.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_orbit_shield": {
+  "tres": "res://art/fx_orbit_shield/fx_orbit_shield.tres",
   "animations": [
    "default"
   ]
@@ -394,8 +448,20 @@
    "default"
   ]
  },
+ "fx_shockwave": {
+  "tres": "res://art/fx_shockwave/fx_shockwave.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_solar_flare": {
   "tres": "res://art/fx_solar_flare/fx_solar_flare.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave": {
+  "tres": "res://art/fx_spin_cleave/fx_spin_cleave.tres",
   "animations": [
    "default"
   ]
@@ -642,6 +708,116 @@
    "walk"
   ]
  },
+ "paladin_angel": {
+  "tres": "res://art/paladin_angel/paladin_angel.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_bastion": {
+  "tres": "res://art/paladin_bastion/paladin_bastion.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_bastion_acc_aura": {
+  "tres": "res://art/paladin_bastion_acc_aura/paladin_bastion_acc_aura.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_bastion_acc_guardian": {
+  "tres": "res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_bastion_acc_judgment": {
+  "tres": "res://art/paladin_bastion_acc_judgment/paladin_bastion_acc_judgment.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_crusader": {
+  "tres": "res://art/paladin_crusader/paladin_crusader.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_crusader_acc_banner": {
+  "tres": "res://art/paladin_crusader_acc_banner/paladin_crusader_acc_banner.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_crusader_acc_charge": {
+  "tres": "res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_crusader_acc_hammers": {
+  "tres": "res://art/paladin_crusader_acc_hammers/paladin_crusader_acc_hammers.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_saint": {
+  "tres": "res://art/paladin_saint/paladin_saint.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
  "pickup_boss_coin": {
   "tres": "res://art/pickup_boss_coin/pickup_boss_coin.tres",
   "animations": [
@@ -772,6 +948,12 @@
    "default"
   ]
  },
+ "summon_banner": {
+  "tres": "res://art/summon_banner/summon_banner.tres",
+  "animations": [
+   "idle"
+  ]
+ },
  "summon_bone_colossus": {
   "tres": "res://art/summon_bone_colossus/summon_bone_colossus.tres",
   "animations": [
@@ -784,6 +966,16 @@
  },
  "summon_doctor_golem": {
   "tres": "res://art/summon_doctor_golem/summon_doctor_golem.tres",
+  "animations": [
+   "attack",
+   "death",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "summon_guardian": {
+  "tres": "res://art/summon_guardian/summon_guardian.tres",
   "animations": [
    "attack",
    "death",

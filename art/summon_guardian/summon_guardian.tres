@@ -1,0 +1,95 @@
+[gd_resource type="SpriteFrames" load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_attack_0.png" id="1_48237"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_attack_1.png" id="2_93465"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_attack_2.png" id="3_60237"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_death_0.png" id="4_42607"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_death_1.png" id="5_31350"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_death_2.png" id="6_12758"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_death_3.png" id="7_31890"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_hurt_0.png" id="8_83420"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_idle_0.png" id="9_00339"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_idle_1.png" id="10_31666"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_0.png" id="11_67607"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_1.png" id="12_86718"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_2.png" id="13_00434"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_3.png" id="14_89255"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_48237")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_93465")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_60237")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("4_42607")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("5_31350")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("6_12758")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("7_31890")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("8_83420")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("9_00339")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("10_31666")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("11_67607")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("12_86718")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("13_00434")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("14_89255")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

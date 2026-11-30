@@ -1,0 +1,109 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_attack_0.png" id="1_93978"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_attack_1.png" id="2_79002"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_attack_2.png" id="3_00862"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_attack_down_0.png" id="4_16098"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_attack_down_1.png" id="5_77154"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_attack_down_2.png" id="6_77939"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_attack_up_0.png" id="7_91702"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_attack_up_1.png" id="8_76448"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_attack_up_2.png" id="9_30015"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_hurt_0.png" id="10_22305"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_idle_0.png" id="11_55436"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_idle_1.png" id="12_21598"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_walk_0.png" id="13_78917"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_walk_1.png" id="14_08670"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_walk_2.png" id="15_84983"]
+[ext_resource type="Texture2D" path="res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian_walk_3.png" id="16_46780"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_93978")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_79002")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_00862")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("4_16098")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("5_77154")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("6_77939")
+}],
+"loop": false,
+"name": &"attack_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("7_91702")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("8_76448")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("9_30015")
+}],
+"loop": false,
+"name": &"attack_up",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("10_22305")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("11_55436")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("12_21598")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("13_78917")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("14_08670")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("15_84983")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("16_46780")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

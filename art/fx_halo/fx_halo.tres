@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_halo/fx_halo_0.png" id="1_96778"]
+[ext_resource type="Texture2D" path="res://art/fx_halo/fx_halo_1.png" id="2_34366"]
+[ext_resource type="Texture2D" path="res://art/fx_halo/fx_halo_2.png" id="3_35375"]
+[ext_resource type="Texture2D" path="res://art/fx_halo/fx_halo_3.png" id="4_51497"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("1_96778")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("2_34366")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("3_35375")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("4_51497")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

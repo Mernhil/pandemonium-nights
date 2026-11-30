@@ -1,0 +1,109 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_attack_0.png" id="1_87932"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_attack_1.png" id="2_16214"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_attack_2.png" id="3_02047"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_attack_down_0.png" id="4_09967"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_attack_down_1.png" id="5_71254"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_attack_down_2.png" id="6_28764"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_attack_up_0.png" id="7_23287"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_attack_up_1.png" id="8_46998"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_attack_up_2.png" id="9_46795"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_hurt_0.png" id="10_75092"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_idle_0.png" id="11_07232"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_idle_1.png" id="12_69340"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_walk_0.png" id="13_91743"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_walk_1.png" id="14_17919"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_walk_2.png" id="15_29575"]
+[ext_resource type="Texture2D" path="res://art/paladin_saint/paladin_saint_walk_3.png" id="16_49754"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_87932")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_16214")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_02047")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("4_09967")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("5_71254")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("6_28764")
+}],
+"loop": false,
+"name": &"attack_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("7_23287")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("8_46998")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("9_46795")
+}],
+"loop": false,
+"name": &"attack_up",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("10_75092")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("11_07232")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("12_69340")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("13_91743")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("14_17919")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("15_29575")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("16_49754")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

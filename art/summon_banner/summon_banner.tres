@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/summon_banner/summon_banner_idle_0.png" id="1_80216"]
+[ext_resource type="Texture2D" path="res://art/summon_banner/summon_banner_idle_1.png" id="2_84833"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 3.00,
+"texture": ExtResource("1_80216")
+},
+{
+"duration": 3.00,
+"texture": ExtResource("2_84833")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]

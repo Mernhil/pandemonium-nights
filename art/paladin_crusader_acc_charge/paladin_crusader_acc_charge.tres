@@ -1,0 +1,109 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_attack_0.png" id="1_57660"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_attack_1.png" id="2_92037"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_attack_2.png" id="3_50957"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_attack_down_0.png" id="4_61169"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_attack_down_1.png" id="5_39383"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_attack_down_2.png" id="6_28979"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_attack_up_0.png" id="7_24158"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_attack_up_1.png" id="8_32859"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_attack_up_2.png" id="9_77928"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_hurt_0.png" id="10_82538"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_idle_0.png" id="11_51366"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_idle_1.png" id="12_95234"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_walk_0.png" id="13_79648"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_walk_1.png" id="14_34510"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_walk_2.png" id="15_51512"]
+[ext_resource type="Texture2D" path="res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge_walk_3.png" id="16_95054"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_57660")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_92037")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_50957")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("4_61169")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("5_39383")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("6_28979")
+}],
+"loop": false,
+"name": &"attack_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("7_24158")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("8_32859")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("9_77928")
+}],
+"loop": false,
+"name": &"attack_up",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("10_82538")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("11_51366")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("12_95234")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("13_79648")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("14_34510")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("15_51512")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("16_95054")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

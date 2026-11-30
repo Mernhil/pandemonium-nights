@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_light_pillar/fx_light_pillar_0.png" id="1_94773"]
+[ext_resource type="Texture2D" path="res://art/fx_light_pillar/fx_light_pillar_1.png" id="2_86101"]
+[ext_resource type="Texture2D" path="res://art/fx_light_pillar/fx_light_pillar_2.png" id="3_84206"]
+[ext_resource type="Texture2D" path="res://art/fx_light_pillar/fx_light_pillar_3.png" id="4_31872"]
+[ext_resource type="Texture2D" path="res://art/fx_light_pillar/fx_light_pillar_4.png" id="5_95532"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.40,
+"texture": ExtResource("1_94773")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("2_86101")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("3_84206")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("4_31872")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("5_95532")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
