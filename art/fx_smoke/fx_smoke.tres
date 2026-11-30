@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_smoke/fx_smoke_0.png" id="1_41329"]
+[ext_resource type="Texture2D" path="res://art/fx_smoke/fx_smoke_1.png" id="2_93850"]
+[ext_resource type="Texture2D" path="res://art/fx_smoke/fx_smoke_2.png" id="3_36064"]
+[ext_resource type="Texture2D" path="res://art/fx_smoke/fx_smoke_3.png" id="4_29321"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.80,
+"texture": ExtResource("1_41329")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("2_93850")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("3_36064")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("4_29321")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

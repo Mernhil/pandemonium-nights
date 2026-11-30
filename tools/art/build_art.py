@@ -23,6 +23,7 @@ from final_classes import build_final_classes
 from extras import build_extras
 from details import build_details
 from paladin_tree import build_paladin_tree
+from butler_tree import build_butler_tree
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ART = os.path.join(ROOT, "art")
@@ -30,6 +31,9 @@ HERO_KEYS = [  # multi-animation keys; longer prefixes first
     "paladin_crusader_acc_banner", "paladin_crusader_acc_hammers", "paladin_crusader_acc_charge", "paladin_crusader",
     "paladin_bastion_acc_guardian", "paladin_bastion_acc_aura", "paladin_bastion_acc_judgment", "paladin_bastion",
     "paladin_angel", "paladin_saint", "summon_guardian", "summon_banner",
+    "demon_butler_service_acc_footman", "demon_butler_service_acc_sommelier", "demon_butler_service_acc_valet", "demon_butler_service",
+    "demon_butler_time_acc_chime", "demon_butler_time_acc_rewind", "demon_butler_time_acc_hourglass", "demon_butler_time",
+    "demon_butler_lord", "demon_butler_master", "summon_imp", "summon_footman",
     "mage_lich_ghost", "mage_lich", "mage_sun", "fx_living_sun", "prop_phylactery", "summon_bone_colossus",
     "minion_flask_carrier", "field_slot", "prop_cursed_altar", "prop_shrine",
     "mage_necro_acc_doctor_apron", "mage_necro_acc_poison_flasks", "mage_necro_acc_ghost_spirits", "mage_necro",
@@ -67,7 +71,7 @@ def tres(key, anims, files):
 
 def main():
     S, A = {}, {}
-    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras, build_details, build_paladin_tree):
+    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras, build_details, build_paladin_tree, build_butler_tree):
         s, a = fn(); S.update(s); A.update(a)
     for hero in ("paladin", "mage", "demon_butler"):          # single-frame hurt flash as an animation
         A[f"{hero}_hurt"] = dict(frames=[f"{hero}_hurt"], ms=[100], loop=False)

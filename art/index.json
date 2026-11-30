@@ -51,6 +51,96 @@
    "walk"
   ]
  },
+ "demon_butler_lord": {
+  "tres": "res://art/demon_butler_lord/demon_butler_lord.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "demon_butler_master": {
+  "tres": "res://art/demon_butler_master/demon_butler_master.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "demon_butler_service": {
+  "tres": "res://art/demon_butler_service/demon_butler_service.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "demon_butler_service_acc_footman": {
+  "tres": "res://art/demon_butler_service_acc_footman/demon_butler_service_acc_footman.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "demon_butler_service_acc_sommelier": {
+  "tres": "res://art/demon_butler_service_acc_sommelier/demon_butler_service_acc_sommelier.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "demon_butler_service_acc_valet": {
+  "tres": "res://art/demon_butler_service_acc_valet/demon_butler_service_acc_valet.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "demon_butler_time": {
+  "tres": "res://art/demon_butler_time/demon_butler_time.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "demon_butler_time_acc_chime": {
+  "tres": "res://art/demon_butler_time_acc_chime/demon_butler_time_acc_chime.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "demon_butler_time_acc_hourglass": {
+  "tres": "res://art/demon_butler_time_acc_hourglass/demon_butler_time_acc_hourglass.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "demon_butler_time_acc_rewind": {
+  "tres": "res://art/demon_butler_time_acc_rewind/demon_butler_time_acc_rewind.tres",
+  "animations": [
+   "attack",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
  "dummy_hit": {
   "tres": "res://art/dummy_hit/dummy_hit.tres",
   "animations": [
@@ -135,6 +225,18 @@
    "default"
   ]
  },
+ "fx_bell": {
+  "tres": "res://art/fx_bell/fx_bell.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_blink": {
+  "tres": "res://art/fx_blink/fx_blink.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_boss_fire_patch": {
   "tres": "res://art/fx_boss_fire_patch/fx_boss_fire_patch.tres",
   "animations": [
@@ -149,6 +251,12 @@
  },
  "fx_burn": {
   "tres": "res://art/fx_burn/fx_burn.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring": {
+  "tres": "res://art/fx_chime_ring/fx_chime_ring.tres",
   "animations": [
    "default"
   ]
@@ -285,6 +393,18 @@
    "default"
   ]
  },
+ "fx_hourglass": {
+  "tres": "res://art/fx_hourglass/fx_hourglass.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone": {
+  "tres": "res://art/fx_hourglass_zone/fx_hourglass_zone.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_light_pillar": {
   "tres": "res://art/fx_light_pillar/fx_light_pillar.tres",
   "animations": [
@@ -376,6 +496,12 @@
    "default"
   ]
  },
+ "fx_plate": {
+  "tres": "res://art/fx_plate/fx_plate.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_poison_zone_green": {
   "tres": "res://art/fx_poison_zone_green/fx_poison_zone_green.tres",
   "animations": [
@@ -396,6 +522,12 @@
  },
  "fx_poison_zone_yellow": {
   "tres": "res://art/fx_poison_zone_yellow/fx_poison_zone_yellow.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind": {
+  "tres": "res://art/fx_rewind/fx_rewind.tres",
   "animations": [
    "default"
   ]
@@ -454,6 +586,12 @@
    "default"
   ]
  },
+ "fx_smoke": {
+  "tres": "res://art/fx_smoke/fx_smoke.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_solar_flare": {
   "tres": "res://art/fx_solar_flare/fx_solar_flare.tres",
   "animations": [
@@ -480,6 +618,36 @@
  },
  "fx_telegraph_sweep": {
   "tres": "res://art/fx_telegraph_sweep/fx_telegraph_sweep.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_burst": {
+  "tres": "res://art/fx_time_burst/fx_time_burst.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop": {
+  "tres": "res://art/fx_time_stop/fx_time_stop.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_watch_beam": {
+  "tres": "res://art/fx_watch_beam/fx_watch_beam.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_watch_hit": {
+  "tres": "res://art/fx_watch_hit/fx_watch_hit.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_bottle": {
+  "tres": "res://art/fx_wine_bottle/fx_wine_bottle.tres",
   "animations": [
    "default"
   ]
@@ -974,8 +1142,28 @@
    "walk"
   ]
  },
+ "summon_footman": {
+  "tres": "res://art/summon_footman/summon_footman.tres",
+  "animations": [
+   "attack",
+   "death",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
  "summon_guardian": {
   "tres": "res://art/summon_guardian/summon_guardian.tres",
+  "animations": [
+   "attack",
+   "death",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "summon_imp": {
+  "tres": "res://art/summon_imp/summon_imp.tres",
   "animations": [
    "attack",
    "death",

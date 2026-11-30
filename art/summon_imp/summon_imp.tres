@@ -1,0 +1,95 @@
+[gd_resource type="SpriteFrames" load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_attack_0.png" id="1_61621"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_attack_1.png" id="2_94024"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_attack_2.png" id="3_63059"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_death_0.png" id="4_31636"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_death_1.png" id="5_19756"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_death_2.png" id="6_61421"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_death_3.png" id="7_19152"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_hurt_0.png" id="8_75502"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_idle_0.png" id="9_23715"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_idle_1.png" id="10_24261"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_walk_0.png" id="11_15625"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_walk_1.png" id="12_19189"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_walk_2.png" id="13_25236"]
+[ext_resource type="Texture2D" path="res://art/summon_imp/summon_imp_walk_3.png" id="14_77569"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.40,
+"texture": ExtResource("1_61621")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("2_94024")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("3_63059")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("4_31636")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("5_19756")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("6_61421")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("7_19152")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("8_75502")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 4.00,
+"texture": ExtResource("9_23715")
+},
+{
+"duration": 4.00,
+"texture": ExtResource("10_24261")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.10,
+"texture": ExtResource("11_15625")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("12_19189")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("13_25236")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("14_77569")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

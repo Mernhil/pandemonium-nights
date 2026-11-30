@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_bell/fx_bell_0.png" id="1_66516"]
+[ext_resource type="Texture2D" path="res://art/fx_bell/fx_bell_1.png" id="2_98404"]
+[ext_resource type="Texture2D" path="res://art/fx_bell/fx_bell_2.png" id="3_47502"]
+[ext_resource type="Texture2D" path="res://art/fx_bell/fx_bell_3.png" id="4_71439"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("1_66516")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("2_98404")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("3_47502")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("4_71439")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
