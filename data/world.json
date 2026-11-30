@@ -1,5 +1,5 @@
 {
-  "_doc": "The haunted meadow map, generated each run from a random seed. Sizes in 16 px cells unless named px. Materials: 0 grass, 1 grass_dark, 2 grass_dry, 3 dirt, 4 path, 5 field, 6 stone, 7 water (terrain ids of art/tiles/world_tileset.tres). blockers: collision radius (px) around a prop's foot point; props not listed do not block. tune_ values are starting points.",
+  "_doc": "The haunted meadow map, generated each run from a random seed. Sizes in 16 px cells unless named px. Materials: 0 grass, 1 grass_dark, 2 grass_dry, 3 dirt, 4 path, 5 field, 6 stone, 7 water (terrain ids of art/tiles/world_tileset.tres). blockers: collision radius (px) around a prop's foot point; props not listed do not block. tune_ values are starting points. zone_details: small props scattered inside each zone (weights) after its main props.",
   "tune_size": 160,
   "tune_start_clear": 14,
   "tune_noise_dark": 0.36,
@@ -7,15 +7,97 @@
   "tune_stream_width": 3,
   "tune_zone_min_from_start": 24,
   "tune_zone_spacing": 30,
-  "zones": {"farm": 2, "graveyard": 2, "forest": 3, "ruins": 2},
+  "zones": {
+    "farm": 2,
+    "graveyard": 2,
+    "forest": 3,
+    "ruins": 2
+  },
   "tune_border_blocker_every": 4,
   "tune_scatter_per_100_cells": 1.2,
-  "scatter": {"prop_tall_grass_0": 5, "prop_tall_grass_1": 5, "prop_tall_grass_2": 5, "prop_flowers_0": 4, "prop_flowers_1": 4, "prop_rock_small": 2, "prop_bush": 2, "prop_oak": 1, "prop_mushrooms": 1},
-  "blockers": {
-    "prop_blocker_tree": 18, "prop_blocker_boulder": 20, "prop_blocker_thicket": 20,
-    "prop_farmhouse": 30, "prop_crypt": 22, "prop_oak": 7, "prop_pine": 6, "prop_well": 9,
-    "prop_arch": 6, "prop_statue_broken": 8, "prop_cemetery_gate": 6, "prop_cart": 10,
-    "prop_cemetery_wall": 9, "prop_fence_segment": 8, "prop_ruin_wall": 14, "prop_pillar": 6, "prop_pillar_broken": 6
+  "scatter": {
+    "prop_tall_grass_0": 5,
+    "prop_tall_grass_1": 5,
+    "prop_tall_grass_2": 5,
+    "prop_flowers_0": 4,
+    "prop_flowers_1": 4,
+    "prop_rock_small": 2,
+    "prop_bush": 2,
+    "prop_oak": 1,
+    "prop_mushrooms": 1,
+    "prop_pebbles": 3,
+    "prop_daisies": 3
   },
-  "events_by_zone": {"nest": "graveyard", "elite_arena": "ruins", "shrine": "forest", "cursed_altar": "farm"}
+  "blockers": {
+    "prop_blocker_tree": 18,
+    "prop_blocker_boulder": 20,
+    "prop_blocker_thicket": 20,
+    "prop_farmhouse": 30,
+    "prop_crypt": 22,
+    "prop_oak": 7,
+    "prop_pine": 6,
+    "prop_well": 9,
+    "prop_arch": 6,
+    "prop_statue_broken": 8,
+    "prop_cemetery_gate": 6,
+    "prop_cart": 10,
+    "prop_cemetery_wall": 9,
+    "prop_fence_segment": 8,
+    "prop_ruin_wall": 14,
+    "prop_pillar": 6,
+    "prop_pillar_broken": 6
+  },
+  "events_by_zone": {
+    "nest": "graveyard",
+    "elite_arena": "ruins",
+    "shrine": "forest",
+    "cursed_altar": "farm"
+  },
+  "zone_details": {
+    "ruins": {
+      "count": 16,
+      "radius": 120,
+      "props": {
+        "prop_rubble": 4,
+        "prop_bricks": 3,
+        "prop_moss_tuft": 3,
+        "prop_ivy_stone": 2,
+        "prop_pebbles": 2
+      }
+    },
+    "graveyard": {
+      "count": 14,
+      "radius": 95,
+      "props": {
+        "prop_bones": 3,
+        "prop_skull": 2,
+        "prop_candles": 3,
+        "prop_dead_flowers": 3,
+        "prop_coffin_lid": 1
+      }
+    },
+    "farm": {
+      "count": 12,
+      "radius": 120,
+      "props": {
+        "prop_sack": 3,
+        "prop_bucket": 2,
+        "prop_crate": 2,
+        "prop_wheat": 4,
+        "prop_hay_pile": 1
+      }
+    },
+    "forest": {
+      "count": 20,
+      "radius": 150,
+      "props": {
+        "prop_leaves": 4,
+        "prop_fern": 4,
+        "prop_stump": 2,
+        "prop_twigs": 3,
+        "prop_mushrooms": 2,
+        "prop_tall_grass_1": 2
+      }
+    }
+  }
 }

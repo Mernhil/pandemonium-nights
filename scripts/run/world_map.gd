@@ -53,6 +53,7 @@ func generate(seed_value: int) -> void:
 	_paint_tiles()
 	for z in zones:
 		_zone_props(z)
+		_zone_details(z)
 	_bridges(stream)
 	_border()
 	_scatter()
@@ -384,13 +385,34 @@ func _zone_props(z: Dictionary) -> void:
 				place("prop_blocker_tree", at + Vector2.from_angle(_rng.randf() * TAU) * _rng.randf_range(60, 130))
 		"ruins":
 			place("prop_arch", at + Vector2(0, -30))
-			place("prop_stairs", at + Vector2(0, -8))
 			place("prop_statue_broken", at + Vector2(-50, 10))
 			place("prop_column_fallen", at + Vector2(40, 30))
 			for k in 6:
 				var a := TAU * k / 6.0 + 0.3
 				place(["prop_pillar", "prop_pillar_broken", "prop_ruin_wall"][k % 3], at + Vector2(cos(a) * 95, sin(a) * 60))
 			place("prop_blocker_boulder", at + Vector2(-110, -50))
+
+
+## Small details scattered inside a zone (data/world.json zone_details), on free ground.
+func _zone_details(z: Dictionary) -> void:
+	var d: Dictionary = def.get("zone_details", {}).get(z["kind"], {})
+	if d.is_empty():
+		return
+	var weights: Dictionary = d["props"]
+	var total := 0.0
+	for k: String in weights:
+		total += float(weights[k])
+	for i in int(d["count"]):
+		var p: Vector2 = (z["center"] as Vector2) + Vector2.from_angle(_rng.randf() * TAU) * sqrt(_rng.randf()) * float(d["radius"])
+		var c := Vector2i(floori(p.x / TILE), floori(p.y / TILE))
+		if mat_at(c) == WATER or mat_at(c) == PATH or is_blocked(p):
+			continue
+		var r := _rng.randf() * total
+		for k: String in weights:
+			r -= float(weights[k])
+			if r <= 0.0:
+				place(k, p)
+				break
 
 
 func _bridges(stream: Dictionary) -> void:

@@ -13,7 +13,7 @@ STONE = ["#c0cbdc", "#8b9bb4", "#5a6988", "#3a4466", "#262b44"]
 MOSS = ["#63c74d", "#3e8948"]
 
 
-def ground_shadow(img, cx, cy, rx, ry=None, a=80):
+def ground_shadow(img, cx, cy, rx, ry=None, a=110):
     ry = ry or max(2, rx // 3)
     for y in range(-ry, ry + 1):
         for x in range(-rx, rx + 1):

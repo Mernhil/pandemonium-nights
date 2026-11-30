@@ -68,26 +68,39 @@ def field(s):
     return img
 
 
+# Ruin floor: worn flagstones, darker and warmer than the blue-grey stone props that stand on them,
+# with low contrast inside the tile, so the floor reads as ground and the props pop.
+
+
+FLOOR = ["#5c5a56", "#54524e", "#4a4844", "#36342f", "#2a2925"]    # old flagstones: dark, warm, low contrast
+
+
 def stone(s):
+    """ruin floor: big worn flagstones, darker and warmer than the ruin props so those read on top;
+    moss and grass in the joints, a few pebbles and cracks."""
     img = new(16, 16); rnd = random.Random(600 + s)
     for y in range(16):
-        for x in range(16): put(img, x, y, "#3a4466")             # mortar / gaps
-    off = 4 if s % 2 else 0
-    for by in (0, 8):
-        for bx in (0, 8):
-            ox = (bx + (off if by else 0)) % 16
-            shade = rnd.choice([STONE[1], STONE[2], STONE[2]])
-            if s == 3 and (bx, by) == (8, 8): continue            # a missing slab
-            for y in range(by + 1, by + 7):
-                for x in range(ox + 1, ox + 7):
-                    c = shade
-                    if y == by + 1 or x == ox + 1: c = STONE[0] if shade == STONE[1] else STONE[1]
-                    put(img, x % 16, y, c)
-            if rnd.random() < .5:                                  # crack
-                cx, cy = ox + rnd.randint(2, 5), by + rnd.randint(2, 5)
-                put(img, cx % 16, cy, STONE[3]); put(img, (cx + 1) % 16, cy + 1, STONE[3])
-    for _ in range(3):
-        x, y = rnd.randrange(16), rnd.choice([0, 7, 8, 15]); put(img, x, y, MOSS[1])
+        for x in range(16): put(img, x, y, FLOOR[3])                # joints
+    off = 5 if s % 2 else 0
+    slabs = ((0, 0, 9, 7), (9, 0, 7, 7), (0, 7, 6, 9), (6, 7, 10, 9))
+    for i, (bx, by, w, h) in enumerate(slabs):
+        shade = rnd.choice([FLOOR[0], FLOOR[1], FLOOR[1], FLOOR[2]])
+        for y in range(by + 1, by + h):
+            for x in range(bx + 1, bx + w):
+                put(img, (x + off) % 16, y, shade)
+        for x in range(bx + 1, bx + w): put(img, (x + off) % 16, by + h - 1, FLOOR[2])   # soft lower edge
+        if rnd.random() < .6:
+            cx, cy = bx + rnd.randint(2, max(2, w - 3)), by + rnd.randint(2, max(2, h - 3))
+            put(img, (cx + off) % 16, cy, FLOOR[3]); put(img, (cx + 1 + off) % 16, cy + 1, FLOOR[3])
+    if s == 3:                                                      # moss creeping over one slab
+        for y in range(9, 14):
+            for x in range(2, 6 + (y % 2)):
+                if (x * 3 + y) % 4: put(img, (x + off) % 16, y, MOSS[1] if (x + y) % 3 else "#2f5d3a")
+    for _ in range(6):                                              # moss and grass in the joints
+        x, y = rnd.randrange(16), rnd.choice([0, 7, 6, 15])
+        put(img, x, y, MOSS[1]); put(img, (x + 1) % 16, y, "#2f5d3a")
+    for _ in range(2):
+        x, y = rnd.randrange(16), rnd.randrange(16); put(img, x, y, "#2f5d3a")
     return img
 
 
@@ -111,7 +124,7 @@ FILLS = {"grass": grass, "grass_dark": grass_dark, "grass_dry": grass_dry, "dirt
 
 # rim colour drawn on the grass side of each transition (one pixel wide)
 RIM = {"grass_dark": None, "grass_dry": None, "dirt": "#3a2c1e", "path": "#4a3a28", "field": "#3a2a18",
-       "stone": "#262b44"}
+       "stone": "#2a2925"}
 
 
 def smooth_noise(x, y, seed):
@@ -122,10 +135,18 @@ def smooth_noise(x, y, seed):
 
 
 def corner_weight(idx, x, y, seed):
-    nw, ne, sw, se = idx & 1, (idx >> 1) & 1, (idx >> 2) & 1, (idx >> 3) & 1
+    """how much a pixel belongs to the material (> .5 = material). Each corner pulls with a soft round
+    falloff that reaches 0 one tile away, so: one corner = a quarter-round bump, three = a smooth
+    concave bite, two side by side = a straight edge, and a tile's border depends only on the two
+    corners on that border (tiles meet seamlessly)."""
+    corners = ((idx & 1, 0, 0), ((idx >> 1) & 1, 1, 0), ((idx >> 2) & 1, 0, 1), ((idx >> 3) & 1, 1, 1))
     u, v = (x + .5) / 16, (y + .5) / 16
-    w = nw * (1 - u) * (1 - v) + ne * u * (1 - v) + sw * (1 - u) * v + se * u * v
-    return w + smooth_noise(x, y, seed) * .22
+    f = 0.0
+    for m, cx, cy in corners:
+        d = math.hypot(u - cx, v - cy)
+        k = max(0.0, 1 - d)
+        f += (1 if m else -1) * k
+    return .5 + f * .55 + smooth_noise(x, y, seed) * .16
 
 
 def terrain_atlas(mat):
