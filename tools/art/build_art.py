@@ -11,11 +11,13 @@ from heroes import build_all
 from fx import build_fx
 from tiers import build_tiers
 from variants import build_variants
+from enemies import build_enemies
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ART = os.path.join(ROOT, "art")
 HERO_KEYS = ["mage_fire_acc_companion_feather", "mage_fire_acc_zone_hem", "mage_fire_acc_barrage_meteor",
-             "mage_fire", "paladin", "mage", "demon_butler", "skeleton"]
+             "mage_fire", "paladin", "mage", "demon_butler", "skeleton",
+             "enemy_peasant", "enemy_crow", "enemy_wisp", "enemy_scarecrow_elite"]
 
 
 def split(anim):
@@ -44,7 +46,7 @@ def tres(key, anims, files):
 
 def main():
     S, A = {}, {}
-    for fn in (build_all, build_fx, build_tiers, build_variants):
+    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies):
         s, a = fn(); S.update(s); A.update(a)
     for hero in ("paladin", "mage", "demon_butler"):          # single-frame hurt flash as an animation
         A[f"{hero}_hurt"] = dict(frames=[f"{hero}_hurt"], ms=[100], loop=False)

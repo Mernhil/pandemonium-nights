@@ -1,0 +1,62 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/enemy_scarecrow_elite/enemy_scarecrow_elite_death_0.png" id="1_88975"]
+[ext_resource type="Texture2D" path="res://art/enemy_scarecrow_elite/enemy_scarecrow_elite_death_1.png" id="2_98043"]
+[ext_resource type="Texture2D" path="res://art/enemy_scarecrow_elite/enemy_scarecrow_elite_death_2.png" id="3_23354"]
+[ext_resource type="Texture2D" path="res://art/enemy_scarecrow_elite/enemy_scarecrow_elite_death_3.png" id="4_96825"]
+[ext_resource type="Texture2D" path="res://art/enemy_scarecrow_elite/enemy_scarecrow_elite_hurt_0.png" id="5_80640"]
+[ext_resource type="Texture2D" path="res://art/enemy_scarecrow_elite/enemy_scarecrow_elite_walk_0.png" id="6_88280"]
+[ext_resource type="Texture2D" path="res://art/enemy_scarecrow_elite/enemy_scarecrow_elite_walk_1.png" id="7_55030"]
+[ext_resource type="Texture2D" path="res://art/enemy_scarecrow_elite/enemy_scarecrow_elite_walk_2.png" id="8_04400"]
+[ext_resource type="Texture2D" path="res://art/enemy_scarecrow_elite/enemy_scarecrow_elite_walk_3.png" id="9_92963"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.40,
+"texture": ExtResource("1_88975")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("2_98043")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("3_23354")
+},
+{
+"duration": 2.60,
+"texture": ExtResource("4_96825")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("5_80640")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("6_88280")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("7_55030")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("8_04400")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("9_92963")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

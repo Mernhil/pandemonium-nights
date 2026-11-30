@@ -18,6 +18,7 @@ Read `docs/design.md` before designing any system. Numbers live in `data/*.json`
 | Facing | Every character faces **right**. For left, set `flip_h = true`. |
 | Hero animations | `idle` (2), `walk` (4), `attack` (3, not looping), `hurt` (1). The Paladin also has `attack_up` and `attack_down`. |
 | Holy Cleave | `art/holy_cleave/holy_cleave.tres` has animations `d0`…`d15` = 16 directions, angle = k × 22.5° clockwise from right. Frames are 64×64; centre them on the shoulder (≈16 px above the feet). Pick `k = round(angle / 22.5) mod 16`. Choose the Paladin pose closest to the angle: `attack`, `attack_up` or `attack_down`. Tier versions: `holy_cleave_t2`, `holy_cleave_t3`; evolution wave: `dawn_wave`. |
+| Enemies | `enemy_peasant` (48×44, feet at (24, 39), offset (0, −17)); `enemy_crow` and `enemy_wisp` (32×32, flying: the drawn shadow at (16, 28) is the ground point, offset (0, −12)); `enemy_scarecrow_elite` (64×64, feet at (32, 58), offset (0, −26)). Animations: `walk` (4, loop), `hurt` (1), `death` (4, no loop). Face right; flip for left. |
 | Family palettes | A family recolours the hero: e.g. `mage_fire` is the Mage in the Fire family. |
 | Subclass accessories | Separate layers on the same grid, e.g. `mage_fire_acc_companion_feather`, `mage_fire_acc_zone_hem`, `mage_fire_acc_barrage_meteor`. Stack them as child AnimatedSprite2D nodes with the **same offset**, play the **same animation** and keep the **same frame** as the base (see `scripts/asset_preview.gd`). |
 | Effects | One SpriteFrames per effect with animation `default` (e.g. `fx_rune_bolt`, `fx_hellfire_pool`, `evo_banquet_ring`). Tiered versions end in `_t2`, `_t3`. |
@@ -48,7 +49,7 @@ Then run the game and look at it. Commit in small steps with clear messages.
 Prove the loop is fun before building wide:
 1. The Mage walks (WASD / arrows / gamepad) on a tiled meadow; camera follows.
 2. Rune Bolt fires at the nearest enemy automatically; damage numbers; enemy death.
-3. A horde that ramps up for 10 minutes (needs enemy art: ask for it, do not improvise).
+3. A horde that ramps up for 10 minutes using the meadow enemies in `art/enemy_*` (peasant = basic, crow = fast swarm, wisp = erratic zigzag, scarecrow elite = tough mini-boss).
 4. The boon slot drops by kill count and offers 3 boons from `data/boons.json`.
 5. The Scarecrow Lord at 10:00 with telegraphed attacks (needs boss art: ask for it).
 6. Back to a plain hub screen that shows earned XP / skill points (the slot-machine hub comes later).

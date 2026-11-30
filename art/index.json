@@ -35,6 +35,38 @@
    "default"
   ]
  },
+ "enemy_crow": {
+  "tres": "res://art/enemy_crow/enemy_crow.tres",
+  "animations": [
+   "death",
+   "hurt",
+   "walk"
+  ]
+ },
+ "enemy_peasant": {
+  "tres": "res://art/enemy_peasant/enemy_peasant.tres",
+  "animations": [
+   "death",
+   "hurt",
+   "walk"
+  ]
+ },
+ "enemy_scarecrow_elite": {
+  "tres": "res://art/enemy_scarecrow_elite/enemy_scarecrow_elite.tres",
+  "animations": [
+   "death",
+   "hurt",
+   "walk"
+  ]
+ },
+ "enemy_wisp": {
+  "tres": "res://art/enemy_wisp/enemy_wisp.tres",
+  "animations": [
+   "death",
+   "hurt",
+   "walk"
+  ]
+ },
  "evo_banquet_ring": {
   "tres": "res://art/evo_banquet_ring/evo_banquet_ring.tres",
   "animations": [
