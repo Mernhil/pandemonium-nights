@@ -293,8 +293,37 @@ def humanoid(W, H, foot, f, kind, cfg):
              else [(-2, -4), (9, -2), (8, 3)][f])
     hand = (sh[0] + reach[0] * cfg["arm"], sh[1] + reach[1] * cfg["arm"])
     limb(img, sh, hand, cfg["arm_r"], cfg["arm_c"])
-    blob(img, hand[0] + .5, hand[1] + .5, cfg["arm_r"] + .8, cfg["arm_r"] + .8, [cfg["hand"], cfg["arm_c"][-1]])
+    if cfg.get("bony"):
+        fingers(img, sh, hand, cfg["hand"])
+    else:
+        fist(img, sh, hand, cfg["arm_r"], cfg["hand"], cfg["arm_c"][-1])
     return outline(img)
+
+
+def fist(img, sh, hand, r, skin, dark):
+    """a closed hand at the end of the arm: a blocky fist, knuckles on the leading edge, thumb on top."""
+    dx, dy = hand[0] - sh[0], hand[1] - sh[1]
+    n = math.hypot(dx, dy) or 1
+    ux, uy = dx / n, dy / n
+    w, h = max(2, round(r + 1.5)), max(2, round(r + 1))
+    cx, cy = hand[0] + ux * 1.5, hand[1] + uy * 1.5
+    for yy in range(-h // 2, h - h // 2):
+        for xx in range(-w // 2, w - w // 2):
+            if abs(xx) == w // 2 and abs(yy) == h // 2 and w > 3:
+                continue                                              # round off the corners a little
+            put(img, cx + xx, cy + yy, skin)
+    for k in range(-h // 2, h - h // 2):                               # knuckle line where the fist leads
+        put(img, cx + ux * (w // 2) - (uy * k if abs(ux) < .5 else 0), cy + uy * (h // 2) + (k if abs(ux) >= .5 else 0), dark)
+    put(img, cx - ux, cy - h // 2 - 1, skin)                           # thumb
+
+
+def fingers(img, sh, hand, col):
+    """a bony hand: three short finger bones splayed from the wrist."""
+    dx, dy = hand[0] - sh[0], hand[1] - sh[1]
+    a = math.atan2(dy, dx)
+    for k in (-0.45, 0.0, 0.45):
+        for d in range(1, 4):
+            put(img, hand[0] + math.cos(a + k) * d, hand[1] + math.sin(a + k) * d, col)
 
 
 def limb(img, a, b, r, cols):
@@ -316,7 +345,7 @@ def skel_torso(img, hip, bob, f, kind):
     for k in range(3): put(img, x + 2 + k, y - 13, BONE[3] if k % 2 else BONE[1])
 
 
-SKEL = dict(leg=9, leg_c=(BONE[1], BONE[2]), leg_w=1, foot=BONE[2], torso=skel_torso, shoulder=(1, -11), arm=0.9,
+SKEL = dict(bony=True, leg=9, leg_c=(BONE[1], BONE[2]), leg_w=1, foot=BONE[2], torso=skel_torso, shoulder=(1, -11), arm=0.9,
             arm_c=[BONE[1]], arm_r=0.5, hand=BONE[0])
 
 

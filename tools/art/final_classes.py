@@ -77,10 +77,19 @@ def hero_variant(S, A, key, mapping, under=None, over=(), ghost=False):
 
 # ---------------------------------------------------------------- Living Sun effects
 def sun_disc(img, cx, cy, r, rays, spin, flare=0):
-    for k in range(rays):
-        a = math.radians(k * 360 / rays + spin); L = r + 3 + (2 if k % 2 else 0) + flare
-        for d in range(int(r), int(L)): put(img, cx + math.cos(a) * d, cy + math.sin(a) * d, SUN[2] if d < L - 1 else SUN[3])
+    """a clean glowing disc: soft corona that breathes, the disc lit from the top left, a few hot spots.
+    (rays is kept for old callers and ignored: no spikes.)"""
+    glow = 2.5 + flare * .6 + math.sin(math.radians(spin) * 4) * .6
+    for y in range(int(cy - r - glow - 2), int(cy + r + glow + 3)):
+        for x in range(int(cx - r - glow - 2), int(cx + r + glow + 3)):
+            d = math.hypot(x + .5 - cx, y + .5 - cy)
+            if r <= d <= r + glow:
+                t = (d - r) / glow
+                put(img, x, y, SUN[2] if t < .45 else SUN[3], int(170 * (1 - t)) + 30)
     blob(img, cx, cy, r, r, SUN[:5], light=(-.4, -.6))
+    k = int(spin) % 3
+    for hx, hy in ((-2, -2), (1, -3), (-3, 1))[k:] + ((-2, -2), (1, -3), (-3, 1))[:k]:
+        put(img, cx + hx * r / 6.5, cy + hy * r / 6.5, SUN[0], 200)
 
 
 def living_sun(kind, f):
@@ -247,7 +256,9 @@ def colossus_frame(kind, f):
     sway = [0, 1, 0, -1][f] if kind == "walk" else 0
     b_elbow, b_hand = (back_sh[0] - 2 + sway, back_sh[1] + 10), (back_sh[0] + sway, back_sh[1] + 19)
     arm = new(W, H)
-    bone(arm, back_sh, b_elbow, 1.4); bone(arm, b_elbow, b_hand, 1.3)
+    bone(arm, back_sh, b_elbow, 1.4); limb(arm, b_elbow, b_hand, 1.3, [BONE[0], BONE[1], BONE[2]])
+    from mage_tree import fingers
+    fingers(arm, b_elbow, b_hand, BONE[1])
     px = arm.load()
     for yy in range(H):
         for xx in range(W):
