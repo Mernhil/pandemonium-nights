@@ -26,7 +26,8 @@ func _ready() -> void:
 	_canvas.draw.connect(_draw_hud)
 	add_child(_canvas)
 	for key in ["hud_bar_frame", "hud_bar_fill_health", "hud_bar_fill_xp", "hud_boss_bar_frame",
-			"hud_boss_bar_fill", "hud_boss_bar_fill_p2", "hud_timer_frame", "hud_icon_kills"]:
+			"hud_boss_bar_fill", "hud_boss_bar_fill_p2", "hud_timer_frame", "hud_icon_kills", "hud_event_banner",
+			"hud_bar_fill_heat"]:
 		_tex[key] = load("res://art/hud/%s.png" % key)
 
 
@@ -93,7 +94,12 @@ func _draw_hud() -> void:
 	_text(tpos + Vector2(0, 10), "%02d:%02d" % [t / 60, t % 60], Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, tf.get_width())
 	if _banner_left > 0.0:
 		var c := _banner_color
-		c.a = clampf(_banner_left, 0.0, 1.0)
+		var a := clampf(_banner_left, 0.0, 1.0)
+		c.a = a
+		var font := _canvas.get_theme_default_font()
+		var w := maxf(120.0, font.get_string_size(_banner, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x + 16.0)
+		var rect := Rect2(Vector2(floorf((view.x - w) / 2.0), 22), Vector2(w, 14))
+		_draw_banner_bg(rect, a)
 		_text(Vector2(0, 32), _banner, c, HORIZONTAL_ALIGNMENT_CENTER, view.x)
 	if GameState.difficulty != "normal":
 		_text(Vector2(view.x - 70, 35), String(GameData.file("difficulty")["tiers"][GameState.difficulty]["name"]).to_upper(), Color(1, 0.5, 0.4))
@@ -122,6 +128,24 @@ func _draw_hud() -> void:
 		if w > 0.0:
 			_canvas.draw_texture_rect_region(fill, Rect2(bpos + Vector2(4, 4), Vector2(w, 4)), Rect2(0, 0, w, 4))
 		_text(bpos + Vector2(0, -3), _boss_name, Color(1, 0.85, 0.6), HORIZONTAL_ALIGNMENT_CENTER, bf.get_width())
+
+
+## hud_event_banner (120x14) drawn as a 9-slice with 5 px margins so it stretches to the text.
+func _draw_banner_bg(rect: Rect2, alpha: float) -> void:
+	var tex: Texture2D = _tex["hud_event_banner"]
+	var m := 5.0
+	var ts := tex.get_size()
+	var mod := Color(1, 1, 1, alpha)
+	var xs := [0.0, m, ts.x - m, ts.x]
+	var dx := [rect.position.x, rect.position.x + m, rect.end.x - m, rect.end.x]
+	var ys := [0.0, m, ts.y - m, ts.y]
+	var dy := [rect.position.y, rect.position.y + m, rect.end.y - m, rect.end.y]
+	for i in 3:
+		for j in 3:
+			var src := Rect2(xs[i], ys[j], xs[i + 1] - xs[i], ys[j + 1] - ys[j])
+			var dst := Rect2(dx[i], dy[j], dx[i + 1] - dx[i], dy[j + 1] - dy[j])
+			if dst.size.x > 0 and dst.size.y > 0:
+				_canvas.draw_texture_rect_region(tex, dst, src, mod)
 
 
 func _rank_now() -> int:

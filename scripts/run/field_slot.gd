@@ -17,12 +17,11 @@ var _spin_left := 0.0
 
 func _ready() -> void:
 	_sprite = AnimatedSprite2D.new()
-	_sprite.sprite_frames = GameData.sprite_frames("slot_drop")
+	_sprite.sprite_frames = GameData.sprite_frames("field_slot")  # silver and teal: not the gold boon slot
 	_sprite.offset = Vector2(0, -36)
-	_sprite.modulate = Color(1.0, 0.9, 0.6)  # warmer than the boon slot so the two read apart
 	_sprite.animation_finished.connect(_on_landed)
 	add_child(_sprite)
-	_sprite.play("default")
+	_sprite.play("drop")
 
 
 func _on_landed() -> void:
@@ -30,13 +29,12 @@ func _on_landed() -> void:
 		return
 	_state = "idle"
 	sfx.play("slot_drop", -4.0)
-	_show("slot_idle")
+	_show("idle")
 
 
-func _show(key: String) -> void:
-	_sprite.sprite_frames = GameData.sprite_frames(key)
+func _show(anim: String) -> void:
 	_sprite.offset = OFFSET_STAND
-	_sprite.play("default")
+	_sprite.play(anim)
 
 
 func _process(delta: float) -> void:
@@ -45,21 +43,17 @@ func _process(delta: float) -> void:
 			if player.position.distance_to(position) <= TOUCH_RADIUS or GameState.autopilot:
 				_state = "spin"
 				_spin_left = float(GameData.file("events")["field_slot"]["tune_spin"])
-				_show("slot_spin")
+				_show("spin")
 				sfx.play("reel_tick", -6.0)
 		"spin":
 			_spin_left -= delta
 			if _spin_left <= 0.0:
 				_state = "used"
-				_show("slot_jackpot")
+				_show("jackpot")
 				sfx.play("slot_win", -4.0)
 				var reward: Dictionary = GameData.progression()["field_slots"]["reward"]
 				GameState.field_slots += 1
 				GameState.add_materials(float(reward["tune_materials"]))
 				paid.emit()
 				await get_tree().create_timer(0.8, false).timeout
-				_sprite.queue_free()
-				var used := Sprite2D.new()
-				used.texture = load("res://art/props/slot_used.png")
-				used.offset = OFFSET_STAND
-				add_child(used)
+				_show("used")

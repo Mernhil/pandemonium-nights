@@ -252,7 +252,7 @@ func _burst(index: int, mult: float) -> void:
 	var base := GameData.mech("arcane_1", 1)
 	var damage := _damage() * float(base["tune_damage_ratio"]) * GameState.weapon_pct("mark_damage") * mult
 	var radius := float(base["tune_area"]) * GameState.weapon_pct("mark_area") * GameState.pct("area_pct")
-	var killed := combat.area(at, radius, damage, "mark", def["impact_art"], radius / 16.0)
+	var killed := combat.area(at + Vector2(0, -8), radius, damage, "mark", "fx_mark_burst", radius / 16.0)
 	if not killed.is_empty() and GameState.has("arcane_1", 6):
 		var next := enemies.nearest(at, float(GameData.mech("arcane_1", 6)["tune_range"]), killed)
 		if next != null:
@@ -282,7 +282,7 @@ func _tick_circle(delta: float) -> void:
 	var m := GameData.mech("arcane_3", 3)
 	_circle_left = float(m["tune_every"])
 	var r := float(m["tune_radius"]) * GameState.pct("area_pct")
-	combat.fx.play(def["impact_art"], player.position, r / 16.0)
+	combat.fx.play("fx_rune_circle", player.position, r / 70.0)  # 140x70, ground centre (70, 35)
 	for e in enemies.in_range(player.position, r):
 		_mark(e)
 

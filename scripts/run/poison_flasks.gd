@@ -1,22 +1,21 @@
 class_name PoisonFlasks
 extends Node2D
-## Necromancy subclass (zone): flying minions drop flasks on enemies. Every flask deals small area
-## damage; the types take turns:
-##   glass (L1, yellow art): slows          poison (L3, green): leaves a poison pool
-##   weakening (L6, purple art: there is no red flask art): enemies hit deal less damage
-## Carriers: 1, +1 at L5, +1 at L6 (count stat). Their art does not exist yet, so the flasks fall
-## from above the screen for now (docs/missing_art.md).
+## Necromancy subclass (zone): flying minions carry flasks, fly over an enemy and drop them. Every
+## flask deals small area damage; the types take turns:
+##   glass (L1, yellow): slows          poison (L3, green): leaves a poison pool
+##   weakening (L6, red): enemies hit deal less damage
+## Carriers: 1, +1 at L5, +1 at L6 (count stat). minion_flask_carrier: shadow is the node position.
 
 const PART := "necro_poison"
-const FALL_FROM := Vector2(0, -90)
-const ZONE_OFFSET := Vector2.ZERO
+const DROP_HEIGHT := Vector2(0, -22)  # the flask leaves the carrier this far above the ground
+const CARRIER_SPEED := 150.0
 
 var combat: Combat
 var ground_layer: Node2D
-var _left: Array[float] = []
+var _carriers: Array[Dictionary] = []  # {sprite, state, target, type, left, angle}
 var _turn := 0
 var _falling: Array[Dictionary] = []  # {target, t, type, sprite}
-var _pools: Array[Dictionary] = []  # {pos, left, sprite}
+var _pools: Array[Dictionary] = []  # {pos, left, sprite, r}
 var _pool_tick := 0.0
 
 
@@ -26,9 +25,17 @@ func _m(level: int, key: String) -> float:
 
 func _ready() -> void:
 	z_index = 7
-	var carriers := 1 + int(GameState.sstat(PART, "count"))
-	for i in carriers:
-		_left.append(0.4 * i)
+	var n := 1 + int(GameState.sstat(PART, "count"))
+	for i in n:
+		var s := AnimatedSprite2D.new()
+		s.sprite_frames = GameData.sprite_frames("minion_flask_carrier")
+		s.offset = Vector2(0, -9)
+		s.position = combat.player.position
+		s.play("fly")
+		add_child(s)
+		var c := {"sprite": s, "state": "orbit", "target": Vector2.ZERO, "type": "glass", "left": 0.5 + 0.5 * i, "angle": TAU * i / n}
+		s.animation_finished.connect(_on_drop_done.bind(c))
+		_carriers.append(c)
 
 
 func _types() -> Array[String]:
@@ -42,40 +49,65 @@ func _types() -> Array[String]:
 
 func _process(delta: float) -> void:
 	var every := _m(1, "tune_every") / GameState.spct(PART, "attack_speed") * GameState.pct("cooldown_pct")
-	for i in _left.size():
-		_left[i] -= delta
-		if _left[i] <= 0.0:
-			_left[i] = every
-			_throw()
+	var player := combat.player
+	for c in _carriers:
+		var s: AnimatedSprite2D = c["sprite"]
+		match c["state"]:
+			"orbit":
+				c["angle"] = float(c["angle"]) + delta * 1.8
+				var home := player.position + Vector2.from_angle(c["angle"]) * 26.0
+				var to := home - s.position
+				s.position += to.limit_length(CARRIER_SPEED * delta)
+				if absf(to.x) > 1.0:
+					s.flip_h = to.x < 0.0
+				c["left"] = float(c["left"]) - delta
+				if float(c["left"]) <= 0.0:
+					c["left"] = every
+					_send(c)
+			"fly":
+				var to: Vector2 = (c["target"] as Vector2) - s.position
+				s.flip_h = to.x < 0.0
+				s.position += to.limit_length(CARRIER_SPEED * 1.4 * delta)
+				if to.length() < 3.0:
+					c["state"] = "drop"
+					s.play("drop")
 	for i in range(_falling.size() - 1, -1, -1):
 		var f := _falling[i]
-		f["t"] = float(f["t"]) + delta / _m(1, "tune_fall")
-		var s: AnimatedSprite2D = f["sprite"]
-		s.position = (f["target"] as Vector2) + FALL_FROM * (1.0 - clampf(float(f["t"]), 0.0, 1.0))
+		f["t"] = float(f["t"]) + delta / 0.2
+		var fs: AnimatedSprite2D = f["sprite"]
+		fs.position = (f["target"] as Vector2) + DROP_HEIGHT * (1.0 - clampf(float(f["t"]), 0.0, 1.0))
 		if float(f["t"]) >= 1.0:
 			_falling.remove_at(i)
-			s.queue_free()
+			fs.queue_free()
 			_shatter(f["target"], f["type"])
 	_tick_pools(delta)
 
 
-func _throw() -> void:
+func _send(c: Dictionary) -> void:
 	var near := combat.enemies.in_range(combat.player.position, _m(1, "tune_range"))
 	if near.is_empty():
 		return
 	var e: EnemyManager.Enemy = near.pick_random()
 	var types := _types()
-	var type: String = types[_turn % types.size()]
+	c["type"] = types[_turn % types.size()]
 	_turn += 1
-	var art: String = {"glass": "fx_flask_yellow", "poison": "fx_flask_green", "weaken": "fx_flask_purple"}[type]
-	var s := combat.sprite(art, e.pos + FALL_FROM, self, 0)
-	_falling.append({"target": e.pos, "t": 0.0, "type": type, "sprite": s})
+	c["target"] = e.pos
+	c["state"] = "fly"
 
 
+## Released on the last frame of the drop animation.
+func _on_drop_done(c: Dictionary) -> void:
+	if c["state"] != "drop":
+		return
+	var art: String = {"glass": "fx_flask_yellow", "poison": "fx_flask_green", "weaken": "fx_flask_red"}[c["type"]]
+	var fs := combat.sprite(art, (c["target"] as Vector2) + DROP_HEIGHT, self, 0)
+	_falling.append({"target": c["target"], "t": 0.0, "type": c["type"], "sprite": fs})
+	c["state"] = "orbit"
+	(c["sprite"] as AnimatedSprite2D).play("fly")
 func _shatter(at: Vector2, type: String) -> void:
 	var r := _m(1, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct")
 	combat.sfx.play("mage_flask_shatter", -10.0)
-	var zone: String = {"glass": "fx_poison_zone_yellow", "poison": "fx_poison_zone_green", "weaken": "fx_poison_zone_purple"}[type]
+	var zone: String = {"glass": "fx_poison_zone_yellow", "poison": "fx_poison_zone_green", "weaken": "fx_poison_zone_red"}[type]
 	var splash := combat.sprite(zone, at, ground_layer, 0)
 	splash.scale = Vector2.ONE * (r / 24.0)
 	var damage := _m(1, "tune_damage") * GameState.spct(PART, "damage")

@@ -59,7 +59,7 @@
         {
           "id": "arcane_1",
           "name": "Arcane I",
-          "icon": "icon_family_arcane",
+          "icon": "icon_line_arcane_1",
           "line": "arcane",
           "step": 1,
           "after": "rune_bolt",
@@ -106,7 +106,7 @@
         {
           "id": "arcane_2",
           "name": "Arcane II",
-          "icon": "icon_family_arcane",
+          "icon": "icon_line_arcane_2",
           "line": "arcane",
           "step": 2,
           "after": "arcane_1",
@@ -154,7 +154,7 @@
         {
           "id": "arcane_3",
           "name": "Arcane III",
-          "icon": "icon_family_arcane",
+          "icon": "icon_line_arcane_3",
           "line": "arcane",
           "step": 3,
           "after": "arcane_2",
@@ -201,7 +201,7 @@
         {
           "id": "fire_1",
           "name": "Fire I",
-          "icon": "icon_family_fire",
+          "icon": "icon_line_fire_1",
           "line": "fire",
           "step": 1,
           "after": "arcane_1",
@@ -247,7 +247,7 @@
         {
           "id": "fire_2",
           "name": "Fire II",
-          "icon": "icon_family_fire",
+          "icon": "icon_line_fire_2",
           "line": "fire",
           "step": 2,
           "after": "fire_1",
@@ -294,7 +294,7 @@
         {
           "id": "fire_3",
           "name": "Fire III",
-          "icon": "icon_family_fire",
+          "icon": "icon_line_fire_3",
           "line": "fire",
           "step": 3,
           "after": "fire_2",
@@ -476,7 +476,7 @@
         {
           "id": "necro_1",
           "name": "Necromancy I",
-          "icon": "icon_family_necromancy",
+          "icon": "icon_line_necromancy_1",
           "line": "necromancy",
           "step": 1,
           "after": "arcane_2",
@@ -528,7 +528,7 @@
         {
           "id": "necro_2",
           "name": "Necromancy II",
-          "icon": "icon_family_necromancy",
+          "icon": "icon_line_necromancy_2",
           "line": "necromancy",
           "step": 2,
           "after": "necro_1",
@@ -576,7 +576,7 @@
         {
           "id": "necro_3",
           "name": "Necromancy III",
-          "icon": "icon_family_necromancy",
+          "icon": "icon_line_necromancy_3",
           "line": "necromancy",
           "step": 3,
           "after": "necro_2",

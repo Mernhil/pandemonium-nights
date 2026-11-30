@@ -112,7 +112,8 @@
         1.0,
         0.55
       ],
-      "tune_speed_mult": 1.7
+      "tune_speed_mult": 1.7,
+      "aura": "swift"
     },
     "armored": {
       "name": "Armored",
@@ -121,7 +122,8 @@
         0.75,
         1.0
       ],
-      "tune_damage_taken": 0.5
+      "tune_damage_taken": 0.5,
+      "aura": "armored"
     },
     "splitting": {
       "name": "Splitting",
@@ -131,7 +133,8 @@
         0.6
       ],
       "tune_children": 2,
-      "tune_child_health": 0.35
+      "tune_child_health": 0.35,
+      "aura": "splits"
     },
     "summoner": {
       "name": "Summoner",
@@ -141,7 +144,8 @@
         1.0
       ],
       "tune_every": 5,
-      "tune_crows": 3
+      "tune_crows": 3,
+      "aura": "summoner"
     },
     "burning": {
       "name": "Burning",
@@ -156,7 +160,8 @@
       "tune_radii": [
         13,
         7
-      ]
+      ],
+      "aura": "burning"
     }
   },
   "timed": {

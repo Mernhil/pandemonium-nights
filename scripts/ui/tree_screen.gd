@@ -95,7 +95,10 @@ func _build_nodes() -> void:
 		b.focus_mode = Control.FOCUS_ALL
 		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
 			b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-		b.add_child(UiKit.panel(Rect2(Vector2.ZERO, NODE)))
+		var frame := TextureRect.new()
+		frame.name = "Frame"
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(frame)
 		b.add_child(UiKit.icon_fit("res://art/icons/%s.png" % p["icon"], Rect2(Vector2(2, 2), NODE - Vector2(4, 4))))
 		var lvl := UiKit.label("", Rect2(-8, 37, 52, 10), Color(1, 1, 1, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
 		lvl.name = "Level"
@@ -110,6 +113,9 @@ func _build_nodes() -> void:
 		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ring.visible = false
 		b.add_child(ring)
+		var lock := UiKit.icon("res://art/icons/icon_lock.png", Vector2(20, 20), 1.0)
+		lock.name = "Lock"
+		b.add_child(lock)
 		b.focus_entered.connect(_select.bind(id))
 		b.mouse_entered.connect(b.grab_focus)
 		b.pressed.connect(_open_actions)
@@ -130,7 +136,15 @@ func _refresh_nodes() -> void:
 		else:
 			b.modulate = Color(0.45, 0.42, 0.5) if not p.has("locked") else Color(0.3, 0.28, 0.33)
 			lvl.text = "LOCKED" if p.has("locked") else ""
-		(b.get_node("Ring") as ReferenceRect).visible = id == _selected
+		var state := "normal"
+		if p.has("locked"):
+			state = "locked"
+		elif id == _selected:
+			state = "selected"
+		elif Upgrades.owned(hero, id):
+			state = "owned"
+		(b.get_node("Frame") as TextureRect).texture = load("res://art/hud/tree_node_frame_%s.png" % state)
+		(b.get_node("Lock") as Control).visible = p.has("locked")
 	var t := Upgrades.tree(hero)
 	var tokens: PackedStringArray = []
 	for fam: String in t["tokens"]:

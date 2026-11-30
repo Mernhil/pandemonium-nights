@@ -26,6 +26,7 @@ var _timed_left := 0.0
 var _affixed: Dictionary = {}  # Enemy -> {serial, affixes: Array[String], summon_left, burn_left, no_slot}
 var _patches: Array[Dictionary] = []  # burning élite trail
 var _buff: Dictionary = {}  # {mods, left}
+var _next_id := 0
 
 
 func setup() -> void:
@@ -33,7 +34,7 @@ func setup() -> void:
 	_poi_left = float(def["pois"]["tune_first_after"])
 	_timed_left = float(def["timed"]["tune_first_after"])
 	enemies.enemy_killed.connect(_on_killed)
-	enemies.enemy_released.connect(func(e: EnemyManager.Enemy) -> void: _affixed.erase(e))
+	enemies.enemy_released.connect(_on_released)
 
 
 func stop() -> void:
@@ -62,6 +63,13 @@ func _process(delta: float) -> void:
 			GameState.remove_mods(_buff["mods"])
 			_buff = {}
 			banner.emit("The shrine's blessing fades", Color(0.7, 0.9, 1.0))
+
+
+func _on_released(e: EnemyManager.Enemy) -> void:
+	if _affixed.has(e):
+		for a: Node in _affixed[e].get("auras", []):
+			a.queue_free()
+		_affixed.erase(e)
 
 
 func _active_pois() -> int:
@@ -93,7 +101,8 @@ func _place_poi() -> void:
 		if clear:
 			break
 	at = at.round()
-	var p := {"kind": kind, "pos": at, "state": "waiting", "color": _color(kind), "name": def["pois"][kind]["name"]}
+	_next_id += 1
+	var p := {"id": _next_id, "kind": kind, "pos": at, "state": "waiting", "color": _color(kind), "name": def["pois"][kind]["name"]}
 	match kind:
 		"nest":
 			var props: Array = def["pois"]["nest"]["decor"]
@@ -105,15 +114,13 @@ func _place_poi() -> void:
 			var n := int(a["tune_stones"])
 			for i in n:
 				decor.place(ring[i % ring.size()], (at + Vector2.from_angle(TAU * i / n) * float(a["tune_ring_radius"])).round())
-		"cursed_altar":
-			p["node"] = TEMPCursedAltar.make(world, at)
-		"shrine":
-			var s := Sprite2D.new()
-			s.texture = load("res://art/props/prop_pillar.png")
-			s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+		"cursed_altar", "shrine":
+			var s := AnimatedSprite2D.new()
+			s.sprite_frames = GameData.sprite_frames("prop_" + kind)
+			s.offset = Vector2(0, -18)  # 32x40, ground (16, 38)
 			s.position = at
-			s.modulate = Color(0.7, 1.1, 1.4)
 			world.add_child(s)
+			s.play("idle")
 			p["node"] = s
 	pois.append(p)
 	banner.emit("%s nearby" % p["name"], p["color"])
@@ -148,6 +155,13 @@ func _start_poi(p: Dictionary) -> void:
 			var n: Dictionary = def["pois"]["nest"]
 			p["left"] = float(n["tune_survive"])
 			p["wave_left"] = 0.0
+			var fx := AnimatedSprite2D.new()
+			fx.sprite_frames = GameData.sprite_frames("fx_nest_awaken")
+			fx.offset = Vector2(0, -6)  # 64x32, ground centre (32, 22)
+			fx.position = p["pos"]
+			ground_layer.add_child(fx)
+			fx.animation_finished.connect(fx.queue_free)
+			fx.play("default")
 			banner.emit("Nest awakened: survive %d s!" % int(n["tune_survive"]), p["color"])
 		"elite_arena":
 			var a: Dictionary = def["pois"]["elite_arena"]
@@ -158,7 +172,7 @@ func _start_poi(p: Dictionary) -> void:
 		"cursed_altar":
 			p["state"] = "done"
 			GameState.cursed = true
-			TEMPCursedAltar.use(p["node"])
+			(p["node"] as AnimatedSprite2D).play("used")
 			sfx.play("boss_telegraph", -4.0)
 			banner.emit("Cursed! Enemies +25% health, materials x2", p["color"])
 		"shrine":
@@ -168,7 +182,7 @@ func _start_poi(p: Dictionary) -> void:
 			var id: String = buffs.keys().pick_random()
 			_buff = {"mods": buffs[id]["mods"], "left": float(s["tune_duration"])}
 			GameState.add_mods(_buff["mods"])
-			(p["node"] as Sprite2D).modulate = Color(0.5, 0.5, 0.6)
+			(p["node"] as AnimatedSprite2D).play("used")
 			sfx.play("slot_jackpot", -6.0)
 			_ring_wave(p["pos"], _scaled(s, 40), 220.0, {"peasant": 2, "wisp": 1})
 			banner.emit("%s for %d s" % [buffs[id]["name"], int(s["tune_duration"])], p["color"])
@@ -192,8 +206,16 @@ func spawn_elite(at: Vector2, health_mult: float, n_affixes: int, no_slot: bool)
 	var chosen: Array[String] = []
 	for i in mini(n_affixes, all.size()):
 		chosen.append(all[i])
-	_affixed[e] = {"serial": e.serial, "affixes": chosen, "summon_left": 2.0, "burn_left": 0.0, "no_slot": no_slot}
+	_affixed[e] = {"serial": e.serial, "affixes": chosen, "summon_left": 2.0, "burn_left": 0.0, "no_slot": no_slot, "auras": []}
 	_apply_affixes(e, chosen)
+	# Modifier auras above the head, side by side.
+	for i in chosen.size():
+		var aura := AnimatedSprite2D.new()
+		aura.sprite_frames = GameData.sprite_frames("fx_elite_" + String(def["affixes"][chosen[i]]["aura"]))
+		aura.z_index = 9
+		aura.play("default")
+		run.add_child(aura)
+		(_affixed[e]["auras"] as Array).append(aura)
 	return e
 
 
@@ -221,8 +243,14 @@ func _affix_names(e: EnemyManager.Enemy) -> String:
 func _tick_affixes(delta: float) -> void:
 	for e: EnemyManager.Enemy in _affixed.keys():
 		var info: Dictionary = _affixed[e]
+		var auras: Array = info.get("auras", [])
 		if e.dying or e.serial != int(info["serial"]):
+			for a: Node in auras:
+				a.queue_free()
+			auras.clear()
 			continue
+		for i in auras.size():
+			(auras[i] as Node2D).position = e.pos + Vector2((i - (auras.size() - 1) / 2.0) * 16.0, -60.0)
 		var affixes: Array = info["affixes"]
 		if affixes.has("summoner"):
 			info["summon_left"] = float(info["summon_left"]) - delta

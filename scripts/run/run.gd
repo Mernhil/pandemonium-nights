@@ -114,6 +114,7 @@ func _ready() -> void:
 	picker.picked.connect(_on_boon_picked)
 
 	events = EventDirector.new()
+	events.run = self
 	events.player = player
 	events.enemies = enemies
 	events.director = director
@@ -125,7 +126,7 @@ func _ready() -> void:
 	add_child(events)
 	events.setup()
 	events.banner.connect(hud.show_banner)
-	var arrows := TEMPPoiArrows.new()
+	var arrows := PoiArrows.new()
 	arrows.events = events
 	arrows.player = player
 	hud.add_child(arrows)

@@ -156,13 +156,17 @@ func _process(delta: float) -> void:
 			m.pos += to / dist * m.speed * delta
 			if absf(to.x) > 1.0:
 				m.sprite.flip_h = to.x < 0.0
+			if m.sprite.animation == "idle":
+				m.sprite.play("walk")
+		elif m.sprite.animation == "walk" and m.sprite.sprite_frames.has_animation("idle"):
+			m.sprite.play("idle")
 		m.attack_left -= delta
 		if m.target != null and dist <= m.reach and m.attack_left <= 0.0:
 			m.attack_left = m.attack_every
 			m.sprite.play("attack")
 			combat.hit(m.target, m.damage, m.source, "", false, m.kind == "doctor")
 		elif m.sprite.animation == "attack" and not m.sprite.is_playing():
-			m.sprite.play("walk")
+			m.sprite.play("idle" if near_goal and m.sprite.sprite_frames.has_animation("idle") else "walk")
 		# Enemies touching a minion wear it down.
 		m.hurt_left -= delta
 		if m.hurt_left <= 0.0:
