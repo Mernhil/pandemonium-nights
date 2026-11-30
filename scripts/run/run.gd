@@ -19,6 +19,7 @@ var hud: Hud
 var picker: BoonPicker
 var slot: BoonSlotProp  # the boon slot waiting on the field, if any
 var boss: Boss
+var events: EventDirector
 var fx: FxPool
 var combat: Combat
 var sfx: SfxPlayer
@@ -107,6 +108,23 @@ func _ready() -> void:
 	add_child(picker)
 	picker.picked.connect(_on_boon_picked)
 
+	events = EventDirector.new()
+	events.player = player
+	events.enemies = enemies
+	events.director = director
+	events.decor = decor
+	events.pickups = pickups
+	events.sfx = sfx
+	events.world = world
+	events.ground_layer = ground_layer
+	add_child(events)
+	events.setup()
+	events.banner.connect(hud.show_banner)
+	var arrows := TEMPPoiArrows.new()
+	arrows.events = events
+	arrows.player = player
+	hud.add_child(arrows)
+
 	player.health_changed.connect(hud.set_health)
 	hud.set_health(player.health, player.max_health)
 	player.died.connect(_end_run.bind(false))
@@ -180,6 +198,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _start_boss() -> void:
 	_boss_started = true
 	director.set_process(false)
+	events.stop()
 	var def := GameData.boss(BOSS)
 	var radius := float(def["tune_arena_radius"])
 	var center := player.position
@@ -268,6 +287,7 @@ func _end_run(won: bool) -> void:
 		"hero": GameState.hero_id, "level": LEVEL, "won": won,
 		"rank_xp": GameState.rank_xp, "coins": int(GameState.coins * keep),
 		"materials": int(GameState.materials), "boss_coins": GameState.boss_coins,
+		"field_slots": GameState.field_slots,
 	})
 	GameState.last_result = {
 		"won": won, "time": GameState.time, "kills": GameState.kills,
@@ -290,10 +310,10 @@ func _smoke_report() -> void:
 	if GameState.time < _smoke_next_report:
 		return
 	_smoke_next_report += _smoke_report_every
-	print("smoke t=%ds alive=%d kills=%d hp=%d/%d xp=%d coins=%d boons=%s jackpots=%s boss=%s frame_ms avg=%.2f worst=%.2f" % [
+	print("smoke t=%ds alive=%d kills=%d hp=%d/%d xp=%d coins=%d boons=%s jackpots=%s slots=%d cursed=%s boss=%s frame_ms avg=%.2f worst=%.2f" % [
 		GameState.time, enemies.alive_count(), GameState.kills, player.health, player.max_health,
 		GameState.rank_xp, GameState.coins, GameState.boon_stacks, GameState.jackpots,
-		("%d/%d" % [boss.e.hp, boss.e.max_hp]) if boss and boss.e else "-",
+		GameState.field_slots, GameState.cursed, ("%d/%d" % [boss.e.hp, boss.e.max_hp]) if boss and boss.e else "-",
 		_sum_ms / maxi(_frames, 1), _worst_ms])
 	_worst_ms = 0.0
 	_sum_ms = 0.0

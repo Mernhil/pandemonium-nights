@@ -13,6 +13,9 @@ var _boss_visible := false
 var _boss_ratio := 1.0
 var _boss_phase_two := false
 var _boss_name := ""
+var _banner := ""
+var _banner_color := Color.WHITE
+var _banner_left := 0.0
 
 
 func _ready() -> void:
@@ -43,7 +46,15 @@ func set_boss_health(health: float, max_health: float, phase_two: bool) -> void:
 		_boss_visible = false
 
 
-func _process(_delta: float) -> void:
+## A short message under the timer (events, curses, buffs).
+func show_banner(text: String, color: Color) -> void:
+	_banner = text
+	_banner_color = color
+	_banner_left = 3.0
+
+
+func _process(delta: float) -> void:
+	_banner_left = maxf(0.0, _banner_left - delta)
 	_canvas.queue_redraw()
 
 
@@ -80,6 +91,12 @@ func _draw_hud() -> void:
 	_canvas.draw_texture(tf, tpos)
 	var t := int(GameState.time)
 	_text(tpos + Vector2(0, 10), "%02d:%02d" % [t / 60, t % 60], Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, tf.get_width())
+	if _banner_left > 0.0:
+		var c := _banner_color
+		c.a = clampf(_banner_left, 0.0, 1.0)
+		_text(Vector2(0, 32), _banner, c, HORIZONTAL_ALIGNMENT_CENTER, view.x)
+	if GameState.cursed:
+		_text(Vector2(view.x - 50, 25), "CURSED", Color(1, 0.3, 0.3))
 	# Kills.
 	var kills := str(GameState.kills)
 	_canvas.draw_texture(_tex["hud_icon_kills"], Vector2(view.x - 50, 5))

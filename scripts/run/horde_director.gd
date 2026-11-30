@@ -59,8 +59,8 @@ func _pick(weights: Dictionary) -> String:
 	return weights.keys()[0]
 
 
-func _health_multiplier() -> float:
-	return 1.0 + float(def["tune_health_growth_per_minute"]) * GameState.time / 60.0
+func health_multiplier() -> float:
+	return (1.0 + float(def["tune_health_growth_per_minute"]) * GameState.time / 60.0) * GameState.enemy_health_mult()
 
 
 func _ring_point(angle: float) -> Vector2:
@@ -68,13 +68,18 @@ func _ring_point(angle: float) -> Vector2:
 
 
 func _spawn_one(id: String) -> void:
-	enemies.spawn(id, _ring_point(randf() * TAU), _health_multiplier())
+	enemies.spawn(id, _ring_point(randf() * TAU), health_multiplier())
 
 
 func _spawn_flock() -> int:
+	return spawn_flock_at(randf() * TAU)
+
+
+## A crow flock coming from one direction (angle from the hero).
+func spawn_flock_at(angle: float) -> int:
 	var size: Array = GameData.enemy("crow")["tune_flock_size"]
 	var count := randi_range(int(size[0]), int(size[1]))
-	var center := _ring_point(randf() * TAU)
+	var center := _ring_point(angle)
 	for i in count:
-		enemies.spawn("crow", center + Vector2(randf_range(-14, 14), randf_range(-10, 10)), _health_multiplier())
+		enemies.spawn("crow", center + Vector2(randf_range(-14, 14), randf_range(-10, 10)), health_multiplier())
 	return count

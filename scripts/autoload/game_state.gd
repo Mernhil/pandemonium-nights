@@ -12,6 +12,8 @@ var rank_xp: float = 0.0
 var coins: float = 0.0
 var materials: float = 0.0
 var boss_coins: int = 0
+var field_slots: int = 0  # field slots opened this run: +1 skill point each when the run ends
+var cursed: bool = false  # cursed altar taken: tougher enemies, double materials
 var boon_stacks: Dictionary = {}  # boon id -> stacks taken
 var jackpots: Array[String] = []
 var mods: Dictionary = {}  # stat id -> summed value (e.g. "damage_pct" -> 20.0)
@@ -35,6 +37,8 @@ func start_run(hero: String) -> void:
 	coins = 0.0
 	materials = 0.0
 	boss_coins = 0
+	field_slots = 0
+	cursed = false
 	boon_stacks = {}
 	jackpots = []
 	mods = Upgrades.buff_mods()  # permanent Upgrades bought with coins
@@ -126,7 +130,25 @@ func add_coins(value: float) -> void:
 
 
 func add_materials(value: float) -> void:
-	materials += value * pct("loot_pct")
+	var curse := float(GameData.file("events")["pois"]["cursed_altar"]["tune_materials_mult"]) if cursed else 1.0
+	materials += value * pct("loot_pct") * curse
+
+
+## Adds stat mods for a while (shrine buffs); the run removes them with remove_mods.
+func add_mods(extra: Dictionary) -> void:
+	for k: String in extra:
+		mods[k] = mod(k) + float(extra[k])
+	boons_changed.emit()
+
+
+func remove_mods(extra: Dictionary) -> void:
+	for k: String in extra:
+		mods[k] = mod(k) - float(extra[k])
+	boons_changed.emit()
+
+
+func enemy_health_mult() -> float:
+	return float(GameData.file("events")["pois"]["cursed_altar"]["tune_enemy_health_mult"]) if cursed else 1.0
 
 
 func boon_slot_due() -> bool:

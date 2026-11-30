@@ -41,6 +41,9 @@ class Enemy:
 	var stun_left := 0.0
 	var push := Vector2.ZERO  # knockback / pull, decays
 	var last_source := ""  # what dealt the last hit ("bolt", "explosion", "beam", ...)
+	var damage_taken := 1.0  # armored elites take less
+	var tint := Color.WHITE  # elite affix colour under the status tints
+	var tag := ""  # who owns this enemy (an event, an affix child)
 
 	func apply_slow(amount: float, time: float) -> void:
 		if amount >= slow or slow_left <= 0.0:
@@ -85,6 +88,11 @@ func spawn(id: String, pos: Vector2, health_multiplier: float) -> Enemy:
 	e.stun_left = 0.0
 	e.push = Vector2.ZERO
 	e.last_source = ""
+	e.speed = float(e.def["tune_speed"])
+	e.damage_taken = 1.0
+	e.tint = Color.WHITE
+	e.tag = ""
+	e.sprite.scale = Vector2.ONE
 	e.phase = randf() * TAU
 	e.sprite.position = pos
 	e.sprite.visible = true
@@ -125,12 +133,12 @@ func remove_controlled(e: Enemy) -> void:
 	e.sprite.queue_free()
 
 
-## The arena closes: walkers outside the ring crumble without loot.
+## The arena closes: walkers outside the ring and every élite crumble without loot.
 func clear_outside(center: Vector2, radius: float) -> void:
 	for e in active:
 		if e.controlled or e.dying:
 			continue
-		if e.pos.distance_to(center) > radius:
+		if e.pos.distance_to(center) > radius or e.def.get("elite", false):
 			e.dying = true
 			e.sprite.play("death")
 
@@ -233,14 +241,15 @@ func _tick_status(e: Enemy, delta: float) -> void:
 		e.stun_left -= delta
 	if e.push != Vector2.ZERO:
 		e.push = e.push.move_toward(Vector2.ZERO, 600.0 * delta)
-	var tint := Color.WHITE
+	var tint := e.tint
 	if e.stun_left > 0.0:
 		tint = Color(1.3, 1.3, 0.7)
 	elif e.slow_left > 0.0:
 		tint = Color(0.75, 0.9, 1.25)
 	if e.weak_left > 0.0:
 		tint = tint * Color(1.2, 0.75, 0.75)
-	e.sprite.modulate = tint
+	if e.sprite.modulate != tint:
+		e.sprite.modulate = tint
 
 
 func _steer(e: Enemy, target: Vector2, delta: float) -> void:
@@ -359,6 +368,7 @@ func damage(e: Enemy, amount: float, source := "") -> void:
 	if e.dying:
 		return
 	e.last_source = source
+	amount *= e.damage_taken
 	e.hp -= amount
 	enemy_damaged.emit(e, amount)
 	if e.controlled:

@@ -21,3 +21,12 @@ Everything for the vertical slice and the Mage's Fire and Necromancy families no
 | Lich King (Necromancy final) | The phylactery (idle, draining glow), the ghost-form hero, the Lich King hero redesign |
 | Necromancy: Poison | The flying minion that carries the flasks (until then the flasks fall from above the screen); a red flask and red zone (purple is used for the weakening flask for now) |
 
+## Map events (30 Nov 2026; TEMP stand-ins in use until these exist)
+
+| Needed for | Art | TEMP stand-in now |
+| --- | --- | --- |
+| Point-of-interest arrows | A small arrow / marker icon per event type for the screen edge (nest, élite arena, cursed altar, shrine) | `scripts/ui/TEMP_poi_arrows.gd`: coloured triangles |
+| Cursed altar | An altar (idle with a red glow, used / spent) | `scripts/run/TEMP_cursed_altar.gd`: the boon slot tinted red |
+| Shrine | A shrine (idle glow, used) | a pillar tinted blue (existing art) |
+| Field slot | Optional: its own look so it reads apart from the boon slot | the boon slot tinted warm |
+

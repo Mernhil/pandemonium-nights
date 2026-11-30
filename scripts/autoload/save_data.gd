@@ -65,6 +65,7 @@ func add_run_result(r: Dictionary) -> Dictionary:
 		ranks += 1
 	var points := ranks * int(rule["skill_points_per_rank"])
 	var mats := int(r["materials"])
+	points += int(r.get("field_slots", 0)) * int(prog["field_slots"]["reward"]["skill_points"])
 	if bool(r["won"]):
 		# The boss's guaranteed field slot.
 		var slot: Dictionary = prog["field_slots"]["reward"]
