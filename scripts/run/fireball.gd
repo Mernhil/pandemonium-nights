@@ -14,6 +14,9 @@ var combat: Combat
 var player: Player
 var enemies: EnemyManager
 var def: Dictionary
+var sun: LivingSun  # Living Sun: fireballs leave from the sun
+var scorch: Node  # ScorchTrail, for the Living Sun's solar flares
+var _alternate := false
 var _cooldown_left := 0.6
 var _giant_left := 0.0
 var _queued: Array[float] = []
@@ -72,6 +75,9 @@ func _process(delta: float) -> void:
 
 func _cast(giant: bool) -> void:
 	var origin := player.position + MUZZLE
+	if sun != null:
+		_alternate = not _alternate and sun.has_second_sun()
+		origin = sun.sun_origin(_alternate)
 	var target := enemies.nearest(origin, float(def["tune_range"]))
 	if target == null:
 		return
@@ -120,6 +126,10 @@ func _tick_balls(delta: float) -> void:
 ## One explosion. primary = from a cast fireball (delayed blasts and small fireballs follow it).
 func _explode(at: Vector2, damage: float, radius: float, primary: bool, depth: int, small_override := -1) -> void:
 	combat.sfx.play("mage_fire_explosion", -12.0)
+	if primary and sun != null and sun.flares() and scorch != null:
+		var m := GameData.mech("fire_final", 5)
+		for k in int(m["tune_flares"]):
+			scorch.call("add_patch", at + Vector2.from_angle(TAU * k / float(m["tune_flares"]) + randf()) * float(m["tune_ring"]), "fx_solar_flare")
 	var killed := combat.area(at, radius, damage, "explosion", "fx_fire_explosion", radius / 24.0, true)
 	if GameState.has("fire_1", 3):
 		var push := _m("fire_1", 3, "tune_push")

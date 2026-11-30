@@ -164,7 +164,7 @@ func _process(delta: float) -> void:
 		if m.target != null and dist <= m.reach and m.attack_left <= 0.0:
 			m.attack_left = m.attack_every
 			m.sprite.play("attack")
-			combat.hit(m.target, m.damage, m.source, "", false, m.kind == "doctor")
+			combat.hit(m.target, m.damage * (1.0 + GameState.mod("minion_ghost_bonus")), m.source, "", false, m.kind == "doctor")
 		elif m.sprite.animation == "attack" and not m.sprite.is_playing():
 			m.sprite.play("idle" if near_goal and m.sprite.sprite_frames.has_animation("idle") else "walk")
 		# Enemies touching a minion wear it down.

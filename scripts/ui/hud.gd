@@ -86,6 +86,16 @@ func _draw_hud() -> void:
 	_bar(Vector2(6, 16), "hud_bar_fill_xp", _rank_ratio())
 	_text(Vector2(90, 13), "%d" % (player.health if player else 0))
 	_text(Vector2(90, 23), "R%d" % _rank_now())
+	var lich: LichKing = get_parent().get("lich_king") if get_parent() else null
+	if lich != null:
+		_bar(Vector2(6, 26), "hud_bar_fill_xp", lich.stored_ratio())
+		_text(Vector2(90, 33), "SOUL", Color(0.6, 1, 0.6))
+		if lich.ghost:
+			_text(Vector2(0, 48), lich.ghost_text(), Color(0.7, 1, 0.8), HORIZONTAL_ALIGNMENT_CENTER, view.x)
+	var sun: LivingSun = get_parent().get("living_sun") if get_parent() else null
+	if sun != null:
+		_bar(Vector2(6, 26), "hud_bar_fill_heat", sun.heat_ratio())
+		_text(Vector2(90, 33), "HEAT", Color(1, 0.7, 0.3))
 	# Timer.
 	var tf: Texture2D = _tex["hud_timer_frame"]
 	var tpos := Vector2(floorf((view.x - tf.get_width()) / 2.0), 4)
@@ -111,12 +121,13 @@ func _draw_hud() -> void:
 	_text(Vector2(view.x - 38, 13), kills)
 	# Boons taken: icons with stack counts.
 	var x := 6.0
+	var by := 38.0 if get_parent() and (get_parent().get("living_sun") != null or get_parent().get("lich_king") != null) else 28.0
 	for id: String in GameState.boon_stacks:
-		_canvas.draw_texture(_icon("res://art/icons/icon_boon_%s.png" % id), Vector2(x, 28))
-		_text(Vector2(x + 10, 46), str(GameState.boon_stacks[id]))
+		_canvas.draw_texture(_icon("res://art/icons/icon_boon_%s.png" % id), Vector2(x, by))
+		_text(Vector2(x + 10, by + 18), str(GameState.boon_stacks[id]))
 		x += 20.0
 	for id in GameState.jackpots:
-		_canvas.draw_texture(_icon("res://art/icons/icon_jackpot_%s.png" % id), Vector2(x, 28))
+		_canvas.draw_texture(_icon("res://art/icons/icon_jackpot_%s.png" % id), Vector2(x, by))
 		x += 20.0
 	# Boss bar.
 	if _boss_visible:

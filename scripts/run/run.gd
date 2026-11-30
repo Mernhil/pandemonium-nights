@@ -20,6 +20,8 @@ var picker: BoonPicker
 var slot: BoonSlotProp  # the boon slot waiting on the field, if any
 var boss: Boss
 var events: EventDirector
+var living_sun: LivingSun
+var lich_king: LichKing
 var fx: FxPool
 var combat: Combat
 var sfx: SfxPlayer
@@ -165,7 +167,7 @@ func _add_weapons() -> void:
 			beam.ground_layer = ground_layer
 			add_child(beam)
 			beam.setup(player.def["weapon"])
-			NecroSubclasses.add_all(self, combat, minions, ground_layer)
+			NecroSubclasses.add_all(self, combat, minions, ground_layer, beam)
 		"fire":
 			var f := Fireball.new()
 			f.combat = combat
@@ -173,7 +175,7 @@ func _add_weapons() -> void:
 			f.enemies = enemies
 			add_child(f)
 			f.setup(player.def["weapon"])
-			FireSubclasses.add_all(self, combat, ground_layer)
+			FireSubclasses.add_all(self, combat, ground_layer, f)
 		_:
 			var weapon := RuneBolt.new()
 			weapon.combat = combat

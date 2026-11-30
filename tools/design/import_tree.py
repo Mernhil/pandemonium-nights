@@ -33,6 +33,8 @@ STATS = {
     "necro_3": {2: {"circle_area": 20}, 3: {}, 4: {"minion_damage": 15}, 5: {"circle_cooldown": -15}, 6: {}},
     "necro_doctor": {2: {"damage": 25, "attack_speed": 15}, 3: {}, 4: {"health": 30, "defense": 2}, 5: {}, 6: {}},
     "necro_poison": {2: {"size": 20, "damage": 20}, 3: {}, 4: {"attack_speed": 20}, 5: {"count": 1}, 6: {"count": 1}},
+    "fire_final": {2: {"damage": 20, "size": 15}, 3: {}, 4: {"heat": 25}, 5: {}, 6: {}},
+    "lich": {2: {"minion_damage": 20, "damage": 20}, 3: {}, 4: {"minion_cap": 4, "minion_health": 20}, 5: {}, 6: {}},
     "necro_ghost": {2: {"beams": 1}, 3: {"duration": 20, "damage": 20}, 4: {"beams": 1}, 5: {"cooldown": -15}, 6: {"duration": 40}},
 }
 
@@ -57,9 +59,9 @@ def pct_text(stats):
              "tick_rate": "tick rate", "rays": "rays", "minions_per_kill": "minion per kill",
              "minion_damage": "minion damage", "minion_attack_speed": "minion attack speed",
              "minion_health": "minion health", "minion_defense": "minion defense", "circle_cooldown": "circle cooldown",
-             "circle_area": "circle area", "health": "health", "defense": "defense", "beams": "beam"}
+             "circle_area": "circle area", "health": "health", "defense": "defense", "beams": "beam", "heat": "Heat per kill", "minion_cap": "minions at once"}
     flat = {"count", "pierce", "shards", "shard_pierce", "small_count", "dives", "rays", "minions_per_kill",
-            "minion_defense", "defense", "beams"}
+            "minion_defense", "defense", "beams", "minion_cap"}
     out = []
     for k, v in stats.items():
         sign = "+" if v > 0 else ""

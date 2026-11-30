@@ -17,6 +17,8 @@ var _busy_anim := ""  # attack or hurt playing; walk/idle wait for it
 var _revived := false
 var _autopilot_angle := 0.0
 var _layers: Array[AnimatedSprite2D] = []
+var death_guard: Callable  # Lich King: returns true when it takes over a death (ghost form)
+var ghost := false  # Lich King ghost form: cannot be hurt
 var arena_center := Vector2.ZERO
 var arena_radius := 0.0  # > 0 while the boss arena is closed
 
@@ -65,14 +67,14 @@ func _process(delta: float) -> void:
 
 
 func play_attack() -> void:
-	if _busy_anim == "hurt":
+	if _busy_anim == "hurt" or not sprite.sprite_frames.has_animation("attack"):
 		return
 	_busy_anim = "attack"
 	sprite.play("attack")
 
 
 func take_damage(amount: float) -> void:
-	if _invulnerable > 0.0 or health <= 0.0 or GameState.god_mode:
+	if _invulnerable > 0.0 or health <= 0.0 or GameState.god_mode or ghost:
 		return
 	amount = maxf(1.0, amount + GameState.mod("flat_damage_taken"))
 	health -= amount
@@ -87,12 +89,18 @@ func take_damage(amount: float) -> void:
 		if GameState.has_jackpot("second_wind") and not _revived:
 			_revived = true
 			health = max_health * float(GameData.file("boons")["tune_jackpots"]["second_wind"]["revive_health"])
+		elif death_guard.is_valid() and death_guard.call():
+			health = 1.0
 		else:
-			health = 0.0
-			health_changed.emit(health, max_health)
-			died.emit()
+			die_now()
 			return
 	health_changed.emit(health, max_health)
+
+
+func die_now() -> void:
+	health = 0.0
+	health_changed.emit(health, max_health)
+	died.emit()
 
 
 func heal(amount: float) -> void:

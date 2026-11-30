@@ -19,6 +19,7 @@ var enemies: EnemyManager
 var minions: Minions
 var ground_layer: Node2D
 var def: Dictionary
+var lich: LichKing
 
 var _rays: Array[Dictionary] = []  # {target, serial, root: Node2D, segments: Array, hit: AnimatedSprite2D}
 var _tick_left := 0.0
@@ -188,6 +189,8 @@ func _tick_circles(delta: float) -> void:
 
 func _pop(at: Vector2, pops: int) -> void:
 	var r := _circle_radius()
+	if lich != null:
+		lich.on_circle_popped(at)
 	var pop := combat.sprite("fx_necro_circle_pop", at, get_parent(), -1)
 	pop.offset = CIRCLE_OFFSET_POP
 	pop.scale = Vector2.ONE * (r / 32.0)

@@ -474,6 +474,52 @@
           ]
         },
         {
+          "id": "fire_final",
+          "name": "Living Sun",
+          "icon": "icon_family_fire",
+          "line": "fire",
+          "step": 4,
+          "after": "fire_3",
+          "final_of": "fire",
+          "look": "mage_sun",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "A small sun hovers over you and launches your fireballs. Every kill builds Heat; at full Heat the sun goes Supernova: a burst across the whole screen plus a meteor storm, then Heat resets. Phoenix, Scorch and Meteors all work through the sun.",
+          "levels": [
+            {
+              "text": "x% fireball damage and area",
+              "stats": {
+                "damage": 20,
+                "size": 15
+              },
+              "stats_text": "+20% damage, +15% area"
+            },
+            {
+              "text": "the Phoenix becomes a comet that dives out of the sun",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% Heat gained per kill",
+              "stats": {
+                "heat": 25
+              },
+              "stats_text": "+25% Heat per kill"
+            },
+            {
+              "text": "Scorch becomes a ring of solar flares around wherever the sun aims",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "Supernova leaves a second sun behind for x seconds",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
           "id": "necro_1",
           "name": "Necromancy I",
           "icon": "icon_line_necromancy_1",
@@ -755,6 +801,53 @@
           "accessory": "mage_necro_acc_ghost_spirits",
           "tune_cap_materials": 6,
           "gives_token": "necromancy"
+        },
+        {
+          "id": "lich",
+          "name": "Lich King",
+          "icon": "icon_family_necromancy",
+          "line": "necromancy",
+          "step": 4,
+          "after": "necro_3",
+          "final_of": "necromancy",
+          "look": "mage_lich",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "A phylactery stands where you start the run. Your beams drain life into it. When you would die you become a ghost for x seconds and command your army; if they kill enough enemies in time you revive at the phylactery with the stored life.",
+          "levels": [
+            {
+              "text": "x% minion and beam damage",
+              "stats": {
+                "minion_damage": 20,
+                "damage": 20
+              },
+              "stats_text": "+20% minion damage, +20% damage"
+            },
+            {
+              "text": "the Doctor's summon becomes a bone colossus whose slam stuns",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% more minions at once and minion health",
+              "stats": {
+                "minion_cap": 4,
+                "minion_health": 20
+              },
+              "stats_text": "+4 minions at once, +20% minion health"
+            },
+            {
+              "text": "every magic circle that pops opens a ghost portal",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "the phylactery can revive you twice per run; in ghost form all minions deal x% more damage",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
         }
       ],
       "line_looks": {

@@ -9,6 +9,7 @@ const PART := "necro_ghost"
 const PORTAL_HEIGHT := Vector2(0, -46)
 
 var combat: Combat
+var passive := true  # opens portals by itself (the Ghosts subclass)
 var _left := 1.5
 var _beams: Array[Dictionary] = []  # {target, serial, at, left, portal, ghost_left}
 var _tick_left := 0.0
@@ -24,7 +25,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_left -= delta
-	if _left <= 0.0:
+	if passive and _left <= 0.0:
 		_left = _m(1, "tune_every") * GameState.spct(PART, "cooldown") * GameState.pct("cooldown_pct")
 		_open()
 	_tick_left -= delta
@@ -76,6 +77,16 @@ func _open() -> void:
 		_beams.append({"target": e, "serial": e.serial, "at": e.pos, "portal": portal, "ghost_left": 0.0,
 			"left": _m(1, "tune_duration") * GameState.spct(PART, "duration")})
 	combat.sfx.play("mage_ghost_wail", -10.0)
+
+
+## A portal at a spot (Lich King L5: where a circle popped), on the nearest enemy there.
+func open_at(at: Vector2) -> void:
+	var e := combat.enemies.nearest(at, 60.0)
+	if e == null:
+		return
+	var portal := combat.sprite("fx_ghost_portal", e.pos + PORTAL_HEIGHT, self, 0)
+	_beams.append({"target": e, "serial": e.serial, "at": e.pos, "portal": portal, "ghost_left": 0.0,
+		"left": _m(1, "tune_duration") * GameState.spct(PART, "duration")})
 
 
 ## One ghost streaming from the portal down through the target into the ground.

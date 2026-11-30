@@ -9,6 +9,7 @@ const PART := "necro_doctor"
 var combat: Combat
 var minions: Minions
 var ground_layer: Node2D
+var lich: LichKing  # Lich King L3: the golem is a bone colossus whose slam stuns
 var _golem: Minions.Minion
 var _revive_left := 0.5
 var _slam_left := 0.0
@@ -45,6 +46,9 @@ func _process(delta: float) -> void:
 				var r := float(_m(3, "tune_area")) * GameState.pct("area_pct")
 				_golem.sprite.play("attack")
 				combat.area(_golem.pos, r, _golem.damage * float(_m(3, "tune_damage_ratio")), "doctor", "fx_necro_beam_hit", r / 8.0)
+				if lich != null and lich.colossus():
+					for e in combat.enemies.query_circle(_golem.pos, r):
+						e.stun_left = maxf(e.stun_left, float(GameData.mech("lich", 3)["tune_stun"]))
 	if _circle:
 		_circle.visible = true
 		_circle.position = _golem.pos
@@ -59,7 +63,13 @@ func _summon() -> void:
 	var hp := float(_m(1, "tune_health")) * GameState.spct(PART, "health")
 	var dmg := float(_m(1, "tune_damage")) * GameState.spct(PART, "damage")
 	var every := float(_m(1, "tune_attack_every")) / GameState.spct(PART, "attack_speed")
-	var def := {"art": _m(1, "art"), "ground_offset": _m(1, "ground_offset"), "tune_speed": _m(1, "tune_speed"),
+	var art: String = _m(1, "art")
+	var offset: Variant = _m(1, "ground_offset")
+	if lich != null and lich.colossus():
+		art = "summon_bone_colossus"
+		offset = [0, -34]  # 80x80, feet (40, 74)
+		hp *= float(GameData.mech("lich", 3)["tune_health_mult"])
+	var def := {"art": art, "ground_offset": offset, "tune_speed": _m(1, "tune_speed"),
 		"tune_radius": _m(1, "tune_radius"), "tune_reach": _m(1, "tune_reach")}
 	_golem = minions.summon_custom("doctor", def, combat.player.position + Vector2(-24, 0), hp, dmg, every,
 		GameState.sstat(PART, "defense"))

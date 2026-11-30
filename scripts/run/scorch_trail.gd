@@ -63,10 +63,15 @@ func _process(delta: float) -> void:
 
 func _drop(at: Vector2) -> void:
 	_last_drop = at
+	add_patch(at, "fx_scorch")
+
+
+## A burning patch (the trail, or the Living Sun's solar flares).
+func add_patch(at: Vector2, art: String) -> void:
 	if _patches.size() >= MAX_PATCHES:
 		var old: Dictionary = _patches.pop_front()
 		(old["sprite"] as Node).queue_free()
-	var s := combat.sprite("fx_scorch", at, ground_layer, 0)
+	var s := combat.sprite(art, at, ground_layer, 0)
 	var k := GameState.spct(PART, "size") * GameState.pct("area_pct")
 	s.scale = Vector2.ONE * k
 	var life := float(_m(1, "tune_duration")) * GameState.spct(PART, "duration")

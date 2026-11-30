@@ -133,6 +133,11 @@ static func can_evolve(hero: String, id: String) -> String:
 		return "Needs %s first" % before["name"]
 	if level(hero, p["after"]) < max_level():
 		return "Needs %s at level %d" % [before["name"], max_level()]
+	if p.has("final_of"):
+		# A final class: the family line and every subclass of the family at max level.
+		for q: Dictionary in parts(hero):
+			if q.get("subclass_of", "") == p["final_of"] and level(hero, q["id"]) < max_level():
+				return "Needs %s at level %d" % [q["name"], max_level()]
 	if skill_points(hero) < int(p["tune_evolve_sp"]):
 		return "Needs %d skill points" % int(p["tune_evolve_sp"])
 	if SaveData.materials < int(p["tune_evolve_materials"]):
@@ -270,11 +275,16 @@ static func subclasses(hero: String) -> Dictionary:
 
 
 static func look(hero: String) -> String:
+	var current := part(hero, current_part(hero))
+	if current.has("look"):
+		return current["look"]  # a final class has its own redesign
 	return data()["heroes"][hero]["line_looks"].get(active_line(hero), hero)
 
 
 static func accessories(hero: String) -> Array[String]:
 	var out: Array[String] = []
+	if part(hero, current_part(hero)).has("look"):
+		return out  # the final class redesign already wears everything
 	for id: String in subclasses(hero):
 		var acc: String = part(hero, id).get("accessory", "")
 		if acc != "":

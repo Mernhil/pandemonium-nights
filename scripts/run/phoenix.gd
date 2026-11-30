@@ -7,6 +7,7 @@ const PART := "fire_companion"
 const FLY_HEIGHT := Vector2(0, -22)
 
 var combat: Combat
+var sun: LivingSun  # Living Sun L3: dives start from the sun as a comet
 var _sprite: AnimatedSprite2D
 var _angle := 0.0
 var _attack_left := 1.0
@@ -34,13 +35,18 @@ func _process(delta: float) -> void:
 			_dives.pop_front()
 		else:
 			var to := target.center() - _sprite.position
-			_sprite.flip_h = to.x < 0.0
+			if _sprite.sprite_frames.has_animation("default") and _sprite.sprite_frames.resource_path.contains("comet"):
+				_sprite.flip_h = false
+				_sprite.rotation = to.angle()
+			else:
+				_sprite.flip_h = to.x < 0.0
 			_sprite.position += to.limit_length(speed * 1.6 * delta)
 			if to.length() <= _m(1, "tune_hit_radius"):
 				_strike(target)
 				_dives.pop_front()
 		if _dives.is_empty():
 			_diving = false
+			_back_to_bird()
 	else:
 		_diving = false
 		_angle += delta * 2.2
@@ -61,6 +67,10 @@ func _process(delta: float) -> void:
 
 func _start_dives() -> void:
 	var from := combat.player.position
+	if sun != null and GameState.has("fire_final", 3):
+		_sprite.position = sun.sun_origin()
+		_sprite.sprite_frames = GameData.sprite_frames("fx_comet")
+		_sprite.play("default")
 	var n := 1 + int(GameState.sstat(PART, "dives"))
 	var skip: Array = []
 	for i in n:
@@ -71,6 +81,13 @@ func _start_dives() -> void:
 		skip.append(e)
 		from = e.pos
 	_diving = not _dives.is_empty()
+
+
+func _back_to_bird() -> void:
+	if _sprite.sprite_frames.resource_path.contains("comet"):
+		_sprite.sprite_frames = GameData.sprite_frames("fx_phoenix")
+		_sprite.rotation = 0.0
+		_sprite.play("default")
 
 
 func _strike(e: EnemyManager.Enemy) -> void:
