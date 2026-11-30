@@ -28,6 +28,7 @@ class Enemy:
 	var dying := false
 	var hurt_left := 0.0
 	var phase := 0.0
+	var controlled := false  # a boss: its own script moves and animates it
 
 	func center() -> Vector2:
 		return pos + body_offset
@@ -64,6 +65,45 @@ func spawn(id: String, pos: Vector2, health_multiplier: float) -> Enemy:
 	e.sprite.frame = randi() % e.sprite.sprite_frames.get_frame_count("walk")
 	active.append(e)
 	return e
+
+
+## Adds an enemy driven by its own script (a boss). def needs tune_health/speed/radius/contact_damage,
+## ground_offset and art.
+func add_controlled(def: Dictionary, pos: Vector2) -> Enemy:
+	var e := Enemy.new()
+	e.id = "_controlled"
+	e.def = def
+	e.controlled = true
+	e.speed = float(def["tune_speed"])
+	e.radius = float(def["tune_radius"])
+	e.damage = float(def["tune_contact_damage"])
+	e.max_hp = float(def["tune_health"])
+	e.hp = e.max_hp
+	var offset := GameData.vec2(def["ground_offset"])
+	e.body_offset = Vector2(0, offset.y)
+	e.pos = pos
+	e.sprite = AnimatedSprite2D.new()
+	e.sprite.sprite_frames = GameData.sprite_frames(def["art"])
+	e.sprite.offset = offset
+	e.sprite.position = pos
+	add_child(e.sprite)
+	active.append(e)
+	return e
+
+
+func remove_controlled(e: Enemy) -> void:
+	active.erase(e)
+	e.sprite.queue_free()
+
+
+## The arena closes: walkers outside the ring crumble without loot.
+func clear_outside(center: Vector2, radius: float) -> void:
+	for e in active:
+		if e.controlled or e.dying:
+			continue
+		if e.pos.distance_to(center) > radius:
+			e.dying = true
+			e.sprite.play("death")
 
 
 func alive_count() -> int:
@@ -110,6 +150,12 @@ func _process(delta: float) -> void:
 	var i := active.size() - 1
 	while i >= 0:
 		var e := active[i]
+		if e.controlled:
+			if not e.dying and e.pos.distance_to(target) < e.radius + player.hit_radius:
+				player.take_damage(e.damage)
+			e.sprite.position = e.pos
+			i -= 1
+			continue
 		if e.dying:
 			if not e.sprite.is_playing():
 				active.remove_at(i)
@@ -226,6 +272,11 @@ func damage(e: Enemy, amount: float) -> void:
 		return
 	e.hp -= amount
 	enemy_damaged.emit(e, amount)
+	if e.controlled:
+		if e.hp <= 0.0:
+			e.dying = true
+			enemy_killed.emit(e)
+		return
 	if e.hp <= 0.0:
 		e.dying = true
 		e.sprite.play("death")

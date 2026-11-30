@@ -21,7 +21,7 @@
     "scarecrow_elite": {
       "art": "enemy_scarecrow_elite", "ground_offset": [0, -26], "behaviour": "chase", "elite": true,
       "tune_health": 260, "tune_speed": 22, "tune_contact_damage": 15, "tune_radius": 12,
-      "tune_rank_xp": 15, "tune_coins": 10
+      "tune_rank_xp": 15, "tune_coins": 10, "tune_materials": 2
     }
   }
 }

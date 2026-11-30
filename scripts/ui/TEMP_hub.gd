@@ -39,7 +39,7 @@ func _build() -> void:
 
 	var hero := SaveData.hero(GameState.hero_id)
 	var info := Label.new()
-	info.add_theme_font_size_override("font_size", 10)
+	info.add_theme_font_size_override("font_size", 8)
 	var cap := SaveData.rank_cap()
 	var rank := int(hero["rank"])
 	var xp_line := "max rank" if rank >= cap else "XP %d / %d" % [hero["xp"], SaveData.xp_to_next(rank)]
@@ -51,17 +51,29 @@ func _build() -> void:
 		var r := GameState.last_result
 		var g: Dictionary = r["gained"]
 		var last := Label.new()
-		last.add_theme_font_size_override("font_size", 10)
-		last.text = "Last run: %s at %02d:%02d, %d kills\n+%d rank XP%s, +%d ranks, +%d skill points, +%d coins" % [
-			"survived (boss needs art)" if r["survived"] else "died",
+		last.add_theme_font_size_override("font_size", 8)
+		last.text = "Last run: %s at %02d:%02d, %d kills
++%d rank XP%s, +%d ranks, +%d skill points
++%d coins, +%d materials, +%d boss coins" % [
+			"boss beaten" if r["won"] else "died",
 			int(r["time"]) / 60, int(r["time"]) % 60, r["kills"],
-			g["xp"], " (catch-up x2)" if g["catch_up"] else "", g["ranks"], g["skill_points"], g["coins"]]
+			g["xp"], " (catch-up x2)" if g["catch_up"] else "", g["ranks"], g["skill_points"],
+			g["coins"], g["materials"], g["boss_coins"]]
 		box.add_child(last)
 
 	var play := Button.new()
 	play.text = "Play"
 	play.pressed.connect(_play)
 	box.add_child(play)
+	if OS.is_debug_build():
+		var keys := Label.new()
+		keys.add_theme_font_size_override("font_size", 8)
+		keys.modulate = Color(1, 1, 1, 0.6)
+		keys.text = "Test keys in a run:
+F1 boss now  F2 boon slot  F3 god mode
+F4 +1 minute  F5 back to hub"
+		box.add_child(keys)
+
 	var quit := Button.new()
 	quit.text = "Quit"
 	quit.pressed.connect(get_tree().quit)
@@ -83,6 +95,6 @@ func _play() -> void:
 
 func _print_result() -> void:
 	var r := GameState.last_result
-	print("smoke result: survived=%s time=%d kills=%d boons=%s jackpots=%s gained=%s save=%s" % [
-		r["survived"], r["time"], r["kills"], r["boons"], r["jackpots"], r["gained"],
+	print("smoke result: won=%s time=%d kills=%d boons=%s jackpots=%s gained=%s save=%s" % [
+		r["won"], r["time"], r["kills"], r["boons"], r["jackpots"], r["gained"],
 		SaveData.hero(GameState.hero_id)])

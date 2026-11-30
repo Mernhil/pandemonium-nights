@@ -1,5 +1,5 @@
 {
-  "_doc": "Run-only boons offered by the boon slot. Reels: 1 symbol = normal, 2 matching = enhanced (x1.5), 3 matching = a jackpot boon.",
+  "_doc": "Run-only boons offered by the boon slot. Reels: 1 symbol = normal, 2 matching = enhanced (x1.5), 3 matching = a jackpot boon. name and text are display strings (placeholders until the naming pass); {v} is the boon's value.",
   "reel_multipliers": {
     "one": 1.0,
     "two_matching": 1.5
@@ -11,7 +11,9 @@
       "stat": "damage_pct",
       "per_stack": 10,
       "max_stacks": 5,
-      "hub_per_tier": 2
+      "hub_per_tier": 2,
+      "name": "Might",
+      "text": "+{v}% damage"
     },
     {
       "id": "haste",
@@ -19,7 +21,9 @@
       "stat": "cooldown_pct",
       "per_stack": -8,
       "max_stacks": 5,
-      "hub_per_tier": -2
+      "hub_per_tier": -2,
+      "name": "Haste",
+      "text": "{v}% cooldown"
     },
     {
       "id": "reach",
@@ -27,7 +31,9 @@
       "stat": "area_pct",
       "per_stack": 10,
       "max_stacks": 5,
-      "hub_per_tier": 2
+      "hub_per_tier": 2,
+      "name": "Reach",
+      "text": "+{v}% area"
     },
     {
       "id": "volley",
@@ -35,7 +41,9 @@
       "stat": "count",
       "per_stack": 1,
       "max_stacks": 2,
-      "hub_per_tier": null
+      "hub_per_tier": null,
+      "name": "Volley",
+      "text": "+{v} projectile"
     },
     {
       "id": "swiftness",
@@ -43,7 +51,9 @@
       "stat": "move_speed_pct",
       "per_stack": 10,
       "max_stacks": 3,
-      "hub_per_tier": 3
+      "hub_per_tier": 3,
+      "name": "Swiftness",
+      "text": "+{v}% move speed"
     },
     {
       "id": "vigor",
@@ -51,7 +61,9 @@
       "stat": "max_health_pct",
       "per_stack": 20,
       "max_stacks": 5,
-      "hub_per_tier": 5
+      "hub_per_tier": 5,
+      "name": "Vigor",
+      "text": "+{v}% max health"
     },
     {
       "id": "mending",
@@ -59,7 +71,9 @@
       "stat": "regen_per_sec",
       "per_stack": 0.5,
       "max_stacks": 3,
-      "hub_per_tier": 0.1
+      "hub_per_tier": 0.1,
+      "name": "Mending",
+      "text": "+{v} health per sec"
     },
     {
       "id": "bulwark",
@@ -67,7 +81,9 @@
       "stat": "flat_damage_taken",
       "per_stack": -1,
       "max_stacks": 3,
-      "hub_per_tier": null
+      "hub_per_tier": null,
+      "name": "Bulwark",
+      "text": "{v} damage taken"
     },
     {
       "id": "lodestone",
@@ -75,7 +91,9 @@
       "stat": "pickup_radius_pct",
       "per_stack": 30,
       "max_stacks": 3,
-      "hub_per_tier": 10
+      "hub_per_tier": 10,
+      "name": "Lodestone",
+      "text": "+{v}% pickup radius"
     },
     {
       "id": "scholar",
@@ -83,7 +101,9 @@
       "stat": "rank_xp_pct",
       "per_stack": 12,
       "max_stacks": 3,
-      "hub_per_tier": 3
+      "hub_per_tier": 3,
+      "name": "Scholar",
+      "text": "+{v}% rank XP"
     },
     {
       "id": "greed",
@@ -91,7 +111,9 @@
       "stat": "loot_pct",
       "per_stack": 15,
       "max_stacks": 3,
-      "hub_per_tier": 3
+      "hub_per_tier": 3,
+      "name": "Greed",
+      "text": "+{v}% coins and materials"
     },
     {
       "id": "fortune",
@@ -99,25 +121,35 @@
       "stat": "slot_luck",
       "per_stack": 1,
       "max_stacks": 3,
-      "hub_per_tier": null
+      "hub_per_tier": null,
+      "name": "Fortune",
+      "text": "+{v} slot luck"
     }
   ],
   "jackpots": [
     {
       "id": "glass_cannon",
-      "effect": "+50% damage, -40% max health"
+      "effect": "+50% damage, -40% max health",
+      "name": "Glass Cannon",
+      "text": "+50% damage, -40% max health"
     },
     {
       "id": "second_wind",
-      "effect": "revive once at 50% health"
+      "effect": "revive once at 50% health",
+      "name": "Second Wind",
+      "text": "Revive once at 50% health"
     },
     {
       "id": "overcharge",
-      "effect": "every 10 seconds the weapon fires twice"
+      "effect": "every 10 seconds the weapon fires twice",
+      "name": "Overcharge",
+      "text": "Every 10 s the weapon fires twice"
     },
     {
       "id": "blood_price",
-      "effect": "every kill heals; health no longer regenerates"
+      "effect": "every kill heals; health no longer regenerates",
+      "name": "Blood Price",
+      "text": "Kills heal. No regeneration"
     }
   ],
   "tune_jackpots": {

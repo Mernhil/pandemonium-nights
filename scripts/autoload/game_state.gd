@@ -3,12 +3,15 @@ extends Node
 
 signal kills_changed(kills: int)
 signal boons_changed
+signal xp_changed
 
 var hero_id: String = "mage"
 var time: float = 0.0
 var kills: int = 0
 var rank_xp: float = 0.0
 var coins: float = 0.0
+var materials: float = 0.0
+var boss_coins: int = 0
 var boon_stacks: Dictionary = {}  # boon id -> stacks taken
 var jackpots: Array[String] = []
 var mods: Dictionary = {}  # stat id -> summed value (e.g. "damage_pct" -> 20.0)
@@ -25,6 +28,8 @@ func start_run(hero: String) -> void:
 	kills = 0
 	rank_xp = 0.0
 	coins = 0.0
+	materials = 0.0
+	boss_coins = 0
 	boon_stacks = {}
 	jackpots = []
 	mods = {}
@@ -66,11 +71,23 @@ func add_jackpot(id: String) -> void:
 	boons_changed.emit()
 
 
-func register_kill(enemy_def: Dictionary) -> void:
+func register_kill() -> void:
 	kills += 1
-	rank_xp += float(enemy_def["tune_rank_xp"]) * pct("rank_xp_pct")
-	coins += float(enemy_def["tune_coins"]) * pct("loot_pct")
 	kills_changed.emit(kills)
+
+
+## Pickups call these; boons scale what is collected.
+func add_rank_xp(value: float) -> void:
+	rank_xp += value * pct("rank_xp_pct")
+	xp_changed.emit()
+
+
+func add_coins(value: float) -> void:
+	coins += value * pct("loot_pct")
+
+
+func add_materials(value: float) -> void:
+	materials += value * pct("loot_pct")
 
 
 func boon_slot_due() -> bool:

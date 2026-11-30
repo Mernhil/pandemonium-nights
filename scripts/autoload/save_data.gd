@@ -6,6 +6,8 @@ var path: String = "user://save.json"
 
 var heroes: Dictionary = {}  # hero id -> {"rank": int, "xp": float, "skill_points": int}
 var coins: int = 0
+var materials: int = 0
+var boss_coins: int = 0
 var levels_beaten: Array = []
 
 
@@ -40,14 +42,19 @@ func highest_rank() -> int:
 	return best
 
 
-## Adds a finished run's rewards. Returns what was gained, for the hub to show.
-func add_run_result(hero_id: String, rank_xp: float, run_coins: int) -> Dictionary:
-	var rule: Dictionary = GameData.progression()["hero_rank"]
-	var h := hero(hero_id)
-	var xp := rank_xp
+## Adds a finished run's rewards. r: hero, level, won, rank_xp, coins, materials, boss_coins.
+## Returns what was gained, for the hub to show.
+func add_run_result(r: Dictionary) -> Dictionary:
+	var prog := GameData.progression()
+	var rule: Dictionary = prog["hero_rank"]
+	var h := hero(r["hero"])
+	var xp := float(r["rank_xp"])
 	var catch_up := int(h["rank"]) < highest_rank()
 	if catch_up:
 		xp *= float(rule["catch_up_xp_multiplier"])
+	var first_win := bool(r["won"]) and not levels_beaten.has(r["level"])
+	if first_win:
+		levels_beaten.append(r["level"])  # raises the rank cap for every hero
 	h["xp"] = float(h["xp"]) + xp
 	var ranks := 0
 	while int(h["rank"]) < rank_cap() and float(h["xp"]) >= xp_to_next(int(h["rank"])):
@@ -55,10 +62,19 @@ func add_run_result(hero_id: String, rank_xp: float, run_coins: int) -> Dictiona
 		h["rank"] = int(h["rank"]) + 1
 		ranks += 1
 	var points := ranks * int(rule["skill_points_per_rank"])
+	var mats := int(r["materials"])
+	if bool(r["won"]):
+		# The boss's guaranteed field slot.
+		var slot: Dictionary = prog["field_slots"]["reward"]
+		points += int(slot["skill_points"])
+		mats += int(slot["tune_materials"])
 	h["skill_points"] = int(h["skill_points"]) + points
-	coins += run_coins
+	coins += int(r["coins"])
+	materials += mats
+	boss_coins += int(r["boss_coins"])
 	save()
-	return {"xp": xp, "catch_up": catch_up, "ranks": ranks, "skill_points": points, "coins": run_coins}
+	return {"xp": xp, "catch_up": catch_up, "ranks": ranks, "skill_points": points, "coins": int(r["coins"]),
+		"materials": mats, "boss_coins": int(r["boss_coins"]), "first_win": first_win}
 
 
 func save() -> void:
@@ -66,7 +82,7 @@ func save() -> void:
 	if f == null:
 		push_error("cannot write %s" % path)
 		return
-	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "levels_beaten": levels_beaten}, "\t"))
+	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "materials": materials, "boss_coins": boss_coins, "levels_beaten": levels_beaten}, "\t"))
 
 
 func load_save() -> void:
@@ -76,4 +92,6 @@ func load_save() -> void:
 	if parsed is Dictionary:
 		heroes = parsed.get("heroes", {})
 		coins = int(parsed.get("coins", 0))
+		materials = int(parsed.get("materials", 0))
+		boss_coins = int(parsed.get("boss_coins", 0))
 		levels_beaten = parsed.get("levels_beaten", [])

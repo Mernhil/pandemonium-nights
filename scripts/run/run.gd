@@ -1,16 +1,31 @@
 class_name Run
 extends Node2D
 ## One run on the haunted meadow: builds the world, counts time and kills, opens boon slots,
-## and ends the run (death, or the timer for now: the Scarecrow Lord waits for his art).
+## closes the arena for the Scarecrow Lord when the timer ends, and ends the run (death or boss beaten).
+##
+## Test keys (debug builds only): F1 skip to the boss, F2 open a boon slot, F3 god mode on/off,
+## F4 +60 seconds, F5 back to the hub.
 
 const HUB_SCENE := "res://scenes/TEMP_hub.tscn"
+const LEVEL := "haunted_meadow"
+const BOSS := "scarecrow_lord"
 
 var player: Player
 var enemies: EnemyManager
-var hud: TempHud
+var pickups: Pickups
+var decor: Decor
+var director: HordeDirector
+var hud: Hud
 var picker: TempBoonPicker
+var boss: Boss
+var fx: FxPool
+var sfx: SfxPlayer
+var world: Node2D
+var ground_layer: Node2D
 var _length: float
 var _ended := false
+var _boss_started := false
+var _boss_beaten := false
 var _smoke_report_every := 60.0
 var _smoke_next_report := 60.0
 var _frame_usec := 0
@@ -26,11 +41,15 @@ func _ready() -> void:
 	_length = float(GameData.progression()["run"]["length_seconds"])
 	if OS.get_cmdline_user_args().has("--smoke-short"):
 		_length = 120.0
+		_shot_times = [4.0, 75.0, 125.0, 150.0]
 
 	var ground := MeadowGround.new()
 	add_child(ground)
+	ground_layer = Node2D.new()
+	ground_layer.z_index = -2  # telegraphs and fire patches: on the grass, under everything else
+	add_child(ground_layer)
 
-	var world := Node2D.new()
+	world = Node2D.new()
 	world.y_sort_enabled = true
 	add_child(world)
 
@@ -41,16 +60,26 @@ func _ready() -> void:
 	player.add_child(camera)
 	ground.follow = player
 
+	decor = Decor.new()
+	decor.follow = player
+	decor.parent_for_props = world
+	add_child(decor)
+
 	enemies = EnemyManager.new()
 	enemies.player = player
 	world.add_child(enemies)
 
-	var fx := FxPool.new()
+	fx = FxPool.new()
 	add_child(fx)
 	var numbers := DamageNumbers.new()
 	add_child(numbers)
-	var sfx := SfxPlayer.new()
+	sfx = SfxPlayer.new()
 	add_child(sfx)
+
+	pickups = Pickups.new()
+	pickups.player = player
+	pickups.sfx = sfx
+	add_child(pickups)
 
 	var weapon := RuneBolt.new()
 	weapon.player = player
@@ -61,13 +90,14 @@ func _ready() -> void:
 	weapon.setup(player.def["weapon"])
 	add_child(weapon)
 
-	var director := HordeDirector.new()
+	director = HordeDirector.new()
 	director.enemies = enemies
 	director.player = player
 	add_child(director)
 	director.setup()
 
-	hud = TempHud.new()
+	hud = Hud.new()
+	hud.player = player
 	add_child(hud)
 	picker = TempBoonPicker.new()
 	picker.sfx = sfx
@@ -85,34 +115,81 @@ func _process(delta: float) -> void:
 		return
 	GameState.time += delta
 	if GameState.autopilot:
-		_measure_frame()
-	if GameState.autopilot and GameState.time >= _smoke_next_report:
-		_smoke_next_report += _smoke_report_every
-		print("smoke t=%ds alive=%d kills=%d hp=%d/%d boons=%s jackpots=%s frame_ms avg=%.2f worst=%.2f" % [
-			GameState.time, enemies.alive_count(), GameState.kills, player.health, player.max_health,
-			GameState.boon_stacks, GameState.jackpots, _sum_ms / maxi(_frames, 1), _worst_ms])
-		_worst_ms = 0.0
-		_sum_ms = 0.0
-		_frames = 0
+		_smoke_report()
 	if Shots.enabled() and not _shot_times.is_empty() and GameState.time >= _shot_times[0]:
 		Shots.take(self, "run_%03d" % int(_shot_times.pop_front()))
-	if GameState.time >= _length:
-		_end_run(true)
+	if not _boss_started and GameState.time >= _length:
+		_start_boss()
 
 
-func _measure_frame() -> void:
-	## Smoke test: real time between frames (headless runs as fast as it can).
-	var now := Time.get_ticks_usec()
-	if _frame_usec > 0:
-		var ms := (now - _frame_usec) / 1000.0
-		_worst_ms = maxf(_worst_ms, ms)
-		_sum_ms += ms
-		_frames += 1
-	_frame_usec = now
+func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build() or not event is InputEventKey or not event.pressed or event.echo:
+		return
+	match (event as InputEventKey).keycode:
+		KEY_F1:
+			if not _boss_started:
+				GameState.time = _length
+		KEY_F2:
+			if not picker.visible:
+				picker.open()
+		KEY_F3:
+			GameState.god_mode = not GameState.god_mode
+			print("god mode ", GameState.god_mode)
+		KEY_F4:
+			GameState.time += 60.0
+		KEY_F5:
+			_end_run(false)
+
+
+func _start_boss() -> void:
+	_boss_started = true
+	director.set_process(false)
+	var def := GameData.boss(BOSS)
+	var radius := float(def["tune_arena_radius"])
+	var center := player.position
+	# The arena closes: a ring of stones, nothing outside it, the hero stays inside.
+	var ring: Array = GameData.decor()["arena_ring"]
+	var stones := 26
+	for i in stones:
+		var feet := center + Vector2.from_angle(TAU * i / stones) * radius
+		decor.place(ring[i % ring.size()], feet.round())
+	enemies.clear_outside(center, radius)
+	player.arena_center = center
+	player.arena_radius = radius - 10.0
+	boss = Boss.new()
+	boss.enemies = enemies
+	boss.player = player
+	boss.fx = fx
+	boss.sfx = sfx
+	boss.ground_layer = ground_layer
+	add_child(boss)
+	boss.health_changed.connect(hud.set_boss_health)
+	boss.defeated.connect(_on_boss_defeated)
+	hud.show_boss(def["name"])
+	boss.setup(BOSS, center + Vector2(0, -radius + 40))
+
+
+func _on_boss_defeated(at: Vector2) -> void:
+	_boss_beaten = true
+	var def := GameData.boss(BOSS)
+	pickups.spawn("xp", float(def["tune_rank_xp"]), at)
+	pickups.spawn("coin", float(def["tune_coins"]), at + Vector2(8, 4))
+	for i in int(def["tune_materials"]):
+		pickups.spawn("material", 1.0, at + Vector2(randf_range(-16, 16), randf_range(-8, 8)))
+	pickups.spawn("boss_coin", 1.0, at + Vector2(-8, 4))
+	# Let the loot fly in, then back to the hub.
+	await get_tree().create_timer(1.5, false).timeout
+	pickups.collect_all()
+	await get_tree().create_timer(2.0, false).timeout
+	_end_run(true)
 
 
 func _on_enemy_killed(e: EnemyManager.Enemy) -> void:
-	GameState.register_kill(e.def)
+	if e.controlled:
+		return  # the boss drops its own loot when its death animation ends
+	GameState.register_kill()
+	pickups.drop_for_enemy(e.def, e.pos)
+	sfx.play("enemy_death", -18.0)
 	if GameState.has_jackpot("blood_price"):
 		player.heal(float(GameData.file("boons")["tune_jackpots"]["blood_price"]["heal_per_kill"]))
 	if GameState.boon_slot_due() and not picker.visible:
@@ -120,17 +197,42 @@ func _on_enemy_killed(e: EnemyManager.Enemy) -> void:
 		picker.open.call_deferred()
 
 
-func _end_run(survived: bool) -> void:
+func _end_run(won: bool) -> void:
 	if _ended:
 		return
 	_ended = true
-	var keep := 1.0 if survived else float(GameData.progression()["run"]["coins_kept_on_death"])
-	var coins := int(GameState.coins * keep)
-	var gained := SaveData.add_run_result(GameState.hero_id, GameState.rank_xp, coins)
+	var keep := 1.0 if won else float(GameData.progression()["run"]["coins_kept_on_death"])
+	var gained := SaveData.add_run_result({
+		"hero": GameState.hero_id, "level": LEVEL, "won": won,
+		"rank_xp": GameState.rank_xp, "coins": int(GameState.coins * keep),
+		"materials": int(GameState.materials), "boss_coins": GameState.boss_coins,
+	})
 	GameState.last_result = {
-		"survived": survived, "time": GameState.time, "kills": GameState.kills,
+		"won": won, "time": GameState.time, "kills": GameState.kills,
 		"boons": GameState.boon_stacks.duplicate(), "jackpots": GameState.jackpots.duplicate(),
 		"gained": gained,
 	}
 	get_tree().paused = false
 	get_tree().change_scene_to_file.call_deferred(HUB_SCENE)
+
+
+func _smoke_report() -> void:
+	## Smoke test: real time between frames (headless runs as fast as it can), one line per minute.
+	var now := Time.get_ticks_usec()
+	if _frame_usec > 0:
+		var ms := (now - _frame_usec) / 1000.0
+		_worst_ms = maxf(_worst_ms, ms)
+		_sum_ms += ms
+		_frames += 1
+	_frame_usec = now
+	if GameState.time < _smoke_next_report:
+		return
+	_smoke_next_report += _smoke_report_every
+	print("smoke t=%ds alive=%d kills=%d hp=%d/%d xp=%d coins=%d boons=%s jackpots=%s boss=%s frame_ms avg=%.2f worst=%.2f" % [
+		GameState.time, enemies.alive_count(), GameState.kills, player.health, player.max_health,
+		GameState.rank_xp, GameState.coins, GameState.boon_stacks, GameState.jackpots,
+		("%d/%d" % [boss.e.hp, boss.e.max_hp]) if boss and boss.e else "-",
+		_sum_ms / maxi(_frames, 1), _worst_ms])
+	_worst_ms = 0.0
+	_sum_ms = 0.0
+	_frames = 0

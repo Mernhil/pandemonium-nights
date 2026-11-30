@@ -37,6 +37,25 @@ static func horde() -> Dictionary:
 	return file("horde")
 
 
+static func boss(id: String) -> Dictionary:
+	return file("bosses")["bosses"][id]
+
+
+static func pickups() -> Dictionary:
+	return file("pickups")
+
+
+static func decor() -> Dictionary:
+	return file("decor")
+
+
+static func jackpot(id: String) -> Dictionary:
+	for j: Dictionary in jackpots():
+		if j["id"] == id:
+			return j
+	return {}
+
+
 static func boons() -> Array:
 	return file("boons")["boons"]
 

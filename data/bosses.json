@@ -1,0 +1,47 @@
+{
+  "_doc": "Bosses. Times in seconds, distances in px. Every attack shows a telegraph before it hits. Phase 2 starts at progression.boss.phase_two_at_health. tune_ values are starting points.",
+  "bosses": {
+    "scarecrow_lord": {
+      "level": "haunted_meadow",
+      "name": "The Scarecrow Lord",
+      "art": "boss_scarecrow_lord",
+      "art_phase_two": "boss_scarecrow_lord_p2",
+      "ground_offset": [0, -42],
+      "tune_health": 1200,
+      "tune_speed": 26,
+      "tune_contact_damage": 12,
+      "tune_radius": 16,
+      "tune_arena_radius": 190,
+      "tune_rank_xp": 120,
+      "tune_coins": 60,
+      "tune_materials": 5,
+      "attacks": {
+        "sweep": {
+          "tune_range": 80,
+          "tune_windup": 0.9,
+          "tune_damage": 28,
+          "tune_hitbox_center": [38, 0],
+          "tune_hitbox_radii": [44, 26],
+          "tune_cooldown": 3.2
+        },
+        "summon": {
+          "tune_crows": 5,
+          "tune_spread": 70,
+          "tune_windup": 1.0,
+          "tune_dive_damage": 14,
+          "tune_dive_radii": [20, 12],
+          "tune_cooldown": 7.0
+        }
+      },
+      "phase_two": {
+        "tune_speed_multiplier": 1.35,
+        "tune_cooldown_multiplier": 0.7,
+        "tune_windup_multiplier": 0.8,
+        "tune_fire_patch_every": 0.5,
+        "tune_fire_patch_life": 4.0,
+        "tune_fire_patch_damage": 6,
+        "tune_fire_patch_radii": [13, 7]
+      }
+    }
+  }
+}

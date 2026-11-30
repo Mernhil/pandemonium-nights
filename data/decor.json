@@ -1,0 +1,24 @@
+{
+  "_doc": "Meadow decor, scattered per 256 px chunk from a hash of the chunk, so it never changes. Props stand on their bottom-centre pixel and do not block. weight = how often it is picked.",
+  "tune_chunk": 256,
+  "tune_props_per_chunk": [2, 6],
+  "tune_keep_clear_of_start": 80,
+  "props": [
+    {"art": "prop_flowers_0",      "weight": 10},
+    {"art": "prop_flowers_1",      "weight": 10},
+    {"art": "prop_bush",           "weight": 8},
+    {"art": "prop_rock_small",     "weight": 7},
+    {"art": "prop_oak",            "weight": 5},
+    {"art": "prop_haystack",       "weight": 3},
+    {"art": "prop_pumpkins",       "weight": 3},
+    {"art": "prop_dead_tree",      "weight": 3},
+    {"art": "prop_rock_large",     "weight": 3},
+    {"art": "prop_fence",          "weight": 3},
+    {"art": "prop_grave",          "weight": 2},
+    {"art": "prop_grave_cross",    "weight": 2},
+    {"art": "prop_pillar",         "weight": 1},
+    {"art": "prop_pillar_broken",  "weight": 1},
+    {"art": "prop_ruin_wall",      "weight": 1}
+  ],
+  "arena_ring": ["prop_pillar", "prop_rock_large", "prop_pillar_broken", "prop_rock_small"]
+}

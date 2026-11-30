@@ -16,6 +16,8 @@ var _invulnerable := 0.0
 var _busy_anim := ""  # attack or hurt playing; walk/idle wait for it
 var _revived := false
 var _autopilot_angle := 0.0
+var arena_center := Vector2.ZERO
+var arena_radius := 0.0  # > 0 while the boss arena is closed
 
 
 func setup(id: String) -> void:
@@ -40,6 +42,8 @@ func _process(delta: float) -> void:
 		dir = Vector2.from_angle(_autopilot_angle)
 	velocity = dir * float(def["tune_move_speed"]) * GameState.pct("move_speed_pct")
 	position += velocity * delta
+	if arena_radius > 0.0 and position.distance_to(arena_center) > arena_radius:
+		position = arena_center + (position - arena_center).limit_length(arena_radius)
 	if absf(dir.x) > 0.01:
 		sprite.flip_h = dir.x < 0.0
 	if _busy_anim == "":

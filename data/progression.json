@@ -51,7 +51,7 @@
     ],
     "reward": {
       "skill_points": 1,
-      "materials": "tune"
+      "tune_materials": 3
     },
     "cursed": {
       "enemy_health_multiplier": 1.25,

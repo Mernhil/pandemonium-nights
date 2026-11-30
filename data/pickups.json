@@ -1,0 +1,18 @@
+{
+  "_doc": "Drops and collection. value = rank XP, coins or materials. Elites and bosses drop materials. tune_ values are starting points.",
+  "tune_pickup_radius": 26,
+  "tune_collect_radius": 7,
+  "tune_pull_speed": 220,
+  "tune_max_active": 350,
+  "tune_heal_chance": 0.006,
+  "tune_heal_amount": 25,
+  "xp_gems": [
+    {"art": "pickup_xp_small",  "min_value": 0,  "sound": "pickup_xp"},
+    {"art": "pickup_xp_medium", "min_value": 5,  "sound": "pickup_xp"},
+    {"art": "pickup_xp_large",  "min_value": 15, "sound": "pickup_xp"}
+  ],
+  "coin": {"art": "pickup_coin", "sound": "pickup_coin"},
+  "material": {"art": "pickup_material", "sound": "pickup_coin"},
+  "heal": {"art": "pickup_heal", "sound": "pickup_xp"},
+  "boss_coin": {"art": "pickup_boss_coin", "sound": "slot_win"}
+}

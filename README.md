@@ -30,3 +30,7 @@ godot --headless --path . --fixed-fps 60 -- --smoke                 # full 10-mi
 godot --headless --path . --fixed-fps 60 -- --smoke --smoke-god     # hero takes no damage (horde/performance check)
 godot --headless --path . --fixed-fps 60 -- --smoke --smoke-short   # 2-minute run
 ```
+
+## Play and test
+
+Double-click `Play.bat` (finds the winget Godot 4.7). Test keys during a run: **F1** boss now, **F2** boon slot, **F3** god mode, **F4** +1 minute, **F5** back to the hub.
