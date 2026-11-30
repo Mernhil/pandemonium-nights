@@ -88,10 +88,10 @@ The Mage starts on the Arcane trunk (Rune Bolt → Arcane I → Arcane II → Ar
 | Fire subclass: companion | A token | A phoenix that flies around and attacks on its own |
 | Fire subclass: zone | A token | A trail of scorched ground that burns |
 | Fire subclass: barrage | A token | A meteor shower on the densest group |
-| Fire final class | Line and all subclasses at max | A designed mash-up of the four |
+| Living Sun (Fire final class) | Line and all subclasses at max | Chosen 30 Nov: a hovering sun launches the fireballs, kills build Heat, full Heat = Supernova (screen burst + meteor storm) |
 | Necromancy I–III (family line) | Arcane II | Kills raise minions |
 | Necromancy subclasses: Doctor, Poison, Ghost | A token each | A big stitched summon (Frankenstein style); thrown poison flasks that leave debuffing zones; a wandering portal whose ghosts swarm enemies for tick damage |
-| Lich (final class) | Line and all subclasses at max | A designed mash-up of the four |
+| Lich King (final class) | Line and all subclasses at max | Chosen 30 Nov: a phylactery stores life drained by the beams; on death you become a ghost commanding the army and revive if they kill enough in time |
 
 **Rule: classes change the form, subclasses add.** A family line changes the base projectile into a new form, with its levels carried over through the stat conversion (the Necromancy Mage's projectile becomes a constant beam, and a kill by the beam summons a minion). Subclasses add effects on top without replacing anything.
 
