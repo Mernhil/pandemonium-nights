@@ -45,6 +45,9 @@ func _ready() -> void:
 		GameState.autopilot = true
 		GameState.god_mode = args.has("--smoke-god")
 		for a in args:
+			if a.begins_with("--smoke-diff="):
+				SaveData.difficulty = a.trim_prefix("--smoke-diff=")
+				SaveData.levels_beaten = ["haunted_meadow", "haunted_meadow_hard"]
 			if a.begins_with("--smoke-line="):
 				Upgrades.debug_max_line(GameState.hero_id, a.trim_prefix("--smoke-line="))
 		_play.call_deferred()
@@ -112,11 +115,11 @@ func _build() -> void:
 
 	_name_label = _label("", Rect2(0, 290, 640, 10), Color.WHITE)
 	add_child(_name_label)
-	add_child(_label("Up / Down choose    Enter select", Rect2(0, 306, 640, 10), Color(1, 1, 1, 0.5)))
+	add_child(_label("Up/Down choose   Left/Right difficulty   Enter select", Rect2(0, 306, 640, 10), Color(1, 1, 1, 0.5)))
 	_message = _label("", Rect2(0, 322, 640, 10), Color(1, 0.8, 0.4))
 	add_child(_message)
 	if OS.is_debug_build():
-		add_child(_label("Test keys: F6 here = +10 skill pts, +30 mats, +1000 coins.  In a run: F1 boss  F2 slot  F3 god  F4 +1 min  F5 hub",
+		add_child(_label("Test keys - hub: F6 +points, mats, coins.  Run: F1 boss F2 slot F3 god F4 +1 min F5 hub",
 			Rect2(0, 344, 640, 10), Color(1, 1, 1, 0.3)))
 	_build_hero_panel()
 	_build_last_run_panel()
@@ -219,7 +222,23 @@ func _place_strip() -> void:
 
 
 func _update_name() -> void:
-	_name_label.text = String(_options[_selected]["name"]).to_upper()
+	var text := String(_options[_selected]["name"]).to_upper()
+	if _options[_selected]["id"] == "play" and GameState.available_difficulties().size() > 1:
+		var tier: String = SaveData.difficulty if GameState.available_difficulties().has(SaveData.difficulty) else "normal"
+		text += "    < %s >" % String(GameData.file("difficulty")["tiers"][tier]["name"]).to_upper()
+	_name_label.text = text
+
+
+## Left/Right on Play picks the difficulty (once unlocked).
+func _cycle_difficulty(d: int) -> void:
+	var tiers := GameState.available_difficulties()
+	if _options[_selected]["id"] != "play" or tiers.size() < 2:
+		return
+	var i := maxi(0, tiers.find(SaveData.difficulty))
+	SaveData.difficulty = tiers[(i + d + tiers.size()) % tiers.size()]
+	SaveData.save()
+	_sfx.play("reel_tick")
+	_update_name()
 
 
 func _show_message(text: String) -> void:
@@ -254,6 +273,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
 		get_viewport().set_input_as_handled()
 		_move(1)
+	elif event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
+		get_viewport().set_input_as_handled()
+		_cycle_difficulty(-1)
+	elif event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
+		get_viewport().set_input_as_handled()
+		_cycle_difficulty(1)
 	elif event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		_select()

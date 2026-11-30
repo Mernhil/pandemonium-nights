@@ -39,7 +39,8 @@
     {
       "id": "settings",
       "name": "Settings",
-      "ready": false
+      "ready": true,
+      "scene": "res://scenes/settings.tscn"
     },
     {
       "id": "quit",

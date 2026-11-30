@@ -95,6 +95,8 @@ func _draw_hud() -> void:
 		var c := _banner_color
 		c.a = clampf(_banner_left, 0.0, 1.0)
 		_text(Vector2(0, 32), _banner, c, HORIZONTAL_ALIGNMENT_CENTER, view.x)
+	if GameState.difficulty != "normal":
+		_text(Vector2(view.x - 70, 35), String(GameData.file("difficulty")["tiers"][GameState.difficulty]["name"]).to_upper(), Color(1, 0.5, 0.4))
 	if GameState.cursed:
 		_text(Vector2(view.x - 50, 25), "CURSED", Color(1, 0.3, 0.3))
 	# Kills.

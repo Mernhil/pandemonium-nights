@@ -13,6 +13,7 @@ var coins: float = 0.0
 var materials: float = 0.0
 var boss_coins: int = 0
 var field_slots: int = 0  # field slots opened this run: +1 skill point each when the run ends
+var difficulty: String = "normal"
 var cursed: bool = false  # cursed altar taken: tougher enemies, double materials
 var boon_stacks: Dictionary = {}  # boon id -> stacks taken
 var jackpots: Array[String] = []
@@ -39,6 +40,7 @@ func start_run(hero: String) -> void:
 	boss_coins = 0
 	field_slots = 0
 	cursed = false
+	difficulty = SaveData.difficulty if available_difficulties().has(SaveData.difficulty) else "normal"
 	boon_stacks = {}
 	jackpots = []
 	mods = Upgrades.buff_mods()  # permanent Upgrades bought with coins
@@ -121,17 +123,17 @@ func register_kill() -> void:
 
 ## Pickups call these; boons scale what is collected.
 func add_rank_xp(value: float) -> void:
-	rank_xp += value * pct("rank_xp_pct")
+	rank_xp += value * pct("rank_xp_pct") * diff("tune_rewards")
 	xp_changed.emit()
 
 
 func add_coins(value: float) -> void:
-	coins += value * pct("loot_pct")
+	coins += value * pct("loot_pct") * diff("tune_rewards")
 
 
 func add_materials(value: float) -> void:
 	var curse := float(GameData.file("events")["pois"]["cursed_altar"]["tune_materials_mult"]) if cursed else 1.0
-	materials += value * pct("loot_pct") * curse
+	materials += value * pct("loot_pct") * curse * diff("tune_rewards")
 
 
 ## Adds stat mods for a while (shrine buffs); the run removes them with remove_mods.
@@ -148,7 +150,24 @@ func remove_mods(extra: Dictionary) -> void:
 
 
 func enemy_health_mult() -> float:
-	return float(GameData.file("events")["pois"]["cursed_altar"]["tune_enemy_health_mult"]) if cursed else 1.0
+	var curse := float(GameData.file("events")["pois"]["cursed_altar"]["tune_enemy_health_mult"]) if cursed else 1.0
+	return curse * diff("tune_health")
+
+
+## A number of this run's difficulty tier (data/difficulty.json): diff("tune_health") -> 2.5 on Hard.
+func diff(key: String) -> float:
+	return float(GameData.file("difficulty")["tiers"][difficulty].get(key, 1.0))
+
+
+## Tiers the player may pick: unlocked by beating the level on the tier before (dev: all).
+func available_difficulties() -> Array[String]:
+	var out: Array[String] = []
+	var d := GameData.file("difficulty")
+	for id: String in d["order"]:
+		var unlock: String = d["tiers"][id]["unlock"]
+		if unlock == "" or SaveData.levels_beaten.has(unlock) or SaveData.is_dev():
+			out.append(id)
+	return out
 
 
 func boon_slot_due() -> bool:

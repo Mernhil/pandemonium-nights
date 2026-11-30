@@ -10,6 +10,10 @@ var materials: int = 0
 var boss_coins: int = 0
 var levels_beaten: Array = []
 var buffs: Dictionary = {}  # boon id -> tier bought with coins
+var difficulty: String = "normal"
+# Settings are shared by every save (real, dev) and kept in their own file.
+const SETTINGS_PATH := "user://settings.json"
+var settings: Dictionary = {"master": 1.0, "frequent": 1.0, "combat": 1.0, "boss": 1.0, "moments": 1.0, "ui": 1.0, "fullscreen": false}
 
 
 func _ready() -> void:
@@ -21,6 +25,7 @@ func _ready() -> void:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	load_save()
+	_load_settings()
 	if args.has("--dev"):
 		_unlock_everything()
 
@@ -113,7 +118,7 @@ func save() -> void:
 	if f == null:
 		push_error("cannot write %s" % path)
 		return
-	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "materials": materials, "boss_coins": boss_coins, "levels_beaten": levels_beaten, "buffs": buffs}, "\t"))
+	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "materials": materials, "boss_coins": boss_coins, "levels_beaten": levels_beaten, "buffs": buffs, "difficulty": difficulty}, "\t"))
 
 
 func load_save() -> void:
@@ -127,3 +132,33 @@ func load_save() -> void:
 		boss_coins = int(parsed.get("boss_coins", 0))
 		levels_beaten = parsed.get("levels_beaten", [])
 		buffs = parsed.get("buffs", {})
+		difficulty = parsed.get("difficulty", "normal")
+
+
+func _load_settings() -> void:
+	if FileAccess.file_exists(SETTINGS_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
+		if parsed is Dictionary:
+			for k: String in parsed:
+				settings[k] = parsed[k]
+	apply_settings()
+
+
+func save_settings() -> void:
+	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(settings, "	"))
+	apply_settings()
+
+
+func apply_settings() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if bool(settings.get("fullscreen", false)) else DisplayServer.WINDOW_MODE_WINDOWED
+	if DisplayServer.window_get_mode() != mode:
+		DisplayServer.window_set_mode(mode)
+
+
+## Volume factor 0..1 for a sound category, master included.
+func volume(category: String) -> float:
+	return float(settings.get("master", 1.0)) * float(settings.get(category, 1.0))

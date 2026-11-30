@@ -32,5 +32,8 @@ func play(sound: String, volume_db: float = -6.0) -> void:
 	p.stream = _streams[sound]
 	var audio := GameData.file("audio")
 	var entry: Dictionary = audio["sounds"].get(sound, {})
-	p.volume_db = float(entry.get("volume_db", volume_db)) + float(audio.get("master_db", 0.0))
+	var setting := SaveData.volume(String(entry.get("category", "combat")))
+	if setting <= 0.001:
+		return  # muted in Settings
+	p.volume_db = float(entry.get("volume_db", volume_db)) + float(audio.get("master_db", 0.0)) + linear_to_db(setting)
 	p.play()

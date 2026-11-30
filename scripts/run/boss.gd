@@ -36,6 +36,9 @@ func setup(id: String, at: Vector2) -> void:
 	boss_id = id
 	def = GameData.boss(id)
 	e = enemies.add_controlled(def, at)
+	e.max_hp *= GameState.diff("tune_boss_health")
+	e.hp = e.max_hp
+	e.damage *= GameState.diff("tune_boss_damage")
 	e.sprite.play("walk")
 	enemies.enemy_damaged.connect(_on_damaged)
 	enemies.enemy_killed.connect(_on_killed)
@@ -138,7 +141,7 @@ func _sweep_hit() -> void:
 	var r := GameData.vec2(a["tune_hitbox_radii"])
 	var center := e.pos + Vector2(c.x * _facing, c.y)
 	if _in_ellipse(player.position, center, r):
-		player.take_damage(float(a["tune_damage"]))
+		player.take_damage(float(a["tune_damage"]) * GameState.diff("tune_boss_damage"))
 	get_tree().create_timer(0.15, false).timeout.connect(func() -> void:
 		if _state == State.SWEEP_RECOVER:
 			e.sprite.frame = 3)
@@ -176,7 +179,7 @@ func _summon_dive() -> void:
 	for c in _circles:
 		var p: Vector2 = c["pos"]
 		if not hit and _in_ellipse(player.position, p, r):
-			player.take_damage(float(a["tune_dive_damage"]))
+			player.take_damage(float(a["tune_dive_damage"]) * GameState.diff("tune_boss_damage"))
 			hit = true
 		enemies.spawn("crow", p, 1.0)
 		(c["sprite"] as Node).queue_free()
@@ -217,7 +220,7 @@ func _tick_patches(delta: float) -> void:
 			s.queue_free()
 			_patches.remove_at(i)
 		elif _in_ellipse(player.position, patch["pos"], r):
-			player.take_damage(float(p2["tune_fire_patch_damage"]))
+			player.take_damage(float(p2["tune_fire_patch_damage"]) * GameState.diff("tune_boss_damage"))
 		i -= 1
 
 

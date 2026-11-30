@@ -26,9 +26,10 @@ func _process(delta: float) -> void:
 	_wave_left -= delta
 	if _wave_left > 0.0:
 		return
-	_wave_left = float(phase["spawn_every"])
-	var room := int(def["tune_max_alive"]) - enemies.alive_count()
-	var count := mini(int(phase["per_wave"]), room)
+	var spawn := GameState.diff("tune_spawn")
+	_wave_left = float(phase["spawn_every"]) / spawn
+	var room := int(float(def["tune_max_alive"]) * GameState.diff("tune_max_alive")) - enemies.alive_count()
+	var count := mini(ceili(int(phase["per_wave"]) * sqrt(spawn)), room)
 	var n := 0
 	while n < count:
 		var id := _pick(phase["weights"])

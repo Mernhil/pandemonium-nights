@@ -1,0 +1,58 @@
+{
+  "_doc": "Difficulty tiers for a level. Multipliers on the normal level: enemy health, contact damage, spawn rate (waves come this much more often and this much bigger), boss health and damage, rewards (rank XP, coins, materials). unlock: what is needed to pick it (dev version: always). tint: colour over the whole run. tune_ values are starting points.",
+  "order": [
+    "normal",
+    "hard",
+    "nightmare"
+  ],
+  "tiers": {
+    "normal": {
+      "name": "Normal",
+      "unlock": "",
+      "tune_health": 1.0,
+      "tune_damage": 1.0,
+      "tune_spawn": 1.0,
+      "tune_max_alive": 1.0,
+      "tune_boss_health": 1.0,
+      "tune_boss_damage": 1.0,
+      "tune_rewards": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    "hard": {
+      "name": "Hard",
+      "unlock": "haunted_meadow",
+      "tune_health": 2.5,
+      "tune_damage": 1.5,
+      "tune_spawn": 1.4,
+      "tune_max_alive": 1.3,
+      "tune_boss_health": 4.0,
+      "tune_boss_damage": 1.5,
+      "tune_rewards": 1.5,
+      "tint": [
+        0.95,
+        0.88,
+        0.85
+      ]
+    },
+    "nightmare": {
+      "name": "Nightmare",
+      "unlock": "haunted_meadow_hard",
+      "tune_health": 6.0,
+      "tune_damage": 2.0,
+      "tune_spawn": 1.8,
+      "tune_max_alive": 1.6,
+      "tune_boss_health": 10.0,
+      "tune_boss_damage": 2.0,
+      "tune_rewards": 2.0,
+      "tint": [
+        0.62,
+        0.62,
+        0.85
+      ]
+    }
+  }
+}

@@ -89,6 +89,7 @@ func spawn(id: String, pos: Vector2, health_multiplier: float) -> Enemy:
 	e.push = Vector2.ZERO
 	e.last_source = ""
 	e.speed = float(e.def["tune_speed"])
+	e.damage = float(e.def["tune_contact_damage"]) * GameState.diff("tune_damage")
 	e.damage_taken = 1.0
 	e.tint = Color.WHITE
 	e.tag = ""

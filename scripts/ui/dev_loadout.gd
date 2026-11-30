@@ -81,6 +81,10 @@ func _build() -> void:
 			var id: String = p["id"]
 			_rows.append({"label": func() -> String: return "%s:  < %s >" % [p["name"], "off" if int(_subs[id]) == 0 else "level %d" % _subs[id]],
 				"change": func(d: int) -> void: _subs[id] = clampi(int(_subs[id]) + d, 0, Upgrades.max_level())})
+	_rows.append({"label": func() -> String: return "Difficulty:  < %s >" % GameData.file("difficulty")["tiers"][SaveData.difficulty]["name"],
+		"change": func(d: int) -> void:
+			var order: Array = GameData.file("difficulty")["order"]
+			SaveData.difficulty = order[(order.find(SaveData.difficulty) + d + order.size()) % order.size()]})
 	_rows.append({"label": func() -> String: return "Start run", "change": func(_d: int) -> void: pass, "start": true})
 	_rows.append({"label": func() -> String: return "Back to hub", "change": func(_d: int) -> void: pass, "back": true})
 	var y := 48.0

@@ -46,6 +46,11 @@ func _ready() -> void:
 		_length = 120.0
 		_shot_times = [4.0, 75.0, 125.0, 150.0]
 
+	var tint: Array = GameData.file("difficulty")["tiers"][GameState.difficulty]["tint"]
+	if tint != [1, 1, 1]:
+		var night := CanvasModulate.new()
+		night.color = Color(tint[0], tint[1], tint[2])
+		add_child(night)
 	var ground := MeadowGround.new()
 	add_child(ground)
 	ground_layer = Node2D.new()
@@ -284,7 +289,7 @@ func _end_run(won: bool) -> void:
 	_ended = true
 	var keep := 1.0 if won else float(GameData.progression()["run"]["coins_kept_on_death"])
 	var gained := SaveData.add_run_result({
-		"hero": GameState.hero_id, "level": LEVEL, "won": won,
+		"hero": GameState.hero_id, "level": LEVEL if GameState.difficulty == "normal" else LEVEL + "_" + GameState.difficulty, "won": won,
 		"rank_xp": GameState.rank_xp, "coins": int(GameState.coins * keep),
 		"materials": int(GameState.materials), "boss_coins": GameState.boss_coins,
 		"field_slots": GameState.field_slots,
