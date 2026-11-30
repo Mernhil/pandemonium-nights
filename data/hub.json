@@ -1,0 +1,12 @@
+{
+  "_doc": "Hub menu options in reel order. name = display string (placeholder until the naming pass). ready = built yet; the others say they are coming.",
+  "options": [
+    {"id": "play",      "name": "Play",          "ready": true},
+    {"id": "tree",      "name": "Weapon tree",   "ready": false},
+    {"id": "buffs",     "name": "Upgrades",      "ready": false},
+    {"id": "heroes",    "name": "Heroes",        "ready": false},
+    {"id": "hero_slot", "name": "Hero machine",  "ready": false},
+    {"id": "settings",  "name": "Settings",      "ready": false},
+    {"id": "quit",      "name": "Quit",          "ready": true}
+  ]
+}

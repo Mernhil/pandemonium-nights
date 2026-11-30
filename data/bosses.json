@@ -11,6 +11,7 @@
       "tune_speed": 26,
       "tune_contact_damage": 12,
       "tune_radius": 16,
+      "tune_space_radius": 22,
       "tune_arena_radius": 190,
       "tune_rank_xp": 120,
       "tune_coins": 60,

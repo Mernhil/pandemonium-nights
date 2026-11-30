@@ -1,12 +1,17 @@
 ; Engine configuration file.
-; Pixel-art setup: 640x360 base resolution, integer scaling, nearest filtering, pixel snapping.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
 [application]
 
 config/name="Medieval Survivor"
-run/main_scene="res://scenes/TEMP_hub.tscn"
+run/main_scene="res://scenes/hub.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -25,15 +30,15 @@ window/stretch/scale_mode="integer"
 
 [gui]
 
-theme/custom_font="res://fonts/Silkscreen-Regular.ttf"
 theme/default_font_antialiasing=0
 theme/default_font_hinting=0
 theme/default_font_subpixel_positioning=0
+theme/custom_font="res://fonts/Silkscreen-Regular.ttf"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-textures/canvas_textures/default_texture_filter=0
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

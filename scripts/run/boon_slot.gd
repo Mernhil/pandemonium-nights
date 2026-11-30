@@ -53,14 +53,23 @@ static func apply(choice: Dictionary) -> void:
 		GameState.add_boon(choice["id"], float(choice["multiplier"]))
 
 
-## A short line for the TEMP picker until the boon cards are drawn.
-static func describe(choice: Dictionary) -> String:
+## What a card shows: name, text, icon path, card style (normal / enhanced / jackpot), stacks line.
+static func card_info(choice: Dictionary) -> Dictionary:
 	if choice["kind"] == "jackpot":
-		for j: Dictionary in GameData.jackpots():
-			if j["id"] == choice["id"]:
-				return "JACKPOT %s: %s" % [choice["id"], j["effect"]]
+		var j := GameData.jackpot(choice["id"])
+		return {"name": j["name"], "text": j["text"], "style": "jackpot", "stacks": "",
+			"icon": "res://art/icons/icon_jackpot_%s.png" % choice["id"]}
 	var b := GameData.boon(choice["id"])
-	var value := float(b["per_stack"]) * float(choice["multiplier"])
-	var tag := " (enhanced x%s)" % choice["multiplier"] if float(choice["multiplier"]) > 1.0 else ""
-	return "%s: %s %s%s  [%d/%d]" % [choice["id"], b["stat"], ("+" if value > 0.0 else "") + str(snappedf(value, 0.01)), tag,
-		int(GameState.boon_stacks.get(choice["id"], 0)), int(b["max_stacks"])]
+	var mult := float(choice["multiplier"])
+	var value := snappedf(float(b["per_stack"]) * mult, 0.01)
+	var v := str(int(value)) if is_equal_approx(value, roundf(value)) else str(value)
+	return {
+		"name": b["name"], "text": String(b["text"]).replace("{v}", v),
+		"style": "enhanced" if mult > 1.0 else "normal",
+		"stacks": "%d/%d" % [int(GameState.boon_stacks.get(choice["id"], 0)) + 1, int(b["max_stacks"])],
+		"icon": "res://art/icons/icon_boon_%s.png" % choice["id"],
+	}
+
+
+static func reel_icon(boon_id: String) -> String:
+	return "res://art/icons/icon_boon_%s.png" % boon_id

@@ -7,7 +7,7 @@ signal enemy_killed(enemy: Enemy)
 signal enemy_damaged(enemy: Enemy, amount: float)
 
 const CELL := 32.0
-const MAX_NEIGHBOURS := 10
+const MAX_NEIGHBOURS := 16  # overlapping neighbours resolved per enemy per frame
 const HURT_FLASH := 0.12
 
 
@@ -21,7 +21,9 @@ class Enemy:
 	var hp := 0.0
 	var max_hp := 0.0
 	var speed := 0.0
-	var radius := 0.0
+	var radius := 0.0  # body for hits
+	var space := 0.0  # personal space: how far apart enemies keep (roughly the drawn width)
+	var flying := false
 	var damage := 0.0
 	var body_offset := Vector2.ZERO  # from feet/shadow to the middle of the body
 	var behaviour := "chase"
@@ -76,6 +78,7 @@ func add_controlled(def: Dictionary, pos: Vector2) -> Enemy:
 	e.controlled = true
 	e.speed = float(def["tune_speed"])
 	e.radius = float(def["tune_radius"])
+	e.space = float(def.get("tune_space_radius", e.radius))
 	e.damage = float(def["tune_contact_damage"])
 	e.max_hp = float(def["tune_health"])
 	e.hp = e.max_hp
@@ -123,6 +126,8 @@ func _take(id: String) -> Enemy:
 	e.def = GameData.enemy(id)
 	e.speed = float(e.def["tune_speed"])
 	e.radius = float(e.def["tune_radius"])
+	e.space = float(e.def.get("tune_space_radius", e.radius))
+	e.flying = bool(e.def.get("flying", false))
 	e.damage = float(e.def["tune_contact_damage"])
 	e.behaviour = e.def["behaviour"]
 	var offset := GameData.vec2(e.def["ground_offset"])
@@ -164,9 +169,9 @@ func _process(delta: float) -> void:
 			continue
 		_steer(e, target, delta)
 		e.pos += e.vel * delta
-		if not e.def.get("flying", false):
-			# Spacing as a position fix: overlapping walkers step apart, so the horde spreads instead of stacking.
-			e.pos += _separation(e).limit_length(e.radius * 0.5)
+		# Spacing as a position fix: overlapping enemies step apart, so the horde spreads instead of
+		# stacking. Walkers keep apart from walkers (and the boss), flyers from flyers.
+		e.pos += _separation(e).limit_length(e.space)
 		var to_player := target - e.pos
 		var dist := to_player.length()
 		if dist > despawn_distance:
@@ -203,23 +208,28 @@ func _steer(e: Enemy, target: Vector2, delta: float) -> void:
 
 func _separation(e: Enemy) -> Vector2:
 	var push := Vector2.ZERO
-	var checked := 0
-	var c := _cell(e.center())
+	var hits := 0
+	var c := _cell(e.pos)
 	for dy in range(-1, 2):
 		for dx in range(-1, 2):
 			var list: Array = _grid.get(c + Vector2i(dx, dy), [])
 			for other: Enemy in list:
-				if other == e or other.def.get("flying", false):
+				if other == e or other.flying != e.flying:
 					continue
 				var d := e.pos - other.pos
-				var min_d := e.radius + other.radius
-				var dist := d.length()
-				if dist < 0.001:
+				var min_d := e.space + other.space
+				var dist2 := d.length_squared()
+				if dist2 >= min_d * min_d:
+					continue
+				var dist := sqrt(dist2)
+				if dist < 0.01:
 					push += Vector2.from_angle(randf() * TAU) * 0.5
-				elif dist < min_d:
-					push += d / dist * (min_d - dist) * 0.5
-				checked += 1
-				if checked >= MAX_NEIGHBOURS:
+				else:
+					# A controlled boss does not move aside, so the other one takes the whole step.
+					var share := 1.0 if other.controlled else 0.5
+					push += d / dist * (min_d - dist) * share
+				hits += 1
+				if hits >= MAX_NEIGHBOURS:
 					return push
 	return push
 
@@ -233,7 +243,7 @@ func _rebuild_grid() -> void:
 	for e in active:
 		if e.dying:
 			continue
-		var c := _cell(e.center())
+		var c := _cell(e.pos)
 		if not _grid.has(c):
 			_grid[c] = []
 		_grid[c].append(e)
@@ -242,7 +252,7 @@ func _rebuild_grid() -> void:
 ## Living enemies whose body overlaps the circle.
 func query_circle(center: Vector2, r: float) -> Array[Enemy]:
 	var out: Array[Enemy] = []
-	var reach := r + 16.0
+	var reach := r + 48.0  # the grid is by feet; bodies sit up to ~42 px above them
 	var lo := _cell(center - Vector2(reach, reach))
 	var hi := _cell(center + Vector2(reach, reach))
 	for cy in range(lo.y, hi.y + 1):

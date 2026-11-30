@@ -6,7 +6,7 @@ extends Node2D
 ## Test keys (debug builds only): F1 skip to the boss, F2 open a boon slot, F3 god mode on/off,
 ## F4 +60 seconds, F5 back to the hub.
 
-const HUB_SCENE := "res://scenes/TEMP_hub.tscn"
+const HUB_SCENE := "res://scenes/hub.tscn"
 const LEVEL := "haunted_meadow"
 const BOSS := "scarecrow_lord"
 
@@ -16,7 +16,8 @@ var pickups: Pickups
 var decor: Decor
 var director: HordeDirector
 var hud: Hud
-var picker: TempBoonPicker
+var picker: BoonPicker
+var slot: BoonSlotProp  # the boon slot waiting on the field, if any
 var boss: Boss
 var fx: FxPool
 var sfx: SfxPlayer
@@ -96,16 +97,17 @@ func _ready() -> void:
 	add_child(director)
 	director.setup()
 
+	sfx.process_mode = Node.PROCESS_MODE_ALWAYS  # slot and picker sounds play while the run is paused
 	hud = Hud.new()
 	hud.player = player
 	add_child(hud)
-	picker = TempBoonPicker.new()
+	picker = BoonPicker.new()
 	picker.sfx = sfx
 	add_child(picker)
+	picker.picked.connect(_on_boon_picked)
 
 	player.health_changed.connect(hud.set_health)
 	hud.set_health(player.health, player.max_health)
-	picker.picked.connect(func() -> void: _frame_usec = 0)  # the paused picker is not a slow frame
 	player.died.connect(_end_run.bind(false))
 	enemies.enemy_killed.connect(_on_enemy_killed)
 
@@ -130,8 +132,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if not _boss_started:
 				GameState.time = _length
 		KEY_F2:
-			if not picker.visible:
-				picker.open()
+			_drop_slot()
 		KEY_F3:
 			GameState.god_mode = not GameState.god_mode
 			print("god mode ", GameState.god_mode)
@@ -192,9 +193,35 @@ func _on_enemy_killed(e: EnemyManager.Enemy) -> void:
 	sfx.play("enemy_death", -18.0)
 	if GameState.has_jackpot("blood_price"):
 		player.heal(float(GameData.file("boons")["tune_jackpots"]["blood_price"]["heal_per_kill"]))
-	if GameState.boon_slot_due() and not picker.visible:
+	if GameState.boon_slot_due() and slot == null:
 		GameState.open_boon_slot()
-		picker.open.call_deferred()
+		_drop_slot.call_deferred()
+
+
+func _drop_slot() -> void:
+	if slot != null:
+		return
+	slot = BoonSlotProp.new()
+	slot.player = player
+	slot.sfx = sfx
+	var at := player.position + Vector2.from_angle(randf() * TAU) * 56.0
+	if player.arena_radius > 0.0:
+		at = player.arena_center + (at - player.arena_center).limit_length(player.arena_radius - 16.0)
+	slot.position = at.round()
+	world.add_child(slot)
+	slot.activated.connect(picker.open)
+
+
+func _on_boon_picked(jackpot: bool) -> void:
+	_frame_usec = 0  # the paused picker is not a slow frame
+	if slot:
+		slot.show_result(jackpot)
+		var used := slot
+		slot = null
+		get_tree().create_timer(0.8 if jackpot else 0.0, false).timeout.connect(used.finish)
+	if GameState.boon_slot_due():
+		GameState.open_boon_slot()
+		_drop_slot()
 
 
 func _end_run(won: bool) -> void:
