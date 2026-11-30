@@ -18,6 +18,39 @@
       "tune_lifetime": 2.2,
       "tune_homing_turn_rate": 5.0,
       "tune_volley_spread_delay": 0.08
+    },
+    "holy_cleave": {
+      "form": "melee_arc",
+      "art": "holy_cleave",
+      "sfx_fire": "paladin_holy_cleave",
+      "tune_damage": 22,
+      "tune_cooldown": 1.0,
+      "tune_range": 70,
+      "tune_reach": 46,
+      "tune_arc_degrees": 110,
+      "tune_shoulder": [
+        0,
+        -16
+      ],
+      "tune_knockback": 60,
+      "tune_count": 1,
+      "tune_slash_gap": 0.12
+    },
+    "hellfire_pool": {
+      "form": "area",
+      "art": "fx_hellfire_pool",
+      "burn_art": "fx_burn",
+      "sfx_fire": "demon_hellfire",
+      "tune_damage_per_sec": 14,
+      "tune_cooldown": 1.6,
+      "tune_duration": 3.0,
+      "tune_range": 200,
+      "tune_radii": [
+        22,
+        11
+      ],
+      "tune_count": 1,
+      "tune_tick": 0.25
     }
   }
 }

@@ -855,6 +855,1624 @@
         "fire": "mage_fire",
         "necromancy": "mage_necro"
       }
+    },
+    "paladin": {
+      "lines": [
+        "radiance",
+        "crusader",
+        "bastion"
+      ],
+      "parts": [
+        {
+          "id": "holy_cleave",
+          "name": "Holy Cleave",
+          "icon": "icon_holy_cleave",
+          "line": "radiance",
+          "step": 0,
+          "tune_cap_materials": 3,
+          "summary": "A holy arc swung at the nearest enemy, in 16 directions.",
+          "levels": [
+            {
+              "text": "x% damage and swing speed",
+              "stats": {
+                "damage": 20,
+                "cooldown": -10
+              },
+              "stats_text": "+20% damage, -10% cooldown"
+            },
+            {
+              "text": "the cleave hits a second, smaller arc behind you",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% arc width",
+              "stats": {
+                "size": 20
+              },
+              "stats_text": "+20% area"
+            },
+            {
+              "text": "+1 extra slash",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "every 6th swing is a heavy cleave that knocks enemies back",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "radiance_1",
+          "name": "Radiance I",
+          "icon": "icon_judgement_of_dawn",
+          "line": "radiance",
+          "step": 1,
+          "after": "holy_cleave",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 4,
+          "tune_cap_materials": 3,
+          "summary": "Each cleave leaves a band of light that hits again a moment later.",
+          "levels": [
+            {
+              "text": "x% damage and light band damage",
+              "stats": {
+                "damage": 15,
+                "band_damage": 25
+              },
+              "stats_text": "+15% damage, +25% light band damage"
+            },
+            {
+              "text": "light bands slow enemies x% while they glow",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% swing speed",
+              "stats": {
+                "cooldown": -10
+              },
+              "stats_text": "-10% cooldown"
+            },
+            {
+              "text": "x% light band width",
+              "stats": {
+                "band_size": 25
+              },
+              "stats_text": "+25% light band width"
+            },
+            {
+              "text": "light bands that kill leave a spark that heals you x%",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "radiance_2",
+          "name": "Radiance II",
+          "icon": "icon_judgement_of_dawn",
+          "line": "radiance",
+          "step": 2,
+          "after": "radiance_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 4,
+          "tune_cap_materials": 3,
+          "summary": "Every third cleave sends a Dawn Wave rolling forward.",
+          "levels": [
+            {
+              "text": "x% Dawn Wave damage",
+              "stats": {
+                "wave_damage": 30
+              },
+              "stats_text": "+30% Dawn Wave damage"
+            },
+            {
+              "text": "the Dawn Wave pierces and keeps rolling further",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% swing speed and arc width",
+              "stats": {
+                "cooldown": -10,
+                "size": 15
+              },
+              "stats_text": "-10% cooldown, +15% area"
+            },
+            {
+              "text": "Dawn Wave every 2nd cleave instead of 3rd",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "two Dawn Waves fan out in a V",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "radiance_3",
+          "name": "Radiance III",
+          "icon": "icon_judgement_of_dawn",
+          "line": "radiance",
+          "step": 3,
+          "after": "radiance_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 4,
+          "tune_cap_materials": 3,
+          "summary": "Every few swings you cleave all around you; light bands heal you a little.",
+          "levels": [
+            {
+              "text": "x% damage",
+              "stats": {
+                "damage": 15
+              },
+              "stats_text": "+15% damage"
+            },
+            {
+              "text": "the spin cleave pulls enemies in before it hits",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% healing from light bands",
+              "stats": {
+                "heal": 30
+              },
+              "stats_text": "+30% healing"
+            },
+            {
+              "text": "x% spin cleave area",
+              "stats": {
+                "spin_area": 25
+              },
+              "stats_text": "+25% spin area"
+            },
+            {
+              "text": "the spin cleave leaves a ring of light that lingers x seconds",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "crusader_1",
+          "name": "Crusader I",
+          "icon": "icon_oath_of_light",
+          "line": "crusader",
+          "step": 1,
+          "after": "radiance_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "The cleave becomes a leaping hammer slam: shockwave rings.",
+          "levels": [
+            {
+              "text": "x% slam damage and shockwave area",
+              "stats": {
+                "damage": 20,
+                "size": 15
+              },
+              "stats_text": "+20% damage, +15% area"
+            },
+            {
+              "text": "slams stun enemies hit at the centre for a moment",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% slam speed",
+              "stats": {
+                "cooldown": -12
+              },
+              "stats_text": "-12% cooldown"
+            },
+            {
+              "text": "+1 shockwave ring",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "the leap lands on the densest group nearby",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "crusader_2",
+          "name": "Crusader II",
+          "icon": "icon_oath_of_light",
+          "line": "crusader",
+          "step": 2,
+          "after": "crusader_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Slams crack the ground; the cracks erupt a moment later.",
+          "levels": [
+            {
+              "text": "x% crack damage",
+              "stats": {
+                "crack_damage": 25
+              },
+              "stats_text": "+25% crack damage"
+            },
+            {
+              "text": "cracks spread further in a line ahead of you",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% crack duration",
+              "stats": {
+                "duration": 25
+              },
+              "stats_text": "+25% duration"
+            },
+            {
+              "text": "x% slam area",
+              "stats": {
+                "size": 15
+              },
+              "stats_text": "+15% area"
+            },
+            {
+              "text": "when cracks erupt they throw enemies up and they take x% more damage",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "crusader_3",
+          "name": "Crusader III",
+          "icon": "icon_oath_of_light",
+          "line": "crusader",
+          "step": 3,
+          "after": "crusader_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "crusader",
+          "summary": "Every slam calls a second, larger shockwave.",
+          "levels": [
+            {
+              "text": "x% damage of the second shockwave",
+              "stats": {
+                "second_damage": 30
+              },
+              "stats_text": "+30% second shockwave damage"
+            },
+            {
+              "text": "the second shockwave drags enemies to the centre",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% slam speed",
+              "stats": {
+                "cooldown": -10
+              },
+              "stats_text": "-10% cooldown"
+            },
+            {
+              "text": "x% shockwave area",
+              "stats": {
+                "size": 15
+              },
+              "stats_text": "+15% area"
+            },
+            {
+              "text": "every 4th slam is a triple shockwave",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "crusader_banner",
+          "name": "War Banner",
+          "icon": "icon_oath_of_light",
+          "subclass_of": "crusader",
+          "tune_cap_materials": 6,
+          "gives_token": "crusader",
+          "summary": "You plant a war banner that strikes nearby enemies and pulls them in.",
+          "levels": [
+            {
+              "text": "x% banner damage and attack speed",
+              "stats": {
+                "damage": 20,
+                "attack_speed": 15
+              },
+              "stats_text": "+20% damage, +15% attack speed"
+            },
+            {
+              "text": "the banner pulses: enemies near it are slowed",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% banner health and area",
+              "stats": {
+                "health": 25,
+                "size": 20
+              },
+              "stats_text": "+25% health, +20% area"
+            },
+            {
+              "text": "+1 banner (up to 2)",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "when you stand near the banner you deal x% more damage",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "crusader_hammers",
+          "name": "Holy Hammers",
+          "icon": "icon_oath_of_light",
+          "subclass_of": "crusader",
+          "tune_cap_materials": 6,
+          "gives_token": "crusader",
+          "summary": "Holy hammers fall from the sky on the densest group.",
+          "levels": [
+            {
+              "text": "x% hammer damage and area",
+              "stats": {
+                "damage": 20,
+                "size": 15
+              },
+              "stats_text": "+20% damage, +15% area"
+            },
+            {
+              "text": "+1 hammer per volley",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "hammers stun on impact",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "the last hammer is a giant that leaves holy fire",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "crusader_charge",
+          "name": "Charge",
+          "icon": "icon_oath_of_light",
+          "subclass_of": "crusader",
+          "tune_cap_materials": 6,
+          "gives_token": "crusader",
+          "summary": "You dash through enemies in your move direction, leaving holy fire.",
+          "levels": [
+            {
+              "text": "x% charge damage and distance",
+              "stats": {
+                "damage": 20,
+                "distance": 20
+              },
+              "stats_text": "+20% damage, +20% distance"
+            },
+            {
+              "text": "the charge leaves a trail of holy fire",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "x% fire trail duration",
+              "stats": {
+                "duration": 25
+              },
+              "stats_text": "+25% duration"
+            },
+            {
+              "text": "enemies hit by the charge take x% more damage for a while",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "crusader_final",
+          "name": "Avenging Angel",
+          "icon": "icon_oath_of_light",
+          "line": "crusader",
+          "step": 4,
+          "after": "crusader_3",
+          "final_of": "crusader",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "Wings of light: slams become dives from above; banner and hammers fly with you.",
+          "levels": [
+            {
+              "text": "x% dive damage and area",
+              "stats": {
+                "damage": 20,
+                "size": 15
+              },
+              "stats_text": "+20% damage, +15% area"
+            },
+            {
+              "text": "each dive drops a banner where you land",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% dive speed and cooldown reduction",
+              "stats": {
+                "cooldown": -10,
+                "speed": 15
+              },
+              "stats_text": "-10% cooldown, +15% speed"
+            },
+            {
+              "text": "hammers fall after every dive",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "wings of light: you hover and take x% less damage while diving",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "bastion_1",
+          "name": "Bastion I",
+          "icon": "icon_oath_of_light",
+          "line": "bastion",
+          "step": 1,
+          "after": "radiance_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "The cleave becomes shields orbiting you that bash what they touch.",
+          "levels": [
+            {
+              "text": "x% shield damage and orbit speed",
+              "stats": {
+                "damage": 20,
+                "speed": 15
+              },
+              "stats_text": "+20% damage, +15% speed"
+            },
+            {
+              "text": "shields knock enemies back",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% shield size",
+              "stats": {
+                "size": 20
+              },
+              "stats_text": "+20% area"
+            },
+            {
+              "text": "+1 shield",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "shields leave a light trail that hurts what crosses it",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "bastion_2",
+          "name": "Bastion II",
+          "icon": "icon_oath_of_light",
+          "line": "bastion",
+          "step": 2,
+          "after": "bastion_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Shields block enemy attacks and flash when they do.",
+          "levels": [
+            {
+              "text": "x% shield damage",
+              "stats": {
+                "damage": 15
+              },
+              "stats_text": "+15% damage"
+            },
+            {
+              "text": "a blocked hit releases a light burst around you",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% orbit speed",
+              "stats": {
+                "speed": 15
+              },
+              "stats_text": "+15% speed"
+            },
+            {
+              "text": "+1 shield",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "each block gives you a short damage boost",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "bastion_3",
+          "name": "Bastion III",
+          "icon": "icon_oath_of_light",
+          "line": "bastion",
+          "step": 3,
+          "after": "bastion_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "bastion",
+          "summary": "Shields fly out at the nearest enemies and come back.",
+          "levels": [
+            {
+              "text": "x% shield damage and range",
+              "stats": {
+                "damage": 15,
+                "range": 20
+              },
+              "stats_text": "+15% damage, +20% range"
+            },
+            {
+              "text": "returning shields bounce to a second enemy",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% throw speed",
+              "stats": {
+                "speed": 15
+              },
+              "stats_text": "+15% speed"
+            },
+            {
+              "text": "+1 shield thrown at once",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "every 3rd throw shields stay out and spin on the spot for a while",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "bastion_guardian",
+          "name": "Guardian",
+          "icon": "icon_oath_of_light",
+          "subclass_of": "bastion",
+          "tune_cap_materials": 6,
+          "gives_token": "bastion",
+          "summary": "A spectral knight fights at your side.",
+          "levels": [
+            {
+              "text": "x% guardian damage and attack speed",
+              "stats": {
+                "damage": 20,
+                "attack_speed": 15
+              },
+              "stats_text": "+20% damage, +15% attack speed"
+            },
+            {
+              "text": "the guardian taunts enemies around it",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% guardian health and defense",
+              "stats": {
+                "health": 30,
+                "defense": 2
+              },
+              "stats_text": "+30% health, +2 defense"
+            },
+            {
+              "text": "the guardian gets a shield bash that stuns",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "when the guardian falls it explodes in light and comes back after x seconds",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "bastion_aura",
+          "name": "Aegis",
+          "icon": "icon_oath_of_light",
+          "subclass_of": "bastion",
+          "tune_cap_materials": 6,
+          "gives_token": "bastion",
+          "summary": "An aura: you take less damage and enemies close to you burn.",
+          "levels": [
+            {
+              "text": "x% aura burn damage",
+              "stats": {
+                "damage": 25
+              },
+              "stats_text": "+25% damage"
+            },
+            {
+              "text": "the aura slows enemies inside it",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% aura area",
+              "stats": {
+                "size": 25
+              },
+              "stats_text": "+25% area"
+            },
+            {
+              "text": "x% damage reduction",
+              "stats": {
+                "reduction": 10
+              },
+              "stats_text": "+10% damage reduction"
+            },
+            {
+              "text": "enemies that die in the aura heal you x%",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "bastion_judgment",
+          "name": "Judgment",
+          "icon": "icon_oath_of_light",
+          "subclass_of": "bastion",
+          "tune_cap_materials": 6,
+          "gives_token": "bastion",
+          "summary": "Pillars of light strike random enemies.",
+          "levels": [
+            {
+              "text": "x% pillar damage and area",
+              "stats": {
+                "damage": 20,
+                "size": 15
+              },
+              "stats_text": "+20% damage, +15% area"
+            },
+            {
+              "text": "+1 pillar per strike",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "pillars mark enemies: they take x% more damage",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "a pillar that kills calls another on the nearest enemy",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "bastion_final",
+          "name": "Saint",
+          "icon": "icon_oath_of_light",
+          "line": "bastion",
+          "step": 4,
+          "after": "bastion_3",
+          "final_of": "bastion",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "A halo of shields; whatever hits you is judged by light, and everything nearby with it.",
+          "levels": [
+            {
+              "text": "x% shield and halo damage",
+              "stats": {
+                "damage": 20
+              },
+              "stats_text": "+20% damage"
+            },
+            {
+              "text": "the halo grows with every block",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% halo area",
+              "stats": {
+                "size": 25
+              },
+              "stats_text": "+25% area"
+            },
+            {
+              "text": "the guardian gets a halo of its own",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "Judgment strikes everything that touched you in the last x seconds",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        }
+      ],
+      "line_looks": {
+        "radiance": "paladin"
+      }
+    },
+    "demon_butler": {
+      "lines": [
+        "hellfire",
+        "service",
+        "timekeeping"
+      ],
+      "parts": [
+        {
+          "id": "hellfire_pool",
+          "name": "Hellfire Pool",
+          "icon": "icon_hellfire_pool",
+          "line": "hellfire",
+          "step": 0,
+          "tune_cap_materials": 3,
+          "summary": "A burning puddle under the nearest enemies that hurts over time.",
+          "levels": [
+            {
+              "text": "x% pool damage and size",
+              "stats": {
+                "damage": 20,
+                "size": 15
+              },
+              "stats_text": "+20% damage, +15% area"
+            },
+            {
+              "text": "pools appear under the densest group",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% pool duration",
+              "stats": {
+                "duration": 25
+              },
+              "stats_text": "+25% duration"
+            },
+            {
+              "text": "+1 pool",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "pools burst when they end for x damage",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hellfire_1",
+          "name": "Hellfire I",
+          "icon": "icon_infernal_banquet",
+          "line": "hellfire",
+          "step": 1,
+          "after": "hellfire_pool",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 4,
+          "tune_cap_materials": 3,
+          "summary": "An enemy that dies in a pool spreads it to its neighbours.",
+          "levels": [
+            {
+              "text": "x% damage and spread range",
+              "stats": {
+                "damage": 15,
+                "spread_range": 25
+              },
+              "stats_text": "+15% damage, +25% spread range"
+            },
+            {
+              "text": "spread pools are as big as the first",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% pool duration",
+              "stats": {
+                "duration": 20
+              },
+              "stats_text": "+20% duration"
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -10
+              },
+              "stats_text": "-10% cooldown"
+            },
+            {
+              "text": "a spread chain can jump twice",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hellfire_2",
+          "name": "Hellfire II",
+          "icon": "icon_infernal_banquet",
+          "line": "hellfire",
+          "step": 2,
+          "after": "hellfire_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 4,
+          "tune_cap_materials": 3,
+          "summary": "Pools leave smoke that slows.",
+          "levels": [
+            {
+              "text": "x% smoke slow",
+              "stats": {
+                "smoke_slow": 25
+              },
+              "stats_text": "+25% smoke slow"
+            },
+            {
+              "text": "enemies in the smoke deal x% less damage",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% smoke size",
+              "stats": {
+                "smoke_size": 25
+              },
+              "stats_text": "+25% smoke size"
+            },
+            {
+              "text": "x% pool damage",
+              "stats": {
+                "damage": 15
+              },
+              "stats_text": "+15% damage"
+            },
+            {
+              "text": "smoke clouds drift toward enemies",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hellfire_3",
+          "name": "Hellfire III",
+          "icon": "icon_infernal_banquet",
+          "line": "hellfire",
+          "step": 3,
+          "after": "hellfire_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 4,
+          "tune_cap_materials": 3,
+          "summary": "Pools that touch merge into a bigger inferno.",
+          "levels": [
+            {
+              "text": "x% inferno damage",
+              "stats": {
+                "inferno_damage": 25
+              },
+              "stats_text": "+25% inferno damage"
+            },
+            {
+              "text": "infernos pull enemies toward their centre",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% inferno size",
+              "stats": {
+                "size": 20
+              },
+              "stats_text": "+20% area"
+            },
+            {
+              "text": "x% duration",
+              "stats": {
+                "duration": 20
+              },
+              "stats_text": "+20% duration"
+            },
+            {
+              "text": "an inferno that lasts its whole time erupts in a pillar of fire",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "service_1",
+          "name": "Service I",
+          "icon": "icon_infernal_banquet",
+          "line": "service",
+          "step": 1,
+          "after": "hellfire_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Imp servants carry the fire to enemies.",
+          "levels": [
+            {
+              "text": "x% imp damage and speed",
+              "stats": {
+                "minion_damage": 20,
+                "minion_speed": 15
+              },
+              "stats_text": "+20% minion damage, +15% imp speed"
+            },
+            {
+              "text": "imps set enemies on fire when they hit",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% imp health",
+              "stats": {
+                "minion_health": 25
+              },
+              "stats_text": "+25% minion health"
+            },
+            {
+              "text": "+1 imp",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "imps that die leave a small hellfire pool",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "service_2",
+          "name": "Service II",
+          "icon": "icon_infernal_banquet",
+          "line": "service",
+          "step": 2,
+          "after": "service_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Imps throw burning plates.",
+          "levels": [
+            {
+              "text": "x% plate damage",
+              "stats": {
+                "plate_damage": 25
+              },
+              "stats_text": "+25% plate damage"
+            },
+            {
+              "text": "plates bounce to a second enemy",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% throw speed",
+              "stats": {
+                "speed": 20
+              },
+              "stats_text": "+20% speed"
+            },
+            {
+              "text": "+1 plate per throw",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "a plate that kills shatters into burning shards",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "service_3",
+          "name": "Service III",
+          "icon": "icon_infernal_banquet",
+          "line": "service",
+          "step": 3,
+          "after": "service_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "service",
+          "summary": "The Infernal Banquet: a ring of fire around a table where the imps feast.",
+          "levels": [
+            {
+              "text": "x% banquet ring damage",
+              "stats": {
+                "ring_damage": 25
+              },
+              "stats_text": "+25% ring damage"
+            },
+            {
+              "text": "imps near the table fight harder: x% damage",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% ring size",
+              "stats": {
+                "size": 20
+              },
+              "stats_text": "+20% area"
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -12
+              },
+              "stats_text": "-12% cooldown"
+            },
+            {
+              "text": "the banquet ends with the table exploding in fire",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "service_footman",
+          "name": "Footman",
+          "icon": "icon_infernal_banquet",
+          "subclass_of": "service",
+          "tune_cap_materials": 6,
+          "gives_token": "service",
+          "summary": "A big imp footman that blocks enemies and burns them.",
+          "levels": [
+            {
+              "text": "x% footman damage and attack speed",
+              "stats": {
+                "damage": 20,
+                "attack_speed": 15
+              },
+              "stats_text": "+20% damage, +15% attack speed"
+            },
+            {
+              "text": "the footman taunts enemies around it",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% footman health and defense",
+              "stats": {
+                "health": 30,
+                "defense": 2
+              },
+              "stats_text": "+30% health, +2 defense"
+            },
+            {
+              "text": "the footman slams the ground and stuns",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "the footman carries a burning tray: enemies it passes catch fire",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "service_sommelier",
+          "name": "Sommelier",
+          "icon": "icon_infernal_banquet",
+          "subclass_of": "service",
+          "tune_cap_materials": 6,
+          "gives_token": "service",
+          "summary": "Bottles of burning wine lobbed in arcs.",
+          "levels": [
+            {
+              "text": "x% bottle damage and splash",
+              "stats": {
+                "damage": 20,
+                "size": 15
+              },
+              "stats_text": "+20% damage, +15% area"
+            },
+            {
+              "text": "+1 bottle per throw",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "bottles leave burning puddles",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "a vintage bottle every few throws: a big explosion",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "service_valet",
+          "name": "Valet",
+          "icon": "icon_infernal_banquet",
+          "subclass_of": "service",
+          "tune_cap_materials": 6,
+          "gives_token": "service",
+          "summary": "You blink to a safer spot, leaving fire where you stood.",
+          "levels": [
+            {
+              "text": "x% fire left behind",
+              "stats": {
+                "damage": 25
+              },
+              "stats_text": "+25% damage"
+            },
+            {
+              "text": "the blink leaves a pool at the old and the new spot",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "x% blink distance",
+              "stats": {
+                "distance": 25
+              },
+              "stats_text": "+25% distance"
+            },
+            {
+              "text": "blinking makes you untouchable for x seconds",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "service_final",
+          "name": "Lord of the Manor",
+          "icon": "icon_infernal_banquet",
+          "line": "service",
+          "step": 4,
+          "after": "service_3",
+          "final_of": "service",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "The whole staff at once: imps, plates, footman and banquet.",
+          "levels": [
+            {
+              "text": "x% damage of the whole staff",
+              "stats": {
+                "damage": 20
+              },
+              "stats_text": "+20% damage"
+            },
+            {
+              "text": "imps carry plates and bottles at once",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% staff health",
+              "stats": {
+                "minion_health": 25
+              },
+              "stats_text": "+25% minion health"
+            },
+            {
+              "text": "the footman sets the banquet table where it stands",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "a dinner bell calls all servants to one enemy at once",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "time_1",
+          "name": "Timekeeping I",
+          "icon": "icon_pocket_watch",
+          "line": "timekeeping",
+          "step": 1,
+          "after": "hellfire_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "A pocket-watch beam ticks damage and slows time on what it hits.",
+          "levels": [
+            {
+              "text": "x% beam damage and tick rate",
+              "stats": {
+                "damage": 20,
+                "tick_rate": 15
+              },
+              "stats_text": "+20% damage, +15% tick rate"
+            },
+            {
+              "text": "the slow on the beam grows the longer it holds",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% beam range",
+              "stats": {
+                "range": 20
+              },
+              "stats_text": "+20% range"
+            },
+            {
+              "text": "+1 beam",
+              "stats": {
+                "rays": 1
+              },
+              "stats_text": "+1 rays"
+            },
+            {
+              "text": "an enemy slowed to a crawl takes x% more damage",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "time_2",
+          "name": "Timekeeping II",
+          "icon": "icon_pocket_watch",
+          "line": "timekeeping",
+          "step": 2,
+          "after": "time_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Every few seconds, time stops for a moment for nearby enemies.",
+          "levels": [
+            {
+              "text": "x% time stop length",
+              "stats": {
+                "stop_time": 25
+              },
+              "stats_text": "+25% time stop length"
+            },
+            {
+              "text": "stopped enemies take x% more damage",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% time stop area",
+              "stats": {
+                "size": 25
+              },
+              "stats_text": "+25% area"
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "you move faster while time is stopped",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "time_3",
+          "name": "Timekeeping III",
+          "icon": "icon_pocket_watch",
+          "line": "timekeeping",
+          "step": 3,
+          "after": "time_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "timekeeping",
+          "summary": "Delayed burns: damage is stored, then released at once.",
+          "levels": [
+            {
+              "text": "x% stored damage",
+              "stats": {
+                "stored_damage": 25
+              },
+              "stats_text": "+25% stored damage"
+            },
+            {
+              "text": "stored damage spreads to nearby enemies when released",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% storage time",
+              "stats": {
+                "storage_time": 25
+              },
+              "stats_text": "+25% storage time"
+            },
+            {
+              "text": "x% beam damage",
+              "stats": {
+                "damage": 15
+              },
+              "stats_text": "+15% damage"
+            },
+            {
+              "text": "a release that kills stores damage on the next enemy",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "time_chime",
+          "name": "Chime",
+          "icon": "icon_pocket_watch",
+          "subclass_of": "timekeeping",
+          "tune_cap_materials": 6,
+          "gives_token": "timekeeping",
+          "summary": "Bells chime and stun enemies around you.",
+          "levels": [
+            {
+              "text": "x% chime damage and area",
+              "stats": {
+                "damage": 20,
+                "size": 15
+              },
+              "stats_text": "+20% damage, +15% area"
+            },
+            {
+              "text": "each chime stuns longer than the last",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "x% stun length",
+              "stats": {
+                "stun": 25
+              },
+              "stats_text": "+25% stun length"
+            },
+            {
+              "text": "the last chime of a cycle tolls for the whole screen",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "time_rewind",
+          "name": "Rewind",
+          "icon": "icon_pocket_watch",
+          "subclass_of": "timekeeping",
+          "tune_cap_materials": 6,
+          "gives_token": "timekeeping",
+          "summary": "When badly hurt, you rewind a few seconds of health.",
+          "levels": [
+            {
+              "text": "x% health rewound",
+              "stats": {
+                "heal": 25
+              },
+              "stats_text": "+25% healing"
+            },
+            {
+              "text": "rewinding also clears slows and burns on you",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% cooldown reduction",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "you rewind x more seconds",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "rewinding releases a burst of fire around you",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "time_hourglass",
+          "name": "Hourglass",
+          "icon": "icon_pocket_watch",
+          "subclass_of": "timekeeping",
+          "tune_cap_materials": 6,
+          "gives_token": "timekeeping",
+          "summary": "Hourglasses drop on groups; inside them enemies crawl.",
+          "levels": [
+            {
+              "text": "x% hourglass slow and area",
+              "stats": {
+                "slow": 20,
+                "size": 15
+              },
+              "stats_text": "+20% slow, +15% area"
+            },
+            {
+              "text": "+1 hourglass",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "x% duration",
+              "stats": {
+                "duration": 25
+              },
+              "stats_text": "+25% duration"
+            },
+            {
+              "text": "enemies inside take x% more damage",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "when the sand runs out, the hourglass shatters and burns everything inside",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "time_final",
+          "name": "Master of the House",
+          "icon": "icon_pocket_watch",
+          "line": "timekeeping",
+          "step": 4,
+          "after": "time_3",
+          "final_of": "timekeeping",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "Time and fire: frozen enemies all burn at once when time resumes.",
+          "levels": [
+            {
+              "text": "x% damage released when time resumes",
+              "stats": {
+                "damage": 20
+              },
+              "stats_text": "+20% damage"
+            },
+            {
+              "text": "frozen enemies stack their burns while time is stopped",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% time stop area",
+              "stats": {
+                "size": 25
+              },
+              "stats_text": "+25% area"
+            },
+            {
+              "text": "the beam freezes enemies outright for a moment",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "resuming time sets off every pool and burn at once",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        }
+      ],
+      "line_looks": {
+        "hellfire": "demon_butler"
+      }
     }
   },
   "buffs": {

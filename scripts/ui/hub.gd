@@ -24,6 +24,7 @@ var _sfx: SfxPlayer
 
 func _ready() -> void:
 	Controls.ensure()
+	GameState.hero_id = SaveData.selected_hero
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var args := OS.get_cmdline_user_args()
 	if args.has("--shot-screens"):
@@ -45,6 +46,11 @@ func _ready() -> void:
 		GameState.autopilot = true
 		GameState.god_mode = args.has("--smoke-god")
 		for a in args:
+			if a.begins_with("--smoke-hero="):
+				SaveData.selected_hero = a.trim_prefix("--smoke-hero=")
+				if not SaveData.owned_heroes.has(SaveData.selected_hero):
+					SaveData.owned_heroes.append(SaveData.selected_hero)
+				GameState.hero_id = SaveData.selected_hero
 			if a.begins_with("--smoke-diff="):
 				SaveData.difficulty = a.trim_prefix("--smoke-diff=")
 				SaveData.levels_beaten = ["haunted_meadow", "haunted_meadow_hard"]
@@ -330,6 +336,7 @@ func _select() -> void:
 
 
 func _play() -> void:
+	GameState.hero_id = SaveData.selected_hero
 	get_tree().change_scene_to_file(RUN_SCENE)
 
 

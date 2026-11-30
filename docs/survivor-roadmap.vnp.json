@@ -1,0 +1,321 @@
+{
+ "app": "visual-notepad",
+ "version": 2,
+ "exportedAt": "2026-11-30T22:46:22.805744Z",
+ "projects": [
+  {
+   "id": "885fc181-d0d1-4b34-8345-4ba21e493737",
+   "title": "Medieval Survivor roadmap",
+   "view": {
+    "x": 0,
+    "y": 0,
+    "scale": 0.6
+   },
+   "folderView": "list",
+   "folders": [
+    {
+     "id": "db01ddc9-b9f3-48a3-a5f3-675fa9abc1df",
+     "title": "1. Core run (done)",
+     "color": "mint",
+     "x": 0,
+     "y": 0,
+     "width": 272,
+     "notes": [
+      {
+       "id": "f0683254-128c-47db-b9ca-7b95317eab4d",
+       "title": "Mage on the meadow",
+       "description": "Walks with WASD / pad, camera follows.",
+       "status": "done"
+      },
+      {
+       "id": "02d5354f-fafb-4664-8857-76accc835f47",
+       "title": "Rune Bolt",
+       "description": "Homing bolts, damage numbers, enemy deaths.",
+       "status": "done"
+      },
+      {
+       "id": "a6a073f4-479f-4bd6-a3cb-3fa2bc8675f8",
+       "title": "10-minute horde",
+       "description": "Peasants, crows, wisps, scarecrow elites; pickups (XP, coins, materials, heal).",
+       "status": "done"
+      },
+      {
+       "id": "d0bc41b7-4f54-44cf-8ebd-53b80a4d8372",
+       "title": "Boon slot",
+       "description": "Drops after 50 kills (+25 each time); 3 reel cards, jackpots.",
+       "status": "done"
+      },
+      {
+       "id": "91fd0c46-a3a8-41a6-b94a-b9837b056387",
+       "title": "Scarecrow Lord",
+       "description": "Boss at 10:00: sweep, crow dive, phase 2 on fire.",
+       "status": "done"
+      },
+      {
+       "id": "3d8a9eeb-14cd-4fdb-b676-2168f6d13dbb",
+       "title": "Difficulty",
+       "description": "Normal, Hard, Nightmare.",
+       "status": "done"
+      }
+     ]
+    },
+    {
+     "id": "5be66571-74b6-4f5f-be2d-674a617bd081",
+     "title": "2. Hub and menus (done)",
+     "color": "blue",
+     "x": 300,
+     "y": 0,
+     "width": 272,
+     "notes": [
+      {
+       "id": "dfdd6c17-2317-4d41-9924-0be2357c6012",
+       "title": "Slot-machine hub",
+       "description": "Reel menu: Play, Weapon tree, Upgrades, Heroes, Hero machine, Settings, Quit.",
+       "status": "done"
+      },
+      {
+       "id": "0990a9bb-0fb6-4955-add3-cfc1a2d3bc67",
+       "title": "Weapon tree screen",
+       "description": "Level up, raise cap with materials, evolve, choose line, tokens.",
+       "status": "done"
+      },
+      {
+       "id": "90a83fe7-23fc-45c3-a5df-f4433b14301e",
+       "title": "Upgrades",
+       "description": "9 permanent buffs bought with coins.",
+       "status": "done"
+      },
+      {
+       "id": "d29ba0f0-8806-47bd-a982-46a5ab405bfc",
+       "title": "Settings",
+       "description": "Volume per sound type, fullscreen.",
+       "status": "done"
+      },
+      {
+       "id": "47a8f530-99eb-4b68-8fc7-76cf1a787c5d",
+       "title": "Dev version",
+       "description": "Play Dev.bat: everything unlocked, Dev loadout.",
+       "status": "done"
+      }
+     ]
+    },
+    {
+     "id": "5cff3708-f9e3-464a-bcd6-58cb1c8b38fd",
+     "title": "3. Mage tree (done)",
+     "color": "lilac",
+     "x": 600,
+     "y": 0,
+     "width": 272,
+     "notes": [
+      {
+       "id": "dbf3f0eb-965c-4310-afb9-d5e0f31c9439",
+       "title": "Arcane I-III",
+       "description": "Marks, shards, rune circle, chain reactions.",
+       "status": "done"
+      },
+      {
+       "id": "a49de26a-a49c-4b0e-84c2-edae0e7778d1",
+       "title": "Fire I-III + Phoenix, Scorch, Meteors",
+       "description": "Burst fireballs and subclasses.",
+       "status": "done"
+      },
+      {
+       "id": "f7620486-d089-4370-98df-aecab8a74adc",
+       "title": "Necromancy I-III + Doctor, Poison, Ghosts",
+       "description": "Beam, minions, circles, flasks, portals.",
+       "status": "done"
+      },
+      {
+       "id": "ce5422f2-7b8e-46a9-b827-79d17929761d",
+       "title": "Finals: Living Sun, Lich King",
+       "description": "Heat + Supernova; phylactery + ghost revive.",
+       "status": "done"
+      }
+     ]
+    },
+    {
+     "id": "22e899e5-9f20-4c70-b8e8-b1dad7cb5e99",
+     "title": "4. World and events (done)",
+     "color": "peach",
+     "x": 0,
+     "y": 420,
+     "width": 272,
+     "notes": [
+      {
+       "id": "3949e204-ce54-4304-8399-7945a4c756ed",
+       "title": "Generated meadow",
+       "description": "Terrain, roads, stream, farm / graveyard / forest / ruins, blockers.",
+       "status": "done"
+      },
+      {
+       "id": "ab403900-591f-4f88-8cb8-9a02dd33aba6",
+       "title": "Map events",
+       "description": "Nest, elite arena, cursed altar, shrine, timed events, elite modifiers, field slots.",
+       "status": "done"
+      },
+      {
+       "id": "5e8357be-ae89-4a92-8153-8d375b04b71e",
+       "title": "Art detail pass",
+       "description": "Readable ruins, round edges, shadows, small details.",
+       "status": "done"
+      }
+     ]
+    },
+    {
+     "id": "5b28a5e2-1141-4e65-945a-6821e8550c11",
+     "title": "Tools",
+     "color": "rose",
+     "x": 300,
+     "y": 420,
+     "width": 272,
+     "notes": [
+      {
+       "id": "ca2007ee-d170-42c1-83c0-d3bc347ec458",
+       "title": "Skill Tree Designer",
+       "description": "Artifact where every skill tree starts.",
+       "status": "done"
+      },
+      {
+       "id": "1e50f95e-a011-4d97-a51d-8f5f7afe09b7",
+       "title": "Mock-up template",
+       "description": "scenes/mockups: place tiles and art in Godot.",
+       "status": "done"
+      },
+      {
+       "id": "e4e21ce0-84a0-40c0-89eb-9076bf606c49",
+       "title": "Tests and smoke runs",
+       "description": "Headless runs, screenshots, rule tests.",
+       "status": "done"
+      }
+     ]
+    },
+    {
+     "id": "80e7be54-3cef-4b9a-87ea-dc1dffa3fe89",
+     "title": "5. Now: Paladin + Butler",
+     "color": "blue",
+     "x": 600,
+     "y": 420,
+     "width": 272,
+     "notes": [
+      {
+       "id": "f3d8baff-02fa-4aad-8aaf-c98f8f5860e9",
+       "title": "Trees designed",
+       "description": "Paladin and Demon Butler in the designer.",
+       "status": "done"
+      },
+      {
+       "id": "554f4428-63ae-4a7a-b436-794d486742b9",
+       "title": "Phase 1: playable heroes",
+       "description": "Heroes screen, hero slot machine, Holy Cleave, Hellfire Pool.",
+       "status": "progress"
+      },
+      {
+       "id": "798154af-02ba-4732-b25c-2a2faa85b68b",
+       "title": "Phase 2: Paladin tree + art",
+       "description": "Radiance, Crusader, Bastion, finals.",
+       "status": "idea"
+      },
+      {
+       "id": "4c1400f2-ef59-47ac-b226-86f219d52ec3",
+       "title": "Phase 3: Butler tree + art",
+       "description": "Hellfire, Service, Timekeeping, finals.",
+       "status": "idea"
+      }
+     ]
+    },
+    {
+     "id": "145ba75a-6455-4706-8dea-27d76c4b966f",
+     "title": "6. Next",
+     "color": "mint",
+     "x": 900,
+     "y": 420,
+     "width": 272,
+     "notes": [
+      {
+       "id": "47a9c94b-53db-4da8-a486-66f9a9096e9a",
+       "title": "Level 2: Sunken crypt",
+       "description": "Tiles, 3 enemies + elite, Bone Abbot.",
+       "status": "idea"
+      },
+      {
+       "id": "13dd0a3e-4a63-4c70-a7f5-ea1769b2c4fc",
+       "title": "Polish",
+       "description": "Zones, collision feel, performance.",
+       "status": "idea"
+      },
+      {
+       "id": "06fdce45-fe31-43ea-a474-967431513e70",
+       "title": "Balance pass",
+       "description": "When everything exists. Fire is strongest now.",
+       "status": "idea"
+      },
+      {
+       "id": "472a95bc-120e-4711-aba5-e13270c3b800",
+       "title": "Later",
+       "description": "Level 3 Burning abbey, Blood family, Tome hero.",
+       "status": "idea"
+      }
+     ]
+    }
+   ],
+   "looseNotes": [],
+   "links": [
+    {
+     "id": "f73dfa88-564a-4ab8-a9e6-b2e76b704fc4",
+     "from": "db01ddc9-b9f3-48a3-a5f3-675fa9abc1df",
+     "to": "5be66571-74b6-4f5f-be2d-674a617bd081",
+     "label": "",
+     "arrow": "end",
+     "color": null,
+     "dashed": false
+    },
+    {
+     "id": "74472d93-73ce-40b6-b9c1-f2766cc99f0a",
+     "from": "5be66571-74b6-4f5f-be2d-674a617bd081",
+     "to": "5cff3708-f9e3-464a-bcd6-58cb1c8b38fd",
+     "label": "",
+     "arrow": "end",
+     "color": null,
+     "dashed": false
+    },
+    {
+     "id": "fd108613-08a7-41e1-8946-8fbeca3f152b",
+     "from": "5cff3708-f9e3-464a-bcd6-58cb1c8b38fd",
+     "to": "80e7be54-3cef-4b9a-87ea-dc1dffa3fe89",
+     "label": "",
+     "arrow": "end",
+     "color": null,
+     "dashed": false
+    },
+    {
+     "id": "f460c393-8654-41a4-bf58-e3af8149accc",
+     "from": "22e899e5-9f20-4c70-b8e8-b1dad7cb5e99",
+     "to": "80e7be54-3cef-4b9a-87ea-dc1dffa3fe89",
+     "label": "",
+     "arrow": "end",
+     "color": null,
+     "dashed": false
+    },
+    {
+     "id": "80a8d5f3-0d31-4533-aac9-e4673db97b9b",
+     "from": "80e7be54-3cef-4b9a-87ea-dc1dffa3fe89",
+     "to": "145ba75a-6455-4706-8dea-27d76c4b966f",
+     "label": "",
+     "arrow": "end",
+     "color": null,
+     "dashed": false
+    },
+    {
+     "id": "3c8285dc-4cff-46dd-9923-20994b729403",
+     "from": "5b28a5e2-1141-4e65-945a-6821e8550c11",
+     "to": "80e7be54-3cef-4b9a-87ea-dc1dffa3fe89",
+     "label": "",
+     "arrow": "end",
+     "color": null,
+     "dashed": false
+    }
+   ],
+   "labels": []
+  }
+ ]
+}

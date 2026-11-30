@@ -29,12 +29,14 @@
     {
       "id": "heroes",
       "name": "Heroes",
-      "ready": false
+      "ready": true,
+      "scene": "res://scenes/heroes.tscn"
     },
     {
       "id": "hero_slot",
       "name": "Hero machine",
-      "ready": false
+      "ready": true,
+      "scene": "res://scenes/hero_machine.tscn"
     },
     {
       "id": "settings",

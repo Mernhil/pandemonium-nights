@@ -162,6 +162,24 @@ func _process(delta: float) -> void:
 
 ## The weapon of the active line, then the subclasses of its family.
 func _add_weapons() -> void:
+	match player.def["weapon"]:
+		"holy_cleave":
+			var c := HolyCleave.new()
+			c.combat = combat
+			c.player = player
+			c.enemies = enemies
+			add_child(c)
+			c.setup("holy_cleave")
+			return
+		"hellfire_pool":
+			var h := HellfirePool.new()
+			h.combat = combat
+			h.player = player
+			h.enemies = enemies
+			h.ground_layer = ground_layer
+			add_child(h)
+			h.setup("hellfire_pool")
+			return
 	var line: String = Upgrades.part(GameState.hero_id, GameState.weapon_part).get("line", "arcane")
 	match line:
 		"necromancy":

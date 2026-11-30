@@ -64,6 +64,15 @@ func _build() -> void:
 		c.queue_free()
 	_rows.clear()
 	_buttons.clear()
+	_rows.append({"label": func() -> String: return "Hero:  < %s >" % GameData.hero(hero)["name"],
+		"change": func(d: int) -> void:
+			_apply()
+			var order: Array = GameData.file("heroes")["order"]
+			hero = order[(order.find(hero) + d + order.size()) % order.size()]
+			SaveData.selected_hero = hero
+			GameState.hero_id = hero
+			_subs.clear()
+			_read_current()})
 	_rows.append({"label": func() -> String: return "Line:  < %s >" % _line.capitalize(),
 		"change": func(d: int) -> void:
 			var ls := _lines()
@@ -117,8 +126,8 @@ func _row_input(event: InputEvent, i: int) -> void:
 	get_viewport().set_input_as_handled()
 	var rows_before := _rows.size()
 	(_rows[i]["change"] as Callable).call(d)
-	if i == 0:
-		_build()  # another line has other subclasses
+	if i <= 1:
+		_build()  # another hero or line has other subclasses
 	else:
 		_refresh()
 	if rows_before != _rows.size():

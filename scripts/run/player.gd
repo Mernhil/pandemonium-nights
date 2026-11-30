@@ -17,6 +17,7 @@ var _busy_anim := ""  # attack or hurt playing; walk/idle wait for it
 var _revived := false
 var _autopilot_angle := 0.0
 var _layers: Array[AnimatedSprite2D] = []
+var _face_lock := 0.0  # keep facing the swing for a moment
 var death_guard: Callable  # Lich King: returns true when it takes over a death (ghost form)
 var ghost := false
 var world_map: WorldMap  # Lich King ghost form: cannot be hurt
@@ -58,7 +59,8 @@ func _process(delta: float) -> void:
 		position += velocity * delta
 	if arena_radius > 0.0 and position.distance_to(arena_center) > arena_radius:
 		position = arena_center + (position - arena_center).limit_length(arena_radius)
-	if absf(dir.x) > 0.01:
+	_face_lock = maxf(0.0, _face_lock - delta)
+	if absf(dir.x) > 0.01 and _face_lock <= 0.0:
 		sprite.flip_h = dir.x < 0.0
 	if _busy_anim == "":
 		var anim := "walk" if dir != Vector2.ZERO else "idle"
@@ -70,11 +72,19 @@ func _process(delta: float) -> void:
 		heal(GameState.mod("regen_per_sec") * delta)
 
 
-func play_attack() -> void:
-	if _busy_anim == "hurt" or not sprite.sprite_frames.has_animation("attack"):
+## anim: attack, attack_up or attack_down (the Paladin). face: -1/1 turns the hero toward the swing.
+func play_attack(anim := "attack", face := 0.0) -> void:
+	if _busy_anim == "hurt":
 		return
-	_busy_anim = "attack"
-	sprite.play("attack")
+	if not sprite.sprite_frames.has_animation(anim):
+		anim = "attack"
+		if not sprite.sprite_frames.has_animation(anim):
+			return
+	if face != 0.0:
+		sprite.flip_h = face < 0.0
+		_face_lock = 0.3
+	_busy_anim = anim
+	sprite.play(anim)
 
 
 func take_damage(amount: float) -> void:

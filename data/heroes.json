@@ -1,5 +1,5 @@
 {
-  "_doc": "Hero base stats for runs. tune_ values are starting points for playtests.",
+  "_doc": "Hero base stats for runs. tune_ values are starting points for playtests. order = how heroes are listed; tune_starting_heroes are owned from the start, the others are won on the hero slot machine.",
   "heroes": {
     "mage": {
       "art": "mage",
@@ -7,7 +7,34 @@
       "tune_max_health": 100,
       "tune_move_speed": 70,
       "tune_hit_radius": 6,
+      "tune_invulnerable_after_hit": 0.4,
+      "name": "Mage"
+    },
+    "paladin": {
+      "name": "Paladin",
+      "art": "paladin",
+      "weapon": "holy_cleave",
+      "tune_max_health": 130,
+      "tune_move_speed": 64,
+      "tune_hit_radius": 7,
+      "tune_invulnerable_after_hit": 0.45
+    },
+    "demon_butler": {
+      "name": "Demon Butler",
+      "art": "demon_butler",
+      "weapon": "hellfire_pool",
+      "tune_max_health": 100,
+      "tune_move_speed": 68,
+      "tune_hit_radius": 6,
       "tune_invulnerable_after_hit": 0.4
     }
-  }
+  },
+  "order": [
+    "mage",
+    "paladin",
+    "demon_butler"
+  ],
+  "tune_starting_heroes": [
+    "mage"
+  ]
 }

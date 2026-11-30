@@ -5,7 +5,7 @@ signal kills_changed(kills: int)
 signal boons_changed
 signal xp_changed
 
-var hero_id: String = "mage"
+var hero_id: String = "mage"  # set from SaveData.selected_hero when a run starts
 var time: float = 0.0
 var kills: int = 0
 var rank_xp: float = 0.0

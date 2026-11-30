@@ -11,6 +11,9 @@ var boss_coins: int = 0
 var levels_beaten: Array = []
 var buffs: Dictionary = {}  # boon id -> tier bought with coins
 var difficulty: String = "normal"
+var owned_heroes: Array = []  # heroes you can play (others are won on the hero slot machine)
+var selected_hero: String = "mage"
+var fragments: int = 0  # hero fragments from losing hero spins
 # Settings are shared by every save (real, dev) and kept in their own file.
 const SETTINGS_PATH := "user://settings.json"
 var settings: Dictionary = {"master": 1.0, "frequent": 1.0, "combat": 1.0, "boss": 1.0, "moments": 1.0, "ui": 1.0, "fullscreen": false}
@@ -25,6 +28,11 @@ func _ready() -> void:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	load_save()
+	for h: String in GameData.file("heroes")["tune_starting_heroes"]:
+		if not owned_heroes.has(h):
+			owned_heroes.append(h)
+	if not owned_heroes.has(selected_hero):
+		selected_hero = owned_heroes[0]
 	_load_settings()
 	if args.has("--dev"):
 		_unlock_everything()
@@ -42,15 +50,19 @@ func _unlock_everything() -> void:
 	boss_coins = maxi(boss_coins, 99)
 	if not levels_beaten.has("haunted_meadow"):
 		levels_beaten.append("haunted_meadow")
-	var h := hero("mage")
-	h["rank"] = maxi(int(h["rank"]), rank_cap())
-	h["skill_points"] = maxi(int(h["skill_points"]), 999)
-	var first_time := not h.has("tree")
-	var t := Upgrades.tree("mage")
-	if first_time:
-		for p: Dictionary in Upgrades.parts("mage"):
-			if not p.has("locked") and p.get("line", "") == "arcane":
-				t["parts"][p["id"]] = {"level": Upgrades.max_level(), "cap": Upgrades.max_level()}
+	for id: String in GameData.file("heroes")["order"]:
+		if not owned_heroes.has(id):
+			owned_heroes.append(id)
+		var h := hero(id)
+		h["rank"] = maxi(int(h["rank"]), rank_cap())
+		h["skill_points"] = maxi(int(h["skill_points"]), 999)
+		var first_time := not h.has("tree")
+		var t := Upgrades.tree(id)
+		if first_time:
+			var trunk: String = Upgrades.parts(id)[0]["line"]
+			for p: Dictionary in Upgrades.parts(id):
+				if not p.has("locked") and p.get("line", "") == trunk and not p.has("final_of"):
+					t["parts"][p["id"]] = {"level": Upgrades.max_level(), "cap": Upgrades.max_level()}
 	save()
 
 
@@ -118,7 +130,7 @@ func save() -> void:
 	if f == null:
 		push_error("cannot write %s" % path)
 		return
-	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "materials": materials, "boss_coins": boss_coins, "levels_beaten": levels_beaten, "buffs": buffs, "difficulty": difficulty}, "\t"))
+	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "materials": materials, "boss_coins": boss_coins, "levels_beaten": levels_beaten, "buffs": buffs, "difficulty": difficulty, "owned_heroes": owned_heroes, "selected_hero": selected_hero, "fragments": fragments}, "\t"))
 
 
 func load_save() -> void:
@@ -133,6 +145,9 @@ func load_save() -> void:
 		levels_beaten = parsed.get("levels_beaten", [])
 		buffs = parsed.get("buffs", {})
 		difficulty = parsed.get("difficulty", "normal")
+		owned_heroes = parsed.get("owned_heroes", [])
+		selected_hero = parsed.get("selected_hero", "mage")
+		fragments = int(parsed.get("fragments", 0))
 
 
 func _load_settings() -> void:
