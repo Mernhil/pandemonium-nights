@@ -129,6 +129,19 @@ func _process(delta: float) -> void:
 func _add_weapons() -> void:
 	var line: String = Upgrades.part(GameState.hero_id, GameState.weapon_part).get("line", "arcane")
 	match line:
+		"necromancy":
+			var minions := Minions.new()
+			minions.combat = combat
+			world.add_child(minions)
+			var beam := NecroBeam.new()
+			beam.combat = combat
+			beam.player = player
+			beam.enemies = enemies
+			beam.minions = minions
+			beam.ground_layer = ground_layer
+			add_child(beam)
+			beam.setup(player.def["weapon"])
+			NecroSubclasses.add_all(self, combat, minions, ground_layer)
 		"fire":
 			var f := Fireball.new()
 			f.combat = combat

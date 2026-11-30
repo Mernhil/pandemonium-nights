@@ -12,3 +12,12 @@ Ask the user for these before building the systems that need them. Do not improv
 | UI text | A pixel font for text (only the damage digits in `art/font/` exist; use a free pixel font such as one under the OFL, and ask the user first) |
 
 Everything for the vertical slice and the Mage's Fire and Necromancy families now exists: see the conventions table in `CLAUDE.md` and `art/index.json`.
+
+## Needed for the Mage tree (30 Nov 2026)
+
+| Needed for | Art |
+| --- | --- |
+| Living Sun (Fire final) | The hovering sun (idle loop, firing), its Supernova burst, the Living Sun hero redesign; Heat bar for the HUD |
+| Lich King (Necromancy final) | The phylactery (idle, draining glow), the ghost-form hero, the Lich King hero redesign |
+| Necromancy: Poison | The flying minion that carries the flasks (until then the flasks fall from above the screen); a red flask and red zone (purple is used for the weakening flask for now) |
+

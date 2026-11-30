@@ -65,6 +65,18 @@ static func level_effect(hero: String, id: String, n: int) -> Dictionary:
 	return levels[i] if i >= 0 and i < levels.size() else {"text": "", "stats": {}}
 
 
+## What the game shows for reaching level n: the mechanic's name, or the stats with real numbers.
+static func level_display(hero: String, id: String, n: int) -> String:
+	var mech := GameData.mech(id, n)
+	var fx := level_effect(hero, id, n)
+	var stats_text := String(fx.get("stats_text", ""))
+	if mech.has("display"):
+		return mech["display"] + ("; " + stats_text if stats_text != "" else "")
+	if stats_text != "":
+		return stats_text
+	return String(fx.get("text", ""))
+
+
 static func can_level(hero: String, id: String) -> String:
 	if not owned(hero, id):
 		return "Not unlocked"

@@ -196,14 +196,14 @@ func _build_detail() -> void:
 	var lvl := Upgrades.level(hero, id)
 	var placeholder := false
 	for n in range(2, Upgrades.max_level() + 1):
-		var fx: Dictionary = Upgrades.level_effect(hero, id, n)
-		var text := String(fx["text"])
+		var text := Upgrades.level_display(hero, id, n)
 		if text.ends_with(" (placeholder)"):
 			text = text.trim_suffix(" (placeholder)")
 			placeholder = true
 		var reached := n <= lvl
-		_detail.add_child(UiKit.label("L%d  %s" % [n, text], Rect2(x, y, 212, 10), Color(0.6, 1, 0.6) if reached else Color(1, 1, 1, 0.5)))
-		y += 11.0
+		var line := UiKit.label("L%d  %s" % [n, text], Rect2(x, y, 212, 20), Color(0.6, 1, 0.6) if reached else Color(1, 1, 1, 0.5))
+		_detail.add_child(line)
+		y += 11.0 if text.length() < 34 else 20.0
 	if placeholder:
 		_detail.add_child(UiKit.label("Placeholder levels", Rect2(x, y + 2, 212, 10), Color(1, 0.85, 0.5, 0.6)))
 	y += 18.0

@@ -520,6 +520,103 @@
               },
               "stats_text": "+1 minion per kill, +20% minion damage, +15% minion attack speed, +20% minion health, +1 minion defense"
             }
+          ],
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5
+        },
+        {
+          "id": "necro_2",
+          "name": "Necromancy II",
+          "icon": "icon_family_necromancy",
+          "line": "necromancy",
+          "step": 2,
+          "after": "necro_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "A kill opens a magic circle that summons 2 minions and one stronger zombie.",
+          "levels": [
+            {
+              "text": "x% minion damage and circle cooldown reduction",
+              "stats": {
+                "minion_damage": 15,
+                "circle_cooldown": -10
+              },
+              "stats_text": "+15% minion damage, -10% circle cooldown"
+            },
+            {
+              "text": "adds 2 more rays",
+              "stats": {
+                "rays": 2
+              },
+              "stats_text": "+2 rays"
+            },
+            {
+              "text": "x% minion health",
+              "stats": {
+                "minion_health": 20
+              },
+              "stats_text": "+20% minion health"
+            },
+            {
+              "text": "x% beam damage",
+              "stats": {
+                "damage": 15
+              },
+              "stats_text": "+15% damage"
+            },
+            {
+              "text": "if an enemy wlaks into the portal they get slowed and deal x% less damge",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "necro_3",
+          "name": "Necromancy III",
+          "icon": "icon_family_necromancy",
+          "line": "necromancy",
+          "step": 3,
+          "after": "necro_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "necromancy",
+          "summary": "When the circle pops it eats the enemies inside and spawns minions from what it ate; enemies with too much health take damage instead.",
+          "levels": [
+            {
+              "text": "x% circle area",
+              "stats": {
+                "circle_area": 20
+              },
+              "stats_text": "+20% circle area"
+            },
+            {
+              "text": "add a bigger minion with more health",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% minion damage",
+              "stats": {
+                "minion_damage": 15
+              },
+              "stats_text": "+15% minion damage"
+            },
+            {
+              "text": "x% circle cooldown reduction",
+              "stats": {
+                "circle_cooldown": -15
+              },
+              "stats_text": "-15% circle cooldown"
+            },
+            {
+              "text": "if the magic circle kills more than 5 units after popping it respawns and pops another time or deals x amounto f damage to a boss, to a max of 3 times",
+              "stats": {},
+              "stats_text": ""
+            }
           ]
         },
         {
@@ -560,7 +657,10 @@
               "stats": {},
               "stats_text": ""
             }
-          ]
+          ],
+          "accessory": "mage_necro_acc_doctor_apron",
+          "tune_cap_materials": 6,
+          "gives_token": "necromancy"
         },
         {
           "id": "necro_poison",
@@ -603,7 +703,10 @@
               },
               "stats_text": "+1 projectile"
             }
-          ]
+          ],
+          "accessory": "mage_necro_acc_poison_flasks",
+          "tune_cap_materials": 6,
+          "gives_token": "necromancy"
         },
         {
           "id": "necro_ghost",
@@ -648,7 +751,10 @@
               },
               "stats_text": "+40% duration"
             }
-          ]
+          ],
+          "accessory": "mage_necro_acc_ghost_spirits",
+          "tune_cap_materials": 6,
+          "gives_token": "necromancy"
         }
       ],
       "line_looks": {
