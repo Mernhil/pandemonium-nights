@@ -167,32 +167,122 @@ def phylactery(state, f):
     return img
 
 
-def colossus_torso(img, hip, bob, f, kind):
-    x, y = hip
-    for yy in range(y - 27, y + 1):                                 # thick spine
-        put(img, x + 1, yy, BONE[2]); put(img, x + 2, yy, BONE[3])
-    for k in range(6):                                              # solid curved ribs with gaps between
-        yy = y - 9 - k * 3; w = 12 - abs(k - 2.5) * 1.3
-        for xx in range(int(x - w + 2), int(x + w + 2)):
-            t = abs(xx - x - 2) / w
-            put(img, xx, yy + round(t * t * 2), BONE[1] if xx < x + 3 else BONE[2])
-            put(img, xx, yy + 1 + round(t * t * 2), BONE[3])
-    blob(img, x + 2, y - 16, 4, 6, [NEC[0], NEC[1], NEC[2]])        # green soul fire inside the ribs
-    for xx in range(x - 7, x + 11): put(img, xx, y - 1, BONE[1]); put(img, xx, y, BONE[2])   # pelvis
-    for sx in (x - 11, x + 14):                                     # skull pauldrons on the shoulders
-        blob(img, sx, y - 27, 4.5, 4, BONE[:3])
-        put(img, sx - 1, y - 27, "#1b1626"); put(img, sx + 1, y - 27, "#1b1626")
-    for xx in range(x - 9, x + 13): put(img, xx, y - 26, BONE[1]); put(img, xx, y - 25, BONE[2])
-    hx, hy = x + 5, y - 34                                          # horned skull
-    blob(img, hx, hy, 6, 5.5, BONE[:3])
-    for sgn in (-1, 1):
-        for k in range(6): put(img, hx + sgn * (5 + k), hy - 2 - k * 1.2, BONE[1]); put(img, hx + sgn * (5 + k), hy - 1 - k * 1.2, BONE[2])
-    for ex in (hx + 1, hx + 4): put(img, ex, hy, NEC[1]); put(img, ex, hy + 1, NEC[0])
-    for xx in range(hx - 1, hx + 6): put(img, xx, hy + 4, BONE[3] if xx % 2 else BONE[1])
+DARK = "#1b1626"
 
 
-COLOSSUS = dict(leg=26, leg_r=3.4, stance=6, leg_c=(BONE[1], BONE[2]), leg_w=6, foot=BONE[3], torso=colossus_torso, shoulder=(10, -25), arm=2.6,
-                arm_c=[BONE[0], BONE[1], BONE[2], BONE[3]], arm_r=3.2, hand=BONE[1])
+def bone(img, a, b, r=1.6):
+    """a long bone: shaft with a lit top edge and knobs at both ends."""
+    limb(img, a, b, r, [BONE[0], BONE[1], BONE[2]])
+    for p in (a, b):
+        blob(img, p[0], p[1], r + 1.1, r + 1.1, [BONE[0], BONE[1], BONE[2]])
+
+
+def colossus_frame(kind, f):
+    """Bone colossus (80x80, feet (40, 74)): a real skeleton. Two-part legs with knees, pelvis,
+    segmented spine, ribcage with the green soul fire, two-part arms, a bone club, spiked skull."""
+    W, H, fx, fy = 80, 80, 40, 74
+    img = new(W, H)
+    if kind == "idle":
+        bob, step = [0, 1][f], [(0, 0), (0, 0)][f]
+    elif kind == "walk":
+        bob, step = [0, -1, 0, -1][f], [(-5, 5), (0, 0), (5, -5), (0, 0)][f]
+    else:
+        bob, step = [0, -1, 1][f], [(-2, 3), (-4, 5), (-3, 4)][f]
+    hip = (fx - 4, fy - 27 + bob)
+    lean = [0, -2, 3][f] if kind == "attack" else 0
+    # Legs: back leg darker, front leg lit. Thigh to knee, shin to foot, flat foot bones.
+    for side, off in ((-1, step[0]), (1, step[1])):
+        hx = hip[0] + side * 5
+        foot = (fx + side * 6 + off, fy - 2)
+        knee = ((hx + foot[0]) / 2 + 3, (hip[1] + foot[1]) / 2 - 1)
+        layer = new(W, H)
+        bone(layer, (hx, hip[1] + 2), knee, 1.8)
+        bone(layer, knee, foot, 1.6)
+        for k in range(-3, 6): put(layer, foot[0] + k, fy, BONE[2]); put(layer, foot[0] + k, fy - 1, BONE[1] if k % 3 else BONE[3])
+        if side < 0:
+            layer = Image.eval(layer, lambda v: v)  # back leg: drawn first, shaded below
+            px = layer.load()
+            for y in range(H):
+                for x in range(W):
+                    r, g, b, a = px[x, y]
+                    if a: px[x, y] = (int(r * .78), int(g * .78), int(b * .8), a)
+        img.alpha_composite(layer)
+    x, y = hip[0] + lean, hip[1]
+    # Pelvis: a wide bony bowl with two holes.
+    for yy in range(y - 3, y + 4):
+        w = 9 - abs(yy - y) * 1.2
+        for xx in range(int(x - w), int(x + w + 1)):
+            put(img, xx, yy, BONE[1] if yy < y else BONE[2])
+    put(img, x - 4, y, DARK); put(img, x + 4, y, DARK)
+    # Spine: stacked vertebrae.
+    for k in range(8):
+        vy = y - 4 - k * 3
+        put(img, x - 1, vy, BONE[2]); put(img, x, vy, BONE[1]); put(img, x + 1, vy, BONE[2])
+        put(img, x, vy - 1, BONE[3]); put(img, x - 2, vy, BONE[3]); put(img, x + 2, vy, BONE[3])
+    # Ribcage: ribs curving forward around the soul fire.
+    blob(img, x + 2, y - 17, 5, 5.5, ["#d8ffe0", NEC[0], NEC[1], NEC[2]])
+    for k in range(4):
+        ry = y - 11 - k * 3
+        w = 10 - abs(k - 1.8) * 1.4
+        for xx in range(int(x - w + 1), int(x + w + 3)):
+            t = (xx - x - 1) / w
+            yy = ry + round(t * t * 3)
+            put(img, xx, yy, BONE[0] if xx < x + 2 else BONE[1])
+            if abs(t) > .55: put(img, xx, yy + 1, BONE[2])
+    # Shoulder girdle.
+    sy = y - 27
+    for xx in range(x - 11, x + 13): put(img, xx, sy, BONE[1]); put(img, xx, sy + 1, BONE[2])
+    # Skull: big, with a jaw, glowing eye sockets and a crown of short bone spikes.
+    hx, hy = x + 4, sy - 7 + (1 if kind == "attack" and f == 2 else 0)
+    blob(img, hx, hy, 6.5, 6, [BONE[0], BONE[1], BONE[2]])
+    for xx in range(hx - 3, hx + 6): put(img, xx, hy + 5, BONE[2]); put(img, xx, hy + 6, BONE[1] if xx % 2 else DARK)   # jaw and teeth
+    for ex in (hx, hx + 4):
+        put(img, ex, hy, DARK); put(img, ex, hy + 1, DARK); put(img, ex + 1, hy, NEC[0]); put(img, ex + 1, hy + 1, NEC[1])
+    put(img, hx + 2, hy + 3, DARK)                                     # nose hole
+    for k, sx in enumerate((-4, -1, 2, 5)):                             # bone crown spikes
+        tall = 4 if k in (1, 2) else 3
+        for d in range(tall): put(img, hx + sx, hy - 6 - d, BONE[1] if d < tall - 1 else BONE[0])
+    # Arms: back arm hangs, front arm swings the club.
+    back_sh, front_sh = (x - 10, sy + 1), (x + 11, sy + 1)
+    sway = [0, 1, 0, -1][f] if kind == "walk" else 0
+    b_elbow, b_hand = (back_sh[0] - 2 + sway, back_sh[1] + 10), (back_sh[0] + sway, back_sh[1] + 19)
+    arm = new(W, H)
+    bone(arm, back_sh, b_elbow, 1.4); bone(arm, b_elbow, b_hand, 1.3)
+    px = arm.load()
+    for yy in range(H):
+        for xx in range(W):
+            r, g, b, a = px[xx, yy]
+            if a: px[xx, yy] = (int(r * .78), int(g * .78), int(b * .8), a)
+    img.alpha_composite(arm)
+    if kind == "attack":
+        elbow, hand = [((front_sh[0] - 3, front_sh[1] - 4), (front_sh[0] - 8, front_sh[1] - 6)),
+                       ((front_sh[0] + 7, front_sh[1] - 2), (front_sh[0] + 13, front_sh[1] - 5)),
+                       ((front_sh[0] + 6, front_sh[1] + 6), (front_sh[0] + 11, front_sh[1] + 14))][f]
+    else:
+        elbow, hand = (front_sh[0] + 3 - sway, front_sh[1] + 10), (front_sh[0] + 7 - sway, front_sh[1] + 18)
+    bone(img, front_sh, elbow, 1.6); bone(img, elbow, hand, 1.5)
+    # The club: a huge femur held at one end.
+    dx, dy = hand[0] - elbow[0], hand[1] - elbow[1]
+    n = math.hypot(dx, dy) or 1
+    tip = (hand[0] + dx / n * 12, hand[1] + dy / n * 12)
+    limb(img, hand, tip, 2.2, [BONE[0], BONE[1], BONE[2], BONE[3]])
+    blob(img, tip[0], tip[1], 4.2, 4.2, [BONE[0], BONE[1], BONE[2]])
+    blob(img, hand[0], hand[1], 2.2, 2.2, [BONE[1], BONE[2]])
+    if kind == "attack" and f == 2:                                      # slam dust
+        for k in range(5): put(img, tip[0] - 7 + k * 3, fy - (k % 2), "#d8cfb4", 200)
+    return outline(img)
+
+
+def build_colossus(S, A):
+    frames = {k: [colossus_frame(k, f) for f in range(n)] for k, n in (("idle", 2), ("walk", 4), ("attack", 3))}
+    from mage_tree import death_of
+    for name, imgs, ms, loop in (("idle", frames["idle"], [500, 500], True), ("walk", frames["walk"], [240] * 4, True),
+                                 ("attack", frames["attack"], [200, 90, 220], False),
+                                 ("death", [death_of(frames["walk"][1], 80, 80, (40, 74), f, NEC[1]) for f in range(4)], [120, 140, 160, 200], False),
+                                 ("hurt", [hurt(frames["walk"][0])], [100], False)):
+        names = []
+        for i, im in enumerate(imgs): n = f"summon_bone_colossus_{name}_{i}"; S[n] = im; names.append(n)
+        A[f"summon_bone_colossus_{name}"] = dict(frames=names, ms=ms, loop=loop)
 
 
 def build_final_classes():
@@ -215,7 +305,7 @@ def build_final_classes():
         names = []
         for f in range(n): nm = f"prop_phylactery_{state}_{f}"; S[nm] = phylactery(state, f); names.append(nm)
         A[f"prop_phylactery_{state}"] = dict(frames=names, ms=ms, loop=loop)
-    creature(S, A, "summon_bone_colossus", 80, 80, (40, 74), COLOSSUS, [240] * 4)
+    build_colossus(S, A)
     return S, A
 
 
