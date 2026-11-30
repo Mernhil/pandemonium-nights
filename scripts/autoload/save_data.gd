@@ -13,8 +13,9 @@ var buffs: Dictionary = {}  # boon id -> tier bought with coins
 
 
 func _ready() -> void:
-	if OS.get_cmdline_user_args().has("--smoke"):
-		path = "user://save_smoke.json"  # the smoke test never touches the real save
+	var args := OS.get_cmdline_user_args()
+	if args.has("--smoke") or args.has("--test"):
+		path = "user://save_smoke.json"  # smoke runs and tests never touch the real save
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	load_save()

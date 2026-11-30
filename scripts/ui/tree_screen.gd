@@ -262,8 +262,8 @@ func _detail_has_focus() -> bool:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()  # first: going back changes the scene
 		if _detail_has_focus():
 			(_nodes[_selected] as Button).grab_focus()
 		else:
 			get_tree().change_scene_to_file(HUB_SCENE)
-		get_viewport().set_input_as_handled()

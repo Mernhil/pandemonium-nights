@@ -236,15 +236,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		SaveData.save()
 		get_tree().reload_current_scene()
 		return
+	# Mark the key handled first: picking an option can change the scene, after which this hub
+	# has no viewport any more.
 	if event.is_action_pressed("ui_up") or event.is_action_pressed("move_up"):
+		get_viewport().set_input_as_handled()
 		_move(-1)
 	elif event.is_action_pressed("ui_down") or event.is_action_pressed("move_down"):
+		get_viewport().set_input_as_handled()
 		_move(1)
 	elif event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
 		_select()
-	else:
-		return
-	get_viewport().set_input_as_handled()
 
 
 func _on_reel_input(event: InputEvent) -> void:

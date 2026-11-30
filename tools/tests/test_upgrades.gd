@@ -1,6 +1,6 @@
 extends Node
 ## Headless check of the weapon tree and Upgrades rules on a throwaway save:
-##   godot --headless --path . res://tools/tests/test_upgrades.tscn -- --smoke
+##   godot --headless --path . res://tools/tests/test_upgrades.tscn -- --test
 ## (--smoke makes SaveData use user://save_smoke.json.) Exit code 1 on failure.
 
 var errors := 0
