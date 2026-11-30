@@ -1,0 +1,80 @@
+class_name HordeDirector
+extends Node
+## Spawns the level's horde from data/horde.json: phases by time, weighted enemy mix, fixed elites.
+
+var enemies: EnemyManager
+var player: Player
+var def: Dictionary
+
+var _wave_left := 0.0
+var _next_elite := 0
+
+
+func setup() -> void:
+	def = GameData.horde()
+	enemies.spawn_distance = float(def["tune_spawn_distance"])
+	enemies.despawn_distance = float(def["tune_despawn_distance"])
+
+
+func _process(delta: float) -> void:
+	var t := GameState.time
+	var elites: Array = def["elites"]
+	while _next_elite < elites.size() and t >= float(elites[_next_elite]["at_second"]):
+		_spawn_one(elites[_next_elite]["enemy"])
+		_next_elite += 1
+	var phase := _phase(t)
+	_wave_left -= delta
+	if _wave_left > 0.0:
+		return
+	_wave_left = float(phase["spawn_every"])
+	var room := int(def["tune_max_alive"]) - enemies.alive_count()
+	var count := mini(int(phase["per_wave"]), room)
+	var n := 0
+	while n < count:
+		var id := _pick(phase["weights"])
+		if id == "crow":
+			n += _spawn_flock()
+		else:
+			_spawn_one(id)
+			n += 1
+
+
+func _phase(t: float) -> Dictionary:
+	var current: Dictionary = def["phases"][0]
+	for p: Dictionary in def["phases"]:
+		if t >= float(p["from_second"]):
+			current = p
+	return current
+
+
+func _pick(weights: Dictionary) -> String:
+	var total := 0.0
+	for id: String in weights:
+		total += float(weights[id])
+	var r := randf() * total
+	for id: String in weights:
+		r -= float(weights[id])
+		if r <= 0.0:
+			return id
+	return weights.keys()[0]
+
+
+func _health_multiplier() -> float:
+	return 1.0 + float(def["tune_health_growth_per_minute"]) * GameState.time / 60.0
+
+
+func _ring_point(angle: float) -> Vector2:
+	return player.position + Vector2.from_angle(angle) * enemies.spawn_distance
+
+
+func _spawn_one(id: String) -> void:
+	enemies.spawn(id, _ring_point(randf() * TAU), _health_multiplier())
+
+
+func _spawn_flock() -> int:
+	var size: Array = GameData.enemy("crow")["tune_flock_size"]
+	var count := randi_range(int(size[0]), int(size[1]))
+	var center := _ring_point(randf() * TAU)
+	for i in count:
+		enemies.spawn("crow", center + Vector2(randf_range(-14, 14), randf_range(-10, 10)), _health_multiplier())
+	return count

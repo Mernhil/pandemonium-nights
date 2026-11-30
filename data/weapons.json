@@ -1,0 +1,23 @@
+{
+  "_doc": "Weapon base stats at level 1. Speeds in px/s, ranges in px, times in seconds. tune_ values are starting points.",
+  "weapons": {
+    "rune_bolt": {
+      "form": "bullet",
+      "art": "fx_rune_bolt",
+      "impact_art": "fx_rune_impact",
+      "sfx_fire": "mage_rune_bolt",
+      "sfx_impact": "mage_rune_impact",
+      "tune_damage": 14,
+      "tune_cooldown": 0.8,
+      "tune_projectile_speed": 170,
+      "tune_count": 1,
+      "tune_pierce": 0,
+      "tune_size": 1.0,
+      "tune_hit_radius": 6,
+      "tune_range": 230,
+      "tune_lifetime": 2.2,
+      "tune_homing_turn_rate": 5.0,
+      "tune_volley_spread_delay": 0.08
+    }
+  }
+}

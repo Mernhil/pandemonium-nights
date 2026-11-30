@@ -14,3 +14,5 @@ Ask the user for these before building the systems that need them. Do not improv
 | Hub | Pseudo-3D slot-machine menu with lever animation; hero slot machine |
 
 Done: meadow enemies `enemy_peasant`, `enemy_crow`, `enemy_wisp`, `enemy_scarecrow_elite` (walk, hurt, death).
+
+TEMP stand-ins in use (plain Godot UI, agreed 30 Nov 2026; replace when the art arrives): `scripts/ui/TEMP_hud.gd` (health bar, timer, kills), `scripts/ui/TEMP_boon_picker.gd` (boon slot and cards), `scenes/TEMP_hub.tscn` + `scripts/ui/TEMP_hub.gd` (hub).

@@ -1,0 +1,61 @@
+class_name GameData
+extends RefCounted
+## Read-only access to data/*.json. Files are parsed once and cached.
+
+
+static var _cache: Dictionary = {}
+
+
+static func file(name: String) -> Dictionary:
+	if not _cache.has(name):
+		var text := FileAccess.get_file_as_string("res://data/%s.json" % name)
+		var parsed: Variant = JSON.parse_string(text)
+		if not parsed is Dictionary:
+			push_error("data/%s.json is missing or not a JSON object" % name)
+			parsed = {}
+		_cache[name] = parsed
+	return _cache[name]
+
+
+static func hero(id: String) -> Dictionary:
+	return file("heroes")["heroes"][id]
+
+
+static func weapon(id: String) -> Dictionary:
+	return file("weapons")["weapons"][id]
+
+
+static func enemy(id: String) -> Dictionary:
+	return file("enemies")["enemies"][id]
+
+
+static func progression() -> Dictionary:
+	return file("progression")
+
+
+static func horde() -> Dictionary:
+	return file("horde")
+
+
+static func boons() -> Array:
+	return file("boons")["boons"]
+
+
+static func boon(id: String) -> Dictionary:
+	for b: Dictionary in boons():
+		if b["id"] == id:
+			return b
+	return {}
+
+
+static func jackpots() -> Array:
+	return file("boons")["jackpots"]
+
+
+static func sprite_frames(art_key: String) -> SpriteFrames:
+	return load("res://art/%s/%s.tres" % [art_key, art_key]) as SpriteFrames
+
+
+static func vec2(value: Variant) -> Vector2:
+	var a: Array = value
+	return Vector2(float(a[0]), float(a[1]))

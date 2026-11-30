@@ -1,0 +1,233 @@
+class_name EnemyManager
+extends Node2D
+## Owns every enemy: pooled sprites, one update loop, a spatial grid for hits and spacing.
+## No physics bodies: enemies steer toward the hero and push apart from close neighbours.
+
+signal enemy_killed(enemy: Enemy)
+signal enemy_damaged(enemy: Enemy, amount: float)
+
+const CELL := 32.0
+const MAX_NEIGHBOURS := 6
+const HURT_FLASH := 0.12
+
+
+class Enemy:
+	extends RefCounted
+	var id: String
+	var def: Dictionary
+	var sprite: AnimatedSprite2D
+	var pos := Vector2.ZERO
+	var vel := Vector2.ZERO
+	var hp := 0.0
+	var max_hp := 0.0
+	var speed := 0.0
+	var radius := 0.0
+	var damage := 0.0
+	var body_offset := Vector2.ZERO  # from feet/shadow to the middle of the body
+	var behaviour := "chase"
+	var dying := false
+	var hurt_left := 0.0
+	var phase := 0.0
+
+	func center() -> Vector2:
+		return pos + body_offset
+
+	func alive() -> bool:
+		return not dying
+
+
+var player: Player
+var active: Array[Enemy] = []
+var despawn_distance := 700.0
+var spawn_distance := 360.0
+var _pool: Dictionary = {}  # enemy id -> Array of free Enemy
+var _grid: Dictionary = {}  # Vector2i -> Array of Enemy
+
+
+func _ready() -> void:
+	y_sort_enabled = true
+
+
+func spawn(id: String, pos: Vector2, health_multiplier: float) -> Enemy:
+	var e := _take(id)
+	e.pos = pos
+	e.vel = Vector2.ZERO
+	e.max_hp = float(e.def["tune_health"]) * health_multiplier
+	e.hp = e.max_hp
+	e.dying = false
+	e.hurt_left = 0.0
+	e.phase = randf() * TAU
+	e.sprite.position = pos
+	e.sprite.visible = true
+	e.sprite.modulate = Color.WHITE
+	e.sprite.play("walk")
+	e.sprite.frame = randi() % e.sprite.sprite_frames.get_frame_count("walk")
+	active.append(e)
+	return e
+
+
+func alive_count() -> int:
+	var n := 0
+	for e in active:
+		if e.alive():
+			n += 1
+	return n
+
+
+func _take(id: String) -> Enemy:
+	var free: Array = _pool.get(id, [])
+	if not free.is_empty():
+		return free.pop_back()
+	var e := Enemy.new()
+	e.id = id
+	e.def = GameData.enemy(id)
+	e.speed = float(e.def["tune_speed"])
+	e.radius = float(e.def["tune_radius"])
+	e.damage = float(e.def["tune_contact_damage"])
+	e.behaviour = e.def["behaviour"]
+	var offset := GameData.vec2(e.def["ground_offset"])
+	e.body_offset = Vector2(0, offset.y)
+	e.sprite = AnimatedSprite2D.new()
+	e.sprite.sprite_frames = GameData.sprite_frames(e.def["art"])
+	e.sprite.offset = offset
+	add_child(e.sprite)
+	return e
+
+
+func _release(e: Enemy) -> void:
+	e.sprite.visible = false
+	e.sprite.stop()
+	if not _pool.has(e.id):
+		_pool[e.id] = []
+	_pool[e.id].append(e)
+
+
+func _process(delta: float) -> void:
+	if player == null:
+		return
+	_rebuild_grid()
+	var target := player.position
+	var i := active.size() - 1
+	while i >= 0:
+		var e := active[i]
+		if e.dying:
+			if not e.sprite.is_playing():
+				active.remove_at(i)
+				_release(e)
+			i -= 1
+			continue
+		_steer(e, target, delta)
+		e.pos += e.vel * delta
+		var to_player := target - e.pos
+		var dist := to_player.length()
+		if dist > despawn_distance:
+			# Fell far behind: bring it back on the ring ahead of the hero instead of losing it.
+			var ahead := player.velocity.normalized() if player.velocity != Vector2.ZERO else -to_player / dist
+			e.pos = target + ahead.rotated(randf_range(-0.8, 0.8)) * spawn_distance
+		elif dist < e.radius + player.hit_radius:
+			player.take_damage(e.damage)
+		e.sprite.position = e.pos
+		if absf(e.vel.x) > 1.0:
+			e.sprite.flip_h = e.vel.x < 0.0
+		if e.hurt_left > 0.0:
+			e.hurt_left -= delta
+			if e.hurt_left <= 0.0:
+				e.sprite.play("walk")
+		i -= 1
+
+
+func _steer(e: Enemy, target: Vector2, delta: float) -> void:
+	var to := target - e.pos
+	var dir := to.normalized()
+	match e.behaviour:
+		"swarm":
+			# Swoops: turns slowly, so a flock overshoots and loops back.
+			e.vel = e.vel.lerp(dir * e.speed, clampf(1.6 * delta, 0.0, 1.0))
+			if e.vel.length() < e.speed * 0.5:
+				e.vel = e.vel.normalized() * e.speed * 0.5 if e.vel != Vector2.ZERO else dir * e.speed
+			return
+		"zigzag":
+			e.phase += delta * float(e.def["tune_zigzag_frequency"])
+			dir = (dir + dir.orthogonal() * sin(e.phase) * float(e.def["tune_zigzag_amplitude"])).normalized()
+	var push := Vector2.ZERO
+	if not e.def.get("flying", false):
+		push = _separation(e)
+	e.vel = dir * e.speed + push * e.speed
+
+
+func _separation(e: Enemy) -> Vector2:
+	var push := Vector2.ZERO
+	var checked := 0
+	var c := _cell(e.pos)
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var list: Array = _grid.get(c + Vector2i(dx, dy), [])
+			for other: Enemy in list:
+				if other == e or other.def.get("flying", false):
+					continue
+				var d := e.pos - other.pos
+				var min_d := e.radius + other.radius
+				var dist := d.length()
+				if dist < min_d and dist > 0.001:
+					push += d / dist * (1.0 - dist / min_d)
+				checked += 1
+				if checked >= MAX_NEIGHBOURS:
+					return push
+	return push
+
+
+func _cell(p: Vector2) -> Vector2i:
+	return Vector2i(floori(p.x / CELL), floori(p.y / CELL))
+
+
+func _rebuild_grid() -> void:
+	_grid.clear()
+	for e in active:
+		if e.dying:
+			continue
+		var c := _cell(e.center())
+		if not _grid.has(c):
+			_grid[c] = []
+		_grid[c].append(e)
+
+
+## Living enemies whose body overlaps the circle.
+func query_circle(center: Vector2, r: float) -> Array[Enemy]:
+	var out: Array[Enemy] = []
+	var reach := r + 16.0
+	var lo := _cell(center - Vector2(reach, reach))
+	var hi := _cell(center + Vector2(reach, reach))
+	for cy in range(lo.y, hi.y + 1):
+		for cx in range(lo.x, hi.x + 1):
+			var list: Array = _grid.get(Vector2i(cx, cy), [])
+			for e: Enemy in list:
+				if e.alive() and e.center().distance_to(center) <= r + e.radius:
+					out.append(e)
+	return out
+
+
+func nearest(from: Vector2, max_range: float, skip: Array = []) -> Enemy:
+	var best: Enemy = null
+	var best_d := max_range * max_range
+	for e in active:
+		if e.dying or skip.has(e):
+			continue
+		var d := from.distance_squared_to(e.center())
+		if d < best_d:
+			best_d = d
+			best = e
+	return best
+
+
+func damage(e: Enemy, amount: float) -> void:
+	if e.dying:
+		return
+	e.hp -= amount
+	enemy_damaged.emit(e, amount)
+	if e.hp <= 0.0:
+		e.dying = true
+		e.sprite.play("death")
+		enemy_killed.emit(e)
+	else:
+		e.hurt_left = HURT_FLASH
+		e.sprite.play("hurt")

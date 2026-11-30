@@ -20,3 +20,13 @@ Godot 4.7 project with the art, data and design ready for Claude Code.
 | `tools/validate.gd` | Headless check that every asset loads and the pixel settings are right |
 | `data/` | Progression rules, boons, the Mage tree, stat conversion |
 | `scenes/`, `scripts/` | Godot scenes and scripts (currently the asset preview) |
+
+## Smoke test
+
+Headless run with an autopilot hero (circles, picks the first boon, its own save file), prints a line per minute:
+
+```
+godot --headless --path . --fixed-fps 60 -- --smoke                 # full 10-minute run, the hero can die
+godot --headless --path . --fixed-fps 60 -- --smoke --smoke-god     # hero takes no damage (horde/performance check)
+godot --headless --path . --fixed-fps 60 -- --smoke --smoke-short   # 2-minute run
+```

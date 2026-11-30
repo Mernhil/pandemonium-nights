@@ -6,7 +6,11 @@
     "tune_rank_cap_per_new_level_beaten": 10,
     "catch_up_xp_multiplier": 2.0,
     "catch_up_rule": "applies to heroes whose rank is below the highest-ranked hero",
-    "tune_target_runs_for_full_tree": 25
+    "tune_target_runs_for_full_tree": 25,
+    "tune_xp_to_next_rank": {
+      "base": 40,
+      "growth": 1.25
+    }
   },
   "costs": {
     "weapon_level": 1,
@@ -15,7 +19,14 @@
   "weapon_levels": {
     "max": 6,
     "early_cap": 3,
-    "stats_per_level": ["projectile_speed", "size", "count", "pierce", "damage", "cooldown"]
+    "stats_per_level": [
+      "projectile_speed",
+      "size",
+      "count",
+      "pierce",
+      "damage",
+      "cooldown"
+    ]
   },
   "subclass_tokens": {
     "earned_by": "maxing the family line or any subclass",
@@ -34,9 +45,19 @@
     "keep": 1
   },
   "field_slots": {
-    "dropped_by": ["elite", "boss"],
-    "reward": {"skill_points": 1, "materials": "tune"},
-    "cursed": {"enemy_health_multiplier": 1.25, "materials_multiplier": 2.0, "lasts": "until the run ends"}
+    "dropped_by": [
+      "elite",
+      "boss"
+    ],
+    "reward": {
+      "skill_points": 1,
+      "materials": "tune"
+    },
+    "cursed": {
+      "enemy_health_multiplier": 1.25,
+      "materials_multiplier": 2.0,
+      "lasts": "until the run ends"
+    }
   },
   "hero_slot_machine": {
     "cost_boss_coins": 1,

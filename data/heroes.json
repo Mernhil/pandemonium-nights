@@ -1,0 +1,13 @@
+{
+  "_doc": "Hero base stats for runs. tune_ values are starting points for playtests.",
+  "heroes": {
+    "mage": {
+      "art": "mage",
+      "weapon": "rune_bolt",
+      "tune_max_health": 100,
+      "tune_move_speed": 70,
+      "tune_hit_radius": 6,
+      "tune_invulnerable_after_hit": 0.4
+    }
+  }
+}

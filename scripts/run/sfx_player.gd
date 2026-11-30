@@ -1,0 +1,32 @@
+class_name SfxPlayer
+extends Node
+## Plays art/sfx/*.wav through a small pool of players. The same sound cannot restart faster than MIN_GAP.
+
+const VOICES := 8
+const MIN_GAP := 0.05
+
+var _players: Array[AudioStreamPlayer] = []
+var _streams: Dictionary = {}
+var _last: Dictionary = {}
+var _next := 0
+
+
+func _ready() -> void:
+	for i in VOICES:
+		var p := AudioStreamPlayer.new()
+		add_child(p)
+		_players.append(p)
+
+
+func play(sound: String, volume_db: float = -6.0) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - float(_last.get(sound, -1.0)) < MIN_GAP:
+		return
+	_last[sound] = now
+	if not _streams.has(sound):
+		_streams[sound] = load("res://art/sfx/%s.wav" % sound)
+	var p := _players[_next]
+	_next = (_next + 1) % VOICES
+	p.stream = _streams[sound]
+	p.volume_db = volume_db
+	p.play()

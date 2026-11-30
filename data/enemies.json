@@ -1,0 +1,27 @@
+{
+  "_doc": "Meadow enemies. behaviour: chase | swarm | zigzag. radius = body size for hits and spacing (px). ground_offset = AnimatedSprite2D offset so the node position is the feet or shadow. tune_ values are starting points.",
+  "enemies": {
+    "peasant": {
+      "art": "enemy_peasant", "ground_offset": [0, -17], "behaviour": "chase",
+      "tune_health": 12, "tune_speed": 30, "tune_contact_damage": 6, "tune_radius": 7,
+      "tune_rank_xp": 1, "tune_coins": 1
+    },
+    "crow": {
+      "art": "enemy_crow", "ground_offset": [0, -12], "behaviour": "swarm", "flying": true,
+      "tune_health": 6, "tune_speed": 62, "tune_contact_damage": 4, "tune_radius": 5,
+      "tune_rank_xp": 1, "tune_coins": 0.5,
+      "tune_flock_size": [5, 8]
+    },
+    "wisp": {
+      "art": "enemy_wisp", "ground_offset": [0, -12], "behaviour": "zigzag", "flying": true,
+      "tune_health": 10, "tune_speed": 40, "tune_contact_damage": 5, "tune_radius": 5,
+      "tune_rank_xp": 1, "tune_coins": 1,
+      "tune_zigzag_amplitude": 1.1, "tune_zigzag_frequency": 3.0
+    },
+    "scarecrow_elite": {
+      "art": "enemy_scarecrow_elite", "ground_offset": [0, -26], "behaviour": "chase", "elite": true,
+      "tune_health": 260, "tune_speed": 22, "tune_contact_damage": 15, "tune_radius": 12,
+      "tune_rank_xp": 15, "tune_coins": 10
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_doc": "Haunted meadow horde for the 10-minute run. Each phase starts at from_second and lasts until the next. spawn_every = seconds between spawn waves; per_wave = enemies per wave (a crow pick spawns a whole flock); weights pick the enemy type. Elites spawn at fixed times. Health grows with time. tune_ values are starting points.",
+  "level": "haunted_meadow",
+  "tune_spawn_distance": 360,
+  "tune_max_alive": 450,
+  "tune_health_growth_per_minute": 0.12,
+  "tune_despawn_distance": 700,
+  "phases": [
+    {"from_second": 0,   "spawn_every": 1.5, "per_wave": 1,  "weights": {"peasant": 1}},
+    {"from_second": 45,  "spawn_every": 1.4, "per_wave": 2,  "weights": {"peasant": 3, "crow": 1}},
+    {"from_second": 120, "spawn_every": 1.2, "per_wave": 3,  "weights": {"peasant": 3, "crow": 1, "wisp": 1}},
+    {"from_second": 210, "spawn_every": 1.0, "per_wave": 4,  "weights": {"peasant": 3, "crow": 2, "wisp": 2}},
+    {"from_second": 300, "spawn_every": 0.9, "per_wave": 5,  "weights": {"peasant": 3, "crow": 2, "wisp": 2}},
+    {"from_second": 420, "spawn_every": 0.8, "per_wave": 7,  "weights": {"peasant": 2, "crow": 3, "wisp": 2}},
+    {"from_second": 510, "spawn_every": 0.7, "per_wave": 9, "weights": {"peasant": 2, "crow": 3, "wisp": 3}}
+  ],
+  "elites": [
+    {"at_second": 150, "enemy": "scarecrow_elite"},
+    {"at_second": 300, "enemy": "scarecrow_elite"},
+    {"at_second": 420, "enemy": "scarecrow_elite"},
+    {"at_second": 480, "enemy": "scarecrow_elite"},
+    {"at_second": 540, "enemy": "scarecrow_elite"},
+    {"at_second": 570, "enemy": "scarecrow_elite"}
+  ]
+}

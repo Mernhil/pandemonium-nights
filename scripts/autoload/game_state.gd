@@ -1,0 +1,84 @@
+extends Node
+## The current run: time, kills, loot and the boons taken. Reset by start_run().
+
+signal kills_changed(kills: int)
+signal boons_changed
+
+var hero_id: String = "mage"
+var time: float = 0.0
+var kills: int = 0
+var rank_xp: float = 0.0
+var coins: float = 0.0
+var boon_stacks: Dictionary = {}  # boon id -> stacks taken
+var jackpots: Array[String] = []
+var mods: Dictionary = {}  # stat id -> summed value (e.g. "damage_pct" -> 20.0)
+var next_boon_at: int = 0
+var boon_slots_opened: int = 0
+var last_result: Dictionary = {}  # filled when a run ends, read by the hub
+var autopilot: bool = false  # headless smoke test: the hero moves and picks boons by itself
+var god_mode: bool = false  # smoke test only: the hero takes no damage
+
+
+func start_run(hero: String) -> void:
+	hero_id = hero
+	time = 0.0
+	kills = 0
+	rank_xp = 0.0
+	coins = 0.0
+	boon_stacks = {}
+	jackpots = []
+	mods = {}
+	boon_slots_opened = 0
+	next_boon_at = int(GameData.progression()["boon_slot"]["first_after_kills"])
+
+
+func mod(stat: String) -> float:
+	return float(mods.get(stat, 0.0))
+
+
+func pct(stat: String) -> float:
+	## Multiplier for a percentage stat: 20 -> 1.2.
+	return 1.0 + mod(stat) / 100.0
+
+
+func has_jackpot(id: String) -> bool:
+	return jackpots.has(id)
+
+
+func boon_maxed(id: String) -> bool:
+	return int(boon_stacks.get(id, 0)) >= int(GameData.boon(id)["max_stacks"])
+
+
+func add_boon(id: String, multiplier: float) -> void:
+	var b := GameData.boon(id)
+	boon_stacks[id] = int(boon_stacks.get(id, 0)) + 1
+	var stat: String = b["stat"]
+	mods[stat] = mod(stat) + float(b["per_stack"]) * multiplier
+	boons_changed.emit()
+
+
+func add_jackpot(id: String) -> void:
+	jackpots.append(id)
+	var tune: Dictionary = GameData.file("boons")["tune_jackpots"].get(id, {})
+	if id == "glass_cannon":
+		mods["damage_pct"] = mod("damage_pct") + float(tune["damage_pct"])
+		mods["max_health_pct"] = mod("max_health_pct") + float(tune["max_health_pct"])
+	boons_changed.emit()
+
+
+func register_kill(enemy_def: Dictionary) -> void:
+	kills += 1
+	rank_xp += float(enemy_def["tune_rank_xp"]) * pct("rank_xp_pct")
+	coins += float(enemy_def["tune_coins"]) * pct("loot_pct")
+	kills_changed.emit(kills)
+
+
+func boon_slot_due() -> bool:
+	return kills >= next_boon_at
+
+
+func open_boon_slot() -> void:
+	boon_slots_opened += 1
+	var rule: Dictionary = GameData.progression()["boon_slot"]
+	# Gaps grow: 50, then 75, 100, ... (each gap is 25 more than the last).
+	next_boon_at += int(rule["first_after_kills"]) + int(rule["each_next_adds_kills"]) * boon_slots_opened

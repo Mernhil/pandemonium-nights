@@ -1,24 +1,143 @@
 {
   "_doc": "Run-only boons offered by the boon slot. Reels: 1 symbol = normal, 2 matching = enhanced (x1.5), 3 matching = a jackpot boon.",
-  "reel_multipliers": {"one": 1.0, "two_matching": 1.5},
+  "reel_multipliers": {
+    "one": 1.0,
+    "two_matching": 1.5
+  },
   "boons": [
-    {"id": "might",     "symbol": "sword",     "stat": "damage_pct",        "per_stack": 10,  "max_stacks": 5, "hub_per_tier": 2},
-    {"id": "haste",     "symbol": "hourglass", "stat": "cooldown_pct",      "per_stack": -8,  "max_stacks": 5, "hub_per_tier": -2},
-    {"id": "reach",     "symbol": "scroll",    "stat": "area_pct",          "per_stack": 10,  "max_stacks": 5, "hub_per_tier": 2},
-    {"id": "volley",    "symbol": "arrows",    "stat": "count",             "per_stack": 1,   "max_stacks": 2, "hub_per_tier": null},
-    {"id": "swiftness", "symbol": "boots",     "stat": "move_speed_pct",    "per_stack": 10,  "max_stacks": 3, "hub_per_tier": 3},
-    {"id": "vigor",     "symbol": "heart",     "stat": "max_health_pct",    "per_stack": 20,  "max_stacks": 5, "hub_per_tier": 5},
-    {"id": "mending",   "symbol": "herb",      "stat": "regen_per_sec",     "per_stack": 0.5, "max_stacks": 3, "hub_per_tier": 0.1},
-    {"id": "bulwark",   "symbol": "shield",    "stat": "flat_damage_taken", "per_stack": -1,  "max_stacks": 3, "hub_per_tier": null},
-    {"id": "lodestone", "symbol": "magnet",    "stat": "pickup_radius_pct", "per_stack": 30,  "max_stacks": 3, "hub_per_tier": 10},
-    {"id": "scholar",   "symbol": "book",      "stat": "rank_xp_pct",       "per_stack": 12,  "max_stacks": 3, "hub_per_tier": 3},
-    {"id": "greed",     "symbol": "crown",     "stat": "loot_pct",          "per_stack": 15,  "max_stacks": 3, "hub_per_tier": 3},
-    {"id": "fortune",   "symbol": "clover",    "stat": "slot_luck",         "per_stack": 1,   "max_stacks": 3, "hub_per_tier": null}
+    {
+      "id": "might",
+      "symbol": "sword",
+      "stat": "damage_pct",
+      "per_stack": 10,
+      "max_stacks": 5,
+      "hub_per_tier": 2
+    },
+    {
+      "id": "haste",
+      "symbol": "hourglass",
+      "stat": "cooldown_pct",
+      "per_stack": -8,
+      "max_stacks": 5,
+      "hub_per_tier": -2
+    },
+    {
+      "id": "reach",
+      "symbol": "scroll",
+      "stat": "area_pct",
+      "per_stack": 10,
+      "max_stacks": 5,
+      "hub_per_tier": 2
+    },
+    {
+      "id": "volley",
+      "symbol": "arrows",
+      "stat": "count",
+      "per_stack": 1,
+      "max_stacks": 2,
+      "hub_per_tier": null
+    },
+    {
+      "id": "swiftness",
+      "symbol": "boots",
+      "stat": "move_speed_pct",
+      "per_stack": 10,
+      "max_stacks": 3,
+      "hub_per_tier": 3
+    },
+    {
+      "id": "vigor",
+      "symbol": "heart",
+      "stat": "max_health_pct",
+      "per_stack": 20,
+      "max_stacks": 5,
+      "hub_per_tier": 5
+    },
+    {
+      "id": "mending",
+      "symbol": "herb",
+      "stat": "regen_per_sec",
+      "per_stack": 0.5,
+      "max_stacks": 3,
+      "hub_per_tier": 0.1
+    },
+    {
+      "id": "bulwark",
+      "symbol": "shield",
+      "stat": "flat_damage_taken",
+      "per_stack": -1,
+      "max_stacks": 3,
+      "hub_per_tier": null
+    },
+    {
+      "id": "lodestone",
+      "symbol": "magnet",
+      "stat": "pickup_radius_pct",
+      "per_stack": 30,
+      "max_stacks": 3,
+      "hub_per_tier": 10
+    },
+    {
+      "id": "scholar",
+      "symbol": "book",
+      "stat": "rank_xp_pct",
+      "per_stack": 12,
+      "max_stacks": 3,
+      "hub_per_tier": 3
+    },
+    {
+      "id": "greed",
+      "symbol": "crown",
+      "stat": "loot_pct",
+      "per_stack": 15,
+      "max_stacks": 3,
+      "hub_per_tier": 3
+    },
+    {
+      "id": "fortune",
+      "symbol": "clover",
+      "stat": "slot_luck",
+      "per_stack": 1,
+      "max_stacks": 3,
+      "hub_per_tier": null
+    }
   ],
   "jackpots": [
-    {"id": "glass_cannon", "effect": "+50% damage, -40% max health"},
-    {"id": "second_wind",  "effect": "revive once at 50% health"},
-    {"id": "overcharge",   "effect": "every 10 seconds the weapon fires twice"},
-    {"id": "blood_price",  "effect": "every kill heals; health no longer regenerates"}
-  ]
+    {
+      "id": "glass_cannon",
+      "effect": "+50% damage, -40% max health"
+    },
+    {
+      "id": "second_wind",
+      "effect": "revive once at 50% health"
+    },
+    {
+      "id": "overcharge",
+      "effect": "every 10 seconds the weapon fires twice"
+    },
+    {
+      "id": "blood_price",
+      "effect": "every kill heals; health no longer regenerates"
+    }
+  ],
+  "tune_jackpots": {
+    "glass_cannon": {
+      "damage_pct": 50,
+      "max_health_pct": -40
+    },
+    "second_wind": {
+      "revive_health": 0.5
+    },
+    "overcharge": {
+      "every_seconds": 10
+    },
+    "blood_price": {
+      "heal_per_kill": 1
+    }
+  },
+  "tune_reels": {
+    "reels": 3,
+    "match_chance_per_luck": 0.06,
+    "_rule": "3 different symbols: 3 normal boons. 2 matching: that boon enhanced + the third + one random normal. 3 matching: a random jackpot + 2 random normals."
+  }
 }
