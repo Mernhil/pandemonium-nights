@@ -13,6 +13,11 @@ func _ready() -> void:
 	if args.has("--smoke"):
 		if not GameState.last_result.is_empty():
 			_print_result()
+			if Shots.enabled():
+				_build()
+				for i in 3:
+					await get_tree().process_frame
+				await Shots.take(self, "hub_after_run")
 			get_tree().quit()
 			return
 		GameState.autopilot = true

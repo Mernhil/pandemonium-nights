@@ -7,7 +7,7 @@ signal enemy_killed(enemy: Enemy)
 signal enemy_damaged(enemy: Enemy, amount: float)
 
 const CELL := 32.0
-const MAX_NEIGHBOURS := 6
+const MAX_NEIGHBOURS := 10
 const HURT_FLASH := 0.12
 
 
@@ -118,6 +118,9 @@ func _process(delta: float) -> void:
 			continue
 		_steer(e, target, delta)
 		e.pos += e.vel * delta
+		if not e.def.get("flying", false):
+			# Spacing as a position fix: overlapping walkers step apart, so the horde spreads instead of stacking.
+			e.pos += _separation(e).limit_length(e.radius * 0.5)
 		var to_player := target - e.pos
 		var dist := to_player.length()
 		if dist > despawn_distance:
@@ -149,16 +152,13 @@ func _steer(e: Enemy, target: Vector2, delta: float) -> void:
 		"zigzag":
 			e.phase += delta * float(e.def["tune_zigzag_frequency"])
 			dir = (dir + dir.orthogonal() * sin(e.phase) * float(e.def["tune_zigzag_amplitude"])).normalized()
-	var push := Vector2.ZERO
-	if not e.def.get("flying", false):
-		push = _separation(e)
-	e.vel = dir * e.speed + push * e.speed
+	e.vel = dir * e.speed
 
 
 func _separation(e: Enemy) -> Vector2:
 	var push := Vector2.ZERO
 	var checked := 0
-	var c := _cell(e.pos)
+	var c := _cell(e.center())
 	for dy in range(-1, 2):
 		for dx in range(-1, 2):
 			var list: Array = _grid.get(c + Vector2i(dx, dy), [])
@@ -168,8 +168,10 @@ func _separation(e: Enemy) -> Vector2:
 				var d := e.pos - other.pos
 				var min_d := e.radius + other.radius
 				var dist := d.length()
-				if dist < min_d and dist > 0.001:
-					push += d / dist * (1.0 - dist / min_d)
+				if dist < 0.001:
+					push += Vector2.from_angle(randf() * TAU) * 0.5
+				elif dist < min_d:
+					push += d / dist * (min_d - dist) * 0.5
 				checked += 1
 				if checked >= MAX_NEIGHBOURS:
 					return push

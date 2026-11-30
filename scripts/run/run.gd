@@ -17,6 +17,7 @@ var _frame_usec := 0
 var _worst_ms := 0.0
 var _sum_ms := 0.0
 var _frames := 0
+var _shot_times: Array[float] = [4.0, 75.0, 200.0, 400.0]
 
 
 func _ready() -> void:
@@ -74,6 +75,7 @@ func _ready() -> void:
 
 	player.health_changed.connect(hud.set_health)
 	hud.set_health(player.health, player.max_health)
+	picker.picked.connect(func() -> void: _frame_usec = 0)  # the paused picker is not a slow frame
 	player.died.connect(_end_run.bind(false))
 	enemies.enemy_killed.connect(_on_enemy_killed)
 
@@ -92,6 +94,8 @@ func _process(delta: float) -> void:
 		_worst_ms = 0.0
 		_sum_ms = 0.0
 		_frames = 0
+	if Shots.enabled() and not _shot_times.is_empty() and GameState.time >= _shot_times[0]:
+		Shots.take(self, "run_%03d" % int(_shot_times.pop_front()))
 	if GameState.time >= _length:
 		_end_run(true)
 

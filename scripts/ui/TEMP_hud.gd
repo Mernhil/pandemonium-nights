@@ -15,6 +15,12 @@ func _ready() -> void:
 	_health.position = Vector2(8, 8)
 	_health.size = Vector2(120, 10)
 	_health.show_percentage = false
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.1, 0.05, 0.05, 0.8)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color(0.8, 0.15, 0.15)
+	_health.add_theme_stylebox_override("background", bg)
+	_health.add_theme_stylebox_override("fill", fill)
 	add_child(_health)
 	_timer = _label(Vector2(0, 4), HORIZONTAL_ALIGNMENT_CENTER)
 	_kills = _label(Vector2(0, 4), HORIZONTAL_ALIGNMENT_RIGHT)

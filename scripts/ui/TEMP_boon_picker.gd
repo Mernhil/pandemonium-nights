@@ -69,6 +69,8 @@ func _process(delta: float) -> void:
 		_list.add_child(b)
 	(_list.get_child(0) as Button).grab_focus()
 	if GameState.autopilot:
+		if Shots.enabled() and GameState.boon_slots_opened == 1:
+			await Shots.take(self, "boon_picker")
 		_choose(_roll["choices"][0])
 
 
