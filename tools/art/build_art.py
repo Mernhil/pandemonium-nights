@@ -12,12 +12,21 @@ from fx import build_fx
 from tiers import build_tiers
 from variants import build_variants
 from enemies import build_enemies
+from boss import build_boss
+from decor import build_decor
+from hud import build_hud
+from mage_tree import build_mage_tree
+from hub import build_hub
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ART = os.path.join(ROOT, "art")
-HERO_KEYS = ["mage_fire_acc_companion_feather", "mage_fire_acc_zone_hem", "mage_fire_acc_barrage_meteor",
-             "mage_fire", "paladin", "mage", "demon_butler", "skeleton",
-             "enemy_peasant", "enemy_crow", "enemy_wisp", "enemy_scarecrow_elite"]
+HERO_KEYS = [  # multi-animation keys; longer prefixes first
+    "mage_necro_acc_doctor_apron", "mage_necro_acc_poison_flasks", "mage_necro_acc_ghost_spirits", "mage_necro",
+    "mage_fire_acc_companion_feather", "mage_fire_acc_zone_hem", "mage_fire_acc_barrage_meteor", "mage_fire",
+    "paladin", "mage", "demon_butler", "skeleton",
+    "enemy_peasant", "enemy_crow", "enemy_wisp", "enemy_scarecrow_elite",
+    "boss_scarecrow_lord_p2", "boss_scarecrow_lord",
+    "minion_skeleton", "minion_brute", "summon_doctor_golem", "hub_machine", "hero_machine"]
 
 
 def split(anim):
@@ -46,7 +55,7 @@ def tres(key, anims, files):
 
 def main():
     S, A = {}, {}
-    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies):
+    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub):
         s, a = fn(); S.update(s); A.update(a)
     for hero in ("paladin", "mage", "demon_butler"):          # single-frame hurt flash as an animation
         A[f"{hero}_hurt"] = dict(frames=[f"{hero}_hurt"], ms=[100], loop=False)
@@ -62,7 +71,8 @@ def main():
     for name, img in S.items():
         key = owner.get(name)
         folder = key if key else ("icons" if name.startswith("icon_") else "font" if name.startswith("font_")
-                                  else "tiles" if name.startswith("tile_") else "props")
+                                  else "tiles" if name.startswith("tile_") else "hud" if name.startswith("hud_")
+                                  else "hub" if name.startswith("hub_") else "props")
         d = os.path.join(ART, folder); os.makedirs(d, exist_ok=True)
         img.save(os.path.join(d, name + ".png")); files[name] = f"res://art/{folder}/{name}.png"
     for key, anims in groups.items():

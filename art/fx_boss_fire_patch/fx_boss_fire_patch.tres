@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_boss_fire_patch/fx_boss_fire_patch_0.png" id="1_63734"]
+[ext_resource type="Texture2D" path="res://art/fx_boss_fire_patch/fx_boss_fire_patch_1.png" id="2_73558"]
+[ext_resource type="Texture2D" path="res://art/fx_boss_fire_patch/fx_boss_fire_patch_2.png" id="3_54185"]
+[ext_resource type="Texture2D" path="res://art/fx_boss_fire_patch/fx_boss_fire_patch_3.png" id="4_52806"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.10,
+"texture": ExtResource("1_63734")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("2_73558")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("3_54185")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("4_52806")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

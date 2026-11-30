@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_ghost/fx_ghost_0.png" id="1_75913"]
+[ext_resource type="Texture2D" path="res://art/fx_ghost/fx_ghost_1.png" id="2_34821"]
+[ext_resource type="Texture2D" path="res://art/fx_ghost/fx_ghost_2.png" id="3_60685"]
+[ext_resource type="Texture2D" path="res://art/fx_ghost/fx_ghost_3.png" id="4_02918"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("1_75913")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("2_34821")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("3_60685")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("4_02918")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

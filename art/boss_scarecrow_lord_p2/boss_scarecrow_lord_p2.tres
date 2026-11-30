@@ -1,0 +1,124 @@
+[gd_resource type="SpriteFrames" load_steps=20 format=3]
+
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_attack_summon_0.png" id="1_08054"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_attack_summon_1.png" id="2_50309"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_attack_summon_2.png" id="3_28119"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_attack_sweep_0.png" id="4_02040"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_attack_sweep_1.png" id="5_78613"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_attack_sweep_2.png" id="6_69674"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_attack_sweep_3.png" id="7_54099"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_death_0.png" id="8_71915"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_death_1.png" id="9_41160"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_death_2.png" id="10_20484"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_death_3.png" id="11_21773"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_death_4.png" id="12_00140"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_hurt_0.png" id="13_83337"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_idle_0.png" id="14_60205"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_idle_1.png" id="15_28939"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_walk_0.png" id="16_29150"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_walk_1.png" id="17_72132"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_walk_2.png" id="18_42682"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2_walk_3.png" id="19_91760"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.20,
+"texture": ExtResource("1_08054")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("2_50309")
+},
+{
+"duration": 4.00,
+"texture": ExtResource("3_28119")
+}],
+"loop": false,
+"name": &"attack_summon",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 3.00,
+"texture": ExtResource("4_02040")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("5_78613")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("6_69674")
+},
+{
+"duration": 2.20,
+"texture": ExtResource("7_54099")
+}],
+"loop": false,
+"name": &"attack_sweep",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("8_71915")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("9_41160")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("10_20484")
+},
+{
+"duration": 2.20,
+"texture": ExtResource("11_21773")
+},
+{
+"duration": 6.00,
+"texture": ExtResource("12_00140")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("13_83337")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("14_60205")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("15_28939")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.80,
+"texture": ExtResource("16_29150")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("17_72132")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("18_42682")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("19_91760")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

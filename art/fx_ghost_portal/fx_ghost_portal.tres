@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_ghost_portal/fx_ghost_portal_0.png" id="1_87948"]
+[ext_resource type="Texture2D" path="res://art/fx_ghost_portal/fx_ghost_portal_1.png" id="2_83068"]
+[ext_resource type="Texture2D" path="res://art/fx_ghost_portal/fx_ghost_portal_2.png" id="3_64259"]
+[ext_resource type="Texture2D" path="res://art/fx_ghost_portal/fx_ghost_portal_3.png" id="4_77576"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.10,
+"texture": ExtResource("1_87948")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("2_83068")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("3_64259")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("4_77576")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

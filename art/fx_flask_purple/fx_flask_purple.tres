@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_flask_purple/fx_flask_purple_0.png" id="1_15956"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_purple/fx_flask_purple_1.png" id="2_73515"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_purple/fx_flask_purple_2.png" id="3_79670"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_purple/fx_flask_purple_3.png" id="4_77424"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.70,
+"texture": ExtResource("1_15956")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("2_73515")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("3_79670")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("4_77424")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

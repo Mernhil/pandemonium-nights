@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_fire_explosion/fx_fire_explosion_0.png" id="1_55179"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_explosion/fx_fire_explosion_1.png" id="2_53770"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_explosion/fx_fire_explosion_2.png" id="3_34417"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_explosion/fx_fire_explosion_3.png" id="4_44327"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_explosion/fx_fire_explosion_4.png" id="5_24200"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_explosion/fx_fire_explosion_5.png" id="6_61211"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.40,
+"texture": ExtResource("1_55179")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_53770")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("3_34417")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("4_44327")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("5_24200")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("6_61211")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

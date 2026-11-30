@@ -1,4 +1,26 @@
 {
+ "boss_scarecrow_lord": {
+  "tres": "res://art/boss_scarecrow_lord/boss_scarecrow_lord.tres",
+  "animations": [
+   "attack_summon",
+   "attack_sweep",
+   "death",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "boss_scarecrow_lord_p2": {
+  "tres": "res://art/boss_scarecrow_lord_p2/boss_scarecrow_lord_p2.tres",
+  "animations": [
+   "attack_summon",
+   "attack_sweep",
+   "death",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
  "dawn_wave": {
   "tres": "res://art/dawn_wave/dawn_wave.tres",
   "animations": [
@@ -97,8 +119,62 @@
    "default"
   ]
  },
+ "fx_boss_fire_patch": {
+  "tres": "res://art/fx_boss_fire_patch/fx_boss_fire_patch.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_boss_sweep": {
+  "tres": "res://art/fx_boss_sweep/fx_boss_sweep.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_burn": {
   "tres": "res://art/fx_burn/fx_burn.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fire_explosion": {
+  "tres": "res://art/fx_fire_explosion/fx_fire_explosion.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fireball": {
+  "tres": "res://art/fx_fireball/fx_fireball.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_flask_green": {
+  "tres": "res://art/fx_flask_green/fx_flask_green.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_flask_purple": {
+  "tres": "res://art/fx_flask_purple/fx_flask_purple.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_flask_yellow": {
+  "tres": "res://art/fx_flask_yellow/fx_flask_yellow.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_ghost": {
+  "tres": "res://art/fx_ghost/fx_ghost.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_ghost_portal": {
+  "tres": "res://art/fx_ghost_portal/fx_ghost_portal.tres",
   "animations": [
    "default"
   ]
@@ -117,6 +193,78 @@
  },
  "fx_hellfire_pool_t3": {
   "tres": "res://art/fx_hellfire_pool_t3/fx_hellfire_pool_t3.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_fall": {
+  "tres": "res://art/fx_meteor_fall/fx_meteor_fall.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_impact": {
+  "tres": "res://art/fx_meteor_impact/fx_meteor_impact.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam": {
+  "tres": "res://art/fx_necro_beam/fx_necro_beam.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit": {
+  "tres": "res://art/fx_necro_beam_hit/fx_necro_beam_hit.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle": {
+  "tres": "res://art/fx_necro_circle/fx_necro_circle.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open": {
+  "tres": "res://art/fx_necro_circle_open/fx_necro_circle_open.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop": {
+  "tres": "res://art/fx_necro_circle_pop/fx_necro_circle_pop.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_eat": {
+  "tres": "res://art/fx_necro_eat/fx_necro_eat.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_phoenix": {
+  "tres": "res://art/fx_phoenix/fx_phoenix.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green": {
+  "tres": "res://art/fx_poison_zone_green/fx_poison_zone_green.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple": {
+  "tres": "res://art/fx_poison_zone_purple/fx_poison_zone_purple.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow": {
+  "tres": "res://art/fx_poison_zone_yellow/fx_poison_zone_yellow.tres",
   "animations": [
    "default"
   ]
@@ -145,10 +293,43 @@
    "default"
   ]
  },
+ "fx_rune_mark": {
+  "tres": "res://art/fx_rune_mark/fx_rune_mark.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_rune_shard": {
   "tres": "res://art/fx_rune_shard/fx_rune_shard.tres",
   "animations": [
    "default"
+  ]
+ },
+ "fx_scorch": {
+  "tres": "res://art/fx_scorch/fx_scorch.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_telegraph_circle": {
+  "tres": "res://art/fx_telegraph_circle/fx_telegraph_circle.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_telegraph_sweep": {
+  "tres": "res://art/fx_telegraph_sweep/fx_telegraph_sweep.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "hero_machine": {
+  "tres": "res://art/hero_machine/hero_machine.tres",
+  "animations": [
+   "idle",
+   "lose",
+   "spin",
+   "win"
   ]
  },
  "holy_cleave": {
@@ -214,6 +395,14 @@
    "d9"
   ]
  },
+ "hub_machine": {
+  "tres": "res://art/hub_machine/hub_machine.tres",
+  "animations": [
+   "idle",
+   "jackpot",
+   "pull"
+  ]
+ },
  "mage": {
   "tres": "res://art/mage/mage.tres",
   "animations": [
@@ -255,6 +444,56 @@
    "walk"
   ]
  },
+ "mage_necro": {
+  "tres": "res://art/mage_necro/mage_necro.tres",
+  "animations": [
+   "attack",
+   "idle",
+   "walk"
+  ]
+ },
+ "mage_necro_acc_doctor_apron": {
+  "tres": "res://art/mage_necro_acc_doctor_apron/mage_necro_acc_doctor_apron.tres",
+  "animations": [
+   "attack",
+   "idle",
+   "walk"
+  ]
+ },
+ "mage_necro_acc_ghost_spirits": {
+  "tres": "res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits.tres",
+  "animations": [
+   "attack",
+   "idle",
+   "walk"
+  ]
+ },
+ "mage_necro_acc_poison_flasks": {
+  "tres": "res://art/mage_necro_acc_poison_flasks/mage_necro_acc_poison_flasks.tres",
+  "animations": [
+   "attack",
+   "idle",
+   "walk"
+  ]
+ },
+ "minion_brute": {
+  "tres": "res://art/minion_brute/minion_brute.tres",
+  "animations": [
+   "attack",
+   "death",
+   "hurt",
+   "walk"
+  ]
+ },
+ "minion_skeleton": {
+  "tres": "res://art/minion_skeleton/minion_skeleton.tres",
+  "animations": [
+   "attack",
+   "death",
+   "hurt",
+   "walk"
+  ]
+ },
  "paladin": {
   "tres": "res://art/paladin/paladin.tres",
   "animations": [
@@ -264,6 +503,54 @@
    "hurt",
    "idle",
    "walk"
+  ]
+ },
+ "pickup_boss_coin": {
+  "tres": "res://art/pickup_boss_coin/pickup_boss_coin.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "pickup_coin": {
+  "tres": "res://art/pickup_coin/pickup_coin.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "pickup_heal": {
+  "tres": "res://art/pickup_heal/pickup_heal.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "pickup_material": {
+  "tres": "res://art/pickup_material/pickup_material.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "pickup_xp_large": {
+  "tres": "res://art/pickup_xp_large/pickup_xp_large.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "pickup_xp_medium": {
+  "tres": "res://art/pickup_xp_medium/pickup_xp_medium.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "pickup_xp_small": {
+  "tres": "res://art/pickup_xp_small/pickup_xp_small.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "slot_drop": {
+  "tres": "res://art/slot_drop/slot_drop.tres",
+  "animations": [
+   "default"
   ]
  },
  "slot_idle": {
@@ -282,6 +569,15 @@
   "tres": "res://art/slot_spin/slot_spin.tres",
   "animations": [
    "default"
+  ]
+ },
+ "summon_doctor_golem": {
+  "tres": "res://art/summon_doctor_golem/summon_doctor_golem.tres",
+  "animations": [
+   "attack",
+   "death",
+   "hurt",
+   "walk"
   ]
  }
 }

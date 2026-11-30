@@ -1,0 +1,62 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_attack_0.png" id="1_38413"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_attack_1.png" id="2_54468"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_attack_2.png" id="3_25223"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_idle_0.png" id="4_82846"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_idle_1.png" id="5_74997"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_0.png" id="6_73564"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_1.png" id="7_25906"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_2.png" id="8_22621"]
+[ext_resource type="Texture2D" path="res://art/mage_necro/mage_necro_walk_3.png" id="9_23981"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_38413")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_54468")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_25223")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("4_82846")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("5_74997")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("6_73564")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("7_25906")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("8_22621")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("9_23981")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

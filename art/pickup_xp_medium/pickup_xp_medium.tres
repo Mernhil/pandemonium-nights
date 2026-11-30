@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/pickup_xp_medium/pickup_xp_medium_0.png" id="1_94211"]
+[ext_resource type="Texture2D" path="res://art/pickup_xp_medium/pickup_xp_medium_1.png" id="2_89231"]
+[ext_resource type="Texture2D" path="res://art/pickup_xp_medium/pickup_xp_medium_2.png" id="3_98806"]
+[ext_resource type="Texture2D" path="res://art/pickup_xp_medium/pickup_xp_medium_3.png" id="4_48409"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.40,
+"texture": ExtResource("1_94211")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("2_89231")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("3_98806")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("4_48409")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

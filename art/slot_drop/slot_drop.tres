@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/slot_drop/slot_drop_0.png" id="1_55740"]
+[ext_resource type="Texture2D" path="res://art/slot_drop/slot_drop_1.png" id="2_45350"]
+[ext_resource type="Texture2D" path="res://art/slot_drop/slot_drop_2.png" id="3_20605"]
+[ext_resource type="Texture2D" path="res://art/slot_drop/slot_drop_3.png" id="4_92001"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.80,
+"texture": ExtResource("1_55740")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("2_45350")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("3_20605")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("4_92001")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

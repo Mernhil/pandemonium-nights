@@ -1,0 +1,62 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits_attack_0.png" id="1_26583"]
+[ext_resource type="Texture2D" path="res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits_attack_1.png" id="2_99033"]
+[ext_resource type="Texture2D" path="res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits_attack_2.png" id="3_06096"]
+[ext_resource type="Texture2D" path="res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits_idle_0.png" id="4_27760"]
+[ext_resource type="Texture2D" path="res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits_idle_1.png" id="5_48712"]
+[ext_resource type="Texture2D" path="res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits_walk_0.png" id="6_47024"]
+[ext_resource type="Texture2D" path="res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits_walk_1.png" id="7_27055"]
+[ext_resource type="Texture2D" path="res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits_walk_2.png" id="8_74286"]
+[ext_resource type="Texture2D" path="res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits_walk_3.png" id="9_33193"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("1_26583")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_99033")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_06096")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("4_27760")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("5_48712")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("6_47024")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("7_27055")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("8_74286")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("9_33193")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

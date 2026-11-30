@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_idle_0.png" id="1_55649"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_idle_1.png" id="2_08818"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_jackpot_0.png" id="3_52046"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_jackpot_1.png" id="4_93777"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_jackpot_2.png" id="5_86629"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_jackpot_3.png" id="6_46558"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_pull_0.png" id="7_33963"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_pull_1.png" id="8_59892"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_pull_2.png" id="9_30582"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_pull_3.png" id="10_96705"]
+[ext_resource type="Texture2D" path="res://art/hub_machine/hub_machine_pull_4.png" id="11_21974"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 5.00,
+"texture": ExtResource("1_55649")
+},
+{
+"duration": 5.00,
+"texture": ExtResource("2_08818")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("3_52046")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("4_93777")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("5_86629")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("6_46558")
+}],
+"loop": true,
+"name": &"jackpot",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("7_33963")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("8_59892")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("9_30582")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("10_96705")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("11_21974")
+}],
+"loop": false,
+"name": &"pull",
+"speed": 10.0
+}]

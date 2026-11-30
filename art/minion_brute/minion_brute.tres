@@ -1,0 +1,81 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_attack_0.png" id="1_60044"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_attack_1.png" id="2_48925"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_attack_2.png" id="3_56455"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_death_0.png" id="4_95270"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_death_1.png" id="5_54169"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_death_2.png" id="6_57674"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_death_3.png" id="7_37713"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_hurt_0.png" id="8_49739"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_walk_0.png" id="9_57709"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_walk_1.png" id="10_24755"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_walk_2.png" id="11_73244"]
+[ext_resource type="Texture2D" path="res://art/minion_brute/minion_brute_walk_3.png" id="12_62088"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.80,
+"texture": ExtResource("1_60044")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_48925")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_56455")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.20,
+"texture": ExtResource("4_95270")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("5_54169")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("6_57674")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("7_37713")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("8_49739")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 2.00,
+"texture": ExtResource("9_57709")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("10_24755")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("11_73244")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("12_62088")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
