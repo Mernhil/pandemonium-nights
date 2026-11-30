@@ -103,7 +103,7 @@ The Mage starts on the Arcane trunk (Rune Bolt → Arcane I → Arcane II → Ar
 
 **Necromancy visuals.** The summoning circle is a perspective ellipse with runes on its rim and its own summoning animation; an enemy it eats sinks in with a flash of light. Ghosts swarm onto an enemy and deal tick damage.
 
-**Necromancy answers (30 Nov 2026):** (1) the Doctor's big summon fights **beside** the small minions; (2) the poison flasks are carried by **flying minions** that drop them on targets (still open: do flask types differ or change with level?); (3) the ghost portal **spawns on enemies**, and as it is upgraded it starts **moving from enemy to enemy**.
+**Necromancy answers (30 Nov 2026):** (1) the Doctor's big summon fights **beside** the small minions; (2) the poison flasks are carried by **flying minions** that drop them on targets ; flask types differ and are added by level: a slowing glass flask first, then a poison flask that leaves a pool, then a red flask that weakens the damage of whoever it hits; all flasks deal small/medium area damage; (3) the ghost portal **spawns on enemies**, and as it is upgraded it starts **moving from enemy to enemy**.
 
 **How the Necromancy line grows.** Each evolution keeps what came before and adds a mechanic:
 

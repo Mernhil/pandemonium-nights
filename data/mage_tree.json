@@ -95,7 +95,7 @@
           "id": "necro_poison",
           "role": "zone",
           "adds": "thrown flasks that leave poison zones with debuffs",
-          "decided": "flying minions carry the flasks and drop them on targets (decided 30 Nov 2026); open: do flask types differ or change with level?"
+          "decided": "flying minions carry the flasks and drop them on targets; flask types differ and are added by level (slow glass, poison pool, weakening red); all deal small/medium area damage (decided 30 Nov 2026)"
         },
         {
           "id": "necro_ghost",

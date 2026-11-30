@@ -46,6 +46,6 @@ Scope: the hub's **Weapon tree** (skill points + materials) and **Upgrades** (pe
 | A | Tree and buff data, save format, **Weapon tree** and **Upgrades** hub screens, level / cap / evolve / line choice, buffs and level stats applied in runs. Debug key in the hub: F6 gives 10 skill points, 30 materials, 1000 coins. |
 | B | Arcane I–III mechanics in runs. |
 | C | Fire line (fireball form + stat conversion), the three Fire subclasses, palette and accessory layers. |
-| D | Necromancy (after C): beam line with minions, Doctor summon beside the minions, flying minions dropping poison flasks, ghost portal that spawns on enemies and later hops between them. **Open before D:** do flask types differ or change with level? |
+| D | Necromancy (after C): beam line with minions, Doctor summon beside the minions, flying minions dropping poison flasks, ghost portal that spawns on enemies and later hops between them. Flask types: decided in the Skill Tree Designer (slow glass, then poison pool, then a weakening red flask). |
 
 Rough size: A is the biggest (about as much as the boss + HUD + hub work together), B is small, C is medium. Necromancy answers recorded in `docs/design.md`.
