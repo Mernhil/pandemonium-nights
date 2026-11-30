@@ -11,3 +11,9 @@ With the ArtifactData tool on the link above:
 - `trees/<tree>/parts` collection: one doc per part: `id`, `name`, `family`, `type` (start | line | subclass | final), `from` (the part it evolves from or hangs off), `levels` (count), `note`, `proposal` (Claude's), `summary` (user's), `levelText` {"1": ..., "2": ...} (user's), `notes` (user's).
 
 Use ids as in `data/upgrades.json`; when the user adds a part, give it the same id in the game data. To start a new tree for the user, write the `trees/<id>` doc and its first part with ArtifactData (or the user clicks New tree).
+
+## How to read what the user writes (decided 30 Nov 2026)
+
+- Entries are **general directions**, often incomplete. Claude interprets and expands them into full mechanics, staying true to the idea.
+- "x%" or "x" means **Claude picks the number**. Balancing is Claude's job (values go in `data/` as `tune_`); the user reports balance problems from playtests.
+- Flag any interpretation that changes a decided design rule or has big impact, per the usual WARNING line.
