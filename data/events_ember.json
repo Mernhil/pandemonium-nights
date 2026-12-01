@@ -1,0 +1,195 @@
+{
+  "_doc": "Ember Street map events. Same fields as data/events.json (the meadow's); art = the event prop (else prop_<kind>).",
+  "pois": {
+    "tune_first_after": 45,
+    "tune_every": 75,
+    "tune_max_active": 3,
+    "tune_distance": [
+      300,
+      480
+    ],
+    "tune_trigger_radius": 60,
+    "weights": {
+      "nest": 3,
+      "elite_arena": 3,
+      "cursed_altar": 1,
+      "shrine": 2
+    },
+    "nest": {
+      "name": "Sewer grate",
+      "color": [
+        0.85,
+        0.55,
+        1.0
+      ],
+      "decor": [
+        "prop_trash_bags",
+        "prop_newspaper",
+        "prop_crate_city",
+        "prop_manhole"
+      ],
+      "tune_survive": 25,
+      "tune_ring_radius": 210,
+      "tune_waves": 4,
+      "weights": {
+        "gutter_ghoul": 3,
+        "neon_moth": 2,
+        "smog_wraith": 2
+      },
+      "tune_wave_size_start": 6,
+      "tune_wave_size_per_minute": 2,
+      "tune_wave_size_max": 18,
+      "center": "prop_sewer_grate"
+    },
+    "elite_arena": {
+      "name": "Fight pit",
+      "color": [
+        1.0,
+        0.45,
+        0.35
+      ],
+      "ring": [
+        "prop_barrier",
+        "prop_cone",
+        "prop_barrier",
+        "prop_trash_bags"
+      ],
+      "tune_ring_radius": 80,
+      "tune_stones": 12,
+      "enemy": "bouncer",
+      "tune_health_mult": 2.0,
+      "tune_affixes": [
+        1,
+        2
+      ],
+      "tune_coins": 25
+    },
+    "cursed_altar": {
+      "name": "Cursed ATM",
+      "color": [
+        1.0,
+        0.25,
+        0.25
+      ],
+      "tune_enemy_health_mult": 1.25,
+      "tune_materials_mult": 2.0,
+      "art": "prop_cursed_atm"
+    },
+    "shrine": {
+      "name": "Neon chapel",
+      "color": [
+        0.45,
+        0.9,
+        1.0
+      ],
+      "tune_duration": 30,
+      "buffs": {
+        "fury": {
+          "name": "Fury: double damage",
+          "mods": {
+            "damage_pct": 100
+          }
+        },
+        "haste": {
+          "name": "Haste: -40% cooldown",
+          "mods": {
+            "cooldown_pct": -40
+          }
+        },
+        "magnet": {
+          "name": "Magnet: pick up everything",
+          "mods": {
+            "pickup_radius_pct": 2000
+          }
+        }
+      },
+      "tune_wave_size_start": 10,
+      "tune_wave_size_per_minute": 2,
+      "art": "prop_neon_chapel"
+    }
+  },
+  "affixes": {
+    "fast": {
+      "name": "Fast",
+      "tint": [
+        1.0,
+        1.0,
+        0.55
+      ],
+      "tune_speed_mult": 1.7,
+      "aura": "swift"
+    },
+    "armored": {
+      "name": "Armored",
+      "tint": [
+        0.6,
+        0.75,
+        1.0
+      ],
+      "tune_damage_taken": 0.5,
+      "aura": "armored"
+    },
+    "splitting": {
+      "name": "Splitting",
+      "tint": [
+        0.7,
+        1.0,
+        0.6
+      ],
+      "tune_children": 2,
+      "tune_child_health": 0.35,
+      "aura": "splits"
+    },
+    "summoner": {
+      "name": "Summoner",
+      "tint": [
+        0.8,
+        0.6,
+        1.0
+      ],
+      "tune_every": 5,
+      "tune_crows": 3,
+      "aura": "summoner"
+    },
+    "burning": {
+      "name": "Burning",
+      "tint": [
+        1.0,
+        0.55,
+        0.35
+      ],
+      "tune_every": 0.5,
+      "tune_life": 4,
+      "tune_damage": 6,
+      "tune_radii": [
+        13,
+        7
+      ],
+      "aura": "burning"
+    }
+  },
+  "timed": {
+    "tune_first_after": 90,
+    "tune_every": 90,
+    "events": {
+      "crow_storm": {
+        "name": "Moth swarm",
+        "tune_flocks": 4
+      },
+      "closing_ring": {
+        "name": "Closing ring",
+        "tune_count": 28,
+        "tune_radius": 230,
+        "enemy": "gutter_ghoul"
+      },
+      "elite_pack": {
+        "name": "Elite pack",
+        "tune_count": 2,
+        "enemy": "bouncer"
+      }
+    }
+  },
+  "field_slot": {
+    "tune_spin": 1.0
+  }
+}

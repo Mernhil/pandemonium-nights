@@ -1,0 +1,28 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://art/prop_cursed_atm/prop_cursed_atm_idle_0.png" id="1_10810"]
+[ext_resource type="Texture2D" path="res://art/prop_cursed_atm/prop_cursed_atm_idle_1.png" id="2_64995"]
+[ext_resource type="Texture2D" path="res://art/prop_cursed_atm/prop_cursed_atm_used_0.png" id="3_11176"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 3.00,
+"texture": ExtResource("1_10810")
+},
+{
+"duration": 3.00,
+"texture": ExtResource("2_64995")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("3_11176")
+}],
+"loop": true,
+"name": &"used",
+"speed": 10.0
+}]

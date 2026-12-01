@@ -46,6 +46,13 @@ class Enemy:
 	var damage_taken := 1.0  # armored elites take less
 	var tint := Color.WHITE  # elite affix colour under the status tints
 	var tag := ""  # who owns this enemy (an event, an affix child)
+	# Behaviour state: the charger's plant/charge, the smog wraith's next patch.
+	var act := ""  # "", "plant", "charge"
+	var act_left := 0.0
+	var act_dir := Vector2.ZERO
+	var act_hit := false
+	var cd := 0.0
+	var tele: Array = []  # telegraph sprites of a planted charger
 
 	func apply_slow(amount: float, time: float) -> void:
 		if amount >= slow or slow_left <= 0.0:
@@ -71,6 +78,8 @@ class Enemy:
 
 var player: Player
 var world_map: WorldMap  # walkers stop at water and blockers
+var ground_layer: Node2D  # telegraphs and smog patches
+var _smogs: Array[Dictionary] = []  # {pos, left, sprite, slow, radii}
 var taunts: Array[Dictionary] = []  # {node: Node2D, radius}: enemies that close steer to it (the Guardian)
 var recent_contacts: Dictionary = {}  # Enemy -> seconds since it last touched the hero (Saint's judgment)
 var active: Array[Enemy] = []
@@ -106,6 +115,9 @@ func spawn(id: String, pos: Vector2, health_multiplier: float) -> Enemy:
 	e.tag = ""
 	e.sprite.scale = Vector2.ONE
 	e.phase = randf() * TAU
+	e.act = ""
+	e.act_hit = false
+	e.cd = randf_range(1.0, float(e.def.get("tune_charge_cooldown", e.def.get("tune_smog_every", 2.0))))
 	e.sprite.position = pos
 	e.sprite.visible = true
 	e.sprite.modulate = Color.WHITE
@@ -201,6 +213,8 @@ func _take(id: String) -> Enemy:
 
 
 func _release(e: Enemy) -> void:
+	_clear_tele(e)
+	e.act = ""
 	enemy_released.emit(e)
 	e.sprite.visible = false
 	e.sprite.stop()
@@ -213,6 +227,7 @@ func _process(delta: float) -> void:
 	if player == null:
 		return
 	_rebuild_grid()
+	_tick_smogs(delta)
 	var target := player.position
 	var i := active.size() - 1
 	while i >= 0:
@@ -237,7 +252,14 @@ func _process(delta: float) -> void:
 			if is_instance_valid(tn) and tn.visible and e.pos.distance_to(tn.position) < float(t["radius"]):
 				goal = tn.position
 				break
-		if e.stun_left <= 0.0:
+		var acting := false
+		if e.behaviour == "charger":
+			acting = _tick_charger(e, delta)
+		elif e.behaviour == "smog":
+			_tick_smog_drop(e, delta)
+		if acting:
+			step += e.act_dir * float(e.def["tune_charge_speed"]) * delta if e.act == "charge" else Vector2.ZERO
+		elif e.stun_left <= 0.0:
 			_steer(e, goal, delta)
 			step += e.vel * (1.0 - e.slow) * delta
 		if world_map != null and not e.flying:
@@ -261,7 +283,7 @@ func _process(delta: float) -> void:
 			e.sprite.flip_h = e.vel.x < 0.0
 		if e.hurt_left > 0.0:
 			e.hurt_left -= delta
-			if e.hurt_left <= 0.0:
+			if e.hurt_left <= 0.0 and e.act == "":
 				e.sprite.play("walk")
 		i -= 1
 
@@ -297,6 +319,11 @@ func _tick_status(e: Enemy, delta: float) -> void:
 func _steer(e: Enemy, target: Vector2, delta: float) -> void:
 	var to := target - e.pos
 	var dir := to.normalized()
+	# In the city, walkers follow the flow field round buildings while the hero is not right there.
+	if not e.flying and world_map != null and target == player.position and to.length_squared() > 1600.0:
+		var f := world_map.flow_dir(e.pos)
+		if f != Vector2.ZERO:
+			dir = f
 	match e.behaviour:
 		"swarm":
 			# Swoops: turns slowly, so a flock overshoots and loops back.
@@ -422,6 +449,115 @@ func damage(e: Enemy, amount: float, source := "") -> void:
 		e.dying = true
 		e.sprite.play("death")
 		enemy_killed.emit(e)
-	else:
+	elif e.act == "":
 		e.hurt_left = HURT_FLASH
 		e.sprite.play("hurt")
+
+
+# --- Charger (the Bouncer): plant the feet (telegraph line), then charge in a straight line ----
+
+## Returns true while planted or charging (the enemy then moves only by its charge).
+func _tick_charger(e: Enemy, delta: float) -> bool:
+	var d := e.def
+	match e.act:
+		"":
+			e.cd -= delta
+			if e.cd <= 0.0 and e.stun_left <= 0.0 and e.pos.distance_to(player.position) <= float(d["tune_charge_range"]):
+				e.act = "plant"
+				e.act_left = float(d["tune_charge_windup"])
+				e.act_dir = (player.position - e.pos).normalized()
+				e.act_hit = false
+				e.sprite.play("plant")
+				e.sprite.flip_h = e.act_dir.x < 0.0
+				_show_tele(e, float(d["tune_charge_speed"]) * float(d["tune_charge_time"]))
+				return true
+			return false
+		"plant":
+			if e.stun_left > 0.0:
+				_end_charge(e)
+				return false
+			e.act_left -= delta
+			if e.act_left <= 0.0:
+				_clear_tele(e)
+				e.act = "charge"
+				e.act_left = float(d["tune_charge_time"])
+				e.sprite.play("charge")
+			return true
+		"charge":
+			e.act_left -= delta
+			if not e.act_hit and e.pos.distance_to(player.position) < e.radius + float(d["tune_charge_width"]) + player.hit_radius:
+				e.act_hit = true
+				player.take_damage(float(d["tune_charge_damage"]) * GameState.diff("tune_damage") * (1.0 - e.weak))
+			var ahead := e.pos + e.act_dir * 6.0
+			if e.act_left <= 0.0 or e.stun_left > 0.0 or (world_map != null and world_map.is_blocked(ahead)):
+				_end_charge(e)
+				return false
+			return true
+	return false
+
+
+func _end_charge(e: Enemy) -> void:
+	_clear_tele(e)
+	e.act = ""
+	e.cd = float(e.def["tune_charge_cooldown"])
+	if not e.dying:
+		e.sprite.play("walk")
+
+
+func _show_tele(e: Enemy, length: float) -> void:
+	if ground_layer == null:
+		return
+	var root := Node2D.new()
+	root.position = e.pos
+	root.rotation = e.act_dir.angle()
+	ground_layer.add_child(root)
+	for k in int(ceil(length / 32.0)):
+		var s := AnimatedSprite2D.new()
+		s.sprite_frames = GameData.sprite_frames("fx_telegraph_line")
+		s.centered = false
+		s.offset = Vector2(0, -6)  # 32x12, centre-left origin
+		s.position = Vector2(k * 32, 0)
+		s.scale.y = (e.radius + float(e.def["tune_charge_width"])) / 6.0
+		s.play("default")
+		root.add_child(s)
+	e.tele = [root]
+
+
+func _clear_tele(e: Enemy) -> void:
+	for n in e.tele:
+		if is_instance_valid(n):
+			(n as Node).queue_free()
+	e.tele = []
+
+
+# --- Smog (the Smog Wraith): patches on the ground that slow the hero ---------------------
+
+func _tick_smog_drop(e: Enemy, delta: float) -> void:
+	e.cd -= delta
+	if e.cd > 0.0 or ground_layer == null:
+		return
+	e.cd = float(e.def["tune_smog_every"])
+	var s := AnimatedSprite2D.new()
+	s.sprite_frames = GameData.sprite_frames("fx_smog_patch")
+	s.position = e.pos
+	var r := GameData.vec2(e.def["tune_smog_radii"])
+	s.scale = Vector2.ONE * (r.x / 20.0)
+	ground_layer.add_child(s)
+	s.play("default")
+	_smogs.append({"pos": e.pos, "left": float(e.def["tune_smog_life"]), "sprite": s, "slow": float(e.def["tune_smog_slow"]), "radii": r})
+
+
+func _tick_smogs(delta: float) -> void:
+	for i in range(_smogs.size() - 1, -1, -1):
+		var p := _smogs[i]
+		p["left"] = float(p["left"]) - delta
+		var s: AnimatedSprite2D = p["sprite"]
+		s.modulate.a = clampf(float(p["left"]), 0.0, 1.0)
+		if float(p["left"]) <= 0.0:
+			s.queue_free()
+			_smogs.remove_at(i)
+			continue
+		var r: Vector2 = p["radii"]
+		var d := player.position - (p["pos"] as Vector2)
+		if (d.x * d.x) / (r.x * r.x) + (d.y * d.y) / (r.y * r.y) <= 1.0:
+			player.apply_slow(float(p["slow"]), 0.3)

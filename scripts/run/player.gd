@@ -34,6 +34,8 @@ var _dash_dir := Vector2.ZERO
 var _ghost_left := 0.0
 var _facing := Vector2.RIGHT
 var dash_count := 0  # smoke test report
+var slow := 0.0  # smog and other hazards: 0.35 = 35% slower (a dash ignores it)
+var _slow_left := 0.0
 
 
 func setup(id: String) -> void:
@@ -70,7 +72,10 @@ func _process(delta: float) -> void:
 	_tick_dash(delta)
 	if (Input.is_action_just_pressed("dash") or (GameState.autopilot and _autopilot_wants_dash())) and dash_charges >= 1.0 and _dash_left <= 0.0:
 		_start_dash()
-	velocity = dir * float(def["tune_move_speed"]) * GameState.pct("move_speed_pct")
+	_slow_left = maxf(0.0, _slow_left - delta)
+	if _slow_left <= 0.0:
+		slow = 0.0
+	velocity = dir * float(def["tune_move_speed"]) * GameState.pct("move_speed_pct") * (1.0 - slow)
 	if _dash_left > 0.0:
 		velocity = _dash_dir * float(def["tune_dash_distance"]) / float(def["tune_dash_time"])
 	if world_map != null:
@@ -105,6 +110,11 @@ func play_attack(anim := "attack", face := 0.0) -> void:
 		_face_lock = 0.3
 	_busy_anim = anim
 	sprite.play(anim)
+
+
+func apply_slow(amount: float, time: float) -> void:
+	slow = maxf(slow, amount)
+	_slow_left = maxf(_slow_left, time)
 
 
 # --- Dash -------------------------------------------------------------------------------------
@@ -152,6 +162,7 @@ func _after_image() -> void:
 	g.position = position
 	var glow := CanvasItemMaterial.new()
 	glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	g.material = glow
 	g.modulate = Color(def["dash_tint"])
 	g.modulate.a = 0.75

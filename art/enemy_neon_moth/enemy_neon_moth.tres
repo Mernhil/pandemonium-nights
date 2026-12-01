@@ -1,0 +1,62 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/enemy_neon_moth/enemy_neon_moth_death_0.png" id="1_00721"]
+[ext_resource type="Texture2D" path="res://art/enemy_neon_moth/enemy_neon_moth_death_1.png" id="2_01492"]
+[ext_resource type="Texture2D" path="res://art/enemy_neon_moth/enemy_neon_moth_death_2.png" id="3_54272"]
+[ext_resource type="Texture2D" path="res://art/enemy_neon_moth/enemy_neon_moth_death_3.png" id="4_14508"]
+[ext_resource type="Texture2D" path="res://art/enemy_neon_moth/enemy_neon_moth_hurt_0.png" id="5_19910"]
+[ext_resource type="Texture2D" path="res://art/enemy_neon_moth/enemy_neon_moth_walk_0.png" id="6_49901"]
+[ext_resource type="Texture2D" path="res://art/enemy_neon_moth/enemy_neon_moth_walk_1.png" id="7_44450"]
+[ext_resource type="Texture2D" path="res://art/enemy_neon_moth/enemy_neon_moth_walk_2.png" id="8_22504"]
+[ext_resource type="Texture2D" path="res://art/enemy_neon_moth/enemy_neon_moth_walk_3.png" id="9_81656"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.90,
+"texture": ExtResource("1_00721")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("2_01492")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("3_54272")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("4_14508")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("5_19910")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.70,
+"texture": ExtResource("6_49901")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("7_44450")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("8_22504")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("9_81656")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

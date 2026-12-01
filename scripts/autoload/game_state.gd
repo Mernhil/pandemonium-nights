@@ -14,6 +14,7 @@ var materials: float = 0.0
 var boss_coins: int = 0
 var field_slots: int = 0  # field slots opened this run: +1 skill point each when the run ends
 var difficulty: String = "normal"
+var district: String = "ember_street"  # data/districts.json; the dev version can pick a vaulted one
 var cursed: bool = false  # cursed altar taken: tougher enemies, double materials
 var boon_stacks: Dictionary = {}  # boon id -> stacks taken
 var jackpots: Array[String] = []
@@ -41,6 +42,8 @@ func start_run(hero: String) -> void:
 	field_slots = 0
 	cursed = false
 	difficulty = SaveData.difficulty if available_difficulties().has(SaveData.difficulty) else "normal"
+	district = _pick_district()
+	GameData.district = district
 	boon_stacks = {}
 	jackpots = []
 	mods = Upgrades.buff_mods()  # permanent Upgrades bought with coins
@@ -164,7 +167,8 @@ func available_difficulties() -> Array[String]:
 	var out: Array[String] = []
 	var d := GameData.file("difficulty")
 	for id: String in d["order"]:
-		var unlock: String = d["tiers"][id]["unlock"]
+		var level := String(GameData.file("districts")["districts"][_pick_district()]["level"])
+		var unlock: String = String(d["tiers"][id]["unlock"]).replace("{level}", level)
 		if unlock == "" or SaveData.levels_beaten.has(unlock) or SaveData.is_dev():
 			out.append(id)
 	return out
@@ -179,3 +183,14 @@ func open_boon_slot() -> void:
 	var rule: Dictionary = GameData.progression()["boon_slot"]
 	# Gaps grow: 50, then 75, 100, ... (each gap is 25 more than the last).
 	next_boon_at += int(rule["first_after_kills"]) + int(rule["each_next_adds_kills"]) * boon_slots_opened
+
+
+## Ember Street unless the dev version (or a smoke test: --smoke-district=meadow) picks another.
+func _pick_district() -> String:
+	var all: Dictionary = GameData.file("districts")["districts"]
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--smoke-district=") and all.has(a.get_slice("=", 1)):
+			return a.get_slice("=", 1)
+	if SaveData.is_dev() and all.has(SaveData.dev_district):
+		return SaveData.dev_district
+	return String(GameData.file("districts")["order"][0])

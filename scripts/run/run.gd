@@ -1,14 +1,12 @@
 class_name Run
 extends Node2D
-## One run on the haunted meadow: builds the world, counts time and kills, opens boon slots,
-## closes the arena for the Scarecrow Lord when the timer ends, and ends the run (death or boss beaten).
+## One run in a district (data/districts.json): builds the world, counts time and kills, opens boon
+## slots, closes the arena for the district's boss when the timer ends, and ends the run.
 ##
 ## Test keys (debug builds only): F1 skip to the boss, F2 open a boon slot, F3 god mode on/off,
 ## F4 +60 seconds, F5 back to the hub.
 
 const HUB_SCENE := "res://scenes/hub.tscn"
-const LEVEL := "haunted_meadow"
-const BOSS := "scarecrow_lord"
 
 var player: Player
 var enemies: EnemyManager
@@ -39,6 +37,8 @@ var _worst_ms := 0.0
 var _sum_ms := 0.0
 var _frames := 0
 var _shot_times: Array[float] = [4.0, 75.0, 200.0, 400.0]
+var district: Dictionary  # data/districts.json entry of the district being played
+var boss_id: String
 
 
 func _ready() -> void:
@@ -49,16 +49,23 @@ func _ready() -> void:
 		_length = 120.0
 		_shot_times = [4.0, 75.0, 125.0, 150.0]
 
+	district = GameData.district_def()
+	boss_id = String(district["boss"])
 	var tint: Array = GameData.file("difficulty")["tiers"][GameState.difficulty]["tint"]
-	if tint != [1, 1, 1]:
+	var shade := Color(tint[0], tint[1], tint[2])
+	if district.get("night", false):
+		var n: Array = GameData.file("world")["tune_night"]
+		shade *= Color(n[0], n[1], n[2])
+		Night.add_glow_rule(self)
+	if shade != Color.WHITE:
 		var night := CanvasModulate.new()
-		night.color = Color(tint[0], tint[1], tint[2])
+		night.color = shade
 		add_child(night)
 	ground_layer = Node2D.new()
 	ground_layer.z_index = -2  # telegraphs and fire patches: on the grass, under everything else
 	add_child(ground_layer)
 
-	world_map = WorldMap.new()
+	world_map = CityMap.new() if district["map"] == "city" else WorldMap.new()
 	add_child(world_map)
 	world = Node2D.new()
 	world.y_sort_enabled = true
@@ -77,6 +84,10 @@ func _ready() -> void:
 	camera.limit_bottom = int(b.end.y)
 	player.add_child(camera)
 	player.world_map = world_map
+	if world_map is CityMap:
+		(world_map as CityMap).hero = player
+	if district.get("night", false):
+		Night.add_hero_light(player)
 
 	decor = Decor.new()
 	decor.parent_for_props = world  # no random scatter any more: the world map places the props
@@ -86,6 +97,7 @@ func _ready() -> void:
 	enemies.player = player
 	player.enemies = enemies
 	enemies.world_map = world_map
+	enemies.ground_layer = ground_layer
 	world.add_child(enemies)
 
 	fx = FxPool.new()
@@ -142,6 +154,11 @@ func _ready() -> void:
 	arrows.events = events
 	arrows.player = player
 	hud.add_child(arrows)
+
+	var pause := PauseMenu.new()
+	pause.run = self
+	add_child(pause)
+	pause.quit_requested.connect(func(restart: bool) -> void: _end_run(false, restart))
 
 	player.health_changed.connect(hud.set_health)
 	hud.set_health(player.health, player.max_health)
@@ -307,7 +324,7 @@ func _start_boss() -> void:
 	_boss_started = true
 	director.set_process(false)
 	events.stop()
-	var def := GameData.boss(BOSS)
+	var def := GameData.boss(boss_id)
 	var radius := float(def["tune_arena_radius"])
 	var center := player.position
 	# The arena closes: a ring of stones, nothing outside it, the hero stays inside.
@@ -319,7 +336,7 @@ func _start_boss() -> void:
 	enemies.clear_outside(center, radius)
 	player.arena_center = center
 	player.arena_radius = radius - 10.0
-	boss = Boss.new()
+	boss = DoormanBoss.new() if boss_id == "doorman" else Boss.new()
 	boss.enemies = enemies
 	boss.player = player
 	boss.fx = fx
@@ -329,12 +346,12 @@ func _start_boss() -> void:
 	boss.health_changed.connect(hud.set_boss_health)
 	boss.defeated.connect(_on_boss_defeated)
 	hud.show_boss(def["name"])
-	boss.setup(BOSS, center + Vector2(0, -radius + 40))
+	boss.setup(boss_id, center + Vector2(0, -radius + 40))
 
 
 func _on_boss_defeated(at: Vector2) -> void:
 	_boss_beaten = true
-	var def := GameData.boss(BOSS)
+	var def := GameData.boss(boss_id)
 	pickups.spawn("xp", float(def["tune_rank_xp"]), at)
 	pickups.spawn("coin", float(def["tune_coins"]), at + Vector2(8, 4))
 	for i in int(def["tune_materials"]):
@@ -386,13 +403,13 @@ func _on_boon_picked(jackpot: bool) -> void:
 		_drop_slot()
 
 
-func _end_run(won: bool) -> void:
+func _end_run(won: bool, restart := false) -> void:
 	if _ended:
 		return
 	_ended = true
 	var keep := 1.0 if won else float(GameData.progression()["run"]["coins_kept_on_death"])
 	var gained := SaveData.add_run_result({
-		"hero": GameState.hero_id, "level": LEVEL if GameState.difficulty == "normal" else LEVEL + "_" + GameState.difficulty, "won": won,
+		"hero": GameState.hero_id, "level": String(district["level"]) if GameState.difficulty == "normal" else String(district["level"]) + "_" + GameState.difficulty, "won": won,
 		"rank_xp": GameState.rank_xp, "coins": int(GameState.coins * keep),
 		"materials": int(GameState.materials), "boss_coins": GameState.boss_coins,
 		"field_slots": GameState.field_slots,
@@ -403,7 +420,7 @@ func _end_run(won: bool) -> void:
 		"gained": gained,
 	}
 	get_tree().paused = false
-	get_tree().change_scene_to_file.call_deferred(HUB_SCENE)
+	get_tree().change_scene_to_file.call_deferred("res://scenes/run.tscn" if restart else HUB_SCENE)
 
 
 func _smoke_report() -> void:

@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_neon_laser/fx_neon_laser_0.png" id="1_40061"]
+[ext_resource type="Texture2D" path="res://art/fx_neon_laser/fx_neon_laser_1.png" id="2_06053"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.70,
+"texture": ExtResource("1_40061")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("2_06053")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

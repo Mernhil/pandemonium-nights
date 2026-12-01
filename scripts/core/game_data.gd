@@ -4,9 +4,12 @@ extends RefCounted
 
 
 static var _cache: Dictionary = {}
+static var district := ""  # set when a run starts: its own data files replace the defaults
 
 
 static func file(name: String) -> Dictionary:
+	if district != "" and name != "districts":
+		name = String(file("districts")["districts"].get(district, {}).get("files", {}).get(name, name))
 	if not _cache.has(name):
 		var text := FileAccess.get_file_as_string("res://data/%s.json" % name)
 		var parsed: Variant = JSON.parse_string(text)
@@ -15,6 +18,11 @@ static func file(name: String) -> Dictionary:
 			parsed = {}
 		_cache[name] = parsed
 	return _cache[name]
+
+
+## The district being played (data/districts.json).
+static func district_def() -> Dictionary:
+	return file("districts")["districts"].get(district if district != "" else "ember_street", {})
 
 
 static func hero(id: String) -> Dictionary:

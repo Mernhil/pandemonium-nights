@@ -1,0 +1,31 @@
+{
+  "_doc": "Ember Street decor: arena_ring = props around the boss arena. props: unused scatter list kept for the Decor node's format.",
+  "tune_chunk": 256,
+  "tune_props_per_chunk": [
+    2,
+    6
+  ],
+  "tune_keep_clear_of_start": 80,
+  "props": [
+    {
+      "art": "prop_trash_bags",
+      "weight": 4
+    },
+    {
+      "art": "prop_newspaper",
+      "weight": 4
+    },
+    {
+      "art": "prop_cone",
+      "weight": 2
+    }
+  ],
+  "arena_ring": [
+    "prop_barrier",
+    "prop_cone",
+    "prop_barrier",
+    "prop_car_wreck_0",
+    "prop_cone",
+    "prop_car_wreck_1"
+  ]
+}

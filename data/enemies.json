@@ -1,27 +1,159 @@
 {
-  "_doc": "Meadow enemies. behaviour: chase | swarm | zigzag. radius = body size for hits and spacing (px). ground_offset = AnimatedSprite2D offset so the node position is the feet or shadow. tune_ values are starting points.",
+  "_doc": "Enemies of every district. behaviour: chase | swarm | zigzag | smog (zigzag that leaves slowing smog) | charger (elite: plants its feet, then charges in a line). radius = body size for hits and spacing (px). ground_offset = AnimatedSprite2D offset so the node position is the feet or shadow. tune_ values are starting points.",
   "enemies": {
     "peasant": {
-      "art": "enemy_peasant", "ground_offset": [0, -17], "behaviour": "chase",
-      "tune_health": 12, "tune_speed": 30, "tune_contact_damage": 6, "tune_radius": 7, "tune_space_radius": 9,
-      "tune_rank_xp": 1, "tune_coins": 1
+      "art": "enemy_peasant",
+      "ground_offset": [
+        0,
+        -17
+      ],
+      "behaviour": "chase",
+      "tune_health": 12,
+      "tune_speed": 30,
+      "tune_contact_damage": 6,
+      "tune_radius": 7,
+      "tune_space_radius": 9,
+      "tune_rank_xp": 1,
+      "tune_coins": 1
     },
     "crow": {
-      "art": "enemy_crow", "ground_offset": [0, -12], "behaviour": "swarm", "flying": true,
-      "tune_health": 6, "tune_speed": 62, "tune_contact_damage": 4, "tune_radius": 5, "tune_space_radius": 10,
-      "tune_rank_xp": 1, "tune_coins": 0.5,
-      "tune_flock_size": [5, 8]
+      "art": "enemy_crow",
+      "ground_offset": [
+        0,
+        -12
+      ],
+      "behaviour": "swarm",
+      "flying": true,
+      "tune_health": 6,
+      "tune_speed": 62,
+      "tune_contact_damage": 4,
+      "tune_radius": 5,
+      "tune_space_radius": 10,
+      "tune_rank_xp": 1,
+      "tune_coins": 0.5,
+      "tune_flock_size": [
+        5,
+        8
+      ]
     },
     "wisp": {
-      "art": "enemy_wisp", "ground_offset": [0, -12], "behaviour": "zigzag", "flying": true,
-      "tune_health": 10, "tune_speed": 40, "tune_contact_damage": 5, "tune_radius": 5, "tune_space_radius": 10,
-      "tune_rank_xp": 1, "tune_coins": 1,
-      "tune_zigzag_amplitude": 1.1, "tune_zigzag_frequency": 3.0
+      "art": "enemy_wisp",
+      "ground_offset": [
+        0,
+        -12
+      ],
+      "behaviour": "zigzag",
+      "flying": true,
+      "tune_health": 10,
+      "tune_speed": 40,
+      "tune_contact_damage": 5,
+      "tune_radius": 5,
+      "tune_space_radius": 10,
+      "tune_rank_xp": 1,
+      "tune_coins": 1,
+      "tune_zigzag_amplitude": 1.1,
+      "tune_zigzag_frequency": 3.0
     },
     "scarecrow_elite": {
-      "art": "enemy_scarecrow_elite", "ground_offset": [0, -26], "behaviour": "chase", "elite": true,
-      "tune_health": 260, "tune_speed": 22, "tune_contact_damage": 15, "tune_radius": 12, "tune_space_radius": 16,
-      "tune_rank_xp": 15, "tune_coins": 10, "tune_materials": 2
+      "art": "enemy_scarecrow_elite",
+      "ground_offset": [
+        0,
+        -26
+      ],
+      "behaviour": "chase",
+      "elite": true,
+      "tune_health": 260,
+      "tune_speed": 22,
+      "tune_contact_damage": 15,
+      "tune_radius": 12,
+      "tune_space_radius": 16,
+      "tune_rank_xp": 15,
+      "tune_coins": 10,
+      "tune_materials": 2
+    },
+    "gutter_ghoul": {
+      "art": "enemy_gutter_ghoul",
+      "ground_offset": [
+        0,
+        -17
+      ],
+      "behaviour": "chase",
+      "tune_health": 18,
+      "tune_speed": 31,
+      "tune_contact_damage": 7,
+      "tune_radius": 7,
+      "tune_space_radius": 9,
+      "tune_rank_xp": 1,
+      "tune_coins": 1
+    },
+    "neon_moth": {
+      "art": "enemy_neon_moth",
+      "ground_offset": [
+        0,
+        -12
+      ],
+      "behaviour": "swarm",
+      "flying": true,
+      "tune_health": 9,
+      "tune_speed": 66,
+      "tune_contact_damage": 5,
+      "tune_radius": 5,
+      "tune_space_radius": 10,
+      "tune_rank_xp": 1,
+      "tune_coins": 0.5,
+      "tune_flock_size": [
+        4,
+        6
+      ]
+    },
+    "smog_wraith": {
+      "art": "enemy_smog_wraith",
+      "ground_offset": [
+        0,
+        -12
+      ],
+      "behaviour": "smog",
+      "flying": true,
+      "tune_health": 16,
+      "tune_speed": 32,
+      "tune_contact_damage": 6,
+      "tune_radius": 6,
+      "tune_space_radius": 11,
+      "tune_rank_xp": 1,
+      "tune_coins": 1,
+      "tune_zigzag_amplitude": 0.8,
+      "tune_zigzag_frequency": 2.0,
+      "tune_smog_every": 2.5,
+      "tune_smog_life": 5.0,
+      "tune_smog_slow": 0.35,
+      "tune_smog_radii": [
+        20,
+        10
+      ]
+    },
+    "bouncer": {
+      "art": "enemy_bouncer",
+      "ground_offset": [
+        0,
+        -26
+      ],
+      "behaviour": "charger",
+      "elite": true,
+      "tune_health": 380,
+      "tune_speed": 24,
+      "tune_contact_damage": 18,
+      "tune_radius": 12,
+      "tune_space_radius": 16,
+      "tune_rank_xp": 15,
+      "tune_coins": 10,
+      "tune_materials": 2,
+      "tune_charge_range": 140,
+      "tune_charge_windup": 0.7,
+      "tune_charge_speed": 230,
+      "tune_charge_time": 0.6,
+      "tune_charge_cooldown": 3.5,
+      "tune_charge_damage": 22,
+      "tune_charge_width": 14
     }
   }
 }

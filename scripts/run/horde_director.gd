@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 	var n := 0
 	while n < count:
 		var id := _pick(phase["weights"])
-		if id == "crow":
+		if id == String(GameData.district_def()["flock"]):
 			n += _spawn_flock()
 		else:
 			_spawn_one(id)
@@ -78,9 +78,10 @@ func _spawn_flock() -> int:
 
 ## A crow flock coming from one direction (angle from the hero).
 func spawn_flock_at(angle: float) -> int:
-	var size: Array = GameData.enemy("crow")["tune_flock_size"]
+	var flock := String(GameData.district_def()["flock"])
+	var size: Array = GameData.enemy(flock)["tune_flock_size"]
 	var count := randi_range(int(size[0]), int(size[1]))
 	var center := _ring_point(angle)
 	for i in count:
-		enemies.spawn("crow", center + Vector2(randf_range(-14, 14), randf_range(-10, 10)), health_multiplier())
+		enemies.spawn(flock, center + Vector2(randf_range(-14, 14), randf_range(-10, 10)), health_multiplier())
 	return count

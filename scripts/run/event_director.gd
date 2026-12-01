@@ -109,6 +109,8 @@ func _place_poi() -> void:
 	match kind:
 		"nest":
 			var props: Array = def["pois"]["nest"]["decor"]
+			if def["pois"]["nest"].has("center"):
+				decor.place(def["pois"]["nest"]["center"], at)
 			for i in 9:
 				decor.place(props[i % props.size()], (at + Vector2.from_angle(TAU * i / 9.0 + randf()) * randf_range(20, 56)).round())
 		"elite_arena":
@@ -119,7 +121,7 @@ func _place_poi() -> void:
 				decor.place(ring[i % ring.size()], (at + Vector2.from_angle(TAU * i / n) * float(a["tune_ring_radius"])).round())
 		"cursed_altar", "shrine":
 			var s := AnimatedSprite2D.new()
-			s.sprite_frames = GameData.sprite_frames("prop_" + kind)
+			s.sprite_frames = GameData.sprite_frames(String(def["pois"][kind].get("art", "prop_" + kind)))
 			s.offset = Vector2(0, -18)  # 32x40, ground (16, 38)
 			s.position = at
 			world.add_child(s)
@@ -187,7 +189,7 @@ func _start_poi(p: Dictionary) -> void:
 			GameState.add_mods(_buff["mods"])
 			(p["node"] as AnimatedSprite2D).play("used")
 			sfx.play("slot_jackpot", -6.0)
-			_ring_wave(p["pos"], _scaled(s, 40), 220.0, {"peasant": 2, "wisp": 1})
+			_ring_wave(p["pos"], _scaled(s, 40), 220.0, GameData.district_def()["altar_wave"])
 			banner.emit("%s for %d s" % [buffs[id]["name"], int(s["tune_duration"])], p["color"])
 
 
@@ -203,7 +205,7 @@ func _drop_field_slot(at: Vector2) -> void:
 
 ## An élite with random modifiers. no_slot: it does not drop a field slot (packs, split children).
 func spawn_elite(at: Vector2, health_mult: float, n_affixes: int, no_slot: bool) -> EnemyManager.Enemy:
-	var e := enemies.spawn("scarecrow_elite", at, director.health_multiplier() * health_mult)
+	var e := enemies.spawn(String(GameData.district_def()["elite"]), at, director.health_multiplier() * health_mult)
 	var all: Array = def["affixes"].keys()
 	all.shuffle()
 	var chosen: Array[String] = []
@@ -261,7 +263,7 @@ func _tick_affixes(delta: float) -> void:
 				var a: Dictionary = def["affixes"]["summoner"]
 				info["summon_left"] = float(a["tune_every"])
 				for i in int(a["tune_crows"]):
-					enemies.spawn("crow", e.pos + Vector2(randf_range(-12, 12), randf_range(-8, 8)), director.health_multiplier())
+					enemies.spawn(String(GameData.district_def()["flock"]), e.pos + Vector2(randf_range(-12, 12), randf_range(-8, 8)), director.health_multiplier())
 		if affixes.has("burning"):
 			info["burn_left"] = float(info["burn_left"]) - delta
 			if float(info["burn_left"]) <= 0.0:
@@ -301,7 +303,7 @@ func _on_killed(e: EnemyManager.Enemy) -> void:
 	if not info.is_empty() and info["affixes"].has("splitting"):
 		var a: Dictionary = def["affixes"]["splitting"]
 		for i in int(a["tune_children"]):
-			var child := enemies.spawn("scarecrow_elite", e.pos + Vector2(randf_range(-16, 16), randf_range(-8, 8)), 1.0)
+			var child := enemies.spawn(String(GameData.district_def()["elite"]), e.pos + Vector2(randf_range(-16, 16), randf_range(-8, 8)), 1.0)
 			child.max_hp = e.max_hp * float(a["tune_child_health"])
 			child.hp = child.max_hp
 			child.sprite.scale = Vector2.ONE * 0.75

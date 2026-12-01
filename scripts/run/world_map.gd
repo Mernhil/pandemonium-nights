@@ -487,3 +487,8 @@ func spot_for(event_kind: String, near: Vector2, min_d: float, max_d: float) -> 
 		if not is_blocked(p) and not is_blocked(p + Vector2(30, 0)) and not is_blocked(p - Vector2(30, 0)):
 			return p
 	return near + Vector2(min_d, 0)
+
+
+## Direction a walker should take toward the hero; ZERO = steer straight (the meadow is open ground).
+func flow_dir(_pos: Vector2) -> Vector2:
+	return Vector2.ZERO

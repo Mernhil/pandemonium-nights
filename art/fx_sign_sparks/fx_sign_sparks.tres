@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_sign_sparks/fx_sign_sparks_0.png" id="1_32563"]
+[ext_resource type="Texture2D" path="res://art/fx_sign_sparks/fx_sign_sparks_1.png" id="2_52499"]
+[ext_resource type="Texture2D" path="res://art/fx_sign_sparks/fx_sign_sparks_2.png" id="3_09452"]
+[ext_resource type="Texture2D" path="res://art/fx_sign_sparks/fx_sign_sparks_3.png" id="4_45405"]
+[ext_resource type="Texture2D" path="res://art/fx_sign_sparks/fx_sign_sparks_4.png" id="5_59108"]
+[ext_resource type="Texture2D" path="res://art/fx_sign_sparks/fx_sign_sparks_5.png" id="6_02420"]
+[ext_resource type="Texture2D" path="res://art/fx_sign_sparks/fx_sign_sparks_6.png" id="7_64469"]
+[ext_resource type="Texture2D" path="res://art/fx_sign_sparks/fx_sign_sparks_7.png" id="8_29595"]
+[ext_resource type="Texture2D" path="res://art/fx_sign_sparks/fx_sign_sparks_8.png" id="9_08142"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.67,
+"texture": ExtResource("1_32563")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("2_52499")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("3_09452")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("4_45405")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("5_59108")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("6_02420")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("7_64469")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("8_29595")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("9_08142")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

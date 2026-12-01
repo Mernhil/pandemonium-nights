@@ -1,0 +1,44 @@
+{
+  "_doc": "Districts of the demon city. A run plays one district; files maps a data file name to the district's own file (GameData.file reads it in place of the default). map: meadow (WorldMap) or city (CityMap). vault: districts kept in the project but not played (the dev version can still pick them). flock = the enemy that spawns as a whole flock; elite = the event elite; altar_wave = enemies of the cursed altar's wave. level = the id saved when the district is beaten (difficulty unlocks use it).",
+  "order": [
+    "ember_street"
+  ],
+  "vault": [
+    "meadow"
+  ],
+  "districts": {
+    "ember_street": {
+      "name": "Ember Street",
+      "map": "city",
+      "boss": "doorman",
+      "elite": "bouncer",
+      "flock": "neon_moth",
+      "altar_wave": {
+        "gutter_ghoul": 2,
+        "smog_wraith": 1
+      },
+      "night": true,
+      "files": {
+        "world": "world_ember",
+        "horde": "horde_ember",
+        "events": "events_ember",
+        "decor": "decor_ember"
+      },
+      "level": "ember_street"
+    },
+    "meadow": {
+      "name": "Haunted Meadow",
+      "map": "meadow",
+      "boss": "scarecrow_lord",
+      "elite": "scarecrow_elite",
+      "flock": "crow",
+      "altar_wave": {
+        "peasant": 2,
+        "wisp": 1
+      },
+      "night": false,
+      "files": {},
+      "level": "haunted_meadow"
+    }
+  }
+}

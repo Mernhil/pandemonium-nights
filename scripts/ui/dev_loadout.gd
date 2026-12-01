@@ -94,6 +94,10 @@ func _build() -> void:
 		"change": func(d: int) -> void:
 			var order: Array = GameData.file("difficulty")["order"]
 			SaveData.difficulty = order[(order.find(SaveData.difficulty) + d + order.size()) % order.size()]})
+	_rows.append({"label": func() -> String: return "District:  < %s >" % GameData.file("districts")["districts"][SaveData.dev_district]["name"],
+		"change": func(d: int) -> void:
+			var all: Array = GameData.file("districts")["order"] + GameData.file("districts")["vault"]
+			SaveData.dev_district = all[(all.find(SaveData.dev_district) + d + all.size()) % all.size()]})
 	_rows.append({"label": func() -> String: return "Start run", "change": func(_d: int) -> void: pass, "start": true})
 	_rows.append({"label": func() -> String: return "Back to hub", "change": func(_d: int) -> void: pass, "back": true})
 	var y := 48.0

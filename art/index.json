@@ -1,4 +1,30 @@
 {
+ "boss_doorman": {
+  "tres": "res://art/boss_doorman/boss_doorman.tres",
+  "animations": [
+   "attack_lash",
+   "attack_slam",
+   "attack_summon",
+   "attack_toss",
+   "death",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "boss_doorman_p2": {
+  "tres": "res://art/boss_doorman_p2/boss_doorman_p2.tres",
+  "animations": [
+   "attack_lash",
+   "attack_slam",
+   "attack_summon",
+   "attack_toss",
+   "death",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
  "boss_scarecrow_lord": {
   "tres": "res://art/boss_scarecrow_lord/boss_scarecrow_lord.tres",
   "animations": [
@@ -147,8 +173,34 @@
    "default"
   ]
  },
+ "enemy_bouncer": {
+  "tres": "res://art/enemy_bouncer/enemy_bouncer.tres",
+  "animations": [
+   "charge",
+   "death",
+   "hurt",
+   "plant",
+   "walk"
+  ]
+ },
  "enemy_crow": {
   "tres": "res://art/enemy_crow/enemy_crow.tres",
+  "animations": [
+   "death",
+   "hurt",
+   "walk"
+  ]
+ },
+ "enemy_gutter_ghoul": {
+  "tres": "res://art/enemy_gutter_ghoul/enemy_gutter_ghoul.tres",
+  "animations": [
+   "death",
+   "hurt",
+   "walk"
+  ]
+ },
+ "enemy_neon_moth": {
+  "tres": "res://art/enemy_neon_moth/enemy_neon_moth.tres",
   "animations": [
    "death",
    "hurt",
@@ -165,6 +217,14 @@
  },
  "enemy_scarecrow_elite": {
   "tres": "res://art/enemy_scarecrow_elite/enemy_scarecrow_elite.tres",
+  "animations": [
+   "death",
+   "hurt",
+   "walk"
+  ]
+ },
+ "enemy_smog_wraith": {
+  "tres": "res://art/enemy_smog_wraith/enemy_smog_wraith.tres",
   "animations": [
    "death",
    "hurt",
@@ -255,6 +315,12 @@
    "default"
   ]
  },
+ "fx_car_crash": {
+  "tres": "res://art/fx_car_crash/fx_car_crash.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_chime_ring": {
   "tres": "res://art/fx_chime_ring/fx_chime_ring.tres",
   "animations": [
@@ -281,6 +347,12 @@
  },
  "fx_dash_dust": {
   "tres": "res://art/fx_dash_dust/fx_dash_dust.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_door_slam": {
+  "tres": "res://art/fx_door_slam/fx_door_slam.tres",
   "animations": [
    "default"
   ]
@@ -359,6 +431,12 @@
  },
  "fx_ghost_portal": {
   "tres": "res://art/fx_ghost_portal/fx_ghost_portal.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_guest_smoke": {
+  "tres": "res://art/fx_guest_smoke/fx_guest_smoke.tres",
   "animations": [
    "default"
   ]
@@ -484,6 +562,12 @@
    "default"
   ]
  },
+ "fx_neon_laser": {
+  "tres": "res://art/fx_neon_laser/fx_neon_laser.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_nest_awaken": {
   "tres": "res://art/fx_nest_awaken/fx_nest_awaken.tres",
   "animations": [
@@ -534,6 +618,18 @@
  },
  "fx_rewind": {
   "tres": "res://art/fx_rewind/fx_rewind.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_ring_piece": {
+  "tres": "res://art/fx_ring_piece/fx_ring_piece.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rope_lash": {
+  "tres": "res://art/fx_rope_lash/fx_rope_lash.tres",
   "animations": [
    "default"
   ]
@@ -592,6 +688,18 @@
    "default"
   ]
  },
+ "fx_sign_sparks": {
+  "tres": "res://art/fx_sign_sparks/fx_sign_sparks.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_smog_patch": {
+  "tres": "res://art/fx_smog_patch/fx_smog_patch.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_smoke": {
   "tres": "res://art/fx_smoke/fx_smoke.tres",
   "animations": [
@@ -618,6 +726,12 @@
  },
  "fx_telegraph_circle": {
   "tres": "res://art/fx_telegraph_circle/fx_telegraph_circle.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_telegraph_line": {
+  "tres": "res://art/fx_telegraph_line/fx_telegraph_line.tres",
   "animations": [
    "default"
   ]
@@ -1058,11 +1172,43 @@
    "default"
   ]
  },
+ "prop_car_burning": {
+  "tres": "res://art/prop_car_burning/prop_car_burning.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "prop_cursed_altar": {
   "tres": "res://art/prop_cursed_altar/prop_cursed_altar.tres",
   "animations": [
    "idle",
    "used"
+  ]
+ },
+ "prop_cursed_atm": {
+  "tres": "res://art/prop_cursed_atm/prop_cursed_atm.tres",
+  "animations": [
+   "idle",
+   "used"
+  ]
+ },
+ "prop_fire_barrel": {
+  "tres": "res://art/prop_fire_barrel/prop_fire_barrel.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "prop_neon_chapel": {
+  "tres": "res://art/prop_neon_chapel/prop_neon_chapel.tres",
+  "animations": [
+   "idle",
+   "used"
+  ]
+ },
+ "prop_neon_sign": {
+  "tres": "res://art/prop_neon_sign/prop_neon_sign.tres",
+  "animations": [
+   "default"
   ]
  },
  "prop_phylactery": {

@@ -589,11 +589,77 @@ PROPS = {
 FACADES = ["club", "bar", "shop", "boarded", "graffiti", "hotel", "pawn", "wall"]
 
 
+# ---------------------------------------------------------------- hub: neon casino wall (640x360)
+SUIT_SHAPES = {
+    "heart": [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."],
+    "diamond": ["...X...", "..XXX..", ".XXXXX.", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."],
+    "spade": ["...X...", "..XXX..", ".XXXXX.", "XXXXXXX", "XXXXXXX", "..X.X..", ".XXXXX."],
+    "club": ["..XXX..", "..XXX..", "XX.X.XX", "XXXXXXX", "XX.X.XX", "...X...", "..XXX.."],
+}
+
+
+def neon_shape(img, rows, x0, y0, k, cols):
+    """outline of a pixel shape drawn as a neon tube, scaled k times."""
+    H, W = len(rows), len(rows[0])
+    filled = lambda x, y: 0 <= y < H and 0 <= x < W and rows[y][x] == "X"
+    for y in range(H * k):
+        for x in range(W * k):
+            if not filled(x // k, y // k): continue
+            edge = any(not filled((x + dx) // k if 0 <= x + dx < W * k else -1, (y + dy) // k if 0 <= y + dy < H * k else -1)
+                       for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if edge:
+                put(img, x0 + x, y0 + y, cols[1])
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)): put(img, x0 + x + dx, y0 + y + dy, cols[1], 60)
+            elif (x + y) % 9 == 0: put(img, x0 + x, y0 + y, cols[2], 90)
+    for y in range(0, H * k, 3):
+        for x in range(0, W * k, 5):
+            if filled(x // k, y // k): put(img, x0 + x, y0 + y, cols[0], 140)
+
+
+def hub_bg():
+    img = new(640, 360); rnd = random.Random(77)
+    for y in range(360):
+        for x in range(640):
+            if y < 296:                                                        # dark violet brick wall
+                row = y // 6; off = 6 if row % 2 else 0
+                mortar = y % 6 == 5 or (x + off) % 12 == 11
+                base = (0x1e, 0x17, 0x26) if not mortar else (0x12, 0x0e, 0x18)
+                v = rnd.randint(-3, 3)
+                img.putpixel((x, y), (base[0] + v, base[1] + v, base[2] + v, 255))
+            else:                                                              # glossy floor
+                t = (y - 296) / 64
+                img.putpixel((x, y), (int(0x16 + 10 * t), int(0x12 + 6 * t), int(0x1e + 12 * t), 255))
+    for x in range(640): put(img, x, 296, "#3a2e48"); put(img, x, 297, "#2a2236")
+    # neon frame round the slot machine (machine at 220..420 x 44..284)
+    for (x0, y0, x1, y1, cols) in ((206, 30, 434, 292, NEON_PINK), (212, 36, 428, 286, NEON_CYAN)):
+        for x in range(x0, x1 + 1):
+            for y in (y0, y1):
+                put(img, x, y, cols[1]); put(img, x, y - 1, cols[1], 70); put(img, x, y + 1, cols[1], 70)
+                if (x // 4) % 3 == 0: put(img, x, y, cols[0])
+        for y in range(y0, y1 + 1):
+            for x in (x0, x1):
+                put(img, x, y, cols[1]); put(img, x - 1, y, cols[1], 70); put(img, x + 1, y, cols[1], 70)
+                if (y // 4) % 3 == 0: put(img, x, y, cols[0])
+    for x0, y0, x1, y1, cols in ((206, 30, 434, 292, NEON_PINK),):            # reflections on the floor
+        for x in range(x0, x1 + 1, 2): put(img, x, 300 + (x % 7 == 0), cols[1], 70)
+    # card suits in neon on the wall, both sides
+    for (name, x, y, cols) in (("heart", 60, 40, NEON_RED), ("spade", 120, 60, NEON_CYAN), ("diamond", 520, 40, NEON_PINK),
+                               ("club", 570, 66, NEON_GOLD)):
+        neon_shape(img, SUIT_SHAPES[name], x, y, 4, cols)
+    # light pools under the signs and a few stray lights
+    for cx, cy, col in ((74, 300, NEON_RED[1]), (134, 312, NEON_CYAN[1]), (534, 300, NEON_PINK[1]), (584, 312, NEON_GOLD[1]), (320, 304, NEON_PINK[1])):
+        for y in range(-4, 5):
+            for x in range(-40, 41):
+                if (x / 40) ** 2 + (y / 4) ** 2 <= 1 and (x + y) % 2 == 0: put(img, cx + x, cy + y, col, 50)
+    return img
+
+
 def build_city():
     S, A = {}, {}
     for mat in CITY_TERRAINS: S[f"terrain_city_{mat}"] = terrain_atlas(mat)
     S["terrain_city_puddle"] = puddle_atlas()
     S["tile_city_roof"] = roof_atlas()
+    S["hub_bg_neon"] = hub_bg()
     for k in FACADES: S[f"facade_{k}"] = facade(k)
     for k, fn in PROPS.items(): S[k] = fn()
     for key, fn, n, ms in (("prop_car_burning", lambda f: car(4, burnt=True, flame=f), 3, [110, 110, 110]),

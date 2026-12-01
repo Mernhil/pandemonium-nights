@@ -16,6 +16,7 @@ const ROWS := [
 
 var _buttons: Array[Button] = []
 var _sfx: SfxPlayer
+var overlay := false  # opened from the pause menu: Esc closes it instead of going to the hub
 
 
 func _ready() -> void:
@@ -88,4 +89,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		SaveData.save_settings()
-		get_tree().change_scene_to_file(HUB_SCENE)
+		if overlay:
+			queue_free()
+		else:
+			get_tree().change_scene_to_file(HUB_SCENE)

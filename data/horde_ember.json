@@ -1,0 +1,103 @@
+{
+  "_doc": "Ember Street horde for the 10-minute run: fewer enemies than the meadow, each tougher. Same fields as data/horde.json (the meadow's).",
+  "level": "ember_street",
+  "tune_spawn_distance": 360,
+  "tune_max_alive": 300,
+  "tune_health_growth_per_minute": 0.16,
+  "tune_despawn_distance": 700,
+  "phases": [
+    {
+      "from_second": 0,
+      "spawn_every": 1.5,
+      "per_wave": 1,
+      "weights": {
+        "gutter_ghoul": 1
+      }
+    },
+    {
+      "from_second": 45,
+      "spawn_every": 1.4,
+      "per_wave": 1,
+      "weights": {
+        "gutter_ghoul": 3,
+        "neon_moth": 1
+      }
+    },
+    {
+      "from_second": 120,
+      "spawn_every": 1.2,
+      "per_wave": 2,
+      "weights": {
+        "gutter_ghoul": 3,
+        "neon_moth": 1,
+        "smog_wraith": 1
+      }
+    },
+    {
+      "from_second": 210,
+      "spawn_every": 1.0,
+      "per_wave": 3,
+      "weights": {
+        "gutter_ghoul": 3,
+        "neon_moth": 2,
+        "smog_wraith": 2
+      }
+    },
+    {
+      "from_second": 300,
+      "spawn_every": 0.9,
+      "per_wave": 3,
+      "weights": {
+        "gutter_ghoul": 3,
+        "neon_moth": 2,
+        "smog_wraith": 2
+      }
+    },
+    {
+      "from_second": 420,
+      "spawn_every": 0.8,
+      "per_wave": 5,
+      "weights": {
+        "gutter_ghoul": 2,
+        "neon_moth": 3,
+        "smog_wraith": 2
+      }
+    },
+    {
+      "from_second": 510,
+      "spawn_every": 0.7,
+      "per_wave": 6,
+      "weights": {
+        "gutter_ghoul": 2,
+        "neon_moth": 3,
+        "smog_wraith": 3
+      }
+    }
+  ],
+  "elites": [
+    {
+      "at_second": 150,
+      "enemy": "bouncer"
+    },
+    {
+      "at_second": 300,
+      "enemy": "bouncer"
+    },
+    {
+      "at_second": 420,
+      "enemy": "bouncer"
+    },
+    {
+      "at_second": 480,
+      "enemy": "bouncer"
+    },
+    {
+      "at_second": 540,
+      "enemy": "bouncer"
+    },
+    {
+      "at_second": 570,
+      "enemy": "bouncer"
+    }
+  ]
+}

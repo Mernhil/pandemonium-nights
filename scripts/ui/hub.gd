@@ -53,7 +53,7 @@ func _ready() -> void:
 				GameState.hero_id = SaveData.selected_hero
 			if a.begins_with("--smoke-diff="):
 				SaveData.difficulty = a.trim_prefix("--smoke-diff=")
-				SaveData.levels_beaten = ["haunted_meadow", "haunted_meadow_hard"]
+				SaveData.levels_beaten = ["haunted_meadow", "haunted_meadow_hard", "ember_street", "ember_street_hard"]
 			if a.begins_with("--smoke-line="):
 				Upgrades.debug_max_line(GameState.hero_id, a.trim_prefix("--smoke-line="))
 		_play.call_deferred()
@@ -83,12 +83,11 @@ func _visible_options() -> Array:
 func _build() -> void:
 	_sfx = SfxPlayer.new()
 	add_child(_sfx)
-	var bg := ColorRect.new()
-	bg.color = Color(0.11, 0.09, 0.13)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var bg := TextureRect.new()
+	bg.texture = load("res://art/hub/hub_bg_neon.png")  # neon casino wall (tools/art/city.py)
 	add_child(bg)
-	add_child(_label("MEDIEVAL SURVIVOR" + ("   [DEV VERSION]" if SaveData.is_dev() else ""), Rect2(0, 14, 640, 10),
-		Color(1, 0.4, 0.8) if SaveData.is_dev() else Color(1, 0.85, 0.5)))
+	add_child(_label("PANDEMONIUM NIGHTS" + ("   [DEV VERSION]" if SaveData.is_dev() else ""), Rect2(0, 14, 640, 10),
+		Color(0.5, 1, 1) if SaveData.is_dev() else Color(1, 0.45, 0.75)))
 
 	# Reel strip behind the machine: three copies of the options so it can wrap.
 	var clip := Control.new()

@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/prop_fire_barrel/prop_fire_barrel_0.png" id="1_34133"]
+[ext_resource type="Texture2D" path="res://art/prop_fire_barrel/prop_fire_barrel_1.png" id="2_03133"]
+[ext_resource type="Texture2D" path="res://art/prop_fire_barrel/prop_fire_barrel_2.png" id="3_86541"]
+[ext_resource type="Texture2D" path="res://art/prop_fire_barrel/prop_fire_barrel_3.png" id="4_63392"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_34133")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("2_03133")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_86541")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("4_63392")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

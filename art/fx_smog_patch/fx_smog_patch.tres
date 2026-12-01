@@ -1,0 +1,24 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_smog_patch/fx_smog_patch_0.png" id="1_30532"]
+[ext_resource type="Texture2D" path="res://art/fx_smog_patch/fx_smog_patch_1.png" id="2_16106"]
+[ext_resource type="Texture2D" path="res://art/fx_smog_patch/fx_smog_patch_2.png" id="3_39706"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.00,
+"texture": ExtResource("1_30532")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("2_16106")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_39706")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

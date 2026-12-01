@@ -1,0 +1,85 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_charge_0.png" id="1_26731"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_charge_1.png" id="2_57161"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_death_0.png" id="3_20501"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_death_1.png" id="4_59758"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_death_2.png" id="5_40902"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_death_3.png" id="6_93249"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_hurt_0.png" id="7_65129"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_plant_0.png" id="8_30895"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_0.png" id="9_19859"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_1.png" id="10_76459"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_2.png" id="11_24111"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_3.png" id="12_59571"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.80,
+"texture": ExtResource("1_26731")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("2_57161")
+}],
+"loop": true,
+"name": &"charge",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.10,
+"texture": ExtResource("3_20501")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("4_59758")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("5_40902")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("6_93249")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("7_65129")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("8_30895")
+}],
+"loop": false,
+"name": &"plant",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.50,
+"texture": ExtResource("9_19859")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("10_76459")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("11_24111")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("12_59571")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

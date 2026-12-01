@@ -1,5 +1,5 @@
 {
-  "_doc": "Difficulty tiers for a level. Multipliers on the normal level: enemy health, contact damage, spawn rate (waves come this much more often and this much bigger), boss health and damage, rewards (rank XP, coins, materials). unlock: what is needed to pick it (dev version: always). tint: colour over the whole run. tune_ values are starting points.",
+  "_doc": "Difficulty tiers for a level. Multipliers on the normal level: enemy health, contact damage, spawn rate (waves come this much more often and this much bigger), boss health and damage, rewards (rank XP, coins, materials). unlock: what is needed to pick it, {level} = the district being played (dev version: always). tint: colour over the whole run. tune_ values are starting points.",
   "order": [
     "normal",
     "hard",
@@ -24,7 +24,7 @@
     },
     "hard": {
       "name": "Hard",
-      "unlock": "haunted_meadow",
+      "unlock": "{level}",
       "tune_health": 2.5,
       "tune_damage": 1.5,
       "tune_spawn": 1.4,
@@ -40,7 +40,7 @@
     },
     "nightmare": {
       "name": "Nightmare",
-      "unlock": "haunted_meadow_hard",
+      "unlock": "{level}_hard",
       "tune_health": 6.0,
       "tune_damage": 2.0,
       "tune_spawn": 1.8,

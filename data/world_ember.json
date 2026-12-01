@@ -1,0 +1,51 @@
+{
+  "_doc": "Ember Street (District 1) map, generated each run (scripts/run/city_map.gd). Sizes in 16 px cells unless named px. Materials: 0 asphalt, 1 worn, 2 sidewalk, 3 alley, 4 plaza, 5 lot, 6 scorched, 7 puddle (terrain ids of art/tiles/city_tileset.tres). Streets run between city blocks; each block has a 2-cell sidewalk ring and either a building (solid: roof on top, shopfronts on its south side) or a landmark. blockers: collision radius (px) around a prop's foot point. lights: [dx, dy, colour, radius px, energy] from a prop's feet. tune_ values are starting points.",
+  "tune_size": 160,
+  "tune_street": 5,
+  "tune_sidewalk": 2,
+  "tune_block_min": 12,
+  "tune_block_max": 18,
+  "tune_puddle_noise": 0.5,
+  "tune_worn_noise": 0.35,
+  "tune_lamp_every": 7,
+  "tune_cars_per_100_cells": 0.5,
+  "tune_burning_car_chance": 0.15,
+  "tune_night": [0.30, 0.27, 0.42],
+  "tune_hero_light": ["#ffe8d0", 110, 0.75],
+  "landmarks": {
+    "parking_lot": 2,
+    "club_row": 2,
+    "back_alley": 3,
+    "burnt_plaza": 2
+  },
+  "events_by_zone": {
+    "nest": "back_alley",
+    "elite_arena": "parking_lot",
+    "cursed_altar": "burnt_plaza",
+    "shrine": "club_row"
+  },
+  "facades": {
+    "default": {"facade_shop": 3, "facade_boarded": 3, "facade_graffiti": 2, "facade_wall": 3, "facade_pawn": 1, "facade_hotel": 1, "facade_bar": 1},
+    "club_row": {"facade_club": 3, "facade_bar": 2, "facade_hotel": 1}
+  },
+  "street_props": {
+    "prop_trash_bags": 4, "prop_hydrant": 2, "prop_cone": 2, "prop_newspaper": 3, "prop_crate_city": 1, "prop_barrier": 1, "prop_bench_city": 1
+  },
+  "roof_props": {"prop_ac_unit": 3, "prop_roof_vent": 3, "prop_water_tank": 1},
+  "blockers": {
+    "prop_car_wreck_0": 17, "prop_car_wreck_1": 17, "prop_car_wreck_2": 17, "prop_car_burning": 17,
+    "prop_dumpster": 11, "prop_fire_barrel": 6, "prop_barrier": 10, "prop_bus_burnt": 30, "prop_fountain_broken": 20,
+    "prop_street_lamp": 3, "prop_lamp_broken": 3, "prop_neon_sign": 4, "prop_hydrant": 4, "prop_bench_city": 9, "prop_crate_city": 7
+  },
+  "lights": {
+    "prop_street_lamp": [[0, -36, "#ffd9a0", 80, 0.9]],
+    "prop_neon_sign": [[0, -26, "#ff5fb4", 56, 1.0]],
+    "prop_fire_barrel": [[0, -12, "#ff8a3a", 60, 1.0, true]],
+    "prop_car_burning": [[0, -14, "#ff7a2a", 84, 1.2, true]],
+    "prop_fountain_broken": [[0, -12, "#3fe0f0", 40, 0.5]],
+    "facade_club": [[0, -38, "#ff5fb4", 72, 1.2]],
+    "facade_bar": [[-6, -18, "#ff3b4a", 56, 1.0]],
+    "facade_hotel": [[11, -26, "#3fe0f0", 64, 1.0]],
+    "facade_pawn": [[-6, -20, "#ffc040", 48, 0.8]]
+  }
+}

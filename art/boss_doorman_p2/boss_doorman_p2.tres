@@ -1,0 +1,157 @@
+[gd_resource type="SpriteFrames" load_steps=25 format=3]
+
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_lash_0.png" id="1_19417"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_lash_1.png" id="2_00106"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_lash_2.png" id="3_58922"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_slam_0.png" id="4_93990"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_slam_1.png" id="5_74423"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_slam_2.png" id="6_84206"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_summon_0.png" id="7_35304"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_summon_1.png" id="8_22155"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_summon_2.png" id="9_96294"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_toss_0.png" id="10_58058"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_toss_1.png" id="11_38980"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_attack_toss_2.png" id="12_22377"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_death_0.png" id="13_48731"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_death_1.png" id="14_37082"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_death_2.png" id="15_68543"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_death_3.png" id="16_50798"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_death_4.png" id="17_93991"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_hurt_0.png" id="18_45709"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_idle_0.png" id="19_86923"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_idle_1.png" id="20_22300"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_walk_0.png" id="21_15158"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_walk_1.png" id="22_29359"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_walk_2.png" id="23_43402"]
+[ext_resource type="Texture2D" path="res://art/boss_doorman_p2/boss_doorman_p2_walk_3.png" id="24_68706"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.00,
+"texture": ExtResource("1_19417")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("2_00106")
+},
+{
+"duration": 2.60,
+"texture": ExtResource("3_58922")
+}],
+"loop": false,
+"name": &"attack_lash",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 2.00,
+"texture": ExtResource("4_93990")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("5_74423")
+},
+{
+"duration": 2.60,
+"texture": ExtResource("6_84206")
+}],
+"loop": false,
+"name": &"attack_slam",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 2.00,
+"texture": ExtResource("7_35304")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("8_22155")
+},
+{
+"duration": 2.60,
+"texture": ExtResource("9_96294")
+}],
+"loop": false,
+"name": &"attack_summon",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 2.00,
+"texture": ExtResource("10_58058")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("11_38980")
+},
+{
+"duration": 2.60,
+"texture": ExtResource("12_22377")
+}],
+"loop": false,
+"name": &"attack_toss",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.40,
+"texture": ExtResource("13_48731")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("14_37082")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("15_68543")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("16_50798")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("17_93991")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("18_45709")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 4.00,
+"texture": ExtResource("19_86923")
+},
+{
+"duration": 4.00,
+"texture": ExtResource("20_22300")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.60,
+"texture": ExtResource("21_15158")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("22_29359")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("23_43402")
+},
+{
+"duration": 1.60,
+"texture": ExtResource("24_68706")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

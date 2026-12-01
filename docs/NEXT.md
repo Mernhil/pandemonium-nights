@@ -1,0 +1,110 @@
+# What is left: Pandemonium Nights
+
+State on 1 Dec 2026. The plan is `docs/plan_city.md` (approved). District 1 is described in
+`docs/district_1.md` (approved). Order: **dash → District 1 → Poker demon → polish → balance**.
+
+## Done
+
+- **Heroes plan** (`docs/plan_heroes.md`): Mage, Paladin and Demon Butler trees complete, with all lines,
+  subclasses, finals and art.
+- **Phase 1, dash + stamina:**
+  - Space, Shift or a pad shoulder; the hero is untouchable for a moment.
+  - Charges per hero in `data/heroes.json`.
+  - After-images in the hero's colour, a dust puff, and stamina pips in the HUD.
+  - The autopilot dashes in smoke tests.
+- **Phase 2, District 1 "Ember Street"** (the bulk of it):
+  - Renamed to **Pandemonium Nights**: window title, save folder (old saves copied) and docs.
+  - Districts system:
+    - `data/districts.json` defines each district.
+    - `GameData.file()` swaps in each district's own data files (`world_ember`, `horde_ember`,
+      `events_ember`, `decor_ember`).
+    - The meadow is **vaulted**: not played, but the dev version's District row can still start it.
+  - City map (`scripts/run/city_map.gd`):
+    - A street grid with city blocks, sidewalks, roofs and shopfronts.
+    - Landmarks: parking lot, club row, back alley, burnt plaza.
+    - Cars, lamps, neon, puddles.
+    - A flow field so walkers go round buildings.
+  - Night (`scripts/run/night.gd`):
+    - The map is tinted dark; PointLight2D lights on lamps, neon and fires, plus a glow around the hero.
+    - Effects, pickups, slots and damage numbers stay bright (unshaded).
+  - Enemies:
+    - Gutter Ghoul (swarm), Neon Moth (flock), Smog Wraith (leaves smog that slows the hero).
+    - Bouncer elite (plants its feet with a warning line, then charges).
+  - Boss (`scripts/run/doorman_boss.gd`), the Doorman of Hell:
+    - Rope lash, door-slam rings with a gap, car toss along marked lanes, and summons.
+    - Phase 2: laser lines.
+  - Events reskinned: sewer grate, fight pit, cursed ATM, neon chapel.
+  - Neon casino background in the hub.
+  - **pixelfx** (MIT, github.com/patch-gg/pixelfx):
+    - Some effects are exported from it by `tools/art/pixelfx_import.py` (list in
+      `tools/art/pixelfx_effects.json`, cache in `tools/art/pixelfx_cache/`, credit in `CREDITS.md`).
+    - Rule: pixelfx is for **effects only**; characters, enemies, tiles and props come from our own
+      generators in `tools/art/`.
+  - **Pause menu** (Esc): Resume, Settings, Restart run, Quit to hub. Quitting counts as a death.
+
+## Still to do in Phase 2 (District 1)
+
+1. **Pause menu: test it by hand.** It is written but nobody has opened it yet. Check:
+   - Esc while a boon pick is open does nothing.
+   - Settings opens on top of the paused run.
+   - Restart starts the same hero again.
+2. **Boss arena placement.** The arena closes around wherever the hero is, so it can sit on buildings,
+   and the boss walks over roofs. Move the arena to the nearest open landmark (parking lot or plaza), or
+   clear a ring.
+3. **Check the boss fight without the tree.** With only the base weapon, the Doorman's summons can pile up
+   and the fight drags on. He now summons only while fewer than 30 enemies are alive
+   (`tune_max_alive` in `data/bosses.json`). Check this in play.
+4. **Walkers vs buildings.** Enemies pushed apart by spacing can slide into buildings. Watch for enemies
+   stuck on corners or standing on roofs.
+5. **City look pass** (screenshots or play):
+   - Roofs get a brightness lift (`_roofs.modulate` in `city_map.gd`); check they don't look like black holes.
+   - Only the south side of a block has shopfronts; the other sides are a roof edge.
+   - The lighting budget on a real GPU: a whole map of PointLight2D.
+6. **Hub slot machine art** is still the old medieval machine; give it the neon casino look like the wall.
+7. **Event marker icons** (`poi_icon_*`) still show the meadow events (nest, altar, shrine).
+8. **Sounds** for the new enemies and the boss reuse old ones (boss_sweep, boss_summon...); make proper ones.
+9. **Docs** still describe the meadow: `docs/design.md` and parts of `CLAUDE.md`.
+10. **More pixelfx effects.** Use it for more effects (hits, fire, magic, pickups), and apply its method
+    (draft, render, look, refine; colour plus additive light) to our own generators.
+
+## Phase 3: Poker demon (next hero, becomes the starting hero)
+
+1. **4-line trees.** The tree screen, the Skill Tree Designer artifact and the tree data must handle
+   4 lines (one per suit). Mage, Paladin and Butler keep 3 for now.
+2. **Tree skeleton in the Skill Tree Designer** (permanent rule: every tree starts there). The user fills
+   it in, then it is imported with `tools/design/import_tree.py`.
+3. **Build:**
+   - Base weapon: card throws that build a poker hand; a pair, flush or full house sets off a bigger effect.
+   - 4 suit lines, subclasses, finals, and all the art, the same way as the Paladin and the Butler.
+4. **Make him the starting hero.** The Mage moves to the hero slot machine.
+
+## After that
+
+- **Polish:** collision feel, performance, details.
+- **Balance pass** with everything in:
+  - Fire is strongest.
+  - The Mage without god mode dies early in smoke runs.
+  - The Paladin and Butler base weapons are slow against bosses.
+  - The dash weakens the Valet's blink, Rewind and the Paladin's block.
+- **Later ideas** (`docs/ideas.md` and the roadmap): more districts, MonKee (a monkey whose staff is a
+  "key"), Gun Brodie (revolver trunk; SMG, explosive and mechanic lines; turrets that stay put and aim).
+
+## How to work on it
+
+- **Godot 4.7.** `Play.bat` plays; `Play Dev.bat` is the dev version (everything unlocked, Dev loadout with
+  hero, line, weapon, subclasses, difficulty and district).
+- **Smoke test (headless):**
+  `godot --headless --path . --fixed-fps 60 -- --smoke [--smoke-short] [--smoke-god] [--smoke-hero=X] [--smoke-line=X] [--smoke-diff=X] [--smoke-district=meadow] [--shots]`
+- **Tests:**
+  - `godot --headless --path . res://tools/tests/test_upgrades.tscn -- --test` (also `test_screens`)
+  - `test_dev.tscn -- --dev`
+  - `godot --headless --path . -s tools/validate.gd`
+- **Art pipeline, in this order:**
+  1. `py -3 tools/art/build_art.py`
+  2. `py -3 tools/art/keep_changed.py`
+  3. `godot --headless --path . --import`
+  4. `godot --headless --path . -s tools/art/make_tileset.gd` (always after build_art: the build wipes
+     `art/tiles/*_tileset.tres`)
+  5. The validator.
+- **pixelfx re-export** (needs Node and a checkout at `../_vendor/pixelfx`):
+  `py -3 tools/art/pixelfx_import.py --refresh`

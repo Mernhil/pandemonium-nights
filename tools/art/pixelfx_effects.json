@@ -1,0 +1,48 @@
+{
+  "_doc": "Effects exported from pixelfx (MIT, see CREDITS.md) by tools/art/pixelfx_import.py. key = our art key; id = pixelfx effect; opts = its options (palette dark to bright, seed...); fps; from/to/step pick frames. Effects only: characters, enemies, tiles and props come from our own generators.",
+  "effects": {
+    "fx_sign_sparks": {
+      "id": "impacts/hit-spark",
+      "fps": 15,
+      "opts": {
+        "palette": [
+          "#1a0516",
+          "#701560",
+          "#f53cd1",
+          "#ff86e6",
+          "#ffd2f6",
+          "#ffffff"
+        ],
+        "seed": 3
+      }
+    },
+    "fx_door_slam": {
+      "id": "impacts/ground-slam",
+      "fps": 15,
+      "to": 30,
+      "opts": {
+        "palette": [
+          "#1a0516",
+          "#3d0a33",
+          "#b0228f",
+          "#f53cd1",
+          "#ff86e6",
+          "#ffffff"
+        ]
+      }
+    },
+    "fx_guest_smoke": {
+      "id": "explosions/smoke-bomb",
+      "fps": 15,
+      "from": 14,
+      "to": 64,
+      "step": 2
+    },
+    "fx_car_crash": {
+      "id": "explosions/barrel-explosion",
+      "fps": 15,
+      "step": 3,
+      "to": 60
+    }
+  }
+}

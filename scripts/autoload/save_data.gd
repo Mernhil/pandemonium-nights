@@ -14,6 +14,7 @@ var difficulty: String = "normal"
 var owned_heroes: Array = []  # heroes you can play (others are won on the hero slot machine)
 var selected_hero: String = "mage"
 var fragments: int = 0  # hero fragments from losing hero spins
+var dev_district: String = "ember_street"  # dev version only: which district a run plays (vaulted ones too)
 # Settings are shared by every save (real, dev) and kept in their own file.
 const SETTINGS_PATH := "user://settings.json"
 var settings: Dictionary = {"master": 1.0, "frequent": 1.0, "combat": 1.0, "boss": 1.0, "moments": 1.0, "ui": 1.0, "fullscreen": false}
@@ -48,8 +49,9 @@ func _unlock_everything() -> void:
 	coins = maxi(coins, 99999)
 	materials = maxi(materials, 9999)
 	boss_coins = maxi(boss_coins, 99)
-	if not levels_beaten.has("haunted_meadow"):
-		levels_beaten.append("haunted_meadow")
+	for lv in ["haunted_meadow", "ember_street"]:
+		if not levels_beaten.has(lv):
+			levels_beaten.append(lv)
 	for id: String in GameData.file("heroes")["order"]:
 		if not owned_heroes.has(id):
 			owned_heroes.append(id)
@@ -130,7 +132,7 @@ func save() -> void:
 	if f == null:
 		push_error("cannot write %s" % path)
 		return
-	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "materials": materials, "boss_coins": boss_coins, "levels_beaten": levels_beaten, "buffs": buffs, "difficulty": difficulty, "owned_heroes": owned_heroes, "selected_hero": selected_hero, "fragments": fragments}, "\t"))
+	f.store_string(JSON.stringify({"heroes": heroes, "coins": coins, "materials": materials, "boss_coins": boss_coins, "levels_beaten": levels_beaten, "buffs": buffs, "difficulty": difficulty, "owned_heroes": owned_heroes, "selected_hero": selected_hero, "fragments": fragments, "dev_district": dev_district}, "\t"))
 
 
 func load_save() -> void:
@@ -147,6 +149,7 @@ func load_save() -> void:
 		difficulty = parsed.get("difficulty", "normal")
 		owned_heroes = parsed.get("owned_heroes", [])
 		selected_hero = parsed.get("selected_hero", "mage")
+		dev_district = parsed.get("dev_district", "ember_street")
 		fragments = int(parsed.get("fragments", 0))
 
 

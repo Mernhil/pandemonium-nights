@@ -26,6 +26,8 @@ from paladin_tree import build_paladin_tree
 from butler_tree import build_butler_tree
 from dash import build_dash
 from city import build_city
+from ember_enemies import build_ember_enemies
+from pixelfx_import import build_pixelfx
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ART = os.path.join(ROOT, "art")
@@ -43,6 +45,8 @@ HERO_KEYS = [  # multi-animation keys; longer prefixes first
     "paladin", "mage", "demon_butler", "skeleton",
     "enemy_peasant", "enemy_crow", "enemy_wisp", "enemy_scarecrow_elite",
     "boss_scarecrow_lord_p2", "boss_scarecrow_lord",
+    "enemy_gutter_ghoul", "enemy_neon_moth", "enemy_smog_wraith", "enemy_bouncer", "boss_doorman_p2", "boss_doorman",
+    "prop_cursed_atm", "prop_neon_chapel",
     "minion_skeleton", "minion_brute", "summon_doctor_golem", "hub_machine", "hero_machine"]
 # animated props named <key>_<frame> without an animation name are handled as single-animation keys
 
@@ -73,7 +77,7 @@ def tres(key, anims, files):
 
 def main():
     S, A = {}, {}
-    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras, build_details, build_paladin_tree, build_butler_tree, build_dash, build_city):
+    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras, build_details, build_paladin_tree, build_butler_tree, build_dash, build_city, build_ember_enemies, build_pixelfx):
         s, a = fn(); S.update(s); A.update(a)
     for hero in ("paladin", "mage", "demon_butler"):          # single-frame hurt flash as an animation
         A[f"{hero}_hurt"] = dict(frames=[f"{hero}_hurt"], ms=[100], loop=False)
