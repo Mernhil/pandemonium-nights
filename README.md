@@ -1,4 +1,4 @@
-# Medieval Survivor (starter repo)
+# Pandemonium Nights (starter repo)
 
 Godot 4.7 project with the art, data and design ready for Claude Code.
 

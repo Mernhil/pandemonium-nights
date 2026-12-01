@@ -25,6 +25,7 @@ from details import build_details
 from paladin_tree import build_paladin_tree
 from butler_tree import build_butler_tree
 from dash import build_dash
+from city import build_city
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ART = os.path.join(ROOT, "art")
@@ -72,7 +73,7 @@ def tres(key, anims, files):
 
 def main():
     S, A = {}, {}
-    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras, build_details, build_paladin_tree, build_butler_tree, build_dash):
+    for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras, build_details, build_paladin_tree, build_butler_tree, build_dash, build_city):
         s, a = fn(); S.update(s); A.update(a)
     for hero in ("paladin", "mage", "demon_butler"):          # single-frame hurt flash as an animation
         A[f"{hero}_hurt"] = dict(frames=[f"{hero}_hurt"], ms=[100], loop=False)

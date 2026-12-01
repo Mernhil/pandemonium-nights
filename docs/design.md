@@ -1,4 +1,4 @@
-# Medieval Survivor: core design
+# Pandemonium Nights: core design
 
 Exported from the design doc on 30 Nov 2026. The doc on claude.ai is the source of truth; update this file when it changes.
 

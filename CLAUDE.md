@@ -1,4 +1,4 @@
-# Medieval Survivor — rules for Claude Code
+# Pandemonium Nights — rules for Claude Code
 
 A medieval-fantasy survivor game (Vampire Survivors-like) in **Godot 4.7 + GDScript**, aimed at Steam.
 Read `docs/design.md` before designing any system. Numbers live in `data/*.json`, not in code.
