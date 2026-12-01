@@ -1,9 +1,25 @@
 # Pandemonium Nights — rules for Claude Code
 
-A medieval-fantasy survivor game (Vampire Survivors-like) in **Godot 4.7 + GDScript**, aimed at Steam.
-Read `docs/design.md` before designing any system. Numbers live in `data/*.json`, not in code.
+A survivors-style game (Vampire Survivors-like) set in a **demon night city split into districts**, in
+**Godot 4.7 + GDScript**, aimed at Steam. (It started as "Medieval Survivor"; the meadow is now a vaulted
+district.) Numbers live in `data/*.json`, not in code.
+
+## Start here: current state and what is next
+
+- **`docs/NEXT.md`**: what is done, the numbered list of what is left, and how to run, test and build the art.
+  Read it first; pick up from "Still to do in Phase 2".
+- `docs/plan_city.md`: the approved plan (dash, then District 1, then the Poker demon, then polish, then balance).
+- `docs/district_1.md`: the approved District 1 (Ember Street) design.
+- `docs/plan_heroes.md`: the finished Paladin and Demon Butler plan.
+- `docs/design.md`: the original core design (parts still describe the meadow; the city docs above win).
+- Districts: `data/districts.json`; `GameData.file()` swaps in each district's own data files.
 
 ## Art: use what exists, never invent it
+
+Art is made by Claude Code with the Python generators in `tools/art/` (since 30 Nov 2026). Visual
+**effects only** may also come from pixelfx (MIT, github.com/patch-gg/pixelfx) through
+`tools/art/pixelfx_import.py` and `tools/art/pixelfx_effects.json` (credited in `CREDITS.md`); characters,
+enemies, tiles and props always come from our own generators. Show the user previews of new art.
 
 - **All sprites come from `art/`.** Load them through the generated SpriteFrames: `res://art/<key>/<key>.tres`. The list of keys and their animations is in `art/index.json`.
 - **Never draw, generate or download placeholder art** (no coloured rectangles, no Godot icon, no stock assets). If an asset is missing, stop and ask for it, and list it in `docs/missing_art.md`. A temporary stand-in is allowed only when the user agrees, and its file name must start with `TEMP_`.
@@ -61,9 +77,9 @@ godot --headless --path . -s tools/validate.gd  # must print 0 errors
 ```
 Then run the game and look at it. Commit in small steps with clear messages.
 
-## First milestone: vertical slice
+## First milestone: vertical slice (done, kept for history)
 
-Prove the loop is fun before building wide:
+Proved the loop was fun before building wide:
 1. The Mage walks (WASD / arrows / gamepad) on a tiled meadow; camera follows.
 2. Rune Bolt fires at the nearest enemy automatically; damage numbers; enemy death.
 3. A horde that ramps up for 10 minutes using the meadow enemies in `art/enemy_*` (peasant = basic, crow = fast swarm, wisp = erratic zigzag, scarecrow elite = tough mini-boss).
