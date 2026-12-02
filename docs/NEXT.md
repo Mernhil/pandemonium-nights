@@ -98,7 +98,7 @@ approved before building.
 
 - **Polish:** collision feel, performance, details.
 - **Balance pass** with everything in:
-  - **Boss fights: 10 minutes at most for the longest ones** (user, 2 Dec 2026). Ideas: a stagger window after each big attack (takes more damage), weapons prefer the boss, lower boss health.
+  - **Boss fights: 10 minutes at most, for a hero at the right level for that district and difficulty** (user, 2 Dec 2026). Under-levelled heroes may take longer; that is the push to upgrade. The balance pass defines "the right level" per district and difficulty (rank and tree progress) and tests boss times at that level. Ideas: a stagger window after each big attack (takes more damage), weapons prefer the boss, lower boss health.
   - Fire is strongest.
   - The Mage without god mode dies early in smoke runs.
   - The Paladin and Butler base weapons are slow against bosses.
