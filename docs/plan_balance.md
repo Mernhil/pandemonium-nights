@@ -54,3 +54,26 @@ is weaker than a real new player, so part of the "dies at 1:00" may be the bot, 
 District 1 pass (steps 1 to 5) in this session, no helper agents. Rough guess: 15–25% of the 5-hour limit,
 mostly batch runs (short runs, only the summary table read back). I check the meter after step 3 and stop
 and ask if it is running over.
+
+## Progress (3 Dec 2026)
+
+Steps 1 to 3 are done on branch `district1-finish` (pushed as `district1-finish-rebased`):
+- `--smoke-bot=novice|decent` (`player.gd` `_bot_move`) and `--smoke-profile=p0|p1` (`hub.gd` `_smoke_profile`;
+  p2 = p1 + `--smoke-line=<line>`).
+- Base weapons prefer the boss in range: `EnemyManager.nearest(..., prefer_boss)` and `boss_in_range()`, used by
+  Rune Bolt, Holy Cleave and Hellfire Pool.
+- `py -3 tools/balance_runs.py` prints the table (24 full runs take about 70 s). The log prints
+  `smoke boss_start` / `smoke boss_end`.
+
+First District 1 table (before any tuning; death time in seconds, 2 runs each, no wins anywhere):
+
+| Hero | p0 novice | p0 decent | p1 novice | p1 decent |
+| --- | --- | --- | --- | --- |
+| Mage | 74 | 135 | 167 | 305 |
+| Paladin | 70 | 178 | 84 | 219 |
+| Demon Butler | 39 | 141 | 30 | 132 |
+
+Next (step 4): tune District 1 data until p0 decent lasts 4+ min and p1 decent wins some runs with a 2–3 min
+boss fight. Candidates: contact damage of ghoul / moth / wraith / Bouncer, `tune_health_growth_per_minute`
+(0.16; the meadow has 0.12), the per-wave counts from 2:00 on. The Butler is weakest (slow pool), so check
+him separately before changing shared numbers.

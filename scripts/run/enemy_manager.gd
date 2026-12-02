@@ -419,6 +419,13 @@ func in_range(from: Vector2, max_range: float) -> Array[Enemy]:
 
 
 ## The spot within range with the most enemies around it (for meteors and the like).
+func boss_in_range(from: Vector2, max_range: float, skip: Array = []) -> Enemy:
+	for e in active:
+		if e.controlled and not e.dying and not skip.has(e) and from.distance_squared_to(e.center()) <= max_range * max_range:
+			return e
+	return null
+
+
 func densest(from: Vector2, max_range: float, radius: float) -> Vector2:
 	var best := Vector2.INF
 	var best_n := 0
@@ -433,7 +440,13 @@ func densest(from: Vector2, max_range: float, radius: float) -> Vector2:
 	return best
 
 
-func nearest(from: Vector2, max_range: float, skip: Array = []) -> Enemy:
+## prefer_boss: a boss in range wins over closer enemies (the base weapons use it, so summons cannot
+## shield the boss from a hero with no tree yet; docs/plan_balance.md).
+func nearest(from: Vector2, max_range: float, skip: Array = [], prefer_boss := false) -> Enemy:
+	if prefer_boss:
+		var b := boss_in_range(from, max_range, skip)
+		if b != null:
+			return b
 	var best: Enemy = null
 	var best_d := max_range * max_range
 	for e in active:

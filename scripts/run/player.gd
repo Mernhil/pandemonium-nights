@@ -17,6 +17,8 @@ var _invulnerable := 0.0
 var _busy_anim := ""  # attack or hurt playing; walk/idle wait for it
 var _revived := false
 var _autopilot_angle := 0.0
+var _bot_dir := Vector2.RIGHT  # the decent bot's heading
+var _bot_think := 0.0
 var _layers: Array[AnimatedSprite2D] = []
 var _face_lock := 0.0  # keep facing the swing for a moment
 var block_guard: Callable  # Bastion: returns true when a shield takes the hit
@@ -65,8 +67,11 @@ func setup(id: String) -> void:
 func _process(delta: float) -> void:
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if GameState.autopilot:
-		_autopilot_angle += delta * 0.35
-		dir = Vector2.from_angle(_autopilot_angle)
+		if GameState.autopilot_skill == "decent":
+			dir = _bot_move(delta)
+		else:
+			_autopilot_angle += delta * 0.35
+			dir = Vector2.from_angle(_autopilot_angle)
 	if dir != Vector2.ZERO:
 		_facing = dir.normalized()
 	_tick_dash(delta)
@@ -179,6 +184,11 @@ func _autopilot_wants_dash() -> bool:
 	if Shots.enabled() and dash_count == 0 and GameState.time >= 3.88:
 		return true  # the 4 s screenshot catches a dash in flight
 	var close := enemies.query_circle(position, 22.0)
+	if GameState.autopilot_skill == "decent":
+		if close.size() < 2:
+			return false
+		_facing = _bot_dir  # dash along the bot's escape line, not straight back
+		return true
 	if close.size() < 3:
 		return false
 	var away := Vector2.ZERO
@@ -187,6 +197,33 @@ func _autopilot_wants_dash() -> bool:
 	if away != Vector2.ZERO:
 		_facing = away.normalized()
 	return true
+
+
+## The decent smoke bot (a stand-in for a new player who plays sensibly): every 0.12 s it scores 16
+## headings by the crowd ahead, walls, and the arena edge, and keeps its heading unless another is clearly
+## better. No telegraph reading: that is the skill margin a real player adds.
+func _bot_move(delta: float) -> Vector2:
+	_bot_think -= delta
+	if _bot_think > 0.0 or enemies == null:
+		return _bot_dir
+	_bot_think = 0.12
+	var best := _bot_dir
+	var best_s := -INF
+	for k in 16:
+		var d := Vector2.from_angle(TAU * k / 16.0)
+		var s := d.dot(_bot_dir) * 0.6
+		for r: float in [24.0, 56.0, 96.0]:
+			var p := position + d * r
+			if world_map != null and world_map.is_blocked(p):
+				s -= 6.0 if r < 60.0 else 2.0
+			if arena_radius > 0.0 and p.distance_to(arena_center) > arena_radius - 12.0:
+				s -= 4.0
+			s -= enemies.query_circle(p, 40.0).size() * (1.5 if r < 60.0 else 0.8)
+		if s > best_s:
+			best_s = s
+			best = d
+	_bot_dir = best
+	return best
 
 
 func take_damage(amount: float) -> void:

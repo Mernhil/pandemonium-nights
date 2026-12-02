@@ -93,9 +93,9 @@ func _fire_one(big: bool) -> void:
 	for b in _shots:
 		if b["kind"] == "bolt" and float(b["age"]) < 0.15 and b["target"] != null:
 			taken.append(b["target"])
-	var target := enemies.nearest(origin, float(def["tune_range"]), taken)
+	var target := enemies.nearest(origin, float(def["tune_range"]), taken, true)
 	if target == null:
-		target = enemies.nearest(origin, float(def["tune_range"]))
+		target = enemies.nearest(origin, float(def["tune_range"]), [], true)
 	if target == null:
 		return
 	var dir := (target.center() - origin).normalized()

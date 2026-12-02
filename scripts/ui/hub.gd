@@ -56,6 +56,11 @@ func _ready() -> void:
 				SaveData.levels_beaten = ["haunted_meadow", "haunted_meadow_hard", "ember_street", "ember_street_hard"]
 			if a.begins_with("--smoke-line="):
 				Upgrades.debug_max_line(GameState.hero_id, a.trim_prefix("--smoke-line="))
+			if a.begins_with("--smoke-bot="):
+				GameState.autopilot_skill = a.trim_prefix("--smoke-bot=")
+		for a in args:
+			if a.begins_with("--smoke-profile="):
+				_smoke_profile(a.trim_prefix("--smoke-profile="))
 		_play.call_deferred()
 		return
 	_options = _visible_options()
@@ -344,3 +349,19 @@ func _print_result() -> void:
 	print("smoke result: won=%s time=%d kills=%d boons=%s jackpots=%s gained=%s save=%s" % [
 		r["won"], r["time"], r["kills"], r["boons"], r["jackpots"], r["gained"],
 		SaveData.hero(GameState.hero_id)])
+
+
+## Balance runs (docs/plan_balance.md): the hero's strength for a smoke run. p0 = fresh (the smoke save
+## starts empty); p1 = base weapon level 3 and Might + Vigor bought once (a few runs in);
+## p2 = p1 plus a family line: add --smoke-line=<line> (the line is maxed; stand-in for "a family line").
+func _smoke_profile(p: String) -> void:
+	var hero := GameState.hero_id
+	var weapon := String(GameData.hero(hero)["weapon"])
+	if p == "p1" or p == "p2":
+		SaveData.hero(hero)["skill_points"] = 30
+		SaveData.coins = 1000
+		for i in 2:
+			Upgrades.level_up(hero, weapon)
+		Upgrades.buy_buff("might")
+		Upgrades.buy_buff("vigor")
+	print("smoke profile=%s hero=%s %s level=%d bot=%s" % [p, hero, weapon, Upgrades.level(hero, weapon), GameState.autopilot_skill])
