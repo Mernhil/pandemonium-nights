@@ -43,6 +43,24 @@
       "fps": 15,
       "step": 3,
       "to": 60
+    },
+    "fx_dawn_slam": {
+      "id": "impacts/ground-slam",
+      "fps": 15,
+      "to": 18,
+      "opts": {
+        "palette": [
+          "#2a1712",
+          "#7a4a10",
+          "#c27a1a",
+          "#feae34",
+          "#fee761",
+          "#fff6c8",
+          "#ffffff"
+        ],
+        "stone": "#5a4a3a",
+        "seed": 7
+      }
     }
   }
 }

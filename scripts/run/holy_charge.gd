@@ -2,6 +2,7 @@ class_name HolyCharge
 extends Node2D
 ## Crusader subclass (zone): every few seconds you charge through enemies in your move direction.
 ## L3 the charge leaves a trail of holy fire; L6 enemies you charge through take 25% more damage.
+## Dawnbreaker L5: the charge ends in a huge slam (on_end is HammerSlam.charge_slam).
 
 const PART := "crusader_charge"
 
@@ -12,6 +13,7 @@ var _dash: Dictionary = {}
 var _fires: Array[Dictionary] = []
 var _fire_tick := 0.0
 var _drop_left := 0.0
+var on_end: Callable  # called with the end point of each charge
 
 
 func _m(level: int, key: String) -> float:
@@ -49,6 +51,8 @@ func _process(delta: float) -> void:
 		if float(_dash["left"]) <= 0.0:
 			_dash = {}
 			player.ghost = false
+			if on_end.is_valid():
+				on_end.call(player.position)
 	_tick_fires(delta)
 
 

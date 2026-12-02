@@ -41,6 +41,13 @@ State on 1 Dec 2026. The plan is `docs/plan_city.md` (approved). District 1 is d
     - Rule: pixelfx is for **effects only**; characters, enemies, tiles and props come from our own
       generators in `tools/art/`.
   - **Pause menu** (Esc): Resume, Settings, Restart run, Quit to hub. Quitting counts as a death.
+  - **Dawnbreaker** (2 Dec 2026) replaces the Paladin's Crusader final "Avenging Angel" (angels stay Aeliel's):
+    - L1 molten hammer: every slam leaves a burning sunrise crater (damage over time).
+    - L3 each slam plants the banner as a sun standard; craters near a standard flare.
+    - L5 the charge ends in a huge slam with a great crater. L6 standing in a crater: 30% less damage taken.
+    - Code in `scripts/run/hammer_slam.gd`; numbers in `data/mechanics.json` under `crusader_final`.
+    - Art: `paladin_dawnbreaker` (ivory-and-gold armour, sunrise cape, molten hammer, no wings),
+      `fx_sunrise_crater`, `fx_crater_flare`, `summon_sun_standard`; `fx_dawn_slam` from pixelfx.
 
 ## Still to do in Phase 2 (District 1)
 
@@ -69,23 +76,6 @@ State on 1 Dec 2026. The plan is `docs/plan_city.md` (approved). District 1 is d
 11. **Cloud border.** The map ends at a flat edge. Ring it with dark cloud banks that reach into the map so
     the border never shows, lit pink and dark red from below, drifting slowly back and forth. Approved by the
     user on 2 Dec 2026.
-
-## Paladin: Dawnbreaker replaces Avenging Angel (decided 2 Dec 2026)
-
-The Crusader final "Avenging Angel" (wings, dives) is replaced, so angels stay Aeliel's (see `docs/world.md`).
-
-**Dawnbreaker**:
-- The hammer becomes molten light; every slam leaves a burning sunrise crater.
-- Banners become sun standards that make nearby craters flare.
-- The charge ends in a huge slam.
-- Look: gold and white armour with a glowing hammer, no wings.
-
-Steps:
-1. Update `crusader_final` in the Skill Tree Designer (tree `paladin`), then import it.
-2. Code: replace the dive logic in `hammer_slam.gd`.
-3. Art: the `paladin_dawnbreaker` look replaces `paladin_angel`, plus crater and standard effects
-   (check pixelfx first for the crater).
-4. Tests, then the dev loadout.
 
 ## District 2: Casino Row (decided 2 Dec 2026)
 

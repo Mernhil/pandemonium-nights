@@ -5,8 +5,9 @@ extends Node2D
 ##   Crusader I    L3 stuns at the centre; L6 you leap onto the densest group nearby
 ##   Crusader II   cracks that erupt; L3 cracks spread in a line ahead; L6 eruptions stun + vulnerable
 ##   Crusader III  a second, larger shockwave; L3 it drags enemies in; L6 every 4th slam is triple
-##   Avenging Angel (final): every slam is a dive from above; L3 a banner where you land;
-##                  L5 hammers fall after every dive; L6 you take 30% less damage
+##   Dawnbreaker (final): molten hammer, every slam leaves a burning sunrise crater; L3 each slam plants
+##                  a sun standard and craters near one flare; L5 the charge ends in a huge slam;
+##                  L6 you take 30% less damage while standing in a crater
 
 signal landed(at: Vector2)
 
@@ -15,20 +16,20 @@ var player: Player
 var enemies: EnemyManager
 var ground_layer: Node2D
 var def: Dictionary
-var banner: WarBanner  # Avenging Angel L3 plants one
-var hammers: HolyHammers  # Avenging Angel L5 drops some
+var banner: WarBanner  # Dawnbreaker L3 plants it as a sun standard
 var _cooldown_left := 0.6
 var _slams := 0
 var _later: Array[Dictionary] = []  # {left, kind, at, radius, damage}
 var _cracks: Array[Dictionary] = []  # {left, at, sprite}
 var _leap: Dictionary = {}
+var _craters: Array[Dictionary] = []  # Dawnbreaker: {at, r, left, sprite, flare_left}
+var _crater_tick := 0.0
+var _sheltered := false  # Dawnbreaker L6 reduction applied
 
 
 func setup(weapon_id: String) -> void:
 	def = GameData.weapon(weapon_id)
 	z_index = 5
-	if GameState.has("crusader_final", 6):
-		GameState.add_mods({"damage_taken_pct": _m("crusader_final", 6, "tune_reduction")})
 
 
 func _m(part: String, level: int, key: String) -> float:
@@ -53,6 +54,7 @@ func _process(delta: float) -> void:
 	_tick_leap(delta)
 	_tick_later(delta)
 	_tick_cracks(delta)
+	_tick_craters(delta)
 	_cooldown_left -= delta
 	if _cooldown_left > 0.0 or not _leap.is_empty():
 		return
@@ -64,15 +66,12 @@ func _process(delta: float) -> void:
 
 
 func _start() -> void:
-	var dive := GameState.has("crusader_final")
-	var leap := dive or GameState.has("crusader_1", 6)
 	var to := player.position
-	if leap:
-		var range_px := _m("crusader_final", 1, "tune_range") if dive else _m("crusader_1", 6, "tune_range")
-		var spot := enemies.densest(player.position, range_px, 30.0)
+	if GameState.has("crusader_1", 6):
+		var spot := enemies.densest(player.position, _m("crusader_1", 6, "tune_range"), 30.0)
 		if spot != Vector2.INF and (world_map_free(spot)):
 			to = spot
-	_leap = {"from": player.position, "to": to, "t": 0.0, "time": _m("crusader_1", 6, "tune_leap_time"), "height": 26.0 if dive else 12.0}
+	_leap = {"from": player.position, "to": to, "t": 0.0, "time": _m("crusader_1", 6, "tune_leap_time"), "height": 12.0}
 	player.ghost = true  # untouchable in the air
 	player.play_attack("attack_down")
 
@@ -115,11 +114,95 @@ func _slam(at: Vector2) -> void:
 	if GameState.has("crusader_2"):
 		_crack_up(at)
 	if GameState.has("crusader_final"):
+		_crater(at, minf(r * _m("crusader_final", 1, "tune_crater_size"), _m("crusader_final", 1, "tune_crater_max")), damage)
 		if GameState.has("crusader_final", 3) and banner != null:
 			banner.plant(at)
-		if GameState.has("crusader_final", 5) and hammers != null:
-			hammers.drop_on(at, int(_m("crusader_final", 5, "tune_hammers")))
 	landed.emit(at)
+
+
+## Dawnbreaker L5: the charge ends in a huge slam that leaves a great crater (HolyCharge calls this).
+func charge_slam(at: Vector2) -> void:
+	if not GameState.has("crusader_final", 5):
+		return
+	var r := _radius() * _m("crusader_final", 5, "tune_radius_mult")
+	var damage := _damage() * _m("crusader_final", 5, "tune_damage_mult")
+	_ring(at, r, damage)
+	var big := combat.sprite("fx_dawn_slam", at, get_parent(), 2)
+	big.scale = Vector2.ONE * clampf(r / 90.0, 0.6, 1.6)
+	big.animation_finished.connect(big.queue_free)
+	combat.sfx.play("boss_sweep", -4.0)
+	_crater(at, minf(r * _m("crusader_final", 1, "tune_crater_size"), _m("crusader_final", 1, "tune_crater_max"))
+		* _m("crusader_final", 5, "tune_crater_mult"), damage)
+
+
+func _crater(at: Vector2, r: float, slam_damage: float) -> void:
+	while _craters.size() >= int(_m("crusader_final", 1, "tune_max_craters")):
+		var old: Dictionary = _craters.pop_front()
+		(old["sprite"] as Node).queue_free()
+	var s := combat.sprite("fx_sunrise_crater", at, ground_layer, 0)
+	s.offset = Vector2(0, -4)  # 48x32, ground centre (24, 20)
+	s.scale = Vector2(r / 22.0, r / 22.0)  # the sprite's dish is 22 px wide (radius)
+	_craters.append({"at": at, "r": r, "left": _m("crusader_final", 1, "tune_crater_life") * GameState.weapon_pct("duration"),
+		"sprite": s, "slam": slam_damage, "dps": slam_damage * _m("crusader_final", 1, "tune_crater_dps"), "flare_left": 0.4})
+
+
+func _tick_craters(delta: float) -> void:
+	if _craters.is_empty():
+		_shelter(false)
+		return
+	_crater_tick -= delta
+	var tick := _crater_tick <= 0.0
+	if tick:
+		_crater_tick = 0.25
+	var standards: Array[Vector2] = banner.positions() if banner != null and GameState.has("crusader_final", 3) else []
+	var sheltered := false
+	for i in range(_craters.size() - 1, -1, -1):
+		var c := _craters[i]
+		c["left"] = float(c["left"]) - delta
+		var s: AnimatedSprite2D = c["sprite"]
+		s.modulate.a = clampf(float(c["left"]) * 1.5, 0.0, 0.8)
+		if float(c["left"]) <= 0.0:
+			s.queue_free()
+			_craters.remove_at(i)
+			continue
+		var at: Vector2 = c["at"]
+		var r := float(c["r"])
+		if player.position.distance_to(at) <= r:
+			sheltered = true
+		if tick:
+			for e in enemies.query_circle(at, r):
+				combat.hit(e, float(c["dps"]) * 0.25, "slam", "", false, false)
+		if standards.is_empty():
+			continue
+		c["flare_left"] = float(c["flare_left"]) - delta
+		if float(c["flare_left"]) > 0.0:
+			continue
+		var near := false
+		for p in standards:
+			if p.distance_to(at) <= _m("crusader_final", 3, "tune_standard_radius"):
+				near = true
+				break
+		if not near:
+			continue
+		c["flare_left"] = _m("crusader_final", 3, "tune_flare_every")
+		var f := combat.sprite("fx_crater_flare", at, get_parent(), 2)
+		f.offset = Vector2(0, -12)  # 48x48, ground centre (24, 36)
+		f.scale = Vector2.ONE * clampf(r / 22.0, 0.7, 2.0)
+		f.animation_finished.connect(f.queue_free)
+		for e in enemies.query_circle(at, r * 1.2):
+			combat.hit(e, float(c["slam"]) * _m("crusader_final", 3, "tune_flare_ratio"), "slam")
+	_shelter(sheltered and GameState.has("crusader_final", 6))
+
+
+func _shelter(on: bool) -> void:
+	if on == _sheltered:
+		return
+	_sheltered = on
+	var mods := {"damage_taken_pct": _m("crusader_final", 6, "tune_reduction")}
+	if on:
+		GameState.add_mods(mods)
+	else:
+		GameState.remove_mods(mods)
 
 
 func _ring(at: Vector2, r: float, damage: float) -> void:

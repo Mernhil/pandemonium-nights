@@ -1313,7 +1313,7 @@
         },
         {
           "id": "crusader_final",
-          "name": "Avenging Angel",
+          "name": "Dawnbreaker",
           "icon": "icon_line_crusader_3",
           "line": "crusader",
           "step": 4,
@@ -1322,10 +1322,10 @@
           "tune_evolve_sp": 5,
           "tune_evolve_materials": 12,
           "tune_cap_materials": 8,
-          "summary": "Wings of light: slams become dives from above; banner and hammers fly with you.",
+          "summary": "The hammer becomes molten light: every slam leaves a burning sunrise crater; banners become sun standards that make nearby craters flare; the charge ends in a huge slam.",
           "levels": [
             {
-              "text": "x% dive damage and area",
+              "text": "x% slam damage and area",
               "stats": {
                 "damage": 20,
                 "size": 15
@@ -1333,30 +1333,30 @@
               "stats_text": "+20% damage, +15% area"
             },
             {
-              "text": "each dive drops a banner where you land",
+              "text": "each slam plants a sun standard; craters near a standard flare",
               "stats": {},
               "stats_text": ""
             },
             {
-              "text": "x% dive speed and cooldown reduction",
+              "text": "x% crater duration and cooldown reduction",
               "stats": {
                 "cooldown": -10,
-                "speed": 15
+                "duration": 20
               },
-              "stats_text": "-10% cooldown, +15% speed"
+              "stats_text": "-10% cooldown, +20% duration"
             },
             {
-              "text": "hammers fall after every dive",
+              "text": "the charge ends in a huge slam that leaves a great crater",
               "stats": {},
               "stats_text": ""
             },
             {
-              "text": "wings of light: you hover and take x% less damage while diving",
+              "text": "standing in a crater, you take x% less damage",
               "stats": {},
               "stats_text": ""
             }
           ],
-          "look": "paladin_angel"
+          "look": "paladin_dawnbreaker"
         },
         {
           "id": "bastion_1",

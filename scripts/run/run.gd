@@ -271,11 +271,11 @@ func _add_paladin() -> void:
 			hammers.ground_layer = ground_layer
 			add_child(hammers)
 			slam.banner = banner
-			slam.hammers = hammers
 			if GameState.has("crusader_charge"):
 				var charge := HolyCharge.new()
 				charge.combat = combat
 				charge.ground_layer = ground_layer
+				charge.on_end = slam.charge_slam
 				add_child(charge)
 		"bastion":
 			var shields := OrbitShields.new()

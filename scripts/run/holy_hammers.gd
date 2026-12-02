@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 	_tick_fires(delta)
 
 
-## Drops n hammers around a spot (also used by the Avenging Angel's dives).
+## Drops n hammers around a spot.
 func drop_on(at: Vector2, n: int) -> void:
 	var spread := _m(1, "tune_spread")
 	for k in n:

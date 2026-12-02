@@ -554,20 +554,29 @@
   },
   "crusader_final": {
     "1": {
-      "display": "Wings of light: every slam is a dive from above",
-      "tune_range": 140,
+      "display": "Molten hammer: slams hit harder and leave a burning sunrise crater",
       "tune_damage_mult": 1.5,
-      "tune_radius_mult": 1.3
+      "tune_radius_mult": 1.3,
+      "tune_crater_size": 0.45,
+      "tune_crater_life": 3.5,
+      "tune_crater_dps": 0.3,
+      "tune_max_craters": 10,
+      "tune_crater_max": 40
     },
     "3": {
-      "display": "Each dive plants a banner"
+      "display": "Each slam plants a sun standard; craters near a standard flare",
+      "tune_standard_radius": 80,
+      "tune_flare_every": 1.2,
+      "tune_flare_ratio": 0.8
     },
     "5": {
-      "display": "Hammers fall after every dive",
-      "tune_hammers": 3
+      "display": "The charge ends in a huge slam that leaves a great crater",
+      "tune_damage_mult": 2.5,
+      "tune_radius_mult": 1.8,
+      "tune_crater_mult": 1.6
     },
     "6": {
-      "display": "You take 30% less damage",
+      "display": "Standing in a crater, you take 30% less damage",
       "tune_reduction": -30
     }
   },

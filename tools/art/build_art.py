@@ -34,7 +34,7 @@ ART = os.path.join(ROOT, "art")
 HERO_KEYS = [  # multi-animation keys; longer prefixes first
     "paladin_crusader_acc_banner", "paladin_crusader_acc_hammers", "paladin_crusader_acc_charge", "paladin_crusader",
     "paladin_bastion_acc_guardian", "paladin_bastion_acc_aura", "paladin_bastion_acc_judgment", "paladin_bastion",
-    "paladin_angel", "paladin_saint", "summon_guardian", "summon_banner",
+    "paladin_dawnbreaker", "paladin_saint", "summon_guardian", "summon_sun_standard", "summon_banner",
     "demon_butler_service_acc_footman", "demon_butler_service_acc_sommelier", "demon_butler_service_acc_valet", "demon_butler_service",
     "demon_butler_time_acc_chime", "demon_butler_time_acc_rewind", "demon_butler_time_acc_hourglass", "demon_butler_time",
     "demon_butler_lord", "demon_butler_master", "summon_imp", "summon_footman",

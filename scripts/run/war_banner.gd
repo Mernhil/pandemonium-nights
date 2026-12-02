@@ -51,16 +51,24 @@ func _process(delta: float) -> void:
 			GameState.remove_mods({"damage_pct": _m(6, "tune_bonus")})
 
 
-## Plants a banner (also used by the Avenging Angel's dives).
+## Plants a banner (also used by Dawnbreaker's slams; from Dawnbreaker L3 every banner is a sun standard).
 func plant(at: Vector2) -> void:
 	var max_n := 1 + int(GameState.sstat(PART, "count"))
 	while _banners.size() >= max_n:
 		var old: Dictionary = _banners.pop_front()
 		(old["sprite"] as Node).queue_free()
 	var s := AnimatedSprite2D.new()
-	s.sprite_frames = GameData.sprite_frames("summon_banner")
+	s.sprite_frames = GameData.sprite_frames("summon_sun_standard" if GameState.has("crusader_final", 3) else "summon_banner")
 	s.offset = Vector2(0, -20)  # 20x44, ground (10, 42)
 	s.position = at
 	s.play("idle")
 	combat.get_parent().get("world").add_child(s)
 	_banners.append({"pos": at, "left": _m(1, "tune_life") * GameState.spct(PART, "health"), "sprite": s, "attack_left": 0.3})
+
+
+## Where the banners stand (Dawnbreaker's sun standards make craters near them flare).
+func positions() -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	for b in _banners:
+		out.append(b["pos"])
+	return out

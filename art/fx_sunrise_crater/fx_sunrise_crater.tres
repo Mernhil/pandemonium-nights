@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_sunrise_crater/fx_sunrise_crater_0.png" id="1_38373"]
+[ext_resource type="Texture2D" path="res://art/fx_sunrise_crater/fx_sunrise_crater_1.png" id="2_85777"]
+[ext_resource type="Texture2D" path="res://art/fx_sunrise_crater/fx_sunrise_crater_2.png" id="3_05386"]
+[ext_resource type="Texture2D" path="res://art/fx_sunrise_crater/fx_sunrise_crater_3.png" id="4_65864"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.40,
+"texture": ExtResource("1_38373")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("2_85777")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("3_05386")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("4_65864")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

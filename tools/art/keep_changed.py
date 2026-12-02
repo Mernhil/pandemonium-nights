@@ -7,7 +7,7 @@ and a few generators place random sparkles. This keeps:
   - PNGs whose pixels changed (colour or transparency), except in the skipped folders;
   - every new file (new folders: PNGs and their .tres);
   - art/index.json;
-and puts everything else back as committed. Text files are written with LF line endings.
+removes the files of keys the generators no longer make, and puts everything else back as committed. Text files are written with LF line endings.
 Run the Godot import and tools/art/make_tileset.gd afterwards if tiles changed, then the validator.
 """
 import collections, io, os, shutil, subprocess, sys, tempfile
@@ -33,9 +33,12 @@ def pixels_differ(path):
 
 
 def main():
-    keep = []
+    keep, gone = [], []
     for line in git("status", "--porcelain", "--untracked-files=all", "art").splitlines():
         code, path = line[:2], line[3:].strip().strip('"')
+        if not os.path.isdir(os.path.dirname(path)):
+            gone.append(path)                                   # a key the generators no longer make
+            continue
         if code == "??":
             keep.append(path)                                   # new file: PNG, .tres, .import
         elif path.endswith(".png") and path.split("/")[1] not in SKIP and pixels_differ(path):
@@ -53,8 +56,13 @@ def main():
         if p.endswith((".tres", ".json")):
             data = open(p, "rb").read().replace(b"\r\n", b"\n")
             open(p, "wb").write(data)
+    for p in gone:
+        os.remove(p)
+    for d in sorted({os.path.dirname(p) for p in gone}, reverse=True):
+        if os.path.isdir(d) and not os.listdir(d):
+            os.rmdir(d)
     shutil.rmtree(tmp, ignore_errors=True)
-    print(len(keep), "files kept:", dict(collections.Counter(p.split("/")[1] for p in keep)))
+    print(len(keep), "files kept:", dict(collections.Counter(p.split("/")[1] for p in keep)), "-", len(gone), "removed")
 
 
 if __name__ == "__main__":

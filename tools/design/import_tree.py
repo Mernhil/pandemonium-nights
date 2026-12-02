@@ -46,7 +46,7 @@ STATS = {
     "crusader_banner": {2: {"damage": 20, "attack_speed": 15}, 3: {}, 4: {"health": 25, "size": 20}, 5: {"count": 1}, 6: {}},
     "crusader_hammers": {2: {"damage": 20, "size": 15}, 3: {"count": 1}, 4: {"cooldown": -15}, 5: {}, 6: {}},
     "crusader_charge": {2: {"damage": 20, "distance": 20}, 3: {}, 4: {"cooldown": -15}, 5: {"duration": 25}, 6: {}},
-    "crusader_final": {2: {"damage": 20, "size": 15}, 3: {}, 4: {"cooldown": -10, "speed": 15}, 5: {}, 6: {}},
+    "crusader_final": {2: {"damage": 20, "size": 15}, 3: {}, 4: {"cooldown": -10, "duration": 20}, 5: {}, 6: {}},
     "bastion_1": {2: {"damage": 20, "speed": 15}, 3: {}, 4: {"size": 20}, 5: {"count": 1}, 6: {}},
     "bastion_2": {2: {"damage": 15}, 3: {}, 4: {"speed": 15}, 5: {"count": 1}, 6: {}},
     "bastion_3": {2: {"damage": 15, "range": 20}, 3: {}, 4: {"speed": 15}, 5: {"count": 1}, 6: {}},

@@ -4,11 +4,15 @@ Families recolour the Paladin (same frames, all five animations): paladin_crusad
 heavy gold), paladin_bastion (sky-blue cape, bright steel). Subclass accessory layers on the same 48x44 grid
 (feet (24, 39)), stackable, with idle / walk / attack / attack_up / attack_down / hurt:
   paladin_crusader_acc_banner, _acc_hammers, _acc_charge; paladin_bastion_acc_guardian, _acc_aura, _acc_judgment.
-Final classes: paladin_angel (Crusader colours + wings + burning eyes), paladin_saint (Bastion colours + halo).
+Final classes: paladin_dawnbreaker (gold and white armour, a molten-light hammer instead of the sword, no wings),
+  paladin_saint (Bastion colours + halo).
 Effects: fx_spin_cleave (96x96 one-shot), fx_light_ring (64x32 loop, ground), fx_shockwave (96x48 one-shot, ground),
   fx_crack (32x12 loop, ground), fx_crack_erupt (32x40 one-shot, ground (16, 36)), summon_banner (20x44 idle 2,
   ground (10, 42)), fx_holy_hammer (16x24 loop, falls), fx_holy_fire (24x12 loop, ground), fx_orbit_shield (14x16 loop),
   fx_aegis_aura (72x36 loop, ground), fx_light_pillar (24x72 one-shot, ground (12, 68)), fx_halo (24x10 loop).
+Dawnbreaker: fx_sunrise_crater (48x32 loop, ground centre (24, 20), dish 22 px wide each side: offset (0, -4)),
+  fx_crater_flare (48x48 one-shot, ground centre (24, 36): offset (0, -12)), summon_sun_standard (20x44 idle 2,
+  ground (10, 42), like summon_banner). The charge's huge slam is fx_dawn_slam from pixelfx (pixelfx_effects.json).
 Summon: summon_guardian (48x44, feet (24, 39), offset (0, -17): idle, walk, attack, hurt, death): a spectral knight.
 Icons (16x16): icon_line_radiance_1..3, icon_line_crusader_1..3, icon_line_bastion_1..3,
   icon_sub_crusader_banner / _hammers / _charge, icon_sub_bastion_guardian / _aura / _judgment.
@@ -17,7 +21,8 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 from common import P, rgba, new, put, outline, line, blob
-from heroes import PALADIN, LEGS_IDLE, LEGS_WALK, LEGS_ATK, frame, hurt, FW, FH, OX, OY
+from heroes import PALADIN, LEGS_IDLE, LEGS_WALK, LEGS_ATK, frame, hurt, thick, FW, FH, OX, OY
+from weapons import make_set, from_rows, stamp
 from variants import remap
 from mage_tree import death_of
 
@@ -32,6 +37,9 @@ CRIMSON = ["#ff8a7a", "#d83a3a", "#a42430", "#6a1420"]
 CAPE = {"#8b4a9c": 0, "#68386c": 1, "#3c2147": 2}
 CRUSADER = {"#8b4a9c": CRIMSON[1], "#68386c": CRIMSON[2], "#3c2147": CRIMSON[3],
             P["s0"]: "#c8ccd8", P["s1"]: "#9aa0b4", P["s2"]: "#6a7088", P["s3"]: "#454a60", P["y1"]: "#feae34"}
+# Dawnbreaker: white-and-gold armour, a sunrise-red cape and plume, brighter trim
+DAWN = {"#8b4a9c": "#f2802a", "#68386c": "#c24a1a", "#3c2147": "#7a2a10", P["s0"]: "#f0e2c0", P["s1"]: "#d4b474",
+        P["s2"]: "#a87a34", P["s3"]: "#6e4818", P["s4"]: "#4a2e10", P["y1"]: "#fee761"}
 BASTION = {"#8b4a9c": SKY[2], "#68386c": SKY[3], "#3c2147": SKY[4], P["s0"]: "#ffffff", P["s1"]: "#d8e4f4",
            P["s2"]: "#a8b8d0", P["s3"]: "#6a7c98"}
 
@@ -40,11 +48,11 @@ def drop_of(kind, i):
     return LEGS[kind][i][1]
 
 
-def variant(S, A, key, mapping, over=()):
+def variant(S, A, key, mapping, over=(), ch=PALADIN):
     for kind in KINDS:
         names = []
         for i in range(len(PALADIN[kind])):
-            im = remap(frame(PALADIN, kind, i), mapping)
+            im = remap(frame(ch, kind, i), mapping)
             for o in over: im = Image.alpha_composite(o(kind, i, under=True), im) if getattr(o, "behind", False) else Image.alpha_composite(im, o(kind, i))
             nm = f"{key}_{kind}_{i}"; S[nm] = im; names.append(nm)
         A[f"{key}_{kind}"] = dict(frames=names, ms=MS[kind], loop=not kind.startswith("attack"))
@@ -117,38 +125,48 @@ def acc_judgment(kind, i):
     return img
 
 
-def wings(kind, i, under=False):
-    """Avenging Angel: two big feathered wings rising behind the shoulders, flapping on walk."""
-    img = new(FW, FH); d = drop_of(kind, i)
-    flap = [0, 2, 0, -2][i] if kind == "walk" else (3 if kind.startswith("attack") and i == 1 else 0)
-    sx, sy = OX + 8, OY + 13 + d
-    for off, shade in ((-3, 1), (2, 0)):                                   # back wing (darker), front wing
-        tip = (sx + off - 15, sy - 17 - flap)
-        mid = (sx + off - 15, sy - 4 - flap // 2)
-        low = (sx + off - 7, sy + 7)
-        root = (sx + off, sy)
-        # fill the wing triangle fan from the root
-        for t in range(0, 101, 2):
-            a = t / 100
-            edge = (tip[0] + (mid[0] - tip[0]) * a * 2, tip[1] + (mid[1] - tip[1]) * a * 2) if a < .5 else                    (mid[0] + (low[0] - mid[0]) * (a - .5) * 2, mid[1] + (low[1] - mid[1]) * (a - .5) * 2)
-            n = int(math.hypot(edge[0] - root[0], edge[1] - root[1])) + 1
-            for k in range(n + 1):
-                x = root[0] + (edge[0] - root[0]) * k / n; y = root[1] + (edge[1] - root[1]) * k / n
-                feather = (k * 3 + t // 10) % 7 == 0
-                c = (GOLD[0] if shade else LIGHT[1]) if feather else ((LIGHT[1] if shade else LIGHT[0]) if k < n * .7 else GOLD[0])
-                put(img, x, y, c)
-        for k in range(5):                                                 # long flight feathers along the bottom edge
-            fx = tip[0] + k * 2 + 1; fy = mid[1] + k * 2 + 1
-            put(img, fx, fy, GOLD[1] if shade else GOLD[0])
-    return outline(img, GOLD[3])
+# Dawnbreaker's hammer: molten light (colours outside every remap table, so they stay hot)
+HAMMER_COL = dict(W="#ffffff", h="#fff6c8", y="#fee761", g="#ffc23d", o="#f2802a", l="#a8742a", L="#7a4a10")
+HAMMER_UP = ["ogyyygo", "yhWWWhy", "yhWWWhy", "yhhWhhy", "oggyggo", "..olo..", "...lL..", "...lL..", "...lL..",
+             "...lL..", "...lL..", "...lL..", "..gyg.."]
+HAMMER_UP_GRIP = (3, 10)
 
 
-wings.behind = True
+def hammer_diag(up, grip):
+    """the upright hammer turned 45 degrees clockwise (nearest pixel), grip kept."""
+    W = 17; img = new(W, W); g = (5, 11); src = up.load(); c = math.cos(math.radians(45))
+    for y in range(W):
+        for x in range(W):
+            dx, dy = x - g[0], y - g[1]
+            u, v = dx * c + dy * c, -dx * c + dy * c          # rotate back 45 degrees counter-clockwise
+            sx, sy = round(u + grip[0]), round(v + grip[1])
+            if 0 <= sx < up.width and 0 <= sy < up.height and src[sx, sy][3]: img.putpixel((x, y), src[sx, sy])
+    return img, g
 
 
-def burning_eyes(kind, i):
-    img = new(FW, FH); d = drop_of(kind, i)
-    put(img, OX + 13, OY + 7 + d, LIGHT[0]); put(img, OX + 14, OY + 7 + d, GOLD[2])
+_HUP = from_rows(HAMMER_UP, HAMMER_COL)
+HAMMER = make_set(_HUP, HAMMER_UP_GRIP, *hammer_diag(_HUP, HAMMER_UP_GRIP))
+
+
+def dawn_arm(img, sx, sy, hand, ang, drop):
+    hx, hy = sx + hand[0], sy + hand[1] + drop
+    stamp(img, HAMMER, ang, hx, hy)
+    thick(img, sx, sy + drop, hx, hy, ["s0", "s1", "s2"])                               # armoured arm
+    put(img, (sx + hx) / 2, (sy + drop + hy) / 2, "y1")                                  # gold elbow
+    for a, b in ((0, 0), (1, 0), (0, 1), (1, 1)): put(img, hx + a - .5, hy + b - .5, "s2" if b else "s1")
+
+
+DAWNBREAKER = dict(PALADIN, arm=dawn_arm)
+
+
+def hammer_glow(kind, i):
+    """a soft ring of light round the hammer head, and sparks coming off it."""
+    img = new(FW, FH); spec = PALADIN[kind][i]; d = drop_of(kind, i)
+    a = math.radians(spec["ang"]); hx = OX + 13 + spec["hand"][0]; hy = OY + 14 + spec["hand"][1] + d
+    cx, cy = hx + math.cos(a) * 8, hy + math.sin(a) * 8
+    rnd = random.Random(sum(map(ord, kind)) * 7 + i)
+    for _ in range(4):                                                     # sparks rising off the molten head
+        put(img, cx + rnd.randint(-5, 5), cy - rnd.randint(4, 9), GOLD[1] if rnd.random() < .5 else GOLD[2], 220)
     return img
 
 
@@ -376,6 +394,75 @@ def sub_icon(kind):
     return outline(img)
 
 
+# ---------------------------------------------------------------- Dawnbreaker effects
+MOLTEN = ["#ffffff", "#fff6c8", "#fee761", "#feae34", "#f2802a", "#c24a1a"]
+
+
+def sunrise_crater(f):
+    """a burning dish in the ground, white-hot in the middle, with the sun's rays rising out of it."""
+    img = new(48, 32); cx, cy = 24, 20; rnd = random.Random(11)
+    ring(img, cx, cy, 21, 9.5, ["#3a1d14", "#5e2c1c", "#8a4a24"], 2)               # scorched lip
+    for y in range(32):
+        for x in range(48):
+            d = math.hypot((x + .5 - cx) / 19.5, (y + .5 - cy) / 8.5)
+            if d > 1: continue
+            n = (math.sin(x * 1.7 + y * 2.3) + math.sin(x * .6 - y * 1.9 + f * 1.6)) * .08
+            k = min(len(MOLTEN) - 1, max(0, int((d + n) * 5.2)))
+            put(img, x, y, MOLTEN[k], 235)
+    for _ in range(7):                                                              # dark crust cracks in the molten floor
+        a = rnd.uniform(0, math.tau); r0 = rnd.uniform(.45, .7)
+        for t in range(3):
+            put(img, cx + math.cos(a) * (r0 + t * .1) * 19, cy + math.sin(a) * (r0 + t * .1) * 8, "#7a2a10", 220)
+    for k in range(5):                                                              # rays rising, breathing per frame
+        x = cx - 8 + k * 4; h = 6 + ((k * 3 + f) % 4) * 2
+        for y in range(cy - h, cy - 1):
+            t = (cy - y) / h
+            put(img, x, y, LIGHT[1] if t < .3 else GOLD[1] if t < .7 else GOLD[2], int(200 * (1 - t)) + 50)
+    for k in range(3):                                                              # embers floating up
+        put(img, cx - 10 + k * 9 + (f % 2), cy - 3 - ((f * 3 + k * 4) % 10), GOLD[1], 210)
+    return img
+
+
+def crater_flare(f):
+    """the crater flares: a white sun bursts up out of it in a column of light."""
+    img = new(48, 48); cx, gy = 24, 36; a = [255, 255, 235, 170, 90][f]
+    h = [10, 26, 34, 32, 24][f]; w = [5, 7, 6, 5, 3][f]
+    for y in range(gy - h, gy + 1):                                                 # the column
+        t = (gy - y) / max(1, h); ww = w * (1 - t * .5)
+        for x in range(int(cx - ww - 1), int(cx + ww + 2)):
+            e = abs(x + .5 - cx) / max(.5, ww)
+            if e <= 1: put(img, x, y, (LIGHT[0] if f < 3 else LIGHT[2]) if e < .45 else GOLD[1] if e < .8 else GOLD[2], a)
+    R = [3, 6, 7, 6, 4][f]                                                          # the sun at its head
+    blob(img, cx, gy - h, R, R, [LIGHT[0], LIGHT[1], GOLD[1]] if f < 3 else [LIGHT[2], GOLD[1], GOLD[2]])
+    ring(img, cx, gy, 8 + f * 4, 3 + f * 1.6, [LIGHT[1], GOLD[1], GOLD[3]], 2, a)  # ground ring
+    for k in range(8):                                                              # rays round the sun
+        ang = k / 8 * math.tau + f * .2; r1 = R + 2 + f
+        put(img, cx + math.cos(ang) * r1, gy - h + math.sin(ang) * r1, GOLD[0], a)
+    return img
+
+
+def sun_standard(f):
+    """the war banner turned sun standard: white cloth with a gold sun, a sun finial."""
+    img = new(20, 44)
+    for y in range(5, 43): put(img, 4, y, GOLD[2]); put(img, 5, y, GOLD[3])
+    blob(img, 4.5, 3, 2.2, 2.2, [LIGHT[0], LIGHT[1], GOLD[1]])                     # sun finial
+    wave = [0, 1][f]
+    for y in range(6, 25):
+        for x in range(6, 18):
+            off = round(math.sin((x - 6) * .6 + f * 2) * wave)
+            c = "#ffffff" if (x + y) % 9 else "#f4ecd8"
+            dd = math.hypot(x - 11.5, y - 14.5)
+            if dd < 3.2: c = GOLD[1] if dd < 2 else GOLD[2]                          # the sun
+            elif dd < 5.5 and (round(math.degrees(math.atan2(y - 14.5, x - 11.5))) // 45) % 2 == 0: c = GOLD[1]
+            put(img, x, y + off, c)
+    for x in range(6, 18, 2): put(img, x, 25 + (x // 2 + f) % 2, GOLD[2])
+    for x in range(1, 9): put(img, x, 43, "#4a3a28")
+    out = outline(img)
+    for k in range(0, 360, 45):                                                     # glow round the finial
+        put(out, 4.5 + math.cos(math.radians(k)) * 4, 3 + math.sin(math.radians(k)) * 4, LIGHT[1], 110 if (k // 45 + f) % 2 else 60)
+    return out
+
+
 def build_paladin_tree():
     S, A = {}, {}
     variant(S, A, "paladin_crusader", CRUSADER)
@@ -384,20 +471,25 @@ def build_paladin_tree():
                     ("paladin_crusader_acc_charge", acc_charge), ("paladin_bastion_acc_guardian", acc_guardian),
                     ("paladin_bastion_acc_aura", acc_aura), ("paladin_bastion_acc_judgment", acc_judgment)):
         layer(S, A, key, fn)
-    variant(S, A, "paladin_angel", CRUSADER, over=(wings, burning_eyes, acc_banner))
+    variant(S, A, "paladin_dawnbreaker", DAWN, over=(hammer_glow,), ch=DAWNBREAKER)
     variant(S, A, "paladin_saint", BASTION, over=(saint_halo, acc_guardian, acc_aura))
     for key, fn, n, ms, loop in (("fx_spin_cleave", spin_cleave, 4, [40, 50, 60, 80], False), ("fx_light_ring", light_ring, 2, [200, 200], True),
                                   ("fx_shockwave", shockwave, 5, [40, 50, 60, 70, 90], False), ("fx_crack", crack, 2, [200, 200], True),
                                   ("fx_crack_erupt", crack_erupt, 5, [40, 50, 70, 80, 100], False), ("fx_holy_hammer", holy_hammer, 2, [120, 120], True),
                                   ("fx_holy_fire", holy_fire, 3, [110] * 3, True), ("fx_orbit_shield", orbit_shield, 2, [300, 120], True),
                                   ("fx_aegis_aura", aegis_aura, 4, [150] * 4, True), ("fx_light_pillar", light_pillar, 5, [40, 60, 80, 90, 110], False),
-                                  ("fx_halo", halo_fx, 4, [120] * 4, True)):
+                                  ("fx_halo", halo_fx, 4, [120] * 4, True),
+                                  ("fx_sunrise_crater", sunrise_crater, 4, [140] * 4, True),
+                                  ("fx_crater_flare", crater_flare, 5, [40, 50, 70, 80, 100], False)):
         names = []
         for f in range(n): nm = f"{key}_{f}"; S[nm] = fn(f); names.append(nm)
         A[key] = dict(frames=names, ms=ms, loop=loop)
     names = []
     for f in range(2): nm = f"summon_banner_idle_{f}"; S[nm] = banner_prop(f); names.append(nm)
     A["summon_banner_idle"] = dict(frames=names, ms=[300, 300], loop=True)
+    names = []
+    for f in range(2): nm = f"summon_sun_standard_idle_{f}"; S[nm] = sun_standard(f); names.append(nm)
+    A["summon_sun_standard_idle"] = dict(frames=names, ms=[300, 300], loop=True)
     guardian(S, A)
     for fam in ("radiance", "crusader", "bastion"):
         for n in (1, 2, 3): S[f"icon_line_{fam}_{n}"] = pips(emblem(fam).copy(), n)

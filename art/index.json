@@ -345,8 +345,20 @@
    "default"
   ]
  },
+ "fx_crater_flare": {
+  "tres": "res://art/fx_crater_flare/fx_crater_flare.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_dash_dust": {
   "tres": "res://art/fx_dash_dust/fx_dash_dust.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam": {
+  "tres": "res://art/fx_dawn_slam/fx_dawn_slam.tres",
   "animations": [
    "default"
   ]
@@ -718,6 +730,12 @@
    "default"
   ]
  },
+ "fx_sunrise_crater": {
+  "tres": "res://art/fx_sunrise_crater/fx_sunrise_crater.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_supernova": {
   "tres": "res://art/fx_supernova/fx_supernova.tres",
   "animations": [
@@ -996,17 +1014,6 @@
    "walk"
   ]
  },
- "paladin_angel": {
-  "tres": "res://art/paladin_angel/paladin_angel.tres",
-  "animations": [
-   "attack",
-   "attack_down",
-   "attack_up",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
  "paladin_bastion": {
   "tres": "res://art/paladin_bastion/paladin_bastion.tres",
   "animations": [
@@ -1086,6 +1093,17 @@
  },
  "paladin_crusader_acc_hammers": {
   "tres": "res://art/paladin_crusader_acc_hammers/paladin_crusader_acc_hammers.tres",
+  "animations": [
+   "attack",
+   "attack_down",
+   "attack_up",
+   "hurt",
+   "idle",
+   "walk"
+  ]
+ },
+ "paladin_dawnbreaker": {
+  "tres": "res://art/paladin_dawnbreaker/paladin_dawnbreaker.tres",
   "animations": [
    "attack",
    "attack_down",
@@ -1322,6 +1340,12 @@
    "hurt",
    "idle",
    "walk"
+  ]
+ },
+ "summon_sun_standard": {
+  "tres": "res://art/summon_sun_standard/summon_sun_standard.tres",
+  "animations": [
+   "idle"
   ]
  }
 }
