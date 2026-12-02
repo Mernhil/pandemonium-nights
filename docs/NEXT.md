@@ -98,6 +98,7 @@ approved before building.
 
 - **Polish:** collision feel, performance, details.
 - **Balance pass** with everything in:
+  - **Boss fights: 10 minutes at most for the longest ones** (user, 2 Dec 2026). Ideas: a stagger window after each big attack (takes more damage), weapons prefer the boss, lower boss health.
   - Fire is strongest.
   - The Mage without god mode dies early in smoke runs.
   - The Paladin and Butler base weapons are slow against bosses.
