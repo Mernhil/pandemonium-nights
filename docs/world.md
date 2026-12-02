@@ -4,7 +4,8 @@
 - The city is called Pandemonium; "Pandemonium Nights" are its Long Nights.
 - The tone is dark with a wink: stylish and a bit funny, not grim.
 - Luck is the currency and the Houses rule: keep.
-- The Paladin's final "Avenging Angel" is renamed and redone (Aeliel keeps the angel theme).
+- The Paladin's Crusader final "Avenging Angel" is replaced by **Dawnbreaker** (Aeliel keeps the angel theme).
+- District 2 is **Casino Row**.
 
 The rest is still a proposal. It is
 world-building, not a linear story: who lives in the city, why heroes fight, and where every hero and
@@ -58,7 +59,7 @@ Each hero gets one place in the world and one niche in play, so new heroes stop 
 
 - **Paladin and Aeliel.** The Paladin is holy light. Aeliel is light bound in dark chains, and his
   weapons are summoned, not swung.
-  - Decided: the Paladin's final "Avenging Angel" is renamed and redone, so angels stay Aeliel's.
+  - Decided: the Paladin's Crusader final becomes **Dawnbreaker**, so angels stay Aeliel's.
 - **Paladin and the Nomad knight.** The Paladin stands and cleaves. The knight never stops moving.
 - **Aeliel's rune rings and the Mage's rune circle.** Make Aeliel's chain-rings: iron circles that bind
   enemies.
@@ -73,7 +74,7 @@ Each district is a part of the city with its own House, creatures and enforcer b
 | --- | --- | --- | --- |
 | **Ember Street** | The nightlife strip: clubs, bars, wrecked cars | The club owners' House; the Doorman of Hell | Built (District 1) |
 | **The Outskirts** | Farmland beyond the city walls where the dead rise | No House: the Scarecrow Lord | The vaulted meadow; it can come back as a bonus district |
-| **Casino Row** | The heart of the city, the Houses' own casinos | The Poker demon's former House; a final dealer boss | Idea: late or final district |
+| **Casino Row** | The heart of the city, the Houses' own casinos | The Poker demon's former House; a final dealer boss | **District 2** (decided 2 Dec 2026) |
 | **The Fallen Nave** | A cathedral that fell from the sky, half sunk in the streets | Celestial ruins; a chained seraph | Idea (Aeliel's story) |
 | **The Arcane Quarter** | Libraries and labs where luck is turned into spells | The orders; a mage who lost control | Idea (the Mage's story) |
 | **Gunmetal Docks** | Rail yards and docks for smuggling between worlds | Human gangs; a mech or a train boss | Idea (Brodie's story) |
@@ -81,4 +82,4 @@ Each district is a part of the city with its own House, creatures and enforcer b
 
 ## Questions for the user
 
-1. Which district comes after Ember Street? (open)
+None open right now.

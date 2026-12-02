@@ -70,6 +70,29 @@ State on 1 Dec 2026. The plan is `docs/plan_city.md` (approved). District 1 is d
     the border never shows, lit pink and dark red from below, drifting slowly back and forth. Approved by the
     user on 2 Dec 2026.
 
+## Paladin: Dawnbreaker replaces Avenging Angel (decided 2 Dec 2026)
+
+The Crusader final "Avenging Angel" (wings, dives) is replaced, so angels stay Aeliel's (see `docs/world.md`).
+
+**Dawnbreaker**:
+- The hammer becomes molten light; every slam leaves a burning sunrise crater.
+- Banners become sun standards that make nearby craters flare.
+- The charge ends in a huge slam.
+- Look: gold and white armour with a glowing hammer, no wings.
+
+Steps:
+1. Update `crusader_final` in the Skill Tree Designer (tree `paladin`), then import it.
+2. Code: replace the dive logic in `hammer_slam.gd`.
+3. Art: the `paladin_dawnbreaker` look replaces `paladin_angel`, plus crater and standard effects
+   (check pixelfx first for the crater).
+4. Tests, then the dev loadout.
+
+## District 2: Casino Row (decided 2 Dec 2026)
+
+The heart of the city: the Houses' own casinos; the Poker demon's former House; a final dealer boss.
+It comes after the Poker demon phase. Design it the same way as District 1: a proposal doc first,
+approved before building.
+
 ## Phase 3: Poker demon (next hero, becomes the starting hero)
 
 1. **4-line trees.** The tree screen, the Skill Tree Designer artifact and the tree data must handle
