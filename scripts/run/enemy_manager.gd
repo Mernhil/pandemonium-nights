@@ -78,6 +78,7 @@ class Enemy:
 
 var player: Player
 var world_map: WorldMap  # walkers stop at water and blockers
+var sfx: SfxPlayer  # enemy sounds named in data (sfx_plant, sfx_charge, sfx_smog)
 var ground_layer: Node2D  # telegraphs and smog patches
 var _smogs: Array[Dictionary] = []  # {pos, left, sprite, slow, radii}
 var taunts: Array[Dictionary] = []  # {node: Node2D, radius}: enemies that close steer to it (the Guardian)
@@ -481,6 +482,7 @@ func _tick_charger(e: Enemy, delta: float) -> bool:
 				e.sprite.play("plant")
 				e.sprite.flip_h = e.act_dir.x < 0.0
 				_show_tele(e, float(d["tune_charge_speed"]) * float(d["tune_charge_time"]))
+				_sound(d, "sfx_plant")
 				return true
 			return false
 		"plant":
@@ -493,6 +495,7 @@ func _tick_charger(e: Enemy, delta: float) -> bool:
 				e.act = "charge"
 				e.act_left = float(d["tune_charge_time"])
 				e.sprite.play("charge")
+				_sound(d, "sfx_charge")
 			return true
 		"charge":
 			e.act_left -= delta
@@ -555,6 +558,7 @@ func _tick_smog_drop(e: Enemy, delta: float) -> void:
 	s.scale = Vector2.ONE * (r.x / 20.0)
 	ground_layer.add_child(s)
 	s.play("default")
+	_sound(e.def, "sfx_smog")
 	_smogs.append({"pos": e.pos, "left": float(e.def["tune_smog_life"]), "sprite": s, "slow": float(e.def["tune_smog_slow"]), "radii": r})
 
 
@@ -572,3 +576,8 @@ func _tick_smogs(delta: float) -> void:
 		var d := player.position - (p["pos"] as Vector2)
 		if (d.x * d.x) / (r.x * r.x) + (d.y * d.y) / (r.y * r.y) <= 1.0:
 			player.apply_slow(float(p["slow"]), 0.3)
+
+
+func _sound(d: Dictionary, key: String) -> void:
+	if sfx != null and d.has(key):
+		sfx.play(String(d[key]))

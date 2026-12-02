@@ -126,7 +126,7 @@ func _release(attack: String) -> void:
 		"lash":
 			var rope := _line("fx_rope_lash", e.pos, _lash_dir, _a("lash", "tune_length"), 6.0)
 			get_tree().create_timer(0.3, false).timeout.connect(rope.queue_free)
-			sfx.play("boss_sweep", -4.0)
+			sfx.play("doorman_lash")
 			var rel := player.position - e.pos
 			var along := rel.dot(_lash_dir)
 			var side := absf(rel.dot(_lash_dir.orthogonal()))
@@ -136,7 +136,7 @@ func _release(attack: String) -> void:
 			fx.play("fx_door_slam", e.pos, 0.7)
 			_rings_to_spawn = int(_a("slam", "tune_rings"))
 			_ring_left = 0.0
-			sfx.play("mage_fire_explosion", -8.0)
+			sfx.play("doorman_slam")
 		"toss":
 			for l in _lanes:
 				var art: String = ["prop_car_wreck_0", "prop_car_wreck_1", "prop_car_wreck_2"][randi() % 3]
@@ -148,9 +148,9 @@ func _release(attack: String) -> void:
 				s.z_index = 5
 				get_parent().add_child(s)
 				_cars.append({"pos": l["from"], "dir": l["dir"], "left": float(l["length"]) / _a("toss", "tune_car_speed"), "sprite": s, "hit": false})
-			sfx.play("boss_sweep", -6.0)
+			sfx.play("doorman_toss")
 		"summon":
-			sfx.play("boss_summon", -4.0)
+			sfx.play("doorman_summon")
 			var ghoul := "gutter_ghoul"
 			for i in int(_a("summon", "tune_ghouls")):
 				var at := e.pos + Vector2.from_angle(TAU * i / _a("summon", "tune_ghouls")) * 50.0
@@ -226,6 +226,7 @@ func _tick_cars(delta: float) -> void:
 			player.take_damage(_a("toss", "tune_damage") * GameState.diff("tune_boss_damage"))
 		if float(c["left"]) <= 0.0:
 			fx.play("fx_car_crash", c["pos"], 0.45)
+			sfx.play("car_crash")
 			s.queue_free()
 			_cars.remove_at(i)
 
@@ -235,6 +236,7 @@ func _tick_cars(delta: float) -> void:
 func _enter_phase_two() -> void:
 	super._enter_phase_two()
 	fx.play("fx_sign_sparks", e.pos + Vector2(-14 * _facing, -70), 2.0)
+	sfx.play("doorman_sign_break")
 	var n := int(def["phase_two"]["tune_laser_count"])
 	for i in n:
 		_lasers.append({"angle": TAU * i / n, "root": null})
@@ -258,6 +260,7 @@ func _tick_lasers(delta: float) -> void:
 		root.position = e.pos + Vector2(0, -6)
 		root.rotation = dir.angle()
 		if tick:
+			sfx.play("doorman_laser")
 			var rel := player.position - e.pos
 			var along := rel.dot(dir)
 			if along > 0.0 and along < length and absf(rel.dot(dir.orthogonal())) < float(p2["tune_laser_width"]) + player.hit_radius:

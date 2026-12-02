@@ -23,8 +23,31 @@ def rect(img, x0, y0, x1, y1, col, a=255):
         for x in range(x0, x1 + 1): put(img, x, y, col, a)
 
 
+# Neon casino look (2 Dec 2026): black lacquer cabinet, pink and dark-red neon tubes, chrome trim.
+CAB = ["#4a3858", "#2a1e36", "#1c1426", "#100a18"]
+NEON = ["#ffe6f6", "#ff8ad0", "#ff3fa4", "#9a2468", "#4c1036"]
+NRED = ["#ffb0b0", "#ff3b4a", "#a01830", "#4a0a18"]
+CYAN = ["#e0ffff", "#3fe0f0", "#1a7a90"]
+
+
+def neon_tube(img, pts, cols, glow_a=70):
+    """A neon tube along a polyline: a soft glow two pixels round it, then the bright core."""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1
+        for k in range(n):
+            x = round(x0 + (x1 - x0) * k / max(n - 1, 1)); y = round(y0 + (y1 - y0) * k / max(n - 1, 1))
+            for dx in range(-2, 3):
+                for dy in range(-2, 3):
+                    if abs(dx) + abs(dy) >= 2: put(img, x + dx, y + dy, cols[2], glow_a)
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        line(img, x0, y0, x1, y1, cols[1])
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if abs(x1 - x0) >= abs(y1 - y0): line(img, x0, y0 - 1 if y0 > 0 else y0, x1, y1 - 1 if y1 > 0 else y1, cols[0])
+
+
 def machine(state, f):
     W, H = 200, 240; img = new(W, H)
+    WOOD, GOLD, RED = CAB, NEON, NRED
     # side face (pseudo-3D depth on the right), drawn first
     for y in range(40, 226):
         for x in range(160, 178):
@@ -43,7 +66,7 @@ def machine(state, f):
             dx = (x - 91.5) / 61.5; dy = (y - 60) / 52
             if dx * dx + dy * dy <= 1:
                 rim = dx * dx + dy * dy > .8
-                put(img, x, y, RED[1] if not rim else GOLD[2])
+                put(img, x, y, "#1a0e24" if not rim else GOLD[2])
     for y in range(20, 52):                                                           # sign panel
         for x in range(54, 130):
             put(img, x, y, "#2a1430" if 22 < y < 50 and 56 < x < 128 else GOLD[3])
@@ -54,7 +77,8 @@ def machine(state, f):
     for k in range(18):                                                               # bulbs around the arch
         a = math.pi + k / 17 * math.pi; x = 91.5 + math.cos(a) * 58; y = 60 + math.sin(a) * 49
         on = (k + f) % 2 == 0 if state != "pull" else k % 4 == f % 4
-        blob(img, x, y, 2.2, 2.2, ["w", GOLD[0], GOLD[2]] if on else [GOLD[2], GOLD[3], GOLD[4]])
+        bulb = (GOLD if k % 3 else CYAN + [CYAN[2]])
+        blob(img, x, y, 2.2, 2.2, ["w", bulb[0], bulb[1]] if on else [bulb[2], GOLD[3], GOLD[4]])
     # reel bezel and transparent window
     rect(img, 50, 66, 149, 181, GOLD[3]); rect(img, 52, 68, 147, 179, GOLD[1]); rect(img, 54, 70, 145, 177, "#1b1626")
     for y in range(72, 176):
@@ -65,10 +89,16 @@ def machine(state, f):
             for yy in range(124 - (4 - k), 124 + (4 - k) + 1): put(img, xs + (2 if side == 48 else -2), yy, RED[1] if k else "w")
     # coin tray and slot
     rect(img, 50, 196, 133, 214, WOOD[3]); rect(img, 52, 198, 131, 202, "k"); rect(img, 52, 203, 131, 212, GOLD[3])
-    rect(img, 84, 188, 98, 191, "k")
     for k in range(6): put(img, 58 + k * 12, 206 - (k % 2), GOLD[1]); put(img, 59 + k * 12, 206 - (k % 2), GOLD[0])
     # base
     rect(img, 16, 226, 166, 236, WOOD[3]); rect(img, 16, 226, 166, 227, GOLD[2])
+    # neon tubes: pink up the left edge and round the top, dark red down the right, flicker per frame
+    lit = not (state == "idle" and f == 1)
+    neon_tube(img, [(24, 224), (24, 63), (158, 63)], GOLD if lit else [GOLD[2], GOLD[3], GOLD[4]])
+    neon_tube(img, [(158, 66), (158, 224)], RED, 60)
+    for k, x0 in enumerate((60, 84, 108)):                                         # 777 in neon over the tray
+        col = (GOLD if (state != "pull" or k <= f) else [GOLD[3], GOLD[4], GOLD[4]])
+        neon_tube(img, [(x0, 184), (x0 + 12, 184), (x0 + 5, 194)], col, 50)
     # lever on the side face: pivot at (176, 120)
     # the lever swings toward the viewer: 0 deg = up, 90 = pointing at the camera, 160 = down
     th = {"idle": [10, 10], "jackpot": [10] * 4, "pull": [10, 70, 150, 110, 40]}[state][f]
@@ -91,7 +121,7 @@ def machine(state, f):
 
 
 def reel_glass():
-    img = new(88, 104)
+    img = new(88, 104); GOLD = NEON
     for y in range(104):
         for x in range(88):
             if 36 <= y <= 67: continue

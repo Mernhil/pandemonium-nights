@@ -47,6 +47,44 @@ def poi_icon(kind, f):
     return img
 
 
+# City versions (Ember Street): sewer grate, fight pit, cursed ATM, neon chapel.
+CITY_BADGE = {"nest": ("#2a5a3a", "#7dff9a"), "elite_arena": ("r3", "#ff8a3a"), "cursed_altar": ("#6a1420", "r1"),
+              "shrine": ("#9a2468", "#ff5fb4")}
+
+
+def poi_icon_city(kind, f):
+    img = new(14, 14); dark, light = CITY_BADGE[kind]
+    blob(img, 7, 7, 6.2 + (.5 if f else 0), 6.2 + (.5 if f else 0), [light if f else dark, dark, "#1b1626"])
+    blob(img, 7, 7, 5, 5, ["#221c2e"])
+    if kind == "nest":                                                 # round sewer grate, green glow between the bars
+        blob(img, 7, 7, 4.2, 3.4, ["s2", "s3"])
+        for x in range(4, 11, 2):
+            for y in range(5, 10): put(img, x, y, "#7dff9a" if f else "#3a9a5a")
+        for x in range(4, 11): put(img, x, 4, "s1"); put(img, x, 10, "s3")
+    elif kind == "elite_arena":                                         # chain-link fence with a fist
+        for k in range(-6, 14, 3):
+            for d in range(10):
+                for x, y in ((2 + k + d, 2 + d), (12 + k - d, 2 + d)):
+                    if (x - 7) ** 2 + (y - 7) ** 2 <= 20: put(img, x, y, "s2")
+        blob(img, 7, 8, 2.6, 2.2, ["#ffd0a0", "#e0a070", "#a06a40"])
+        for x in range(5, 10): put(img, x, 6, "#a06a40")
+    elif kind == "cursed_altar":                                        # ATM: screen with a red eye, card slot
+        for y in range(3, 12):
+            for x in range(3, 11): put(img, x, y, "s2" if x in (3, 10) or y in (3, 11) else "s3")
+        for y in range(4, 8):
+            for x in range(4, 10): put(img, x, y, "#3a0a14")
+        for x in range(5, 9): put(img, x, 6, "r1")
+        put(img, 6, 5, "r1"); put(img, 7, 5, "r1"); put(img, 6, 6, "k" if f else "r2"); put(img, 7, 6, "k" if f else "r2")
+        for x in range(5, 9): put(img, x, 9, "k")
+    elif kind == "shrine":                                              # neon cross with a halo
+        col = "#ffe6f6" if f else "#ff8ad0"
+        for y in range(3, 12): put(img, 7, y, col)
+        for x in range(4, 11): put(img, x, 6, col)
+        for k in range(10):
+            a = k / 10 * 6.28; put(img, 7 + math.cos(a) * 5.5, 6 + math.sin(a) * 2, "#ff3fa4", 160)
+    return img
+
+
 # ---------------------------------------------------------------- altar and shrine
 def altar(state, f):
     img = new(32, 40); ground_shadow(img, 16, 37, 13, 2); b = new(32, 40)
@@ -170,6 +208,9 @@ def build_events():
         names = [f"poi_icon_{kind}_{f}" for f in range(2)]
         for f, n in enumerate(names): S[n] = poi_icon(kind, f)
         A[f"poi_icon_{kind}"] = dict(frames=names, ms=[450, 450], loop=True)
+        names = [f"poi_icon_city_{kind}_{f}" for f in range(2)]
+        for f, n in enumerate(names): S[n] = poi_icon_city(kind, f)
+        A[f"poi_icon_city_{kind}"] = dict(frames=names, ms=[450, 450], loop=True)
     for key, fn in (("prop_cursed_altar", altar), ("prop_shrine", shrine)):
         names = [f"{key}_idle_{f}" for f in range(4)]
         for f, n in enumerate(names): S[n] = fn("idle", f)

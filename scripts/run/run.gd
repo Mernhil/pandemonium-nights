@@ -110,6 +110,7 @@ func _ready() -> void:
 	pickups = Pickups.new()
 	pickups.player = player
 	pickups.sfx = sfx
+	enemies.sfx = sfx
 	add_child(pickups)
 
 	combat = Combat.new()
@@ -379,7 +380,7 @@ func _on_enemy_killed(e: EnemyManager.Enemy) -> void:
 		return  # the boss drops its own loot when its death animation ends
 	GameState.register_kill()
 	pickups.drop_for_enemy(e.def, e.pos)
-	sfx.play("enemy_death", -18.0)
+	sfx.play(String(e.def.get("sfx_death", "enemy_death")), -18.0)
 	if GameState.has_jackpot("blood_price"):
 		player.heal(float(GameData.file("boons")["tune_jackpots"]["blood_price"]["heal_per_kill"]))
 	if GameState.boon_slot_due() and slot == null:

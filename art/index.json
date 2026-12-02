@@ -1166,6 +1166,30 @@
    "default"
   ]
  },
+ "poi_icon_city_cursed_altar": {
+  "tres": "res://art/poi_icon_city_cursed_altar/poi_icon_city_cursed_altar.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "poi_icon_city_elite_arena": {
+  "tres": "res://art/poi_icon_city_elite_arena/poi_icon_city_elite_arena.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "poi_icon_city_nest": {
+  "tres": "res://art/poi_icon_city_nest/poi_icon_city_nest.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "poi_icon_city_shrine": {
+  "tres": "res://art/poi_icon_city_shrine/poi_icon_city_shrine.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "poi_icon_cursed_altar": {
   "tres": "res://art/poi_icon_cursed_altar/poi_icon_cursed_altar.tres",
   "animations": [

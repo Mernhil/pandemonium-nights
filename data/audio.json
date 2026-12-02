@@ -128,6 +128,58 @@
     "ui_confirm": {
       "volume_db": -19.3,
       "category": "ui"
+    },
+    "ghoul_death": {
+      "volume_db": -17.7,
+      "category": "frequent"
+    },
+    "moth_death": {
+      "volume_db": -12.6,
+      "category": "frequent"
+    },
+    "wraith_smog": {
+      "volume_db": -10.6,
+      "category": "combat"
+    },
+    "bouncer_plant": {
+      "volume_db": -17.5,
+      "category": "combat"
+    },
+    "bouncer_charge": {
+      "volume_db": -23.5,
+      "category": "combat"
+    },
+    "doorman_lash": {
+      "volume_db": -6.7,
+      "category": "boss"
+    },
+    "doorman_slam": {
+      "volume_db": -10.7,
+      "category": "boss"
+    },
+    "doorman_toss": {
+      "volume_db": -12.3,
+      "category": "boss"
+    },
+    "car_crash": {
+      "volume_db": -10.8,
+      "category": "boss"
+    },
+    "doorman_summon": {
+      "volume_db": -15.8,
+      "category": "boss"
+    },
+    "doorman_sign_break": {
+      "volume_db": -8.1,
+      "category": "boss"
+    },
+    "doorman_laser": {
+      "volume_db": -15.5,
+      "category": "boss"
+    },
+    "doorman_death": {
+      "volume_db": -19.1,
+      "category": "boss"
     }
   }
 }

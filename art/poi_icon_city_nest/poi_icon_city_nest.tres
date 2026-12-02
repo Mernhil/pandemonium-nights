@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/poi_icon_city_nest/poi_icon_city_nest_0.png" id="1_45001"]
+[ext_resource type="Texture2D" path="res://art/poi_icon_city_nest/poi_icon_city_nest_1.png" id="2_85869"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 4.50,
+"texture": ExtResource("1_45001")
+},
+{
+"duration": 4.50,
+"texture": ExtResource("2_85869")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

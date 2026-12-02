@@ -60,6 +60,7 @@
       }
     },
     "doorman": {
+      "sfx_death": "doorman_death",
       "level": "ember_street",
       "name": "The Doorman of Hell",
       "art": "boss_doorman",
