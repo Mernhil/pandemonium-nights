@@ -66,6 +66,8 @@ func _process(delta: float) -> void:
 				_start("lash")
 			elif to.length() > 30.0:
 				e.pos += to.normalized() * e.speed * _p2("tune_speed_multiplier") * delta
+				if player.arena_radius > 0.0:  # he stays in his (cleared) arena, never over the roofs
+					e.pos = player.arena_center + (e.pos - player.arena_center).limit_length(player.arena_radius)
 				if e.sprite.animation != "walk":
 					e.sprite.play("walk")
 			elif e.sprite.animation != "idle":

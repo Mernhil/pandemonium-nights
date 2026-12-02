@@ -87,6 +87,7 @@ var despawn_distance := 700.0
 var spawn_distance := 360.0
 var _pool: Dictionary = {}  # enemy id -> Array of free Enemy
 var _grid: Dictionary = {}  # Vector2i -> Array of Enemy
+var _unstick_left := 0.0  # walkers inside a building are stepped out a few times a second, not every frame
 
 
 func _ready() -> void:
@@ -228,6 +229,7 @@ func _process(delta: float) -> void:
 		return
 	_rebuild_grid()
 	_tick_smogs(delta)
+	_unstick_left -= delta
 	var target := player.position
 	var i := active.size() - 1
 	while i >= 0:
@@ -267,8 +269,15 @@ func _process(delta: float) -> void:
 		else:
 			e.pos += step
 		# Spacing as a position fix: overlapping enemies step apart, so the horde spreads instead of
-		# stacking. Walkers keep apart from walkers (and the boss), flyers from flyers.
-		e.pos += _separation(e).limit_length(e.space)
+		# stacking. Walkers keep apart from walkers (and the boss), flyers from flyers. Walkers take the
+		# spacing step through the map too, so a crowd never squeezes one of them into a building.
+		var spacing := _separation(e).limit_length(e.space)
+		if world_map != null and not e.flying and not e.controlled:
+			e.pos = world_map.slide(e.pos, spacing)
+			if _unstick_left <= 0.0 and world_map.is_blocked(e.pos):
+				e.pos = free_spot(e.pos)  # already inside (knocked in, spawned on an edge): step out
+		else:
+			e.pos += spacing
 		var to_player := target - e.pos
 		var dist := to_player.length()
 		if dist > despawn_distance:
@@ -286,6 +295,8 @@ func _process(delta: float) -> void:
 			if e.hurt_left <= 0.0 and e.act == "":
 				e.sprite.play("walk")
 		i -= 1
+	if _unstick_left <= 0.0:
+		_unstick_left = 0.25
 
 
 func _tick_status(e: Enemy, delta: float) -> void:

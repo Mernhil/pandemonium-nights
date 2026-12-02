@@ -28,6 +28,7 @@ var _flow: Dictionary = {}  # Vector2i flow cell -> distance (steps) from the he
 var _flow_left := 0.0
 var _flow_origin := Vector2i(1 << 20, 0)
 var hero: Node2D  # set by the run: the flow field follows it
+var _placed: Array[Node2D] = []  # every prop this map placed (lights hang off them as meta "lights")
 
 
 func generate(seed_value: int) -> void:
@@ -346,6 +347,9 @@ func _weighted(weights: Dictionary) -> String:
 
 func place(art: String, feet: Vector2) -> Node2D:
 	var node := super.place(art, feet)
+	node.set_meta("art", art)
+	_placed.append(node)
+	var lights: Array[PointLight2D] = []
 	for l: Array in def["lights"].get(art, []):
 		var light := PointLight2D.new()
 		light.texture = _light_tex
@@ -354,10 +358,66 @@ func place(art: String, feet: Vector2) -> Node2D:
 		light.energy = float(l[4])
 		light.position = feet.round() + Vector2(float(l[0]), float(l[1]))
 		props_parent.add_child(light)
+		lights.append(light)
 		if l.size() > 5 and bool(l[5]):
 			light.set_meta("base", light.energy)
 			_flickers.append(light)
+	if not lights.is_empty():
+		node.set_meta("lights", lights)
 	return node
+
+
+# --- Boss arena -----------------------------------------------------------------------------
+
+## Where the boss arena closes: the centre of the parking lot or burnt plaza nearest `near`. Those
+## blocks are open ground with a street all round, so a ring up to about 200 px never reaches a
+## building. Falls back to `near` when the map has neither.
+func arena_spot(near: Vector2) -> Vector2:
+	var best := near
+	var best_d := INF
+	for z in zones:
+		if not (z["kind"] in ["parking_lot", "burnt_plaza"]):
+			continue
+		var d := near.distance_to(z["center"])
+		if d < best_d:
+			best_d = d
+			best = z["center"]
+	return best
+
+
+## Clears the arena ring: props and their blockers and lights go (parking lines stay), and any building
+## cell inside it loses its roof and its collision, so neither the hero nor the boss is ever on a roof.
+func clear_arena(center: Vector2, radius: float) -> void:
+	var keep: Array[Node2D] = []
+	for node in _placed:
+		if not is_instance_valid(node):
+			continue
+		if node.position.distance_to(center) > radius or String(node.get_meta("art", "")) == "prop_parking_line":
+			keep.append(node)
+			continue
+		for light: PointLight2D in node.get_meta("lights", []):
+			_flickers.erase(light)
+			light.queue_free()
+		node.queue_free()
+	_placed = keep
+	for c: Vector2i in _blockers.keys():
+		var list: Array = (_blockers[c] as Array).filter(func(b: Array) -> bool:
+			return (b[0] as Vector2).distance_to(center) > radius)
+		if list.is_empty():
+			_blockers.erase(c)
+		else:
+			_blockers[c] = list
+	var r_cells := ceili(radius / TILE) + 1
+	var mid := Vector2i(floori(center.x / TILE), floori(center.y / TILE))
+	for y in range(mid.y - r_cells, mid.y + r_cells + 1):
+		for x in range(mid.x - r_cells, mid.x + r_cells + 1):
+			var cell := Vector2i(x, y)
+			if not _inside(cell) or _px(cell).distance_to(center) > radius:
+				continue
+			_solid[_i(cell)] = 0
+			_roofs.erase_cell(cell)
+	_flow.clear()
+	_flow_origin = Vector2i(1 << 20, 0)
 
 
 func _make_light_texture() -> Texture2D:
