@@ -10,6 +10,7 @@ district.) Numbers live in `data/*.json`, not in code.
   Read it first; pick up from "Still to do in Phase 2".
 - `docs/plan_city.md`: the approved plan (dash, then District 1, then the Poker demon, then polish, then balance).
 - `docs/district_1.md`: the approved District 1 (Ember Street) design.
+- `docs/world.md`: world-building draft (factions, where each hero and district belongs); not decided yet.
 - `docs/plan_heroes.md`: the finished Paladin and Demon Butler plan.
 - `docs/design.md`: the original core design (parts still describe the meadow; the city docs above win).
 - Districts: `data/districts.json`; `GameData.file()` swaps in each district's own data files.

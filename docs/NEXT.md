@@ -66,6 +66,9 @@ State on 1 Dec 2026. The plan is `docs/plan_city.md` (approved). District 1 is d
 9. **Docs** still describe the meadow: `docs/design.md` and parts of `CLAUDE.md`.
 10. **More pixelfx effects.** Use it for more effects (hits, fire, magic, pickups), and apply its method
     (draft, render, look, refine; colour plus additive light) to our own generators.
+11. **Cloud border.** The map ends at a flat edge. Ring it with dark cloud banks that reach into the map so
+    the border never shows, lit pink and dark red from below, drifting slowly back and forth. Approved by the
+    user on 2 Dec 2026.
 
 ## Phase 3: Poker demon (next hero, becomes the starting hero)
 
