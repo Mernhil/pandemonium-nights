@@ -1,6 +1,12 @@
 # World of Pandemonium Nights (draft)
 
-**Status: draft for the user to change.** Nothing here is decided until the user says so. It is
+**Status: draft.** Decided by the user on 2 Dec 2026:
+- The city is called Pandemonium; "Pandemonium Nights" are its Long Nights.
+- The tone is dark with a wink: stylish and a bit funny, not grim.
+- Luck is the currency and the Houses rule: keep.
+- The Paladin's final "Avenging Angel" is renamed and redone (Aeliel keeps the angel theme).
+
+The rest is still a proposal. It is
 world-building, not a linear story: who lives in the city, why heroes fight, and where every hero and
 district belongs. It guides art, enemies, districts and new heroes, so they stop overlapping.
 
@@ -52,8 +58,7 @@ Each hero gets one place in the world and one niche in play, so new heroes stop 
 
 - **Paladin and Aeliel.** The Paladin is holy light. Aeliel is light bound in dark chains, and his
   weapons are summoned, not swung.
-  - Open point: the Paladin's final is called "Avenging Angel". Either keep it and make Aeliel clearly
-    fallen, or rename the Paladin final (for example "Holy Avenger").
+  - Decided: the Paladin's final "Avenging Angel" is renamed and redone, so angels stay Aeliel's.
 - **Paladin and the Nomad knight.** The Paladin stands and cleaves. The knight never stops moving.
 - **Aeliel's rune rings and the Mage's rune circle.** Make Aeliel's chain-rings: iron circles that bind
   enemies.
@@ -76,8 +81,4 @@ Each district is a part of the city with its own House, creatures and enforcer b
 
 ## Questions for the user
 
-1. Is the city itself called **Pandemonium**, with "Pandemonium Nights" being its Long Nights?
-2. Tone: dark with a wink (stylish, a bit funny, like the Butler's banquet), or grim?
-3. Luck as the currency and the Houses as rulers: keep, change or drop?
-4. The Paladin's "Avenging Angel" final vs Aeliel: keep the name and make Aeliel clearly fallen, or rename the Paladin final?
-5. Which district comes after Ember Street?
+1. Which district comes after Ember Street? (open)
