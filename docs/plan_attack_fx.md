@@ -1,4 +1,4 @@
-# Plan: attack effects pass (draft, waiting for the user's yes)
+# Plan: attack effects pass (answers in, 2 Dec 2026)
 
 Goal: every attack has its own effects (cast, projectile or area, impact), none is shared with another
 hero or line, and the old ones get a retouch. This is about the **effects** (bolts, explosions, pools,
@@ -64,9 +64,12 @@ Hellfire crimson and black fire, Service wine and gold, Timekeeping teal and bra
   the new rules from the start.
 - **Model:** Opus 5.5 at medium strength, one session per phase, no helper agents.
 
-## Questions for the user
+## Decided (2 Dec 2026)
 
-1. Is the list right? Anything to add or drop?
-2. pixelfx as the main source for impacts and explosions (recoloured), our own generators for the
-   rest: OK?
-3. Order of phases: shared ones and hit sparks first, then Mage, Paladin, Butler, level growth?
+The user said OK to:
+- the effect list;
+- pixelfx as the main source for impacts and explosions, with our generators for the rest;
+- the phase order (shared effects and hit sparks, Mage, Paladin, Butler, level looks).
+
+Each phase starts in its own session after the user's yes to its size, and only when no other art job
+is running (District 1's art phase first).
