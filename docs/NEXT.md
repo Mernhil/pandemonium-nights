@@ -83,6 +83,15 @@ The heart of the city: the Houses' own casinos; the Poker demon's former House; 
 It comes after the Poker demon phase. Design it the same way as District 1: a proposal doc first,
 approved before building.
 
+## Creature art pass (added 2 Dec 2026)
+
+Right after District 1's art phase: redraw every enemy, elite, boss and summon, plus a check pass on the
+heroes. Bosses first. The plan is in `docs/plan_entity_art.md`.
+
+## Attack effects pass
+
+After the creature art pass: every attack gets its own effects. The plan is in `docs/plan_attack_fx.md`.
+
 ## Phase 3: Poker demon (next hero, becomes the starting hero)
 
 1. **4-line trees.** The tree screen, the Skill Tree Designer artifact and the tree data must handle
