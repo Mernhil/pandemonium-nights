@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/poi_icon_city_elite_arena/poi_icon_city_elite_arena_0.png" id="1_24501"]
+[ext_resource type="Texture2D" path="res://art/poi_icon_city_elite_arena/poi_icon_city_elite_arena_1.png" id="2_80064"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 4.50,
+"texture": ExtResource("1_24501")
+},
+{
+"duration": 4.50,
+"texture": ExtResource("2_80064")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

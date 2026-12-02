@@ -110,6 +110,8 @@ func _ready() -> void:
 	pickups = Pickups.new()
 	pickups.player = player
 	pickups.sfx = sfx
+	enemies.sfx = sfx
+	enemies.fx = fx
 	add_child(pickups)
 
 	combat = Combat.new()
@@ -327,6 +329,16 @@ func _start_boss() -> void:
 	var def := GameData.boss(boss_id)
 	var radius := float(def["tune_arena_radius"])
 	var center := player.position
+	if world_map is CityMap:
+		# The arena closes on the nearest open landmark (parking lot or burnt plaza), cleared of cars
+		# and roofs, so it never sits on a building; the hero is pulled in if outside it.
+		var city := world_map as CityMap
+		center = city.arena_spot(player.position)
+		city.clear_arena(center, radius + 24.0)
+		if player.position.distance_to(center) > radius - 30.0:
+			fx.play("fx_arena_warp", player.position, 0.6)
+			player.position = center + Vector2(0, radius * 0.4)
+			fx.play("fx_arena_warp", player.position, 0.6)
 	# The arena closes: a ring of stones, nothing outside it, the hero stays inside.
 	var ring: Array = GameData.decor()["arena_ring"]
 	var stones := 26
@@ -369,7 +381,7 @@ func _on_enemy_killed(e: EnemyManager.Enemy) -> void:
 		return  # the boss drops its own loot when its death animation ends
 	GameState.register_kill()
 	pickups.drop_for_enemy(e.def, e.pos)
-	sfx.play("enemy_death", -18.0)
+	sfx.play(String(e.def.get("sfx_death", "enemy_death")), -18.0)
 	if GameState.has_jackpot("blood_price"):
 		player.heal(float(GameData.file("boons")["tune_jackpots"]["blood_price"]["heal_per_kill"]))
 	if GameState.boon_slot_due() and slot == null:
@@ -435,6 +447,17 @@ func _smoke_report() -> void:
 	if GameState.time < _smoke_next_report:
 		return
 	_smoke_next_report += _smoke_report_every
+	# Walkers standing inside a building or blocker (should stay 0), and the boss on a roof.
+	var inside := 0
+	for e in enemies.active:
+		if not e.flying and not e.dying and not e.controlled and world_map.is_blocked(e.pos):
+			inside += 1
+	if boss and boss.e and world_map.is_blocked(boss.e.pos):
+		inside += 1000
+	var lights := 0
+	if world_map is CityMap:
+		lights = (world_map as CityMap).lights_in(Rect2(player.position - Vector2(320, 180), Vector2(640, 360)))
+	print("smoke inside=%d lights_on_screen=%d" % [inside, lights])
 	print("smoke t=%ds alive=%d kills=%d hp=%d/%d xp=%d coins=%d boons=%s jackpots=%s slots=%d cursed=%s boss=%s dashes=%d frame_ms avg=%.2f worst=%.2f" % [
 		GameState.time, enemies.alive_count(), GameState.kills, player.health, player.max_health,
 		GameState.rank_xp, GameState.coins, GameState.boon_stacks, GameState.jackpots,

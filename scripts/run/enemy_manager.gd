@@ -78,6 +78,8 @@ class Enemy:
 
 var player: Player
 var world_map: WorldMap  # walkers stop at water and blockers
+var sfx: SfxPlayer  # enemy sounds named in data (sfx_plant, sfx_charge, sfx_smog)
+var fx: FxPool  # enemy effects named in data (fx_plant)
 var ground_layer: Node2D  # telegraphs and smog patches
 var _smogs: Array[Dictionary] = []  # {pos, left, sprite, slow, radii}
 var taunts: Array[Dictionary] = []  # {node: Node2D, radius}: enemies that close steer to it (the Guardian)
@@ -87,6 +89,7 @@ var despawn_distance := 700.0
 var spawn_distance := 360.0
 var _pool: Dictionary = {}  # enemy id -> Array of free Enemy
 var _grid: Dictionary = {}  # Vector2i -> Array of Enemy
+var _unstick_left := 0.0  # walkers inside a building are stepped out a few times a second, not every frame
 
 
 func _ready() -> void:
@@ -228,6 +231,7 @@ func _process(delta: float) -> void:
 		return
 	_rebuild_grid()
 	_tick_smogs(delta)
+	_unstick_left -= delta
 	var target := player.position
 	var i := active.size() - 1
 	while i >= 0:
@@ -267,8 +271,15 @@ func _process(delta: float) -> void:
 		else:
 			e.pos += step
 		# Spacing as a position fix: overlapping enemies step apart, so the horde spreads instead of
-		# stacking. Walkers keep apart from walkers (and the boss), flyers from flyers.
-		e.pos += _separation(e).limit_length(e.space)
+		# stacking. Walkers keep apart from walkers (and the boss), flyers from flyers. Walkers take the
+		# spacing step through the map too, so a crowd never squeezes one of them into a building.
+		var spacing := _separation(e).limit_length(e.space)
+		if world_map != null and not e.flying and not e.controlled:
+			e.pos = world_map.slide(e.pos, spacing)
+			if _unstick_left <= 0.0 and world_map.is_blocked(e.pos):
+				e.pos = free_spot(e.pos)  # already inside (knocked in, spawned on an edge): step out
+		else:
+			e.pos += spacing
 		var to_player := target - e.pos
 		var dist := to_player.length()
 		if dist > despawn_distance:
@@ -286,6 +297,8 @@ func _process(delta: float) -> void:
 			if e.hurt_left <= 0.0 and e.act == "":
 				e.sprite.play("walk")
 		i -= 1
+	if _unstick_left <= 0.0:
+		_unstick_left = 0.25
 
 
 func _tick_status(e: Enemy, delta: float) -> void:
@@ -470,6 +483,9 @@ func _tick_charger(e: Enemy, delta: float) -> bool:
 				e.sprite.play("plant")
 				e.sprite.flip_h = e.act_dir.x < 0.0
 				_show_tele(e, float(d["tune_charge_speed"]) * float(d["tune_charge_time"]))
+				_sound(d, "sfx_plant")
+				if fx != null and d.has("fx_plant"):
+					fx.play(String(d["fx_plant"]), e.pos, 0.5)
 				return true
 			return false
 		"plant":
@@ -482,6 +498,7 @@ func _tick_charger(e: Enemy, delta: float) -> bool:
 				e.act = "charge"
 				e.act_left = float(d["tune_charge_time"])
 				e.sprite.play("charge")
+				_sound(d, "sfx_charge")
 			return true
 		"charge":
 			e.act_left -= delta
@@ -544,6 +561,7 @@ func _tick_smog_drop(e: Enemy, delta: float) -> void:
 	s.scale = Vector2.ONE * (r.x / 20.0)
 	ground_layer.add_child(s)
 	s.play("default")
+	_sound(e.def, "sfx_smog")
 	_smogs.append({"pos": e.pos, "left": float(e.def["tune_smog_life"]), "sprite": s, "slow": float(e.def["tune_smog_slow"]), "radii": r})
 
 
@@ -561,3 +579,8 @@ func _tick_smogs(delta: float) -> void:
 		var d := player.position - (p["pos"] as Vector2)
 		if (d.x * d.x) / (r.x * r.x) + (d.y * d.y) / (r.y * r.y) <= 1.0:
 			player.apply_slow(float(p["slow"]), 0.3)
+
+
+func _sound(d: Dictionary, key: String) -> void:
+	if sfx != null and d.has(key):
+		sfx.play(String(d[key]))

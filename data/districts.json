@@ -10,6 +10,7 @@
     "ember_street": {
       "name": "Ember Street",
       "map": "city",
+      "poi_icons": "poi_icon_city_",
       "boss": "doorman",
       "elite": "bouncer",
       "flock": "neon_moth",

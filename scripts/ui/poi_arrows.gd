@@ -54,7 +54,8 @@ func _marker(p: Dictionary) -> Dictionary:
 	arrow.texture = _arrow
 	add_child(arrow)
 	var badge := AnimatedSprite2D.new()
-	badge.sprite_frames = GameData.sprite_frames("poi_icon_" + String(p["kind"]))
+	# A district can have its own badges (Ember Street: poi_icon_city_<kind>); data/districts.json "poi_icons".
+	badge.sprite_frames = GameData.sprite_frames(String(GameData.district_def().get("poi_icons", "poi_icon_")) + String(p["kind"]))
 	badge.play("default")
 	add_child(badge)
 	_badges[id] = {"arrow": arrow, "badge": badge}

@@ -1,24 +1,24 @@
 # Pandemonium Nights: core design
 
-Exported from the design doc on 30 Nov 2026. The doc on claude.ai is the source of truth; update this file when it changes.
+Exported from the design doc on 30 Nov 2026; updated 2 Dec 2026 for the city (the game started as "Medieval Survivor" on a meadow). The doc on claude.ai is the source of truth; update this file when it changes. The city plan (`docs/plan_city.md`), the districts (`docs/district_1.md`) and the world draft (`docs/world.md`) win over anything older here.
 
 ## Overview
 
-A medieval-fantasy survivor game: short runs against hordes that end with a boss, then back to a slot-machine hub to spend skill points, coins and materials on a branching weapon-evolution tree. Three pillars:
+A survivor game set in **Pandemonium**, a demon night city split into districts: short runs against hordes in one district that end with its boss, then back to a slot-machine hub to spend skill points, coins and materials on a branching weapon-evolution tree. Three pillars:
 
-- **Runs**: an auto-attacking hero, boon slots and an end-of-level boss.
-- **Hub**: the main menu is a pseudo-3D pixel-art slot machine, with small capped quality-of-life buffs and a hero slot machine paid with boss coins.
+- **Runs**: an auto-attacking hero with a dash, boon slots, map events and a district boss.
+- **Hub**: the main menu is a pseudo-3D pixel-art slot machine in a neon casino, with small capped quality-of-life buffs and a hero slot machine paid with boss coins.
 - **Evolution tree**: each hero's weapon grows along a persistent tree of lines, families, subclasses and final classes.
 
-Art direction: pixel art, side-view sprites mirrored for left and right, 24×32 characters on 48×44 frames, 3 to 4 tones per material.
+Art direction: pixel art, side-view sprites mirrored for left and right, 24×32 characters on 48×44 frames, 3 to 4 tones per material. Rainy night streets tinted dark blue-violet; light comes only from neon (pink and dark red), street lamps, fires and a glow around the hero. Spell effects stay bright.
 
 ## Core loop
 
-Run (hordes, boon slots by kill count) → timer ends → Boss (telegraphed attacks, phase 2 at 50% health) → boss beaten → Slot-machine hub (coins: capped buffs; materials and skill points: weapon tree) → start the next run. A death also returns to the hub and keeps 50% of the run's coins.
+Run in a district (hordes, boon slots by kill count, map events, dash out of trouble) → timer ends → Boss (telegraphed attacks, phase 2 at 50% health) → boss beaten → Slot-machine hub (coins: capped buffs; materials and skill points: weapon tree) → start the next run. A death also returns to the hub and keeps 50% of the run's coins.
 
 ## Hub and economy
 
-The hub is a pseudo-3D pixel-art slot machine. Its reel windows show the selected option (Play, Upgrades, Heroes, Settings); every move up or down pulls the lever and spins the reels to the next option.
+The hub is a pseudo-3D pixel-art slot machine on the floor of a neon casino. Its reel windows show the selected option (Play, Upgrades, Heroes, Settings); every move up or down pulls the lever and spins the reels to the next option.
 
 | Currency | Where it comes from | Spent on |
 | --- | --- | --- |
@@ -115,15 +115,28 @@ The Mage starts on the Arcane trunk (Rune Bolt → Arcane I → Arcane II → Ar
 
 Minions need a cap on how many exist at once.
 
-## Levels and bosses
+## The city, districts and bosses
 
-After the timer (10 minutes) the arena closes with a ring of stones and the boss appears with its health bar. A win drops a guaranteed field slot and a portal back to the hub. Every boss attack is telegraphed with red markings on the ground; a second phase starts at 50% health.
+The city is split into **districts**, each a generated map with its own enemies, events and boss
+(`data/districts.json`; `GameData.file()` swaps in each district's data files). Streets run in a grid
+between solid city blocks; the walkers follow a flow field round the buildings, so the streets and alleys
+are the paths. Landmark blocks give each district its places to fight: in District 1, Ember Street, the
+parking lot, club row, back alleys and the burnt plaza. A dash (charges per hero, stamina pips) gets the
+hero out of a crowd; every boss attack is meant to be beaten by dashing.
 
-| Level | Boss | Signature attacks |
-| --- | --- | --- |
-| Haunted meadow | The Scarecrow Lord, a giant straw scarecrow | Summons crows, scythe sweep; burns faster once set on fire |
-| Sunken crypt | The Bone Abbot, a lich priest | Raises skeletons, rings of bone projectiles |
-| Burning abbey | The Ash Wyrm, a small dragon | Fire breath in a cone, dives with its shadow as the warning |
+After the timer (10 minutes) the boss arena closes on the nearest open landmark (a parking lot or the
+burnt plaza, cleared of cars), the hero is pulled in if outside it, and the boss appears with its health
+bar. Every boss attack is telegraphed on the ground first; a second phase starts at 50% health. A win drops
+the boss loot and returns to the hub.
+
+| District | Boss | Signature attacks | State |
+| --- | --- | --- | --- |
+| 1. Ember Street (nightlife strip) | The Doorman of Hell | Rope lash, door-slam rings with a gap, car toss along lanes, Guest list summons (only while few enemies are alive); phase 2 laser lines | Built |
+| 2. Casino Row (the Houses' casinos) | A dealer | To be designed (proposal doc first) | Decided, not designed |
+| Vaulted: the haunted meadow | The Scarecrow Lord | Summons crows, scythe sweep; burns once set on fire | Kept in the dev version only |
+
+Map events per district (District 1 names): **sewer grate** (enemies climb out until it is broken),
+**fight pit** (elite arena), **cursed ATM** (risk for reward), **neon chapel** (blessing) and **field slots**.
 
 ## Technical stack
 

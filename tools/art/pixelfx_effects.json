@@ -61,6 +61,49 @@
         "stone": "#5a4a3a",
         "seed": 7
       }
+    },
+    "fx_bouncer_stomp": {
+      "id": "impacts/heavy-landing",
+      "fps": 15,
+      "opts": {
+        "palette": [
+          "#16101c",
+          "#3a3046",
+          "#6a6076",
+          "#9a90a8",
+          "#d0c8dc",
+          "#ffffff"
+        ]
+      }
+    },
+    "fx_doorman_death": {
+      "id": "shadow/dark-explosion",
+      "fps": 15,
+      "step": 2,
+      "opts": {
+        "palette": [
+          "#12040a",
+          "#4a0a1c",
+          "#a01830",
+          "#ff3b4a",
+          "#ff86e6",
+          "#ffffff"
+        ]
+      }
+    },
+    "fx_arena_warp": {
+      "id": "spawn/poof",
+      "fps": 15,
+      "opts": {
+        "palette": [
+          "#1a0516",
+          "#701560",
+          "#f53cd1",
+          "#ff86e6",
+          "#ffd2f6",
+          "#ffffff"
+        ]
+      }
     }
   }
 }

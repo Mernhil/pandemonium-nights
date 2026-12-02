@@ -267,7 +267,9 @@ func _on_killed(target: EnemyManager.Enemy) -> void:
 	_circles.clear()
 	e.sprite.modulate = Color.WHITE
 	e.sprite.play("death")
-	sfx.play("boss_death", -2.0)
+	sfx.play(String(def.get("sfx_death", "boss_death")), -2.0)
+	if def.has("fx_death"):
+		fx.play(String(def["fx_death"]), e.pos + Vector2(0, -30), 0.6)
 
 
 func _finish_death() -> void:

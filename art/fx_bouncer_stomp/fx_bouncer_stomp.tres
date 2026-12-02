@@ -1,0 +1,134 @@
+[gd_resource type="SpriteFrames" load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_0.png" id="1_25813"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_1.png" id="2_30435"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_10.png" id="3_74849"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_11.png" id="4_06484"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_12.png" id="5_39136"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_13.png" id="6_05842"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_14.png" id="7_91314"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_15.png" id="8_74993"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_16.png" id="9_05939"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_17.png" id="10_92345"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_18.png" id="11_38832"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_19.png" id="12_29894"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_2.png" id="13_59989"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_20.png" id="14_91464"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_21.png" id="15_38811"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_22.png" id="16_40108"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_23.png" id="17_46919"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_24.png" id="18_68850"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_3.png" id="19_63754"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_4.png" id="20_33701"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_5.png" id="21_10349"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_6.png" id="22_44904"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_7.png" id="23_29319"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_8.png" id="24_61885"]
+[ext_resource type="Texture2D" path="res://art/fx_bouncer_stomp/fx_bouncer_stomp_9.png" id="25_31158"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.67,
+"texture": ExtResource("1_25813")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("2_30435")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("13_59989")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("19_63754")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("20_33701")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("21_10349")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("22_44904")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("23_29319")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("24_61885")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("25_31158")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("3_74849")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("4_06484")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("5_39136")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("6_05842")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("7_91314")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("8_74993")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("9_05939")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("10_92345")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("11_38832")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("12_29894")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("14_91464")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("15_38811")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("16_40108")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("17_46919")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("18_68850")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

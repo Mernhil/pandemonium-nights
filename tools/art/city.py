@@ -164,29 +164,39 @@ def puddle_atlas():
 
 # ---------------------------------------------------------------- roofs (48x48 atlas)
 def roof_cell(kind, s):
+    """Flat city roof (look pass 2 Dec 2026): gravel membrane with panel seams, a lit parapet on the
+    edges, and centre variants (tar seam, a skylight glowing warm, a puddle catching pink neon)."""
     img = new(16, 16); rnd = random.Random(500 + s + len(kind))
     for y in range(16):
         for x in range(16):
-            put(img, x, y, "#2b2832" if (x * 3 + y * 5 + s) % 11 else "#26232c")
-    for _ in range(8): put(img, rnd.randrange(16), rnd.randrange(16), rnd.choice(["#332f3a", "#221f27"]))
+            put(img, x, y, "#37313f" if (x * 3 + y * 5 + s) % 11 else "#302b38")
+    for _ in range(14): put(img, rnd.randrange(16), rnd.randrange(16), rnd.choice(["#433c4c", "#2a2531", "#3d3646"]))
+    for x in range(16): put(img, x, 15, "#322c3a")                         # membrane panel seams
+    for y in range(16): put(img, 15, y, "#322c3a")
     edge_top = kind in ("tl", "t", "tr"); edge_l = kind in ("tl", "l"); edge_r = kind in ("tr", "r")
     if edge_top:
-        for x in range(16): put(img, x, 0, "#7a7286"); put(img, x, 1, "#5a5366"); put(img, x, 2, "#3e3848"); put(img, x, 3, "#1e1b23")
+        for x in range(16): put(img, x, 0, "#9a90a8"); put(img, x, 1, "#6e6680"); put(img, x, 2, "#4a4258"); put(img, x, 3, "#221e28")
+        for x in range(1, 16, 4): put(img, x, 1, "#b8aec4")                 # parapet caps catching the light
     if edge_l:
-        for y in range(16): put(img, 0, y, "#6a6276"); put(img, 1, y, "#4a4456"); put(img, 2, y, "#1e1b23")
+        for y in range(16): put(img, 0, y, "#867c96"); put(img, 1, y, "#5a5268"); put(img, 2, y, "#221e28")
     if edge_r:
-        for y in range(16): put(img, 15, y, "#3a3444"); put(img, 14, y, "#4a4456"); put(img, 13, y, "#1e1b23")
-    if kind == "c" and s == 1:                                              # tar seam
-        for x in range(16): put(img, x, 8, "#1e1b23")
-    if kind == "c" and s == 2:                                              # puddle on the roof
-        for x in range(5, 11): put(img, x, 6, "#232a3e"); put(img, x - 1, 7, "#232a3e")
+        for y in range(16): put(img, 15, y, "#4a4256"); put(img, 14, y, "#5a5268"); put(img, 13, y, "#221e28")
+    if kind == "c" and s == 0:                                              # tar seam
+        for x in range(16): put(img, x, 8, "#211d27"); put(img, x, 9, "#3f3848")
+    if kind == "c" and s == 1:                                              # skylight with a warm glow
+        for y in range(5, 11):
+            for x in range(4, 12): put(img, x, y, "#5a5268" if x in (4, 11) or y in (5, 10) else "#ffc070" if (x + y) % 3 else "#ffe0a0")
+        for x in range(5, 11): put(img, x, 8, "#5a5268")
+    if kind == "c" and s == 2:                                              # puddle with a pink neon glint
+        for x in range(4, 12): put(img, x, 6, "#2a2f48"); put(img, x - 1, 7, "#2a2f48"); put(img, x + 1, 8, "#262a40")
+        put(img, 6, 7, "#ff5fb4"); put(img, 7, 7, "#ff8ad0"); put(img, 9, 8, "#c22a7a")
     return img
 
 
 def roof_atlas():
     atlas = new(48, 48)
     for col, kind in enumerate(("tl", "t", "tr")): atlas.alpha_composite(roof_cell(kind, 0), (col * 16, 0))
-    for col, kind in enumerate(("l", "c", "r")): atlas.alpha_composite(roof_cell(kind, 0), (col * 16, 16))
+    for col, kind in enumerate(("l", "c", "r")): atlas.alpha_composite(roof_cell(kind, 3 if kind == "c" else 0), (col * 16, 16))
     for col in range(3): atlas.alpha_composite(roof_cell("c", col), (col * 16, 32))
     return atlas
 
@@ -654,12 +664,64 @@ def hub_bg():
     return img
 
 
+# ---------------------------------------------------------------- cloud border (192x96, 2 Dec 2026)
+CLOUD_BODY = ["#120a1a", "#1a1024", "#22142e", "#2c1a3a"]
+
+
+def cloud_bank(seed):
+    """A dark cloud bank for the map border, lit pink and dark red from below (the city's neon).
+    Many round puffs; each puff's underside catches the light, so the bank reads as lobes.
+    Centred sprite; the run rings the map with them and drifts them slowly."""
+    W, H = 192, 96; img = new(W, H); rnd = random.Random(900 + seed)
+    puffs = []
+    for _ in range(26):
+        x = rnd.uniform(18, W - 18); edge = min(x - 10, W - 10 - x) / (W / 2)      # taller in the middle
+        r = rnd.uniform(9, 15) + 10 * edge
+        puffs.append((x, rnd.uniform(H * .62 - 26 * edge, H * .7), r))
+    BAY = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+    owner = [[None] * W for _ in range(H)]
+    for y in range(H):
+        for x in range(W):
+            best = None
+            for cx, cy, r in puffs:
+                d = ((x - cx) ** 2 + ((y - cy) * 1.2) ** 2) ** .5 / r
+                if d <= 1 and (best is None or cy + r * .3 > best[1] + best[2] * .3):   # lower puffs in front
+                    best = (cx, cy, r, d)
+            owner[y][x] = best
+    inside = lambda x, y: 0 <= x < W and 0 <= y < H and owner[y][x] is not None
+    hue = rnd.random() * 6.28
+    for y in range(H):
+        for x in range(W):
+            o = owner[y][x]
+            if o is None: continue
+            cx, cy, r, d = o
+            pink = math.sin(x / 21 + hue) > -.15
+            below = next((k for k in range(1, 5) if not inside(x, y + k)), 0)
+            if below:                                                    # bank's underside: bright neon rim
+                col = [None, "#ff8ad0" if pink else "#ff4a5a", "#d0308a" if pink else "#a01a30",
+                       "#701650" if pink else "#600e26", "#36123c"][below]
+            else:
+                t = (y - cy) / r                                         # -1 top .. 1 bottom of the puff
+                lit = t + (BAY[y % 4][x % 4] / 16 - .5) * .5
+                if d > .86 and t > .2: col = "#5a1846" if pink else "#4a1022"   # each lobe's lower rim
+                elif lit > .45: col = "#2e1838"
+                elif lit > -.1: col = "#221430"
+                elif lit > -.6: col = "#1a1026"
+                else: col = "#140c1e"
+            put(img, x, y, col)
+    for y in range(H):                                                   # dithered soft top edge
+        for x in range(W):
+            if owner[y][x] is None and inside(x, y + 1) and BAY[y % 4][x % 4] < 8: put(img, x, y, "#140c1e", 180)
+    return img
+
+
 def build_city():
     S, A = {}, {}
     for mat in CITY_TERRAINS: S[f"terrain_city_{mat}"] = terrain_atlas(mat)
     S["terrain_city_puddle"] = puddle_atlas()
     S["tile_city_roof"] = roof_atlas()
     S["hub_bg_neon"] = hub_bg()
+    for k in range(4): S[f"prop_cloud_{k}"] = cloud_bank(k)
     for k in FACADES: S[f"facade_{k}"] = facade(k)
     for k, fn in PROPS.items(): S[k] = fn()
     for key, fn, n, ms in (("prop_car_burning", lambda f: car(4, burnt=True, flame=f), 3, [110, 110, 110]),

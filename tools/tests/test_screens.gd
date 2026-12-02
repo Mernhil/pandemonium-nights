@@ -28,8 +28,84 @@ func _start() -> void:
 	await _key("ui_cancel")
 	await _key("ui_cancel")
 	_expect("Hub")
+	await _test_pause_menu()
 	print("test_screens: %d errors" % errors)
 	get_tree().quit(1 if errors else 0)
+
+
+func _test_pause_menu() -> void:
+	## A run: Esc pauses, Esc resumes; Esc during a boon pick does nothing; Settings opens on top of the
+	## paused run and Esc closes it; Restart starts the same hero again; Quit goes to the hub.
+	var hero := GameState.hero_id
+	get_tree().change_scene_to_file("res://scenes/run.tscn")
+	await _wait(0.6)
+	_expect("Run")
+	var run := get_tree().current_scene
+	var pause := _pause_menu(run)
+	_check(pause != null, "the run has a pause menu")
+	if pause == null:
+		return
+	await _key("ui_cancel")
+	_check(pause.visible and get_tree().paused, "Esc opens the pause menu and pauses")
+	await _key("ui_cancel")
+	_check(not pause.visible and not get_tree().paused, "Esc again resumes")
+	# A boon pick holds the pause: Esc must not open the menu over it.
+	var picker: BoonPicker = run.get("picker")
+	picker.open()
+	await _wait(0.1)
+	if get_tree().paused:
+		await _key("ui_cancel")
+		_check(not pause.visible and picker.visible and get_tree().paused, "Esc during a boon pick does nothing")
+		picker.visible = false
+		get_tree().paused = false
+	else:
+		print("skip boon-pick check: no boon to offer")
+	# Settings on top of the paused run.
+	await _key("ui_cancel")
+	_pause_button(pause, "Settings").pressed.emit()
+	await _wait(0.1)
+	_check(pause.get_child_count() > 1 and get_tree().paused and get_tree().current_scene == run,
+		"Settings opens on top of the paused run")
+	await _key("ui_cancel")
+	await _wait(0.1)
+	_check(pause.visible and get_tree().paused and pause.get("_settings") == null, "Esc closes Settings back to the menu")
+	# Restart: a new run with the same hero.
+	GameState.time = 30.0
+	_pause_button(pause, "Restart run").pressed.emit()
+	await _wait(0.6)
+	var run2 := get_tree().current_scene
+	_check(run2 != null and run2.name == "Run" and run2 != run and GameState.hero_id == hero
+		and GameState.time < 5.0 and not get_tree().paused, "Restart starts the same hero again")
+	# Quit to the hub.
+	var pause2 := _pause_menu(run2)
+	await _key("ui_cancel")
+	_pause_button(pause2, "Quit to hub").pressed.emit()
+	await _wait(0.6)
+	_expect("Hub")
+	_check(not get_tree().paused, "Quit leaves the game unpaused")
+
+
+func _pause_menu(run: Node) -> PauseMenu:
+	for c in run.get_children():
+		if c is PauseMenu:
+			return c
+	return null
+
+
+func _pause_button(pause: Node, text: String) -> Button:
+	for b in pause.find_children("*", "Button", true, false):
+		if (b as Button).text == text:
+			return b
+	push_error("no pause button " + text)
+	return Button.new()
+
+
+func _check(ok: bool, what: String) -> void:
+	if ok:
+		print("ok   ", what)
+	else:
+		errors += 1
+		push_error("FAIL " + what)
 
 
 func _open_from_hub(steps: int, want: String) -> void:

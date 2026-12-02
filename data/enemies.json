@@ -73,6 +73,7 @@
     },
     "gutter_ghoul": {
       "art": "enemy_gutter_ghoul",
+      "sfx_death": "ghoul_death",
       "ground_offset": [
         0,
         -17
@@ -88,6 +89,7 @@
     },
     "neon_moth": {
       "art": "enemy_neon_moth",
+      "sfx_death": "moth_death",
       "ground_offset": [
         0,
         -12
@@ -108,6 +110,7 @@
     },
     "smog_wraith": {
       "art": "enemy_smog_wraith",
+      "sfx_smog": "wraith_smog",
       "ground_offset": [
         0,
         -12
@@ -133,6 +136,9 @@
     },
     "bouncer": {
       "art": "enemy_bouncer",
+      "sfx_plant": "bouncer_plant",
+      "fx_plant": "fx_bouncer_stomp",
+      "sfx_charge": "bouncer_charge",
       "ground_offset": [
         0,
         -26
