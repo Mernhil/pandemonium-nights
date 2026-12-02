@@ -1,0 +1,134 @@
+[gd_resource type="SpriteFrames" load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_0.png" id="1_02293"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_1.png" id="2_70364"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_10.png" id="3_68831"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_11.png" id="4_85735"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_12.png" id="5_98289"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_13.png" id="6_26072"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_14.png" id="7_06146"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_15.png" id="8_93813"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_16.png" id="9_64076"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_17.png" id="10_68419"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_18.png" id="11_05855"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_19.png" id="12_00898"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_2.png" id="13_87498"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_20.png" id="14_88589"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_21.png" id="15_50730"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_22.png" id="16_51665"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_23.png" id="17_97463"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_24.png" id="18_91468"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_3.png" id="19_18287"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_4.png" id="20_28127"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_5.png" id="21_48243"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_6.png" id="22_95338"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_7.png" id="23_45828"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_8.png" id="24_39643"]
+[ext_resource type="Texture2D" path="res://art/fx_arena_warp/fx_arena_warp_9.png" id="25_67134"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.67,
+"texture": ExtResource("1_02293")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("2_70364")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("13_87498")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("19_18287")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("20_28127")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("21_48243")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("22_95338")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("23_45828")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("24_39643")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("25_67134")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("3_68831")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("4_85735")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("5_98289")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("6_26072")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("7_06146")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("8_93813")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("9_64076")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("10_68419")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("11_05855")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("12_00898")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("14_88589")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("15_50730")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("16_51665")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("17_97463")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("18_91468")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

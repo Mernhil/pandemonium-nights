@@ -1,5 +1,5 @@
 {
-  "_doc": "Ember Street (District 1) map, generated each run (scripts/run/city_map.gd). Sizes in 16 px cells unless named px. Materials: 0 asphalt, 1 worn, 2 sidewalk, 3 alley, 4 plaza, 5 lot, 6 scorched, 7 puddle (terrain ids of art/tiles/city_tileset.tres). Streets run between city blocks; each block has a 2-cell sidewalk ring and either a building (solid: roof on top, shopfronts on its south side) or a landmark. blockers: collision radius (px) around a prop's foot point. lights: [dx, dy, colour, radius px, energy] from a prop's feet. tune_ values are starting points.",
+  "_doc": "Ember Street (District 1) map, generated each run (scripts/run/city_map.gd). Sizes in 16 px cells unless named px. Materials: 0 asphalt, 1 worn, 2 sidewalk, 3 alley, 4 plaza, 5 lot, 6 scorched, 7 puddle (terrain ids of art/tiles/city_tileset.tres). Streets run between city blocks; each block has a 2-cell sidewalk ring and either a building (solid: roof on top, shopfronts on its south side) or a landmark. blockers: collision radius (px) around a prop's foot point. lights: [dx, dy, colour, radius px, energy] from a prop's feet. tune_cloud_*: the cloud border (depth it reaches into the map, spacing, drift, and the outer band nobody can walk into). tune_ values are starting points.",
   "tune_size": 160,
   "tune_street": 5,
   "tune_sidewalk": 2,
@@ -12,6 +12,11 @@
   "tune_burning_car_chance": 0.15,
   "tune_night": [0.30, 0.27, 0.42],
   "tune_hero_light": ["#ffe8d0", 110, 0.75],
+  "tune_cloud_depth_px": 34,
+  "tune_cloud_every_px": 64,
+  "tune_cloud_drift_px": 14,
+  "tune_cloud_drift_speed": 0.25,
+  "tune_cloud_block_px": 56,
   "landmarks": {
     "parking_lot": 2,
     "club_row": 2,

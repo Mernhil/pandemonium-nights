@@ -79,6 +79,7 @@ class Enemy:
 var player: Player
 var world_map: WorldMap  # walkers stop at water and blockers
 var sfx: SfxPlayer  # enemy sounds named in data (sfx_plant, sfx_charge, sfx_smog)
+var fx: FxPool  # enemy effects named in data (fx_plant)
 var ground_layer: Node2D  # telegraphs and smog patches
 var _smogs: Array[Dictionary] = []  # {pos, left, sprite, slow, radii}
 var taunts: Array[Dictionary] = []  # {node: Node2D, radius}: enemies that close steer to it (the Guardian)
@@ -483,6 +484,8 @@ func _tick_charger(e: Enemy, delta: float) -> bool:
 				e.sprite.flip_h = e.act_dir.x < 0.0
 				_show_tele(e, float(d["tune_charge_speed"]) * float(d["tune_charge_time"]))
 				_sound(d, "sfx_plant")
+				if fx != null and d.has("fx_plant"):
+					fx.play(String(d["fx_plant"]), e.pos, 0.5)
 				return true
 			return false
 		"plant":

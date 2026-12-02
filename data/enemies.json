@@ -137,6 +137,7 @@
     "bouncer": {
       "art": "enemy_bouncer",
       "sfx_plant": "bouncer_plant",
+      "fx_plant": "fx_bouncer_stomp",
       "sfx_charge": "bouncer_charge",
       "ground_offset": [
         0,

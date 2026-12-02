@@ -49,33 +49,34 @@ State on 1 Dec 2026. The plan is `docs/plan_city.md` (approved). District 1 is d
     - Art: `paladin_dawnbreaker` (ivory-and-gold armour, sunrise cape, molten hammer, no wings),
       `fx_sunrise_crater`, `fx_crater_flare`, `summon_sun_standard`; `fx_dawn_slam` from pixelfx.
 
-## Still to do in Phase 2 (District 1)
+## District 1 finish (2 Dec 2026, branch `district1-finish`)
 
-1. **Pause menu: test it by hand.** It is written but nobody has opened it yet. Check:
-   - Esc while a boon pick is open does nothing.
-   - Settings opens on top of the paused run.
-   - Restart starts the same hero again.
-2. **Boss arena placement.** The arena closes around wherever the hero is, so it can sit on buildings,
-   and the boss walks over roofs. Move the arena to the nearest open landmark (parking lot or plaza), or
-   clear a ring.
-3. **Check the boss fight without the tree.** With only the base weapon, the Doorman's summons can pile up
-   and the fight drags on. He now summons only while fewer than 30 enemies are alive
-   (`tune_max_alive` in `data/bosses.json`). Check this in play.
-4. **Walkers vs buildings.** Enemies pushed apart by spacing can slide into buildings. Watch for enemies
-   stuck on corners or standing on roofs.
-5. **City look pass** (screenshots or play):
-   - Roofs get a brightness lift (`_roofs.modulate` in `city_map.gd`); check they don't look like black holes.
-   - Only the south side of a block has shopfronts; the other sides are a roof edge.
-   - The lighting budget on a real GPU: a whole map of PointLight2D.
-6. **Hub slot machine art** is still the old medieval machine; give it the neon casino look like the wall.
-7. **Event marker icons** (`poi_icon_*`) still show the meadow events (nest, altar, shrine).
-8. **Sounds** for the new enemies and the boss reuse old ones (boss_sweep, boss_summon...); make proper ones.
-9. **Docs** still describe the meadow: `docs/design.md` and parts of `CLAUDE.md`.
-10. **More pixelfx effects.** Use it for more effects (hits, fire, magic, pickups), and apply its method
-    (draft, render, look, refine; colour plus additive light) to our own generators.
-11. **Cloud border.** The map ends at a flat edge. Ring it with dark cloud banks that reach into the map so
-    the border never shows, lit pink and dark red from below, drifting slowly back and forth. Approved by the
-    user on 2 Dec 2026.
+Items 1 to 11 of the old "Still to do in Phase 2" list are done:
+
+1. **Pause menu** has an automated check in `test_screens`: Esc pauses and resumes, Esc during a boon pick does
+   nothing, Settings opens over the paused run, Restart keeps the hero, Quit goes to the hub.
+2. **Boss arena**: closes on the nearest parking lot or burnt plaza (`CityMap.arena_spot`), cleared of cars,
+   roofs and blockers (`CityMap.clear_arena`). The hero is pulled in (pixelfx poof); the Doorman stays inside it.
+3. **Doorman summons**: with the base weapon, 30 summons kept him out of reach (the bolt hits the nearest
+   enemy). `tune_max_alive` is now 10.
+4. **Walkers vs buildings**: spacing moves walkers through `slide()`, and any walker inside a building is
+   moved out 4 times a second. The smoke report prints `inside=` (always 0) and `lights_on_screen=` (3 to 6).
+5. **City look**: brighter roofs with texture, skylights and neon puddles; roof brightness lift lowered to
+   suit. Only the south side shows a shopfront, which is right for the 3/4 view. The light count is fine
+   (about 3 to 6 lights on screen).
+6. **Hub slot machine** in neon: black lacquer, pink and red tubes, cyan bulbs, a 777.
+7. **City event badges** `poi_icon_city_*` (sewer grate, fight pit, cursed ATM, neon chapel); a district
+   picks its set with `poi_icons` in `data/districts.json`.
+8. **Sounds**: ghoul/moth deaths, wraith smog, Bouncer plant and charge, Doorman lash, slam, toss, car crash,
+   summon, sign break, laser, death (`tools/art/sfx.py`; names in `data/enemies.json` / `bosses.json`;
+   volumes in `data/audio.json`).
+9. **Docs**: `docs/design.md` describes the city.
+10. **pixelfx**: `fx_bouncer_stomp`, `fx_doorman_death`, `fx_arena_warp`.
+11. **Cloud border**: a thin ring of dark cloud banks lit pink and dark red from below, drifting slowly
+    (`tune_cloud_*` in `data/world_ember.json`); nobody can walk into it (`tune_cloud_block_px`).
+
+Still open from this pass: without god mode every hero dies at about 1:00 to 1:20 on Ember Street
+(also before this pass); that belongs to the balance pass.
 
 ## District 2: Casino Row (decided 2 Dec 2026)
 

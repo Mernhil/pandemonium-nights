@@ -285,6 +285,12 @@
    "default"
   ]
  },
+ "fx_arena_warp": {
+  "tres": "res://art/fx_arena_warp/fx_arena_warp.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_bell": {
   "tres": "res://art/fx_bell/fx_bell.tres",
   "animations": [
@@ -305,6 +311,12 @@
  },
  "fx_boss_sweep": {
   "tres": "res://art/fx_boss_sweep/fx_boss_sweep.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_bouncer_stomp": {
+  "tres": "res://art/fx_bouncer_stomp/fx_bouncer_stomp.tres",
   "animations": [
    "default"
   ]
@@ -365,6 +377,12 @@
  },
  "fx_door_slam": {
   "tres": "res://art/fx_door_slam/fx_door_slam.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_doorman_death": {
+  "tres": "res://art/fx_doorman_death/fx_doorman_death.tres",
   "animations": [
    "default"
   ]

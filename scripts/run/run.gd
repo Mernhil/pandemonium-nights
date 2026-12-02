@@ -111,6 +111,7 @@ func _ready() -> void:
 	pickups.player = player
 	pickups.sfx = sfx
 	enemies.sfx = sfx
+	enemies.fx = fx
 	add_child(pickups)
 
 	combat = Combat.new()
@@ -335,9 +336,9 @@ func _start_boss() -> void:
 		center = city.arena_spot(player.position)
 		city.clear_arena(center, radius + 24.0)
 		if player.position.distance_to(center) > radius - 30.0:
-			fx.play("fx_dash_dust", player.position)
+			fx.play("fx_arena_warp", player.position, 0.6)
 			player.position = center + Vector2(0, radius * 0.4)
-			fx.play("fx_dash_dust", player.position)
+			fx.play("fx_arena_warp", player.position, 0.6)
 	# The arena closes: a ring of stones, nothing outside it, the hero stays inside.
 	var ring: Array = GameData.decor()["arena_ring"]
 	var stones := 26
@@ -453,7 +454,10 @@ func _smoke_report() -> void:
 			inside += 1
 	if boss and boss.e and world_map.is_blocked(boss.e.pos):
 		inside += 1000
-	print("smoke inside=%d" % inside)
+	var lights := 0
+	if world_map is CityMap:
+		lights = (world_map as CityMap).lights_in(Rect2(player.position - Vector2(320, 180), Vector2(640, 360)))
+	print("smoke inside=%d lights_on_screen=%d" % [inside, lights])
 	print("smoke t=%ds alive=%d kills=%d hp=%d/%d xp=%d coins=%d boons=%s jackpots=%s slots=%d cursed=%s boss=%s dashes=%d frame_ms avg=%.2f worst=%.2f" % [
 		GameState.time, enemies.alive_count(), GameState.kills, player.health, player.max_health,
 		GameState.rank_xp, GameState.coins, GameState.boon_stacks, GameState.jackpots,

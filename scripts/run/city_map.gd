@@ -28,6 +28,7 @@ var _flow: Dictionary = {}  # Vector2i flow cell -> distance (steps) from the he
 var _flow_left := 0.0
 var _flow_origin := Vector2i(1 << 20, 0)
 var hero: Node2D  # set by the run: the flow field follows it
+var _clouds: Array[Dictionary] = []  # {node, base, along, phase}: the drifting cloud border
 var _placed: Array[Node2D] = []  # every prop this map placed (lights hang off them as meta "lights")
 
 
@@ -51,12 +52,13 @@ func generate(seed_value: int) -> void:
 	_roofs = TileMapLayer.new()
 	_roofs.tile_set = load("res://art/tiles/city_tileset.tres")
 	_roofs.z_index = -99
-	_roofs.modulate = Color(1.7, 1.6, 1.95)  # roofs catch the city glow, so blocks never read as black holes
+	_roofs.modulate = Color(1.4, 1.32, 1.6)  # roofs catch the city glow, so blocks never read as black holes
 	add_child(_roofs)
 	for b in blocks:
 		_build_block(b)
 	_street_furniture()
 	_cars()
+	_cloud_border()
 
 
 # --- Layout ---------------------------------------------------------------------------------
@@ -367,6 +369,15 @@ func place(art: String, feet: Vector2) -> Node2D:
 	return node
 
 
+## Lights within `rect` (the smoke report prints how many lights the camera sees: the GPU budget).
+func lights_in(rect: Rect2) -> int:
+	var n := 0
+	for node in _placed:
+		if is_instance_valid(node) and rect.grow(64).has_point(node.position):
+			n += (node.get_meta("lights", []) as Array).size()
+	return n
+
+
 # --- Boss arena -----------------------------------------------------------------------------
 
 ## Where the boss arena closes: the centre of the parking lot or burnt plaza nearest `near`. Those
@@ -436,7 +447,7 @@ func _make_light_texture() -> Texture2D:
 
 
 func is_blocked(pos: Vector2) -> bool:
-	if not bounds.grow(-8).has_point(pos):
+	if not bounds.grow(-float(def["tune_cloud_block_px"])).has_point(pos):  # nobody walks into the cloud wall
 		return true
 	var cell := Vector2i(floori(pos.x / TILE), floori(pos.y / TILE))
 	if _inside(cell) and _solid[_i(cell)] == 1:
@@ -480,7 +491,54 @@ func spot_for(event_kind: String, near: Vector2, min_d: float, max_d: float) -> 
 	return super.spot_for(event_kind, near, min_d, max_d)
 
 
+## A thin border of dark cloud banks rings the map, so its edge never shows as a straight line; lit pink and dark red
+## from below, unshaded so the night tint does not swallow the neon, drifting slowly back and forth.
+func _cloud_border() -> void:
+	var depth := float(def["tune_cloud_depth_px"])
+	var every := float(def["tune_cloud_every_px"])
+	var texs: Array[Texture2D] = []
+	for k in 4:
+		texs.append(load("res://art/props/prop_cloud_%d.png" % k))
+	# A thin border, not a wall: two rows of smaller banks (inward px, scale, alpha); the walk-in limit
+	# (tune_cloud_block_px) keeps the hero at the fringe, so nobody can hide in them.
+	var rows := [[depth, 0.65, 1.0], [2.0, 0.85, 1.0]]
+	for side in 4:
+		var vertical := side >= 2
+		var length := bounds.size.y if vertical else bounds.size.x
+		var step := every * (0.6 if vertical else 1.0)  # the banks are wide and low: closer on the sides
+		for row in rows.size():
+			var layer := Node2D.new()
+			layer.z_index = 40 + row  # the outer row on top, so the very edge is solid cloud
+			add_child(layer)
+			var n := int(length / step) + 2
+			for i in n:
+				var t := (float(i) + (0.5 if row % 2 == 1 else 0.0)) * step - step * 0.5 + _rng.randf_range(-12, 12)
+				var inward := float(rows[row][0]) + _rng.randf_range(-10, 10)
+				var p: Vector2
+				match side:
+					0: p = Vector2(bounds.position.x + t, bounds.position.y + inward)
+					1: p = Vector2(bounds.position.x + t, bounds.end.y - inward - 14.0)
+					# the banks are wide: on the sides their centre sits outside, so the band is as thin as on top
+					2: p = Vector2(bounds.position.x + inward - 44.0, bounds.position.y + t)
+					_: p = Vector2(bounds.end.x - inward + 44.0, bounds.position.y + t)
+				var c := Sprite2D.new()
+				c.texture = texs[_rng.randi() % texs.size()]
+				c.material = Night.unshaded()
+				c.flip_h = _rng.randf() < 0.5
+				c.scale = Vector2.ONE * float(rows[row][1]) * _rng.randf_range(0.9, 1.15)
+				c.modulate.a = float(rows[row][2])
+				c.position = p
+				layer.add_child(c)
+				_clouds.append({"node": c, "base": p, "along": Vector2(0, 1) if vertical else Vector2(1, 0),
+					"phase": _rng.randf() * TAU, "speed": _rng.randf_range(0.6, 1.4)})
+
+
 func _process(delta: float) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	var drift := float(def["tune_cloud_drift_px"])
+	var rate := float(def["tune_cloud_drift_speed"])
+	for c in _clouds:
+		(c["node"] as Node2D).position = (c["base"] as Vector2) + (c["along"] as Vector2) * sin(now * rate * float(c["speed"]) + float(c["phase"])) * drift
 	for l in _flickers:
 		l.energy = float(l.get_meta("base")) * (0.8 + 0.25 * sin(Time.get_ticks_msec() * 0.013 + l.position.x) + randf() * 0.1)
 	if hero == null:
