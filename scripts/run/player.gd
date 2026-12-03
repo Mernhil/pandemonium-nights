@@ -144,7 +144,7 @@ func _start_dash() -> void:
 	_ghost_left = 0.0
 	var dust := AnimatedSprite2D.new()
 	dust.sprite_frames = GameData.sprite_frames("fx_dash_dust")
-	dust.offset = Vector2(0, -3)  # 24x12, ground centre (12, 9)
+	dust.offset = Vector2(0, -3)  # 32x20, ground centre (16, 13)
 	dust.position = position
 	dust.flip_h = _dash_dir.x < 0.0
 	dust.z_index = -1

@@ -36,12 +36,12 @@ def rune_mark(f):
 
 # ====================================================================== Fire
 def fireball(f):
-    img = new(22, 16); rnd = random.Random(f)
+    img = new(26, 16); rnd = random.Random(f)                       # 26 wide (2 each side) so the trail tip and its outline are whole
     for k in range(9):                                              # trailing flames behind (left)
-        x = 9 - k * 1.1; y = 8 + rnd.uniform(-2, 2) * (k / 9)
+        x = 11 - k * 1.1; y = 8 + rnd.uniform(-2, 2) * (k / 9)
         put(img, x, y, FIREC[min(5, 2 + k // 2)]); put(img, x, y + (1 if k % 2 else -1), FIREC[min(5, 3 + k // 3)])
-    blob(img, 13, 8, 4.6, 4.2, FIREC[:5], light=(.8, -.3))
-    put(img, 15, 7, "w")
+    blob(img, 15, 8, 4.6, 4.2, FIREC[:5], light=(.8, -.3))
+    put(img, 17, 7, "w")
     return outline(img, "#8a3412")
 
 
@@ -75,16 +75,16 @@ def BAYER_N(x, y):
 
 
 def phoenix(f):
-    img = new(32, 28); bob = [0, -1, 0, 1][f]
-    blob(img, 16, 15 + bob, 5, 3.5, FIREC[1:5])                     # body
-    blob(img, 22, 12 + bob, 2.6, 2.4, FIREC[:4])                    # head
-    put(img, 23, 11 + bob, "k"); put(img, 25, 12 + bob, "y2"); put(img, 26, 13 + bob, "#c27a1a")
-    for k in range(3): line(img, 22 - k, 10 + bob, 20 - k * 2, 6 + bob - k, FIREC[k + 1])          # crest
+    img = new(48, 28); bob = [0, -1, 0, 1][f]; X = 8               # 48 wide (8 each side) so the raised wing is whole; centre unchanged
+    blob(img, X + 16, 15 + bob, 5, 3.5, FIREC[1:5])                 # body
+    blob(img, X + 22, 12 + bob, 2.6, 2.4, FIREC[:4])                # head
+    put(img, X + 23, 11 + bob, "k"); put(img, X + 25, 12 + bob, "y2"); put(img, X + 26, 13 + bob, "#c27a1a")
+    for k in range(3): line(img, X + 22 - k, 10 + bob, X + 20 - k * 2, 6 + bob - k, FIREC[k + 1])  # crest
     wing = [(-8, -9), (-4, -4), (2, 4), (-4, -2)][f]
     for j in range(5):                                              # flame wing, layered feathers
-        line(img, 15 - j, 13 + bob, 12 + wing[0] - j * 2, 13 + bob + wing[1] + (j if wing[1] < 0 else -j), FIREC[min(5, 1 + j)])
+        line(img, X + 15 - j, 13 + bob, X + 12 + wing[0] - j * 2, 13 + bob + wing[1] + (j if wing[1] < 0 else -j), FIREC[min(5, 1 + j)])
     for k in range(6):                                              # long tail flames
-        line(img, 11, 16 + bob, 2 + k, 18 + bob + k % 3 + (f + k) % 2, FIREC[min(5, 2 + k // 2)])
+        line(img, X + 11, 16 + bob, X + 2 + k, 18 + bob + k % 3 + (f + k) % 2, FIREC[min(5, 2 + k // 2)])
     return outline(img, "#8a3412")
 
 
@@ -233,9 +233,9 @@ def circle_loop(f):
 
 def circle_pop(f):
     """the circle closes: dark centre collapses, then a burst of green light rises."""
-    img = new(64, 48); oy = 32
+    img = new(64, 80); oy = 48                                      # 64x80, ground centre (32, 48): the rising light is whole
     if f < 2:
-        for y in range(48):
+        for y in range(80):
             for x in range(64):
                 if ((x + .5 - 32) / (28 - f * 10)) ** 2 + ((y + .5 - oy) / (12.5 - f * 4)) ** 2 <= 1: put(img, x, y, NEC[4], 200)
         circle(img, 32, oy, 30 - f * 10, 14 - f * 4, 1, True, f * 20)
@@ -252,19 +252,19 @@ def circle_pop(f):
 
 
 def eat(f):
-    """an enemy being eaten: dark hands pull down, a flash of light shoots up (32x48, ground at y 40)."""
-    img = new(32, 48)
+    """an enemy being eaten: dark hands pull down, a flash of light shoots up (32x64, ground at y 48: the flash is whole)."""
+    img = new(32, 64); G = 48
     if f < 3:
         for k in range(4):                                          # grasping shadow hands
-            x = 8 + k * 5; top = 40 - (8 + f * 4) + (k % 2) * 2
-            line(img, x, 40, x + (1 if k < 2 else -1), top, NEC[4]); put(img, x - 1, top, NEC[4]); put(img, x + 1, top, NEC[4])
+            x = 8 + k * 5; top = G - (8 + f * 4) + (k % 2) * 2
+            line(img, x, G, x + (1 if k < 2 else -1), top, NEC[4]); put(img, x - 1, top, NEC[4]); put(img, x + 1, top, NEC[4])
     if f >= 2:
         h = [16, 36, 44, 30][f - 2] if f - 2 < 4 else 20; w = [2, 5, 3, 1][min(3, f - 2)]
-        for y in range(40 - h, 41):
+        for y in range(G - h, G + 1):
             for x in range(16 - w, 16 + w + 1):
                 d = abs(x - 16) / max(1, w); put(img, x, y, "w" if d < .35 else NEC[0] if d < .7 else NEC[1])
     for k in range(5 + f):
-        a = k * 1.3 + f; put(img, 16 + math.cos(a) * (6 + f * 2), 40 + math.sin(a) * 2.5, NEC[1 + k % 2])
+        a = k * 1.3 + f; put(img, 16 + math.cos(a) * (6 + f * 2), G + math.sin(a) * 2.5, NEC[1 + k % 2])
     return img
 
 

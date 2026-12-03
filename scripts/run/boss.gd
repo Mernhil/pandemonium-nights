@@ -126,7 +126,7 @@ func _start_sweep() -> void:
 
 
 func _place_sweep_sprite(s: AnimatedSprite2D) -> void:
-	# Art origin: the boss feet sit at (40, 56) of the 128x80 frame; mirror for the left.
+	# Art origin: the boss feet sit at (40, 60) of the 128x88 frame; mirror for the left.
 	s.position = e.pos
 	s.flip_h = _facing < 0.0
 	s.offset = Vector2(24.0 * _facing, -16.0)

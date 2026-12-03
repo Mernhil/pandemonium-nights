@@ -6,12 +6,12 @@ heavy gold), paladin_bastion (sky-blue cape, bright steel). Subclass accessory l
   paladin_crusader_acc_banner, _acc_hammers, _acc_charge; paladin_bastion_acc_guardian, _acc_aura, _acc_judgment.
 Final classes: paladin_dawnbreaker (gold and white armour, a molten-light hammer instead of the sword, no wings),
   paladin_saint (Bastion colours + halo).
-Effects: fx_spin_cleave (96x96 one-shot), fx_light_ring (64x32 loop, ground), fx_shockwave (96x48 one-shot, ground),
+Effects: fx_spin_cleave (96x96 one-shot), fx_light_ring (136x68 loop, ground, drawn at 2x), fx_shockwave (112x56 one-shot, ground),
   fx_crack (32x12 loop, ground), fx_crack_erupt (32x40 one-shot, ground (16, 36)), summon_banner (20x44 idle 2,
-  ground (10, 42)), fx_holy_hammer (16x24 loop, falls), fx_holy_fire (24x12 loop, ground), fx_orbit_shield (14x16 loop),
-  fx_aegis_aura (72x36 loop, ground), fx_light_pillar (24x72 one-shot, ground (12, 68)), fx_halo (24x10 loop).
+  ground (10, 42)), fx_holy_hammer (16x24 loop, falls), fx_holy_fire (28x20 loop, ground), fx_orbit_shield (14x16 loop),
+  fx_aegis_aura (80x40 loop, ground), fx_light_pillar (40x80 one-shot, ground (20, 72)), fx_halo (24x10 loop).
 Dawnbreaker: fx_sunrise_crater (144x96 loop, drawn at 3x, ground centre (72, 60), dish 66 px each side: offset (0, -12)),
-  fx_crater_flare (48x48 one-shot, ground centre (24, 36): offset (0, -12)), summon_sun_standard (20x44 idle 2,
+  fx_crater_flare (128x128 one-shot, drawn at 2x, ground centre (64, 96): offset (0, -32)), summon_sun_standard (20x44 idle 2,
   ground (10, 42), like summon_banner). The charge's huge slam is fx_dawn_slam from pixelfx (pixelfx_effects.json).
 Summon: summon_guardian (48x44, feet (24, 39), offset (0, -17): idle, walk, attack, hurt, death): a spectral knight.
 Icons (16x16): icon_line_radiance_1..3, icon_line_crusader_1..3, icon_line_bastion_1..3,
@@ -206,19 +206,22 @@ def spin_cleave(f):
 
 
 def light_ring(f):
-    img = new(64, 32); ring(img, 32, 16, 28 - f % 2, 13, [LIGHT[1], GOLD[1], GOLD[2]], 2.2, 200)
+    """drawn at 2x (136x68, centre (68, 34), ring 56 px each side): holy_cleave scales it reach / 56."""
+    Z = 2; img = new(136, 68); ring(img, 68, 34, (28 - f % 2) * Z, 13 * Z, [LIGHT[1], GOLD[1], GOLD[2]], 2.2 * Z, 200)
     rnd = random.Random(f)
-    for _ in range(6): put(img, rnd.randint(8, 56), rnd.randint(4, 28), LIGHT[0], 220)
+    for _ in range(6):
+        x, y = 68 + (rnd.randint(8, 56) - 32) * Z, 34 + (rnd.randint(4, 28) - 16) * Z
+        put(img, x, y, LIGHT[0], 220); put(img, x + 1, y, LIGHT[0], 150)
     return img
 
 
 def shockwave(f):
-    img = new(96, 48); R = 12 + f * 9; a = [255, 230, 190, 140, 80][f]
-    ring(img, 48, 24, R, R * .45, [LIGHT[0], GOLD[1], GOLD[3]], 3, a)
+    img = new(112, 56); R = 12 + f * 9; a = [255, 230, 190, 140, 80][f]           # 112x56 so the last ring is whole; centre (56, 28)
+    ring(img, 56, 28, R, R * .45, [LIGHT[0], GOLD[1], GOLD[3]], 3, a)
     if f < 2:
         for k in range(10):
             ang = k / 10 * math.tau
-            put(img, 48 + math.cos(ang) * (R - 4), 24 + math.sin(ang) * (R - 4) * .45, "#c8b48a", a)
+            put(img, 56 + math.cos(ang) * (R - 4), 28 + math.sin(ang) * (R - 4) * .45, "#c8b48a", a)
     return img
 
 
@@ -271,14 +274,14 @@ def holy_hammer(f):
 
 
 def holy_fire(f):
-    img = new(24, 12); rnd = random.Random(f + 3)
-    for y in range(12):
-        for x in range(24):
-            d = ((x + .5 - 12) / 11) ** 2 + ((y + .5 - 8) / 4) ** 2
+    img = new(28, 20); rnd = random.Random(f + 3)                                   # 24x12 drawing padded 2/4 so the patch is whole; centre (14, 10)
+    for y in range(20):
+        for x in range(28):
+            d = ((x + .5 - 14) / 11) ** 2 + ((y + .5 - 12) / 4) ** 2
             if d <= 1: put(img, x, y, GOLD[3] if d > .7 else GOLD[2], 150)
     for k in range(5):
-        x = 3 + k * 4 + rnd.randint(-1, 1); h = 3 + (k + f) % 3
-        for y in range(8 - h, 9): put(img, x, y, LIGHT[1] if y < 8 - h + 2 else GOLD[1])
+        x = 5 + k * 4 + rnd.randint(-1, 1); h = 3 + (k + f) % 3
+        for y in range(12 - h, 13): put(img, x, y, LIGHT[1] if y < 12 - h + 2 else GOLD[1])
     return img
 
 
@@ -295,25 +298,26 @@ def orbit_shield(f):
 
 
 def aegis_aura(f):
-    img = new(72, 36)
-    for y in range(36):
-        for x in range(72):
-            d = math.hypot((x + .5 - 36) / 34, (y + .5 - 18) / 16)
+    img = new(80, 40)                                                               # 72x36 drawing padded 4/2 so the rim is whole; centre (40, 20)
+    for y in range(40):
+        for x in range(80):
+            d = math.hypot((x + .5 - 40) / 34, (y + .5 - 20) / 16)
             if d <= 1: put(img, x, y, GOLD[1], int(60 * d) + 10)
-    ring(img, 36, 18, 33, 15, [LIGHT[1], GOLD[1]], 1.5, 200)
+    ring(img, 40, 20, 33, 15, [LIGHT[1], GOLD[1]], 1.5, 200)
     for k in range(6):
         ang = k / 6 * math.tau + f * .5
-        put(img, 36 + math.cos(ang) * 30, 18 + math.sin(ang) * 13, LIGHT[0])
+        put(img, 40 + math.cos(ang) * 30, 20 + math.sin(ang) * 13, LIGHT[0])
     return img
 
 
 def light_pillar(f):
-    img = new(24, 72); w = [3, 9, 10, 7, 3][f]; a = [200, 255, 240, 180, 110][f]
-    for y in range(0, 69):
-        for x in range(12 - w, 12 + w):
-            t = abs(x + .5 - 12) / w
+    """40x80, ground (20, 72): the base ring is whole; the beam runs off the top on purpose (it falls from the sky)."""
+    img = new(40, 80); w = [3, 9, 10, 7, 3][f]; a = [200, 255, 240, 180, 110][f]
+    for y in range(0, 73):
+        for x in range(20 - w, 20 + w):
+            t = abs(x + .5 - 20) / w
             put(img, x, y, LIGHT[0] if t < .35 else LIGHT[1] if t < .7 else GOLD[1], a)
-    ring(img, 12, 68, w + 3, 3, [LIGHT[1], GOLD[2]], 1.5, a)
+    ring(img, 20, 72, w + 3, 3, [LIGHT[1], GOLD[2]], 1.5, a)
     return img
 
 
@@ -432,19 +436,21 @@ def sunrise_crater(f):
 
 def crater_flare(f):
     """the crater flares: a white sun bursts up out of it in a column of light."""
-    img = new(48, 48); cx, gy = 24, 36; a = [255, 255, 235, 170, 90][f]
-    h = [10, 26, 34, 32, 24][f]; w = [5, 7, 6, 5, 3][f]
+    """drawn at 2x: 128x128, ground centre (64, 96) -> offset (0, -32); hammer_slam scales it r / 44."""
+    Z = 2; img = new(64 * Z, 64 * Z); cx, gy = 32 * Z, 48 * Z; a = [255, 255, 235, 170, 90][f]
+    h = [10, 26, 34, 32, 24][f] * Z; w = [5, 7, 6, 5, 3][f] * Z
     for y in range(gy - h, gy + 1):                                                 # the column
         t = (gy - y) / max(1, h); ww = w * (1 - t * .5)
         for x in range(int(cx - ww - 1), int(cx + ww + 2)):
             e = abs(x + .5 - cx) / max(.5, ww)
             if e <= 1: put(img, x, y, (LIGHT[0] if f < 3 else LIGHT[2]) if e < .45 else GOLD[1] if e < .8 else GOLD[2], a)
-    R = [3, 6, 7, 6, 4][f]                                                          # the sun at its head
+    R = [3, 6, 7, 6, 4][f] * Z                                                      # the sun at its head
     blob(img, cx, gy - h, R, R, [LIGHT[0], LIGHT[1], GOLD[1]] if f < 3 else [LIGHT[2], GOLD[1], GOLD[2]])
-    ring(img, cx, gy, 8 + f * 4, 3 + f * 1.6, [LIGHT[1], GOLD[1], GOLD[3]], 2, a)  # ground ring
-    for k in range(8):                                                              # rays round the sun
-        ang = k / 8 * math.tau + f * .2; r1 = R + 2 + f
-        put(img, cx + math.cos(ang) * r1, gy - h + math.sin(ang) * r1, GOLD[0], a)
+    ring(img, cx, gy, (8 + f * 4) * Z, (3 + f * 1.6) * Z, [LIGHT[1], GOLD[1], GOLD[3]], 2 * Z, a)  # ground ring
+    for k in range(12):                                                             # rays round the sun
+        ang = k / 12 * math.tau + f * .2; r1 = R + (2 + f) * Z
+        for dx in range(Z):
+            for dy in range(Z): put(img, cx + math.cos(ang) * r1 + dx, gy - h + math.sin(ang) * r1 + dy, GOLD[0], a)
     return img
 
 

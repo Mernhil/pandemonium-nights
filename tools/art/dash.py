@@ -24,13 +24,13 @@ def pip(full):
 
 
 def dust(f):
-    img = new(24, 12)
+    img = new(32, 20)                                       # 32x20, ground centre (16, 13): the last puffs are whole
     spread = 3 + f * 2.5
     alpha = (230, 190, 130, 70)[f]
     for k in range(6):
         a = math.pi * (0.1 + 0.8 * k / 5)
-        cx = 12 + math.cos(a) * spread * (1 if k % 2 else -1)
-        cy = 9 - abs(math.sin(a)) * spread * 0.35 - f * 0.5
+        cx = 16 + math.cos(a) * spread * (1 if k % 2 else -1)
+        cy = 13 - abs(math.sin(a)) * spread * 0.35 - f * 0.5
         r = 2.4 + f * 0.6 - (k % 3) * 0.4
         for y in range(int(cy - r), int(cy + r) + 1):
             for x in range(int(cx - r), int(cx + r) + 1):

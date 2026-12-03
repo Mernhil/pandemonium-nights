@@ -210,7 +210,7 @@ func _spin() -> void:
 		combat.hit(e, damage, "cleave")
 	if GameState.has("radiance_3", 6):
 		var ring := combat.sprite("fx_light_ring", player.position, get_parent().get("ground_layer"), 0)
-		ring.scale = Vector2.ONE * (reach / 28.0)
+		ring.scale = Vector2.ONE * (reach / 56.0)  # fx_light_ring is drawn at 2x
 		_rings.append({"pos": player.position, "left": _m("radiance_3", 6, "tune_life"), "sprite": ring, "r": reach})
 
 

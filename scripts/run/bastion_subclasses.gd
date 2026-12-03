@@ -112,7 +112,7 @@ func _pillar(e: EnemyManager.Enemy, chain := true) -> void:
 	var p := "bastion_judgment"
 	combat.fx.play("fx_judgment_strike", e.pos + Vector2(0, -8))
 	var s := combat.sprite("fx_light_pillar", e.pos, get_parent(), 3)
-	s.offset = Vector2(0, -32)  # 24x72, ground (12, 68)
+	s.offset = Vector2(0, -32)  # 40x80, ground (20, 72)
 	s.animation_finished.connect(s.queue_free)
 	var r := _m(p, 1, "tune_radius") * GameState.spct(p, "size")
 	for t in combat.enemies.query_circle(e.pos, r):

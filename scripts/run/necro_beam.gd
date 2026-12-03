@@ -10,8 +10,8 @@ extends Node2D
 
 const MUZZLE := Vector2(0, -18)
 const SEGMENT := 16.0
-const CIRCLE_OFFSET_POP := Vector2(0, -8)  # fx_necro_circle_pop: 64x48, ground centre (32, 32)
-const EAT_OFFSET := Vector2(0, -16)  # fx_necro_eat: 32x48, ground (16, 40)
+const CIRCLE_OFFSET_POP := Vector2(0, -8)  # fx_necro_circle_pop: 64x80, ground centre (32, 48)
+const EAT_OFFSET := Vector2(0, -16)  # fx_necro_eat: 32x64, ground (16, 48)
 
 var combat: Combat
 var player: Player

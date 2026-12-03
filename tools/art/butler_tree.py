@@ -246,9 +246,9 @@ def blink(f):
 
 
 def smoke(f):
-    img = new(48, 24); rnd = random.Random(7)
+    img = new(60, 28); rnd = random.Random(7)                                       # 48x24 drawing padded 6/2 so no puff is cut; centre unchanged
     for k in range(9):
-        cx = 6 + k * 4.5 + math.sin(f + k) * 1.5; cy = 13 + math.cos(f * .7 + k) * 2
+        cx = 12 + k * 4.5 + math.sin(f + k) * 1.5; cy = 15 + math.cos(f * .7 + k) * 2
         r = 4 + (k * 3) % 4
         for y in range(int(cy - r), int(cy + r) + 1):
             for x in range(int(cx - r), int(cx + r) + 1):
@@ -274,18 +274,20 @@ def watch_hit(f):
 
 
 def time_stop(f):
-    img = new(96, 48); R = 14 + f * 8; a = [255, 230, 190, 140, 80][f]
-    ring(img, 48, 24, R, R * .45, [TEAL[0], TEAL[1], TEAL[2]], 3, a)
-    for k in range(12):
-        ang = math.radians(k * 30)
-        put(img, 48 + math.cos(ang) * (R - 5), 24 + math.sin(ang) * (R - 5) * .45, BRASS[1], a)
+    """drawn at 2x (216x104, centre (108, 52)): the last ring is 92 px wide each side, so pocket_watch scales it r / 96."""
+    Z = 2; img = new(216, 104); R = (14 + f * 8) * Z; a = [255, 230, 190, 140, 80][f]
+    ring(img, 108, 52, R, R * .45, [TEAL[0], TEAL[1], TEAL[2]], 3 * Z, a)
+    for k in range(24):
+        ang = math.radians(k * 15)
+        for dx in range(Z):
+            for dy in range(Z): put(img, 108 + math.cos(ang) * (R - 5 * Z) + dx, 52 + math.sin(ang) * (R - 5 * Z) * .45 + dy, BRASS[1], a)
     return img
 
 
 def time_burst(f):
-    img = new(32, 32); R = [4, 8, 12, 14, 15][f]; a = [255, 240, 200, 140, 70][f]
-    ring(img, 16, 16, R, R, [FIRE[0], FIRE[2], TEAL[1]], 2.5, a)
-    if f < 2: blob(img, 16, 16, 3, 3, ["#ffffff", FIRE[1]])
+    img = new(40, 40); R = [4, 8, 12, 14, 15][f]; a = [255, 240, 200, 140, 70][f]   # 40x40 so the last ring is whole
+    ring(img, 20, 20, R, R, [FIRE[0], FIRE[2], TEAL[1]], 2.5, a)
+    if f < 2: blob(img, 20, 20, 3, 3, ["#ffffff", FIRE[1]])
     return img
 
 
@@ -300,8 +302,9 @@ def bell(f):
 
 
 def chime_ring(f):
-    img = new(64, 32); R = 8 + f * 6; a = [255, 210, 160, 100][f]
-    ring(img, 32, 16, R, R * .5, [BRASS[0], BRASS[1], BRASS[2]], 2, a)
+    """drawn at 2x (128x64, centre (64, 32)): pocket_watch scales it min(r, 160) / 64."""
+    Z = 2; img = new(128, 64); R = (8 + f * 6) * Z; a = [255, 210, 160, 100][f]
+    ring(img, 64, 32, R, R * .5, [BRASS[0], BRASS[1], BRASS[2]], 2 * Z, a)
     return img
 
 
@@ -327,15 +330,15 @@ def hourglass(f):
 
 
 def hourglass_zone(f):
-    img = new(56, 28)
-    for y in range(28):
-        for x in range(56):
-            d = math.hypot((x + .5 - 28) / 26, (y + .5 - 14) / 12)
+    img = new(64, 32)                                                               # 56x28 drawing padded 4/2 so the rim is whole; centre unchanged
+    for y in range(32):
+        for x in range(64):
+            d = math.hypot((x + .5 - 32) / 26, (y + .5 - 16) / 12)
             if d <= 1: put(img, x, y, "#bfe8f0", int(40 + 50 * d))
-    ring(img, 28, 14, 25, 11, [BRASS[1], BRASS[2]], 1.4, 200)
+    ring(img, 32, 16, 25, 11, [BRASS[1], BRASS[2]], 1.4, 200)
     for k in range(8):
         ang = k / 8 * math.tau + f * .3
-        put(img, 28 + math.cos(ang) * 18, 14 + math.sin(ang) * 8, "#e8c870")
+        put(img, 32 + math.cos(ang) * 18, 16 + math.sin(ang) * 8, "#e8c870")
     return img
 
 

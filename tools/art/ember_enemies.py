@@ -8,7 +8,7 @@ boss_doorman        128x128, feet (64, 120): see doorman_art.py
 fx_telegraph_line   32x12 loop (2), segment tiled along x by code, centre-left origin
 fx_rope_lash        32x12 one-shot (3), segment, centre-left origin
 fx_ring_piece       12x8 loop (2): one piece of the door-slam shockwave ring
-fx_smog_patch       40x20 loop (3), ground centre (20, 10)
+fx_smog_patch       44x20 loop (3), ground centre (22, 10)
 fx_neon_laser       16x8 loop (2), segment, centre-left origin
 fx_sign_sparks      now from pixelfx (tools/art/pixelfx_effects.json)
 prop_sewer_grate    32x20 (nest)        prop_cursed_atm / prop_neon_chapel  32x40, ground (16, 38): idle 2, used 1
@@ -211,12 +211,12 @@ def ring_piece(f):
 
 
 def smog_patch(f):
-    img = new(40, 20); rnd = random.Random(3)
+    img = new(44, 20); rnd = random.Random(3)                       # 44 wide (2 each side) so the end puffs are whole
     for k in range(9):
-        cx = 6 + k * 3.6 + math.sin(f + k) * 1.2; cy = 10 + math.cos(f * .8 + k * 1.7) * 2
+        cx = 8 + k * 3.6 + math.sin(f + k) * 1.2; cy = 10 + math.cos(f * .8 + k * 1.7) * 2
         r = 3.5 + (k * 5) % 3
         disc(img, cx, cy, r, ["#5a5468", "#4a4458", "#6a6478"][k % 3], 150)
-    for k in range(3): put(img, 10 + k * 9 + f, 8 + k % 2, "#b4ff5a", 140)
+    for k in range(3): put(img, 12 + k * 9 + f, 8 + k % 2, "#b4ff5a", 140)
     return img
 
 

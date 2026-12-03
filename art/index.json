@@ -982,6 +982,12 @@
    "default"
   ]
  },
+ "fx_telegraph_circle_big": {
+  "tres": "res://art/fx_telegraph_circle_big/fx_telegraph_circle_big.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_telegraph_line": {
   "tres": "res://art/fx_telegraph_line/fx_telegraph_line.tres",
   "animations": [

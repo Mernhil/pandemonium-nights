@@ -98,9 +98,9 @@ func _start(attack: String) -> void:
 			_lines.append(_line("fx_telegraph_line", e.pos, _lash_dir, _a("lash", "tune_length"), _a("lash", "tune_width")))
 		"slam":
 			var s := AnimatedSprite2D.new()
-			s.sprite_frames = GameData.sprite_frames("fx_telegraph_circle")
+			s.sprite_frames = GameData.sprite_frames("fx_telegraph_circle_big")  # drawn at radius 48, shown 1:1
 			s.position = e.pos
-			s.scale = Vector2.ONE * 2.2
+			s.scale = Vector2.ONE * 1.01
 			ground_layer.add_child(s)
 			s.play("default")
 			_lines.append(s)

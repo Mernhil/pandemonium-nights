@@ -245,7 +245,7 @@ func _tick_stop(delta: float) -> void:
 		return
 	_stop_time = _m("time_2", 1, "tune_time") * GameState.weapon_pct("stop_time")
 	var ring := combat.sprite("fx_time_stop", player.position, ground_layer, 1)
-	ring.scale = Vector2.ONE * (r / 48.0)
+	ring.scale = Vector2.ONE * (r / 96.0)  # fx_time_stop is drawn at 2x: last ring 92 px each side
 	ring.animation_finished.connect(ring.queue_free)
 	_stopped.clear()
 	for e in near:
@@ -290,7 +290,7 @@ func _chime() -> void:
 		return
 	combat.fx.play("fx_chime_burst", player.position + Vector2(0, -8), r / 40.0 if not screen else 3.0)
 	var ring := combat.sprite("fx_chime_ring", player.position, ground_layer, 1)
-	ring.scale = Vector2.ONE * (minf(r, 160.0) / 32.0)
+	ring.scale = Vector2.ONE * (minf(r, 160.0) / 64.0)  # fx_chime_ring is drawn at 2x
 	ring.animation_finished.connect(ring.queue_free)
 	var bell := combat.sprite("fx_bell", player.position + Vector2(0, -40), self, 3)
 	get_tree().create_timer(0.6).timeout.connect(bell.queue_free)

@@ -3,9 +3,10 @@
 boss_scarecrow_lord     128x128, feet at (64, 120), offset (0, -56). idle 4, walk 6, attack_sweep 5, attack_summon 5
                         (0 wind-up, 1 wind-up peak, 2 hit / crows released, 3 recovery, 4 settle), hurt 1, death 8
 boss_scarecrow_lord_p2  the same animations in phase 2 (on fire)
-fx_boss_sweep           128x80 scythe crescent in front of the boss, origin = boss feet at (40, 56). 3 frames
-fx_telegraph_sweep      128x80 red half-ellipse on the ground, same origin. 3 frames (outline, filling, flash)
+fx_boss_sweep           128x88 scythe crescent in front of the boss, origin = boss feet at (40, 60). 3 frames
+fx_telegraph_sweep      128x88 red half-ellipse on the ground, same origin. 3 frames (outline, filling, flash)
 fx_telegraph_circle     48x28 red ground circle, centre (24, 14). 3 frames
+fx_telegraph_circle_big 100x56 the same circle at radius 48 (the doorman's slam), centre (50, 28). 3 frames
 fx_boss_fire_patch      32x20 burning straw left on the ground in phase 2, centre (16, 12). 4 frames, loop
 """
 import math, os, sys
@@ -417,9 +418,9 @@ def boss_frames(fire):
 # ------------------------------------------------------------------ attack effects and telegraphs
 def sweep_fx(f):
     """crescent travelling along the same ground ellipse as fx_telegraph_sweep (behind -> front -> below)."""
-    img = new(128, 80); cx, cy, rx, ry = 40, 56, 76, 24
+    img = new(128, 88); cx, cy, rx, ry = 40, 60, 76, 24             # 88 tall (4 above and below) so the crescent's low tip is whole
     lead = -math.pi / 2 + (f + 1) * (math.pi / 3)                  # leading edge angle on the ground
-    for y in range(80):
+    for y in range(88):
         for x in range(cx, 128):
             nx, ny = (x + .5 - cx) / rx, (y + .5 - cy) / ry
             r = math.hypot(nx, ny); a = math.atan2(ny, nx)
@@ -445,11 +446,16 @@ def ellipse_marks(img, cx, cy, rx, ry, fill, flash, half=False):
 
 
 def telegraph_sweep(f):
-    return ellipse_marks(new(128, 80), 40, 56, 76, 24, [0, .6, 1][f], f == 2, half=True)
+    return ellipse_marks(new(128, 88), 40, 60, 76, 24, [0, .6, 1][f], f == 2, half=True)
 
 
 def telegraph_circle(f):
     return ellipse_marks(new(48, 28), 24, 14, 22, 11, [0, .6, 1][f], f == 2)
+
+
+def telegraph_circle_big(f):
+    """the same circle drawn at the size the doorman's slam shows it (radius 48), so it is not enlarged."""
+    return ellipse_marks(new(100, 56), 50, 28, 48, 24, [0, .6, 1][f], f == 2)
 
 
 def fire_patch(f):
@@ -468,6 +474,7 @@ def build_boss():
     for key, fn, n, ms, loop in (("fx_boss_sweep", sweep_fx, 3, [60, 60, 90], False),
                                   ("fx_telegraph_sweep", telegraph_sweep, 3, [300, 300, 120], False),
                                   ("fx_telegraph_circle", telegraph_circle, 3, [300, 300, 120], False),
+                                  ("fx_telegraph_circle_big", telegraph_circle_big, 3, [300, 300, 120], False),
                                   ("fx_boss_fire_patch", fire_patch, 4, [110] * 4, True)):
         names = []
         for i in range(n):
