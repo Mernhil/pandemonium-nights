@@ -1,5 +1,5 @@
 {
-  "_doc": "Hero base stats for runs. tune_ values are starting points for playtests. order = how heroes are listed; tune_starting_heroes are owned from the start, the others are won on the hero slot machine. Dash: tune_dash_charges (stamina pips), tune_dash_recharge (seconds per pip), tune_dash_distance (px), tune_dash_time (s), tune_dash_invulnerable (s), dash_tint (after-image colour).",
+  "_doc": "Hero base stats for runs. tune_ values are starting points for playtests. order = how heroes are listed; tune_starting_heroes are owned from the start, the others are won on the hero slot machine. Dash: tune_dash_charges (stamina pips), tune_dash_recharge (seconds per pip), tune_dash_distance (px), tune_dash_time (s), tune_dash_invulnerable (s), dash_tint (after-image colour). Balance pass 3 Dec 2026: tune_invulnerable_after_hit 0.55 for every hero (was 0.4-0.45); contact chip from crowds was the main cause of death.",
   "heroes": {
     "mage": {
       "art": "mage",
@@ -7,7 +7,7 @@
       "tune_max_health": 100,
       "tune_move_speed": 70,
       "tune_hit_radius": 6,
-      "tune_invulnerable_after_hit": 0.4,
+      "tune_invulnerable_after_hit": 0.55,
       "name": "Mage",
       "tune_dash_charges": 2,
       "tune_dash_recharge": 2.2,
@@ -23,7 +23,7 @@
       "tune_max_health": 130,
       "tune_move_speed": 64,
       "tune_hit_radius": 7,
-      "tune_invulnerable_after_hit": 0.45,
+      "tune_invulnerable_after_hit": 0.55,
       "tune_dash_charges": 1,
       "tune_dash_recharge": 3.4,
       "tune_dash_distance": 72,
@@ -38,7 +38,7 @@
       "tune_max_health": 100,
       "tune_move_speed": 68,
       "tune_hit_radius": 6,
-      "tune_invulnerable_after_hit": 0.4,
+      "tune_invulnerable_after_hit": 0.55,
       "tune_dash_charges": 2,
       "tune_dash_recharge": 2.6,
       "tune_dash_distance": 56,

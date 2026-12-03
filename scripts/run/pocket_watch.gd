@@ -98,7 +98,7 @@ func _retarget(delta: float) -> void:
 		(r["hit"] as Node).queue_free()
 	for r in _rays:
 		if r["target"] == null:
-			var e := enemies.nearest(origin, _range(), taken)
+			var e := enemies.nearest(origin, _range(), taken, true)  # the boss first: summons cannot soak the beam
 			r["target"] = e
 			r["serial"] = e.serial if e else 0
 			if e:

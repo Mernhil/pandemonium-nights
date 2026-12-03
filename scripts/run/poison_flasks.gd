@@ -4,7 +4,7 @@ extends Node2D
 ## flask deals small area damage; the types take turns:
 ##   glass (L1, yellow): slows          poison (L3, green): leaves a poison pool
 ##   weakening (L6, red): enemies hit deal less damage
-## Carriers: 1, +1 at L5, +1 at L6 (count stat). minion_flask_carrier: shadow is the node position.
+## Carriers: 1, +1 at L5, +1 at L6 (count stat). minion_flask_carrier (32x32 balloon): shadow is the node position.
 
 const PART := "necro_poison"
 const DROP_HEIGHT := Vector2(0, -22)  # the flask leaves the carrier this far above the ground
@@ -29,7 +29,7 @@ func _ready() -> void:
 	for i in n:
 		var s := AnimatedSprite2D.new()
 		s.sprite_frames = GameData.sprite_frames("minion_flask_carrier")
-		s.offset = Vector2(0, -9)
+		s.offset = Vector2(0, -13)   # 32x32 balloon (PixelLab), shadow (16, 29) = node position
 		s.position = combat.player.position
 		s.play("fly")
 		add_child(s)

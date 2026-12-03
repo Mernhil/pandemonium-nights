@@ -28,6 +28,7 @@ var subclasses: Dictionary = {}  # owned subclasses of the active family -> leve
 var levels: Dictionary = {}  # every tree part working this run -> level
 var part_stats: Dictionary = {}  # part id -> its own summed level stats
 var autopilot: bool = false  # headless smoke test: the hero moves and picks boons by itself
+var autopilot_skill := "novice"  # smoke bot: "novice" circles; "decent" keeps away from crowds (docs/plan_balance.md)
 var god_mode: bool = false  # smoke test only: the hero takes no damage
 
 

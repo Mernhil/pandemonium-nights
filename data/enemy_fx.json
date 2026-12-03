@@ -1,0 +1,42 @@
+{
+ "_doc": "Enemy hit flashes and deaths per family. hurt_tint multiplies the sprite colour while the hurt frame shows; death plays at the body centre, scaled by death_scale and the enemy's radius (radius/8, clamped 0.7 to 1.8). Bosses use their own deaths.",
+ "families": {
+  "flesh": {
+   "hurt_tint": [
+    1.7,
+    1.25,
+    1.2
+   ],
+   "death": "fx_death_flesh",
+   "death_scale": 0.55
+  },
+  "flyer": {
+   "hurt_tint": [
+    1.4,
+    1.35,
+    1.7
+   ],
+   "death": "fx_death_flyer",
+   "death_scale": 0.45
+  },
+  "spirit": {
+   "hurt_tint": [
+    1.2,
+    1.7,
+    1.6
+   ],
+   "death": "fx_death_spirit",
+   "death_scale": 0.5
+  }
+ },
+ "enemies": {
+  "peasant": "flesh",
+  "scarecrow_elite": "flesh",
+  "gutter_ghoul": "flesh",
+  "bouncer": "flesh",
+  "crow": "flyer",
+  "neon_moth": "flyer",
+  "wisp": "spirit",
+  "smog_wraith": "spirit"
+ }
+}

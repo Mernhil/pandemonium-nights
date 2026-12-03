@@ -30,6 +30,7 @@ from ember_enemies import build_ember_enemies
 from pixelfx_import import build_pixelfx
 from summons import build_summons
 from pixellab_import import override as pixellab_override
+from vivid import apply as vivid_apply
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ART = os.path.join(ROOT, "art")
@@ -82,6 +83,8 @@ def main():
     for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras, build_details, build_paladin_tree, build_butler_tree, build_dash, build_city, build_ember_enemies, build_pixelfx, build_summons):
         s, a = fn(); S.update(s); A.update(a)
     print(f"{pixellab_override(S)} frames from PixelLab (tools/art/pixellab/)")
+    creatures = [k for k in HERO_KEYS if not k.startswith(("fx_", "prop_", "hub_", "hero_machine", "field_slot"))]
+    print(f"vivid pass on {len(vivid_apply(S, creatures))} creatures (tools/art/vivid.py)")
     for hero in ("paladin", "mage", "demon_butler"):          # single-frame hurt flash as an animation
         A[f"{hero}_hurt"] = dict(frames=[f"{hero}_hurt"], ms=[100], loop=False)
     if os.path.isdir(ART):

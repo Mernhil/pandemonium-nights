@@ -324,6 +324,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _start_boss() -> void:
 	_boss_started = true
+	if GameState.autopilot:
+		print("smoke boss_start t=%d" % int(GameState.time))
 	director.set_process(false)
 	events.stop()
 	var def := GameData.boss(boss_id)
@@ -363,6 +365,8 @@ func _start_boss() -> void:
 
 func _on_boss_defeated(at: Vector2) -> void:
 	_boss_beaten = true
+	if GameState.autopilot:
+		print("smoke boss_end t=%d" % int(GameState.time))
 	var def := GameData.boss(boss_id)
 	pickups.spawn("xp", float(def["tune_rank_xp"]), at)
 	pickups.spawn("coin", float(def["tune_coins"]), at + Vector2(8, 4))
