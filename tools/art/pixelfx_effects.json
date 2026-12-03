@@ -122,10 +122,7 @@
         "seed": 3
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     },
     "fx_hit_crusader": {
       "id": "impacts/hit-spark",
@@ -144,10 +141,7 @@
         "seed": 4
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     },
     "fx_hit_bastion": {
       "id": "impacts/hit-spark",
@@ -166,10 +160,7 @@
         "seed": 5
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     },
     "fx_hit_hellfire": {
       "id": "impacts/hit-spark",
@@ -188,10 +179,7 @@
         "seed": 6
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     },
     "fx_hit_service": {
       "id": "impacts/hit-spark",
@@ -210,10 +198,7 @@
         "seed": 7
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     },
     "fx_hit_time": {
       "id": "impacts/hit-spark",
@@ -232,10 +217,7 @@
         "seed": 8
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     },
     "fx_hit_necro": {
       "id": "impacts/hit-spark",
@@ -254,10 +236,7 @@
         "seed": 9
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     },
     "fx_hit_fire": {
       "id": "impacts/hit-spark",
@@ -276,10 +255,7 @@
         "seed": 10
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     },
     "fx_mage_fire_explosion": {
       "id": "explosions/small-explosion",
@@ -300,10 +276,7 @@
       },
       "to": 22,
       "step": 2,
-      "crop": [
-        96,
-        96
-      ]
+      "half": true
     },
     "fx_hellfire_explosion": {
       "id": "explosions/small-explosion",
@@ -325,10 +298,7 @@
       },
       "to": 22,
       "step": 2,
-      "crop": [
-        96,
-        96
-      ],
+      "half": true,
       "recolor": [
         "#000000",
         "#14020a",
@@ -361,10 +331,7 @@
       },
       "to": 22,
       "step": 2,
-      "crop": [
-        96,
-        96
-      ],
+      "half": true,
       "recolor": [
         "#12040e",
         "#2e0820",
@@ -394,10 +361,7 @@
       },
       "to": 22,
       "step": 2,
-      "crop": [
-        96,
-        96
-      ]
+      "half": true
     },
     "fx_hourglass_shatter": {
       "id": "impacts/crit-hit",
@@ -417,19 +381,13 @@
         "seed": 5
       },
       "to": 12,
-      "crop": [
-        96,
-        64
-      ]
+      "half": true
     },
     "fx_holy_burst": {
       "id": "arcane/mana-burst",
       "fps": 20,
       "to": 16,
-      "crop": [
-        64,
-        96
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#0e1628",
@@ -461,10 +419,7 @@
         "reach": 40,
         "seed": 5
       },
-      "crop": [
-        96,
-        80
-      ]
+      "half": true
     },
     "fx_hammer_impact": {
       "id": "holy/smite",
@@ -485,10 +440,7 @@
       },
       "to": 26,
       "step": 2,
-      "crop": [
-        72,
-        96
-      ]
+      "half": true
     },
     "fx_plate_shatter": {
       "id": "impacts/crit-hit",
@@ -508,19 +460,13 @@
         "seed": 8
       },
       "to": 12,
-      "crop": [
-        64,
-        48
-      ]
+      "half": true
     },
     "fx_arcane_cast": {
       "id": "arcane/mana-burst",
       "fps": 20,
       "to": 12,
-      "crop": [
-        64,
-        96
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#0a0614",
@@ -539,10 +485,7 @@
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 10,
-      "crop": [
-        48,
-        40
-      ],
+      "half": true,
       "recolor": [
         "#0a0614",
         "#1a1040",
@@ -563,10 +506,7 @@
       "fps": 20,
       "to": 24,
       "step": 2,
-      "crop": [
-        64,
-        64
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#0a0614",
@@ -585,10 +525,7 @@
       "fps": 20,
       "to": 10,
       "step": 2,
-      "crop": [
-        40,
-        40
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#4a1712",
@@ -609,10 +546,7 @@
       "fps": 20,
       "to": 10,
       "step": 2,
-      "crop": [
-        24,
-        24
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#4a1712",
@@ -633,10 +567,7 @@
       "fps": 20,
       "to": 30,
       "step": 2,
-      "crop": [
-        112,
-        112
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#4a1712",
@@ -655,10 +586,7 @@
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 12,
-      "crop": [
-        56,
-        48
-      ],
+      "half": true,
       "recolor": [
         "#0a0a0a",
         "#0e3a1c",
@@ -678,10 +606,7 @@
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 12,
-      "crop": [
-        56,
-        48
-      ],
+      "half": true,
       "recolor": [
         "#0a0a0a",
         "#3a2a0a",
@@ -701,10 +626,7 @@
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 12,
-      "crop": [
-        56,
-        48
-      ],
+      "half": true,
       "recolor": [
         "#0a0a0a",
         "#3a0610",
@@ -724,10 +646,7 @@
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 8,
-      "crop": [
-        48,
-        40
-      ],
+      "half": true,
       "recolor": [
         "#2a1712",
         "#7a4a10",
@@ -748,10 +667,7 @@
       "fps": 20,
       "to": 10,
       "step": 2,
-      "crop": [
-        28,
-        28
-      ],
+      "half": true,
       "recolor": [
         "#2a0e08",
         "#7a2a10",
@@ -772,10 +688,7 @@
       "fps": 20,
       "to": 24,
       "step": 2,
-      "crop": [
-        64,
-        80
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#2a0e08",
@@ -794,10 +707,7 @@
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 8,
-      "crop": [
-        40,
-        36
-      ],
+      "half": true,
       "recolor": [
         "#0e1628",
         "#24385e",
@@ -818,10 +728,7 @@
       "fps": 20,
       "to": 24,
       "step": 2,
-      "crop": [
-        48,
-        96
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#0e1628",
@@ -842,10 +749,7 @@
       "fps": 20,
       "to": 14,
       "step": 2,
-      "crop": [
-        40,
-        40
-      ],
+      "half": true,
       "recolor": [
         "#000000",
         "#14020a",
@@ -866,10 +770,7 @@
       "id": "arcane/blink-out",
       "fps": 20,
       "to": 16,
-      "crop": [
-        48,
-        64
-      ],
+      "half": true,
       "recolor": [
         "#12040e",
         "#2e0820",
@@ -889,10 +790,7 @@
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 10,
-      "crop": [
-        56,
-        48
-      ],
+      "half": true,
       "recolor": [
         "#12040e",
         "#2e0820",
@@ -913,10 +811,7 @@
       "id": "arcane/mana-burst",
       "fps": 20,
       "to": 16,
-      "crop": [
-        64,
-        96
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#06161a",
@@ -934,10 +829,7 @@
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 10,
-      "crop": [
-        48,
-        40
-      ],
+      "half": true,
       "recolor": [
         "#1a1040",
         "#2a2a8a",
@@ -972,10 +864,7 @@
       },
       "to": 22,
       "step": 2,
-      "crop": [
-        112,
-        112
-      ]
+      "half": true
     },
     "fx_hit_necro_l6": {
       "id": "impacts/hit-spark",
@@ -994,19 +883,13 @@
         "seed": 109
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     },
     "fx_holy_flash_l6": {
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 8,
-      "crop": [
-        48,
-        40
-      ],
+      "half": true,
       "recolor": [
         "#7a4a10",
         "#c27a1a",
@@ -1040,19 +923,13 @@
         "reach": 40,
         "seed": 105
       },
-      "crop": [
-        96,
-        80
-      ]
+      "half": true
     },
     "fx_shield_block_l6": {
       "id": "impacts/crit-hit",
       "fps": 20,
       "to": 8,
-      "crop": [
-        40,
-        36
-      ],
+      "half": true,
       "recolor": [
         "#24385e",
         "#3e6aa0",
@@ -1088,10 +965,7 @@
       },
       "to": 22,
       "step": 2,
-      "crop": [
-        112,
-        112
-      ],
+      "half": true,
       "recolor": [
         "#3a0614",
         "#6a0a1c",
@@ -1124,10 +998,7 @@
       },
       "to": 22,
       "step": 2,
-      "crop": [
-        112,
-        112
-      ],
+      "half": true,
       "recolor": [
         "#4e1038",
         "#7a1a50",
@@ -1144,10 +1015,7 @@
       "id": "arcane/mana-burst",
       "fps": 20,
       "to": 16,
-      "crop": [
-        64,
-        96
-      ],
+      "half": true,
       "opts": {
         "palette": [
           "#0e3a40",
@@ -1166,10 +1034,6 @@
       "fps": 30,
       "to": 24,
       "step": 3,
-      "crop": [
-        80,
-        64
-      ],
       "opts": {
         "palette": [
           "#140a0a",
@@ -1187,10 +1051,6 @@
       "fps": 30,
       "to": 24,
       "step": 3,
-      "crop": [
-        80,
-        64
-      ],
       "opts": {
         "palette": [
           "#0e0a18",
@@ -1209,10 +1069,6 @@
       "from": 8,
       "to": 40,
       "step": 4,
-      "crop": [
-        64,
-        112
-      ],
       "opts": {
         "palette": [
           "#06161a",
@@ -1242,10 +1098,7 @@
         "seed": 41
       },
       "to": 7,
-      "crop": [
-        48,
-        32
-      ]
+      "half": true
     }
   }
 }

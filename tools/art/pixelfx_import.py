@@ -2,7 +2,7 @@
 
 Only visual effects come from pixelfx (characters, enemies, tiles and props stay in our own generators).
 tools/art/pixelfx_effects.json lists them: our key -> pixelfx id, options (palette, seed...), fps and frame range;
-"crop": [w, h] keeps only that box round the pivot; "recolor": [dark .. bright] maps every pixel by brightness.
+"half": true shows the whole effect at half size (they are far bigger than our sprites; cropping cut them); "recolor": [dark .. bright] maps every pixel by brightness.
 Exported sheets are cached in tools/art/pixelfx_cache/ (committed), so build_art works without Node or the
 pixelfx checkout. To (re)export after changing the list:
     py -3 tools/art/pixelfx_import.py --refresh        (needs Node and a checkout at ../_vendor/pixelfx,
@@ -53,9 +53,8 @@ def frames_of(key, cfg):
         out.append(c)
     if cfg.get("recolor"):                                           # some effects draw fixed fire colours: map by brightness
         out = [recolor(c, cfg["recolor"]) for c in out]
-    if cfg.get("crop"):                                              # keep only the middle (pivot stays centred)
-        cw, ch = cfg["crop"]; out = [_safe_crop(c, c.width // 2, c.height // 2, cw // 2, ch // 2) for c in out]
-        out = [_fade_edges(c) for c in out]                             # no hard box edge where the crop cuts a glow
+    if cfg.get("half"):                                              # whole effect at half size, nothing cut (user, 3 Dec 2026)
+        out = _trim([_half(c) for c in out])
     ms = [max(30, int(f["duration"] * cfg.get("step", 1))) for f in fr]
     return out, ms
 
@@ -71,18 +70,23 @@ def recolor(im, ramp):
     return out
 
 
-def _fade_edges(im, band=0.3):
-    """alpha fades to 0 towards the crop box (rounded-rectangle falloff over the outer `band` of the half size),
-    so a glow cut by the crop ends softly instead of showing the box as a bright square (user, 3 Dec 2026)."""
-    out = im.copy(); px = out.load(); hw, hh = im.width / 2, im.height / 2
-    for y in range(out.height):
-        for x in range(out.width):
-            r, g, b, a = px[x, y]
-            if not a: continue
-            d = ((abs(x + 0.5 - hw) / hw) ** 4 + (abs(y + 0.5 - hh) / hh) ** 4) ** 0.25
-            k = min(1.0, max(0.0, (1.0 - d) / band))
-            px[x, y] = (r, g, b, int(a * k))
+def _half(im):
+    """2x2 -> 1 px, keeping the most opaque (then brightest) pixel, so thin sparks and rings survive."""
+    W, H = im.width // 2, im.height // 2; src = im.load(); out = Image.new("RGBA", (W, H)); o = out.load()
+    for y in range(H):
+        for x in range(W):
+            px = [src[2 * x + dx, 2 * y + dy] for dx in (0, 1) for dy in (0, 1)]
+            o[x, y] = max(px, key=lambda c: (c[3], c[0] + c[1] + c[2]))
     return out
+
+
+def _trim(frames):
+    """crop every frame to the union of what they draw, symmetric round the centre (the pivot stays centred)."""
+    W, H = frames[0].size; cx, cy = W // 2, H // 2; hw = hh = 1
+    for im in frames:
+        bb = im.getbbox()
+        if bb: hw = max(hw, cx - bb[0], bb[2] - cx); hh = max(hh, cy - bb[1], bb[3] - cy)
+    return [_safe_crop(im, cx, cy, hw, hh) for im in frames]
 
 
 def _safe_crop(im, px, py, hw, hh):
