@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=15 format=3]
+[gd_resource type="SpriteFrames" load_steps=19 format=3]
 
 [ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_attack_0.png" id="1_81262"]
 [ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_attack_1.png" id="2_80644"]
@@ -7,18 +7,22 @@
 [ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_death_1.png" id="5_31671"]
 [ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_death_2.png" id="6_86629"]
 [ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_death_3.png" id="7_96132"]
-[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_hurt_0.png" id="8_62722"]
-[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_idle_0.png" id="9_74388"]
-[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_idle_1.png" id="10_91224"]
-[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_0.png" id="11_86481"]
-[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_1.png" id="12_25169"]
-[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_2.png" id="13_52653"]
-[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_3.png" id="14_12890"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_death_4.png" id="8_07814"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_death_5.png" id="9_34274"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_hurt_0.png" id="10_62722"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_idle_0.png" id="11_74388"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_idle_1.png" id="12_91224"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_0.png" id="13_86481"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_1.png" id="14_25169"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_2.png" id="15_52653"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_3.png" id="16_12890"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_4.png" id="17_05786"]
+[ext_resource type="Texture2D" path="res://art/summon_bone_colossus/summon_bone_colossus_walk_5.png" id="18_45040"]
 
 [resource]
 animations = [{
 "frames": [{
-"duration": 2.00,
+"duration": 2.20,
 "texture": ExtResource("1_81262")
 },
 {
@@ -26,7 +30,7 @@ animations = [{
 "texture": ExtResource("2_80644")
 },
 {
-"duration": 2.20,
+"duration": 2.40,
 "texture": ExtResource("3_93230")
 }],
 "loop": false,
@@ -34,20 +38,28 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.20,
+"duration": 0.90,
 "texture": ExtResource("4_95395")
 },
 {
-"duration": 1.40,
+"duration": 1.10,
 "texture": ExtResource("5_31671")
 },
 {
-"duration": 1.60,
+"duration": 1.00,
 "texture": ExtResource("6_86629")
 },
 {
-"duration": 2.00,
+"duration": 1.30,
 "texture": ExtResource("7_96132")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("8_07814")
+},
+{
+"duration": 2.20,
+"texture": ExtResource("9_34274")
 }],
 "loop": false,
 "name": &"death",
@@ -55,7 +67,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.00,
-"texture": ExtResource("8_62722")
+"texture": ExtResource("10_62722")
 }],
 "loop": false,
 "name": &"hurt",
@@ -63,31 +75,39 @@ animations = [{
 }, {
 "frames": [{
 "duration": 5.00,
-"texture": ExtResource("9_74388")
+"texture": ExtResource("11_74388")
 },
 {
 "duration": 5.00,
-"texture": ExtResource("10_91224")
+"texture": ExtResource("12_91224")
 }],
 "loop": true,
 "name": &"idle",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 2.40,
-"texture": ExtResource("11_86481")
+"duration": 1.80,
+"texture": ExtResource("13_86481")
 },
 {
-"duration": 2.40,
-"texture": ExtResource("12_25169")
+"duration": 1.80,
+"texture": ExtResource("14_25169")
 },
 {
-"duration": 2.40,
-"texture": ExtResource("13_52653")
+"duration": 1.80,
+"texture": ExtResource("15_52653")
 },
 {
-"duration": 2.40,
-"texture": ExtResource("14_12890")
+"duration": 1.80,
+"texture": ExtResource("16_12890")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("17_05786")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("18_45040")
 }],
 "loop": true,
 "name": &"walk",

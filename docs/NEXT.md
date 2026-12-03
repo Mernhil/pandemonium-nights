@@ -92,6 +92,9 @@ heroes. Bosses first. The plan is in `docs/plan_entity_art.md`.
 - Phase 2 done (3 Dec 2026): Bouncer, Pumpkin Scarecrow, Gutter Ghoul, Neon Moth and Smog Wraith redrawn in
   `tools/art/creatures.py` (walk 6, death 6, Bouncer plant 2). `keep_changed.py` now keeps changed `.tres`
   files, which also put Phase 1's new boss frames into the boss SpriteFrames. Previews: `docs/previews/creature_p2_*.png`.
+- Phase 3 done (3 Dec 2026): every summon redrawn on one rigged biped in `tools/art/summons.py` (Skeleton,
+  Brute, Doctor Golem, Bone Colossus, Flask Carrier, Guardian, Banner, Sun Standard, Imp, Footman): walk 6,
+  death 6, attacks still 3 frames (hit on frame 1). Previews: `docs/previews/creature_p3_*.png`.
 
 ## Attack effects pass
 

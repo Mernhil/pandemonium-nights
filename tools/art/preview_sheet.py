@@ -12,7 +12,8 @@ def collect():
     S, A = {}, {}
     from boss import build_boss
     from ember_enemies import build_ember_enemies
-    for fn in (build_boss, build_ember_enemies):
+    from summons import build_summons
+    for fn in (build_boss, build_ember_enemies, build_summons):
         s, a = fn(); S.update(s); A.update(a)
     return S, A
 

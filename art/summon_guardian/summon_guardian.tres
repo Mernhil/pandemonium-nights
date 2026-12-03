@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=15 format=3]
+[gd_resource type="SpriteFrames" load_steps=19 format=3]
 
 [ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_attack_0.png" id="1_48237"]
 [ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_attack_1.png" id="2_93465"]
@@ -7,13 +7,17 @@
 [ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_death_1.png" id="5_31350"]
 [ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_death_2.png" id="6_12758"]
 [ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_death_3.png" id="7_31890"]
-[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_hurt_0.png" id="8_83420"]
-[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_idle_0.png" id="9_00339"]
-[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_idle_1.png" id="10_31666"]
-[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_0.png" id="11_67607"]
-[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_1.png" id="12_86718"]
-[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_2.png" id="13_00434"]
-[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_3.png" id="14_89255"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_death_4.png" id="8_33459"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_death_5.png" id="9_32368"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_hurt_0.png" id="10_83420"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_idle_0.png" id="11_00339"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_idle_1.png" id="12_31666"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_0.png" id="13_67607"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_1.png" id="14_86718"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_2.png" id="15_00434"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_3.png" id="16_89255"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_4.png" id="17_80965"]
+[ext_resource type="Texture2D" path="res://art/summon_guardian/summon_guardian_walk_5.png" id="18_19491"]
 
 [resource]
 animations = [{
@@ -34,20 +38,28 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.20,
+"duration": 0.90,
 "texture": ExtResource("4_42607")
 },
 {
-"duration": 1.40,
+"duration": 1.10,
 "texture": ExtResource("5_31350")
 },
 {
-"duration": 1.60,
+"duration": 1.00,
 "texture": ExtResource("6_12758")
 },
 {
-"duration": 2.00,
+"duration": 1.30,
 "texture": ExtResource("7_31890")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("8_33459")
+},
+{
+"duration": 2.20,
+"texture": ExtResource("9_32368")
 }],
 "loop": false,
 "name": &"death",
@@ -55,7 +67,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.00,
-"texture": ExtResource("8_83420")
+"texture": ExtResource("10_83420")
 }],
 "loop": false,
 "name": &"hurt",
@@ -63,31 +75,39 @@ animations = [{
 }, {
 "frames": [{
 "duration": 5.00,
-"texture": ExtResource("9_00339")
+"texture": ExtResource("11_00339")
 },
 {
 "duration": 5.00,
-"texture": ExtResource("10_31666")
+"texture": ExtResource("12_31666")
 }],
 "loop": true,
 "name": &"idle",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.30,
-"texture": ExtResource("11_67607")
+"duration": 1.10,
+"texture": ExtResource("13_67607")
 },
 {
-"duration": 1.30,
-"texture": ExtResource("12_86718")
+"duration": 1.10,
+"texture": ExtResource("14_86718")
 },
 {
-"duration": 1.30,
-"texture": ExtResource("13_00434")
+"duration": 1.10,
+"texture": ExtResource("15_00434")
 },
 {
-"duration": 1.30,
-"texture": ExtResource("14_89255")
+"duration": 1.10,
+"texture": ExtResource("16_89255")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("17_80965")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("18_19491")
 }],
 "loop": true,
 "name": &"walk",
