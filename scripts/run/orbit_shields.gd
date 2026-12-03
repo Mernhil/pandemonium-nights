@@ -34,7 +34,7 @@ func setup(weapon_id: String) -> void:
 	var n := int(_m("bastion_1", 1, "tune_shields")) + GameState.weapon_add("count") + int(GameState.mod("count"))
 	if GameState.has("bastion_final"):
 		n += int(_m("bastion_final", 1, "tune_extra_shields"))
-		_halo = combat.sprite("fx_halo", player.position, self, 2)
+		pass  # the Saint sprite already wears a halo: no second one (user, 3 Dec 2026)
 	for i in n:
 		var s := combat.sprite("fx_orbit_shield", player.position, self, 0)
 		_shields.append({"sprite": s, "state": "orbit", "pos": player.position, "target": null, "hits": {}, "recharge": 0.0,

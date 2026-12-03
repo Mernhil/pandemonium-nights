@@ -275,8 +275,7 @@
         "seed": 7
       },
       "to": 22,
-      "step": 2,
-      "half": true
+      "step": 2
     },
     "fx_hellfire_explosion": {
       "id": "explosions/small-explosion",
@@ -298,7 +297,6 @@
       },
       "to": 22,
       "step": 2,
-      "half": true,
       "recolor": [
         "#000000",
         "#14020a",
@@ -331,7 +329,6 @@
       },
       "to": 22,
       "step": 2,
-      "half": true,
       "recolor": [
         "#12040e",
         "#2e0820",
@@ -360,8 +357,7 @@
         "seed": 9
       },
       "to": 22,
-      "step": 2,
-      "half": true
+      "step": 2
     },
     "fx_hourglass_shatter": {
       "id": "impacts/crit-hit",
@@ -380,14 +376,12 @@
         "height": 0,
         "seed": 5
       },
-      "to": 12,
-      "half": true
+      "to": 12
     },
     "fx_holy_burst": {
       "id": "arcane/mana-burst",
       "fps": 20,
       "to": 16,
-      "half": true,
       "opts": {
         "palette": [
           "#0e1628",
@@ -418,8 +412,7 @@
         "stone": "#5a4a3a",
         "reach": 40,
         "seed": 5
-      },
-      "half": true
+      }
     },
     "fx_hammer_impact": {
       "id": "holy/smite",
@@ -506,7 +499,6 @@
       "fps": 20,
       "to": 24,
       "step": 2,
-      "half": true,
       "opts": {
         "palette": [
           "#0a0614",
@@ -567,7 +559,6 @@
       "fps": 20,
       "to": 30,
       "step": 2,
-      "half": true,
       "opts": {
         "palette": [
           "#4a1712",
@@ -863,8 +854,7 @@
         "seed": 107
       },
       "to": 22,
-      "step": 2,
-      "half": true
+      "step": 2
     },
     "fx_hit_necro_l6": {
       "id": "impacts/hit-spark",
@@ -922,8 +912,7 @@
         "stone": "#5a4a3a",
         "reach": 40,
         "seed": 105
-      },
-      "half": true
+      }
     },
     "fx_shield_block_l6": {
       "id": "impacts/crit-hit",
@@ -965,7 +954,6 @@
       },
       "to": 22,
       "step": 2,
-      "half": true,
       "recolor": [
         "#3a0614",
         "#6a0a1c",
@@ -998,7 +986,6 @@
       },
       "to": 22,
       "step": 2,
-      "half": true,
       "recolor": [
         "#4e1038",
         "#7a1a50",

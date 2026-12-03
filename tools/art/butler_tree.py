@@ -4,7 +4,7 @@ Families recolour the Butler (idle / walk / attack / hurt): demon_butler_service
 demon_butler_time (deep teal coat, brass). Subclass accessory layers on the same 48x44 grid (feet (24, 39)):
   demon_butler_service_acc_footman (silver tray), _acc_sommelier (wine bottle), _acc_valet (key ring);
   demon_butler_time_acc_chime (hand bell), _acc_rewind (gear on the shoulder), _acc_hourglass (hourglass at the hip).
-Final classes: demon_butler_lord (Service colours + top hat + gold chain), demon_butler_master (Time colours + clock
+Final classes: demon_butler_lord (Service colours + top hat + gold chain, no tray), demon_butler_master (Time colours + clock
   halo behind the head).
 Summons: summon_imp (24x24, feet (12, 22), offset (0, -10): idle 2, walk 4, attack 3, hurt, death 4),
   summon_footman (40x40, feet (20, 37), offset (0, -17): same animations).
@@ -383,7 +383,7 @@ def build_butler_tree():
                     ("demon_butler_service_acc_valet", acc_keys), ("demon_butler_time_acc_chime", acc_bell),
                     ("demon_butler_time_acc_rewind", acc_gear), ("demon_butler_time_acc_hourglass", acc_hourglass)):
         layer(S, A, key, fn)
-    variant(S, A, "demon_butler_lord", SERVICE, over=(top_hat, gold_chain, acc_tray))
+    variant(S, A, "demon_butler_lord", SERVICE, over=(top_hat, gold_chain))  # no tray behind the neck (user, 3 Dec 2026)
     variant(S, A, "demon_butler_master", TIME, over=(acc_gear,), behind=(clock_halo,))
     summon(S, A, "summon_imp", False)
     summon(S, A, "summon_footman", True)

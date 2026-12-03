@@ -128,7 +128,7 @@ func charge_slam(at: Vector2) -> void:
 	var damage := _damage() * _m("crusader_final", 5, "tune_damage_mult")
 	_ring(at, r, damage)
 	var big := combat.sprite("fx_dawn_slam", at, get_parent(), 2)
-	big.scale = Vector2.ONE * clampf(r / 90.0, 0.6, 1.6)
+	big.scale = Vector2.ONE * combat.fx.fit("fx_dawn_slam", r)
 	big.animation_finished.connect(big.queue_free)
 	combat.sfx.play("boss_sweep", -4.0)
 	_crater(at, minf(r * _m("crusader_final", 1, "tune_crater_size"), _m("crusader_final", 1, "tune_crater_max"))
@@ -140,8 +140,8 @@ func _crater(at: Vector2, r: float, slam_damage: float) -> void:
 		var old: Dictionary = _craters.pop_front()
 		(old["sprite"] as Node).queue_free()
 	var s := combat.sprite("fx_sunrise_crater", at, ground_layer, 0)
-	s.offset = Vector2(0, -4)  # 48x32, ground centre (24, 20)
-	s.scale = Vector2(r / 22.0, r / 22.0)  # the sprite's dish is 22 px wide (radius)
+	s.offset = Vector2(0, -12)  # 144x96 (drawn at 3x), ground centre (72, 60)
+	s.scale = Vector2(r / 66.0, r / 66.0)  # the sprite's dish is 66 px wide (radius)
 	_craters.append({"at": at, "r": r, "left": _m("crusader_final", 1, "tune_crater_life") * GameState.weapon_pct("duration"),
 		"sprite": s, "slam": slam_damage, "dps": slam_damage * _m("crusader_final", 1, "tune_crater_dps"), "flare_left": 0.4})
 
@@ -207,7 +207,7 @@ func _shelter(on: bool) -> void:
 
 func _ring(at: Vector2, r: float, damage: float) -> void:
 	var s := combat.sprite("fx_slam_shockwave", at, ground_layer, 1)
-	s.scale = Vector2.ONE * (r / 44.0)
+	s.scale = Vector2.ONE * combat.fx.fit("fx_slam_shockwave", r)
 	s.animation_finished.connect(s.queue_free)
 	combat.sfx.play("paladin_holy_cleave", -6.0)
 	for e in enemies.query_circle(at, r):

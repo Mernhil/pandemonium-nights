@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 
 
 ## One arc at the nearest enemy. Returns the enemies it hit (the tree builds on this).
-func swing(damage_mult := 1.0, reach_mult := 1.0, at_angle := INF) -> Array[EnemyManager.Enemy]:
+func swing(damage_mult := 1.0, reach_mult := 1.0, at_angle := INF, pose := true) -> Array[EnemyManager.Enemy]:
 	var origin := _shoulder()
 	var angle := at_angle
 	if angle == INF:
@@ -78,7 +78,8 @@ func swing(damage_mult := 1.0, reach_mult := 1.0, at_angle := INF) -> Array[Enem
 	s.position = origin
 	s.scale = Vector2.ONE * (reach / float(def["tune_reach"]))
 	s.play("d%d" % k)
-	_pose(angle)
+	if pose:  # a back-slash does not turn the hero round mid-swing
+		_pose(angle)
 	combat.sfx.play(def["sfx_fire"], -8.0)
 	var damage := float(def["tune_damage"]) * GameState.weapon_pct("damage") * damage_mult
 	var hit: Array[EnemyManager.Enemy] = []
@@ -117,7 +118,7 @@ func _tree_swing() -> void:
 		for e in hit:
 			e.push *= _m("holy_cleave", 6, "tune_knockback")
 	if GameState.has("holy_cleave", 3):
-		swing(_m("holy_cleave", 3, "tune_damage"), _m("holy_cleave", 3, "tune_reach"), angle + PI)
+		swing(_m("holy_cleave", 3, "tune_damage"), _m("holy_cleave", 3, "tune_reach"), angle + PI, false)
 	if GameState.has("radiance_1"):
 		_bands.append({"left": _m("radiance_1", 1, "tune_delay"), "angle": angle, "origin": _shoulder(), "reach": _reach()})
 	if GameState.has("radiance_2"):

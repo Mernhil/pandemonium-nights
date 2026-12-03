@@ -122,7 +122,7 @@ func _tick_balls(delta: float) -> void:
 			if GameState.has("fire_3", 3):
 				_explode(ground, float(b["damage"]), _m("fire_3", 3, "tune_area"), false, 0)
 			elif not touched.is_empty():
-				combat.hit(touched[0], float(b["damage"]), "explosion", "fx_mage_fire_explosion", true)
+				combat.hit(touched[0], float(b["damage"]), "explosion", "fx_hit_fire", true)
 			continue
 		_explode(ground, float(b["damage"]), _radius() * (_m("fire_3", 6, "tune_scale") if b["giant"] else 1.0), true, 0,
 			int(_m("fire_3", 6, "tune_small")) if b["giant"] else -1)

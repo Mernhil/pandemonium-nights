@@ -10,7 +10,7 @@ Effects: fx_spin_cleave (96x96 one-shot), fx_light_ring (64x32 loop, ground), fx
   fx_crack (32x12 loop, ground), fx_crack_erupt (32x40 one-shot, ground (16, 36)), summon_banner (20x44 idle 2,
   ground (10, 42)), fx_holy_hammer (16x24 loop, falls), fx_holy_fire (24x12 loop, ground), fx_orbit_shield (14x16 loop),
   fx_aegis_aura (72x36 loop, ground), fx_light_pillar (24x72 one-shot, ground (12, 68)), fx_halo (24x10 loop).
-Dawnbreaker: fx_sunrise_crater (48x32 loop, ground centre (24, 20), dish 22 px wide each side: offset (0, -4)),
+Dawnbreaker: fx_sunrise_crater (144x96 loop, drawn at 3x, ground centre (72, 60), dish 66 px each side: offset (0, -12)),
   fx_crater_flare (48x48 one-shot, ground centre (24, 36): offset (0, -12)), summon_sun_standard (20x44 idle 2,
   ground (10, 42), like summon_banner). The charge's huge slam is fx_dawn_slam from pixelfx (pixelfx_effects.json).
 Summon: summon_guardian (48x44, feet (24, 39), offset (0, -17): idle, walk, attack, hurt, death): a spectral knight.
@@ -398,28 +398,35 @@ def sub_icon(kind):
 MOLTEN = ["#ffffff", "#fff6c8", "#fee761", "#feae34", "#f2802a", "#c24a1a"]
 
 
+CRATER_Z = 3   # drawn at 3x so the big Dawnbreaker craters are not blown-up blocks (user, 3 Dec 2026)
+
+
 def sunrise_crater(f):
-    """a burning dish in the ground, white-hot in the middle, with the sun's rays rising out of it."""
-    img = new(48, 32); cx, cy = 24, 20; rnd = random.Random(11)
-    ring(img, cx, cy, 21, 9.5, ["#3a1d14", "#5e2c1c", "#8a4a24"], 2)               # scorched lip
-    for y in range(32):
-        for x in range(48):
-            d = math.hypot((x + .5 - cx) / 19.5, (y + .5 - cy) / 8.5)
+    """a burning dish in the ground, white-hot in the middle, with the sun's rays rising out of it.
+    144x96, ground centre (72, 60), dish 66 px wide each side (hammer_slam.gd scales by r / 66)."""
+    Z = CRATER_Z; img = new(48 * Z, 32 * Z); cx, cy = 24 * Z, 20 * Z; rnd = random.Random(11)
+    ring(img, cx, cy, 21 * Z, 9.5 * Z, ["#3a1d14", "#5e2c1c", "#8a4a24"], 2 * Z)   # scorched lip
+    for y in range(32 * Z):
+        for x in range(48 * Z):
+            d = math.hypot((x + .5 - cx) / (19.5 * Z), (y + .5 - cy) / (8.5 * Z))
             if d > 1: continue
-            n = (math.sin(x * 1.7 + y * 2.3) + math.sin(x * .6 - y * 1.9 + f * 1.6)) * .08
+            n = (math.sin(x / Z * 1.7 + y / Z * 2.3) + math.sin(x / Z * .6 - y / Z * 1.9 + f * 1.6)) * .08
             k = min(len(MOLTEN) - 1, max(0, int((d + n) * 5.2)))
             put(img, x, y, MOLTEN[k], 235)
-    for _ in range(7):                                                              # dark crust cracks in the molten floor
-        a = rnd.uniform(0, math.tau); r0 = rnd.uniform(.45, .7)
-        for t in range(3):
-            put(img, cx + math.cos(a) * (r0 + t * .1) * 19, cy + math.sin(a) * (r0 + t * .1) * 8, "#7a2a10", 220)
+    for _ in range(9):                                                              # dark crust cracks in the molten floor
+        a = rnd.uniform(0, math.tau); r0 = rnd.uniform(.4, .7)
+        for t in range(4 * Z):
+            put(img, cx + math.cos(a + t * .01) * (r0 + t * .1 / Z) * 19 * Z, cy + math.sin(a + t * .01) * (r0 + t * .1 / Z) * 8 * Z, "#7a2a10", 220)
     for k in range(5):                                                              # rays rising, breathing per frame
-        x = cx - 8 + k * 4; h = 6 + ((k * 3 + f) % 4) * 2
-        for y in range(cy - h, cy - 1):
+        x0 = cx + (-8 + k * 4) * Z; h = (6 + ((k * 3 + f) % 4) * 2) * Z
+        for y in range(cy - h, cy - Z):
             t = (cy - y) / h
-            put(img, x, y, LIGHT[1] if t < .3 else GOLD[1] if t < .7 else GOLD[2], int(200 * (1 - t)) + 50)
+            for dx in range(Z - 1):
+                put(img, x0 + dx, y, LIGHT[1] if t < .3 else GOLD[1] if t < .7 else GOLD[2], int(200 * (1 - t)) + 50)
     for k in range(3):                                                              # embers floating up
-        put(img, cx - 10 + k * 9 + (f % 2), cy - 3 - ((f * 3 + k * 4) % 10), GOLD[1], 210)
+        ex, ey = cx + (-10 + k * 9 + (f % 2)) * Z, cy - (3 + ((f * 3 + k * 4) % 10)) * Z
+        for dx in range(Z - 1):
+            for dy in range(Z - 1): put(img, ex + dx, ey + dy, GOLD[1], 210)
     return img
 
 

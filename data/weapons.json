@@ -8,7 +8,7 @@
       "sfx_fire": "mage_rune_bolt",
       "sfx_impact": "mage_rune_impact",
       "tune_damage": 14,
-      "tune_cooldown": 0.65,
+      "tune_cooldown": 0.8,
       "tune_projectile_speed": 170,
       "tune_count": 1,
       "tune_pierce": 0,

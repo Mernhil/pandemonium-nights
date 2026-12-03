@@ -12,7 +12,6 @@ extends Node2D
 ##              L6 when time resumes every stopped enemy burns at once
 ## Chain stats: count/rays -> rays, range -> beam length, tick_rate -> tick speed, size -> time stop area.
 
-const MUZZLE := Vector2(0, -18)
 const SEGMENT := 16.0
 const HISTORY_STEP := 0.25
 
@@ -80,7 +79,7 @@ func _process(delta: float) -> void:
 
 func _retarget(delta: float) -> void:
 	var want := _ray_count()
-	var origin := player.position + MUZZLE
+	var origin := player.staff_tip()  # the rays leave the cane, not the face
 	var taken: Array = []
 	for r in _rays:
 		var e: EnemyManager.Enemy = r["target"]
@@ -116,7 +115,7 @@ func _new_ray() -> Dictionary:
 
 
 func _draw_rays() -> void:
-	var origin := player.position + MUZZLE
+	var origin := player.staff_tip()  # the rays leave the cane, not the face
 	for r in _rays:
 		var root: Node2D = r["root"]
 		var hit: AnimatedSprite2D = r["hit"]

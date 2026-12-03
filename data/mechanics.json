@@ -11,7 +11,7 @@
   },
   "arcane_1": {
     "1": {
-      "display": "Sharper homing; hits leave a rune mark that bursts",
+      "display": "Hits leave a rune mark that bursts",
       "tune_homing_mult": 1.8,
       "tune_delay": 1.0,
       "tune_damage_ratio": 0.5,

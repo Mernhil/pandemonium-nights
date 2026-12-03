@@ -15,7 +15,10 @@ var hit_radius: float
 var velocity := Vector2.ZERO
 var _invulnerable := 0.0
 ## Staff tip from the feet for the PixelLab mages, facing right (user, 3 Dec 2026: beams and bolts leave the staff).
-const STAFF_TIPS := {"mage_sun": Vector2(-6, -25), "mage_lich": Vector2(-1, -20)}
+const STAFF_TIPS := {"mage_sun": Vector2(-6, -25), "mage_lich": Vector2(-1, -20),
+	# the butlers' cane knob (48x44, feet (24, 39))
+	"demon_butler": Vector2(6, -16), "demon_butler_time": Vector2(6, -16), "demon_butler_master": Vector2(6, -16),
+	"demon_butler_service": Vector2(6, -16), "demon_butler_lord": Vector2(6, -16)}
 const STAFF_TIP := Vector2(6, -23)
 var look := ""  # the SpriteFrames key the hero wears
 var _busy_anim := ""  # attack or hurt playing; walk/idle wait for it

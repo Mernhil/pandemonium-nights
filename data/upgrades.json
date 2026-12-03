@@ -18,7 +18,7 @@
           "line": "arcane",
           "step": 0,
           "tune_cap_materials": 3,
-          "summary": "A homing bolt fired at the nearest enemy.",
+          "summary": "A bolt fired straight at the nearest enemy.",
           "levels": [
             {
               "text": "x% damage and projectile speed",
@@ -66,7 +66,7 @@
           "tune_evolve_sp": 3,
           "tune_evolve_materials": 4,
           "tune_cap_materials": 3,
-          "summary": "Sharper homing; hits leave a rune mark that bursts after 1 s for 50% damage.",
+          "summary": "Hits leave a rune mark that bursts after 1 s for 50% damage.",
           "levels": [
             {
               "text": "x% damage and mark burst damage",
@@ -751,6 +751,7 @@
         },
         {
           "id": "necro_ghost",
+          "locked": "Vaulted for now",
           "name": "Ghosts",
           "icon": "icon_sub_necro_ghost",
           "subclass_of": "necromancy",

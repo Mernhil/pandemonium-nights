@@ -10,7 +10,7 @@ extends Node2D
 ##                  nearby marks (chain reaction)
 
 const MUZZLE := Vector2(0, -18)  # from the hero's feet to the staff
-const MIN_COOLDOWN := 0.15
+const MIN_COOLDOWN := 0.3  # maxed it fired too fast to read (user, 3 Dec 2026)
 
 var combat: Combat
 var player: Player
@@ -109,7 +109,7 @@ func _fire_one(big: bool) -> void:
 		"kind": "bolt", "art": _bolt_art(), "pos": origin, "vel": dir * float(def["tune_projectile_speed"]) * GameState.weapon_pct("speed"),
 		"target": target, "serial": target.serial, "age": 0.0, "life": float(def["tune_lifetime"]),
 		"pierce": int(def["tune_pierce"]) + GameState.weapon_add("pierce"), "hit": [],
-		"radius": float(def["tune_hit_radius"]) * size, "scale": size, "damage": damage, "big": big, "homing": true,
+		"radius": float(def["tune_hit_radius"]) * size, "scale": size, "damage": damage, "big": big, "homing": false,  # straight shots (user, 3 Dec 2026)
 	})
 	combat.sfx.play(def["sfx_fire"], -10.0)
 

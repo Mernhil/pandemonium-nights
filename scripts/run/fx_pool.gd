@@ -51,7 +51,7 @@ func fit(art_key: String, radius: float) -> float:
 	if not _half_w.has(art_key):
 		var tex := GameData.sprite_frames(art_key).get_frame_texture("default", 0)
 		_half_w[art_key] = maxf(4.0, tex.get_width() / 2.0) if tex != null else 24.0
-	return radius * 1.2 / float(_half_w[art_key])
+	return minf(radius * 1.2 / float(_half_w[art_key]), 1.25)  # never blown up into big blocks
 
 
 func _play(art_key: String, pos: Vector2, scale_by: float = 1.0) -> void:

@@ -7,8 +7,8 @@
     1.25,
     1.2
    ],
-   "death": "fx_death_flesh",
-   "death_scale": 0.55
+   "death": "fx_death_spirit",
+   "death_scale": 0.5
   },
   "flyer": {
    "hurt_tint": [
@@ -16,8 +16,8 @@
     1.35,
     1.7
    ],
-   "death": "fx_death_flyer",
-   "death_scale": 0.45
+   "death": "fx_death_spirit",
+   "death_scale": 0.5
   },
   "spirit": {
    "hurt_tint": [
