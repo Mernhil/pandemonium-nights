@@ -10,6 +10,7 @@ extends Node2D
 const MUZZLE := Vector2(0, -18)
 const MIN_COOLDOWN := 0.2
 
+const TRAIL_EVERY := 0.05  # seconds between fire puffs behind a fireball
 var combat: Combat
 var player: Player
 var enemies: EnemyManager
@@ -90,6 +91,7 @@ func _cast(giant: bool) -> void:
 	var speed := float(def["tune_projectile_speed"]) * GameState.weapon_pct("speed")
 	_spawn_ball(origin, dir * speed, origin.distance_to(target.center()) / speed + 0.25, damage, scale_k, false, giant)
 	combat.sfx.play("mage_fireball_cast", -10.0)
+	combat.fx.play("fx_fire_cast", origin)
 
 
 func _spawn_ball(pos: Vector2, vel: Vector2, life: float, damage: float, scale_k: float, small: bool, giant: bool) -> void:
@@ -107,6 +109,10 @@ func _tick_balls(delta: float) -> void:
 		var pos: Vector2 = b["pos"] + (b["vel"] as Vector2) * delta
 		b["pos"] = pos
 		(b["sprite"] as AnimatedSprite2D).position = pos
+		b["trail"] = float(b.get("trail", 0.0)) + delta
+		if float(b["trail"]) >= TRAIL_EVERY:                      # a puff of fire left behind
+			b["trail"] = 0.0
+			combat.fx.play("fx_fire_trail", pos, 0.6 if bool(b["small"]) else 1.0)
 		var touched := enemies.query_circle(pos, float(b["hit_radius"]))
 		if touched.is_empty() and float(b["age"]) < float(b["life"]):
 			continue

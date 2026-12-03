@@ -1,0 +1,69 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_0.png" id="1_91442"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_1.png" id="2_76961"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_10.png" id="3_03185"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_11.png" id="4_89465"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_2.png" id="5_23533"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_3.png" id="6_77007"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_4.png" id="7_85235"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_5.png" id="8_94129"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_6.png" id="9_80229"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_7.png" id="10_62876"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_8.png" id="11_77478"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_cast/fx_arcane_cast_9.png" id="12_27584"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_91442")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_76961")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_23533")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_77007")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_85235")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_94129")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_80229")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("10_62876")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("11_77478")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("12_27584")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_03185")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_89465")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

@@ -285,6 +285,24 @@
    "default"
   ]
  },
+ "fx_arcane_cast": {
+  "tres": "res://art/fx_arcane_cast/fx_arcane_cast.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact": {
+  "tres": "res://art/fx_arcane_impact/fx_arcane_impact.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark": {
+  "tres": "res://art/fx_arcane_mark/fx_arcane_mark.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_arena_warp": {
   "tres": "res://art/fx_arena_warp/fx_arena_warp.tres",
   "animations": [
@@ -417,8 +435,20 @@
    "default"
   ]
  },
+ "fx_fire_cast": {
+  "tres": "res://art/fx_fire_cast/fx_fire_cast.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_fire_explosion": {
   "tres": "res://art/fx_fire_explosion/fx_fire_explosion.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fire_trail": {
+  "tres": "res://art/fx_fire_trail/fx_fire_trail.tres",
   "animations": [
    "default"
   ]
@@ -443,6 +473,24 @@
  },
  "fx_flask_red": {
   "tres": "res://art/fx_flask_red/fx_flask_red.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_flask_shatter_green": {
+  "tres": "res://art/fx_flask_shatter_green/fx_flask_shatter_green.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_flask_shatter_red": {
+  "tres": "res://art/fx_flask_shatter_red/fx_flask_shatter_red.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_flask_shatter_yellow": {
+  "tres": "res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow.tres",
   "animations": [
    "default"
   ]
@@ -618,6 +666,12 @@
  },
  "fx_mark_burst": {
   "tres": "res://art/fx_mark_burst/fx_mark_burst.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast": {
+  "tres": "res://art/fx_meteor_blast/fx_meteor_blast.tres",
   "animations": [
    "default"
   ]

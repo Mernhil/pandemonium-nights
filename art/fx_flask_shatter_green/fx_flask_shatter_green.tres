@@ -1,0 +1,69 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_0.png" id="1_67019"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_1.png" id="2_19653"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_10.png" id="3_79011"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_11.png" id="4_06837"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_2.png" id="5_90953"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_3.png" id="6_84106"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_4.png" id="7_00928"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_5.png" id="8_43746"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_6.png" id="9_13340"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_7.png" id="10_88053"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_8.png" id="11_42016"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_green/fx_flask_shatter_green_9.png" id="12_16503"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_67019")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_19653")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_90953")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_84106")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_00928")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_43746")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_13340")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("10_88053")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("11_42016")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("12_16503")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_79011")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_06837")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

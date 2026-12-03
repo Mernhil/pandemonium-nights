@@ -4,7 +4,7 @@
     "rune_bolt": {
       "form": "bullet",
       "art": "fx_rune_bolt",
-      "impact_art": "fx_rune_impact",
+      "impact_art": "fx_arcane_impact",
       "sfx_fire": "mage_rune_bolt",
       "sfx_impact": "mage_rune_impact",
       "tune_damage": 14,

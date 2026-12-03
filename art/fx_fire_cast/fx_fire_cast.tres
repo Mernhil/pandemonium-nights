@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_fire_cast/fx_fire_cast_0.png" id="1_97250"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_cast/fx_fire_cast_1.png" id="2_69360"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_cast/fx_fire_cast_2.png" id="3_92244"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_cast/fx_fire_cast_3.png" id="4_38107"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_cast/fx_fire_cast_4.png" id="5_90640"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_97250")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("2_69360")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_92244")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("4_38107")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_90640")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

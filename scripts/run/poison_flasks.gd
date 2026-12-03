@@ -107,6 +107,7 @@ func _on_drop_done(c: Dictionary) -> void:
 func _shatter(at: Vector2, type: String) -> void:
 	var r := _m(1, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct")
 	combat.sfx.play("mage_flask_shatter", -10.0)
+	combat.fx.play({"glass": "fx_flask_shatter_yellow", "poison": "fx_flask_shatter_green", "weaken": "fx_flask_shatter_red"}[type], at)
 	var zone: String = {"glass": "fx_poison_zone_yellow", "poison": "fx_poison_zone_green", "weaken": "fx_poison_zone_red"}[type]
 	var splash := combat.sprite(zone, at, ground_layer, 0)
 	splash.scale = Vector2.ONE * (r / 24.0)

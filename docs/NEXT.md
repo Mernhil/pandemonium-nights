@@ -108,6 +108,12 @@ After the creature art pass: every attack gets its own effects. The plan is in `
   fire / hellfire / service / time>`), chosen by damage source in `data/hit_sparks.json` (one spark per enemy
   every 0.15 s). All come from pixelfx; `pixelfx_effects.json` gained `crop` and `recolor` (by brightness).
   Preview sheets: `tools/art/fx_sheet.py`, `docs/previews/fx_p1_*.png`.
+- Phase 2 done (3 Dec 2026): Mage. Arcane: `fx_arcane_cast` at the staff on every bolt, `fx_arcane_impact`
+  (violet, `weapons.json` impact_art), its own mark burst `fx_arcane_mark`. Fire: `fx_fire_cast`, a fire
+  trail behind every fireball (`fx_fire_trail`, every 0.05 s), `fx_meteor_blast` for Meteor Shower and the
+  Living Sun's meteors. Poison: a flask shatter per colour (`fx_flask_shatter_<green / yellow / red>`).
+  Necromancy hits use `fx_hit_necro` (phase 1). Not redone: Living Sun supernova, Lich soul pull, rune circle,
+  scorch, phoenix trail, the necro beam and circle art (left as they are). Preview: `docs/previews/fx_p2_mage.png`.
 
 ## Phase 3: Poker demon (next hero, becomes the starting hero)
 

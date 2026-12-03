@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" load_steps=16 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_0.png" id="1_56954"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_1.png" id="2_35962"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_10.png" id="3_15447"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_11.png" id="4_88537"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_12.png" id="5_87931"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_13.png" id="6_06340"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_14.png" id="7_28817"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_2.png" id="8_60123"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_3.png" id="9_41610"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_4.png" id="10_13243"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_5.png" id="11_11665"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_6.png" id="12_30729"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_7.png" id="13_40254"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_8.png" id="14_26420"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast/fx_meteor_blast_9.png" id="15_83630"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_56954")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("2_35962")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("8_60123")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("9_41610")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("10_13243")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("11_11665")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("12_30729")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("13_40254")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("14_26420")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("15_83630")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_15447")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("4_88537")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_87931")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("6_06340")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("7_28817")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
