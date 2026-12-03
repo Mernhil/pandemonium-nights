@@ -2,7 +2,7 @@
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import P, rgba, new, put, outline, line, blob, Off
-from fx import GLYPHS, SLASH_DIRS, arc_slash
+from fx import GLYPHS, SLASH_DIRS, SLASH_MS, arc_slash
 from weapons import sword_diag
 from PIL import Image
 
@@ -381,7 +381,7 @@ def build_tiers():
         A[name] = dict(frames=names, ms=ms if isinstance(ms, list) else [ms] * len(imgs), loop=loop)
     for tier in (2, 3):
         for k in range(SLASH_DIRS):
-            anim(f"fx_slash_t{tier}_d{k}", [slash(fr, k * 360 / SLASH_DIRS, tier) for fr in range(4)], [45, 55, 70, 80], False)
+            anim(f"fx_slash_t{tier}_d{k}", [slash(fr, k * 360 / SLASH_DIRS, tier) for fr in range(len(SLASH_MS))], SLASH_MS, False)
         anim(f"fx_rune_bolt_t{tier}", [bolt(fr, tier) for fr in range(3)], 80, True)
         anim(f"fx_hellfire_pool_t{tier}", [pool(fr, tier) for fr in range(4)], 110, True)
     anim("fx_rune_shard", [shard(fr) for fr in range(3)], 70, True)

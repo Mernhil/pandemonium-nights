@@ -26,44 +26,55 @@ def _cleave_def():
             for v in o:
                 r = find(v)
                 if r: return r
-    d = find(w); return float(d["tune_reach"]), float(d["tune_arc_degrees"])
+    d = find(w); return float(d["tune_reach"]), float(d["tune_width"])
 
 
-SLASH_REACH, SLASH_ARC = _cleave_def()   # the art matches the hit area: outer edge = reach, width = arc (user, 3 Dec 2026)
+SLASH_REACH, SLASH_WIDTH = _cleave_def()   # the art is the hit area: a half ellipse, reach forward, reach*width sideways (user, 3 Dec 2026)
+
+
+SLASH_MS = [30, 30, 35, 40, 45, 50, 55]   # 7 frames: sweep in (0-2), then the crescent thins out (3-6)
 
 
 def arc_slash(f, ang=0.0, tier=1):
-    """A ring sector round the shoulder (frame centre): outer edge exactly at the weapon's reach, as wide as the
-    arc that really hits, thick in the middle and thin at the tips. f0 = start of the swing, f1/f2 = full arc,
-    f3 = fading tail. Drawn per direction (no bitmap rotation)."""
-    R = SLASH_REACH; half = SLASH_ARC / 2; S = int(2 * (R + 4)); c = S / 2; img = new(S, S)
+    """The user's drawing (3 Dec 2026): a long, bold crescent that fills the hit area. Outer edge = half ellipse
+    round the shoulder (frame centre), `reach` forward and reach*width to each side; the inner edge is a second
+    ellipse set back, so the band is thick in the middle and sharp at the tips. holy_cleave.gd hits exactly the
+    outer half ellipse. Smooth swing (no hard cuts): frames 0-2 sweep in from one tip with a tapered front,
+    frames 3-6 the whole crescent thins toward its outer edge and cools. Drawn per direction."""
+    R = SLASH_REACH; B = R * SLASH_WIDTH; S = int(2 * (R + 4)); c = S / 2; img = new(S, S)
     rnd = random.Random(f * 31 + int(ang) + tier * 7)
-    T = {1: 11, 2: 13, 3: 14}[tier] * [0.7, 1.0, 0.85, 0.45][f]
-    lo, hi = [(-half, -half * 0.2), (-half, half), (-half, half), (half * 0.1, half)][f]
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    reveal = [0.45, 0.8, 1.15, 9, 9, 9, 9][f]                    # how far the sweep has got (in v/B, from -1)
+    th = R * 0.34 * [0.8, 0.95, 1.0, 0.85, 0.66, 0.48, 0.3][f] * (1.0 if tier == 1 else 1.12)
     gold_d, purple = "#c27a1a", "#8b4a9c"
-    if tier == 1: ramp = [(.15, "w"), (.4, "y2"), (.7, "y1"), (9, gold_d)]
-    else: ramp = [(.18, "w"), (.4, "y2"), (.62, "y1"), (.82, gold_d), (9, purple)]
-    if f == 2: ramp = [(.06, "w")] + [(t, "y2" if col == "w" else col) for t, col in ramp]
-    if f == 3: ramp = [(t, {"w": "y2", "y2": "y1", "y1": gold_d}.get(col, col)) for t, col in ramp]
+    if tier == 1: ramp = [(.9, "w"), (.76, "y2"), (.55, "y1"), (-9, gold_d)]
+    else: ramp = [(.88, "w"), (.74, "y2"), (.58, "y1"), (.42, gold_d), (-9, purple)]
+    for _ in range(max(0, f - 3)):                               # cools one step per fading frame
+        ramp = [(t, {"w": "y2", "y2": "y1", "y1": gold_d}.get(col, col)) for t, col in ramp]
 
-    def band(r_out, th, ramp_):
+    def band(sc, th_, ramp_):
+        k = R * 0.45; ai = R - th_ + k; bi = B / math.sqrt(max(0.05, 1 - (k / ai) ** 2))
+        front = -1 + 2 * reveal
         for y in range(S):
             for x in range(S):
-                dx, dy = x + .5 - c, y + .5 - c; r = math.hypot(dx, dy)
-                if r > r_out or r < r_out - th * 1.0 - 1: continue
-                phi = (math.degrees(math.atan2(dy, dx)) - ang + 180) % 360 - 180
-                if phi < lo or phi > hi: continue
-                taper = max(0.22, math.cos(math.radians(phi / half * 80)))
-                t_th = th * taper
-                if r < r_out - t_th: continue
-                t = (r_out - r) / max(t_th, 1)
-                put(img, x, y, next(col for lim, col in ramp_ if t <= lim))
-    if tier == 3 and f in (1, 2, 3):          # Lv8: a second, smaller crescent just inside
-        band(R * 0.72, T * 0.6, [(.3, "y2"), (.65, "y1"), (9, gold_d)])
-    band(R, T, ramp)
-    for _ in (range(8 + 4 * (tier - 1)) if f in (1, 2) else range(3 if f == 3 else 0)):   # holy sparks past the edge
-        phi = math.radians(ang + rnd.uniform(lo, hi)); r = R + rnd.uniform(1, 3)
-        px_, py_ = c + math.cos(phi) * r, c + math.sin(phi) * r
+                dx, dy = x + .5 - c, y + .5 - c
+                u, v = (dx * ca + dy * sa) / sc, (-dx * sa + dy * ca) / sc
+                if u < 0: continue
+                mo = (u / R) ** 2 + (v / B) ** 2
+                if mo > 1: continue
+                vb = v / B
+                if vb > front: continue
+                taper = min(1.0, (front - vb) / 0.5)                   # the sweep front narrows to a point
+                ai_t = R - th_ * taper + k
+                if ((u + k) / ai_t) ** 2 + (v / bi) ** 2 <= 1: continue
+                put(img, x, y, next(col for lim, col in ramp_ if mo > lim))
+    if tier == 3 and f >= 1:                  # Lv8: a second, smaller crescent just inside
+        band(0.7, th * 0.6, [(.85, "y2"), (.6, "y1"), (-9, gold_d)])
+    band(1.0, th, ramp)
+    for _ in range((8 + 4 * (tier - 1)) if 2 <= f <= 4 else (3 if f == 5 else 0)):   # holy sparks past the edge
+        t = rnd.uniform(-1.3, 1.3); r = 1.05 + rnd.uniform(0, .08) + (f - 2) * .03
+        lu, lv = math.cos(t) * R * r, math.sin(t) * B * r
+        px_, py_ = c + lu * ca - lv * sa, c + lu * sa + lv * ca
         if 0 <= px_ < S and 0 <= py_ < S: put(img, px_, py_, rnd.choice(["w", "y2", purple]))
     return img
 
@@ -192,7 +203,7 @@ def build_fx():
         for i, im in enumerate(imgs): n = f"{name}_{i}"; S[n] = im; names.append(n)
         A[name] = dict(frames=names, ms=ms if isinstance(ms, list) else [ms] * len(imgs), loop=loop)
     for k in range(SLASH_DIRS):
-        anim(f"fx_slash_d{k}", [cleave(fr, k * 360 / SLASH_DIRS) for fr in range(4)], [45, 55, 70, 80], False)
+        anim(f"fx_slash_d{k}", [cleave(fr, k * 360 / SLASH_DIRS) for fr in range(len(SLASH_MS))], SLASH_MS, False)
     anim("fx_rune_bolt", [bolt(f) for f in range(3)], 80, True)
     anim("fx_rune_impact", [rune_impact(f) for f in range(4)], 60, False)
     anim("fx_hellfire_pool", [hellfire(f) for f in range(4)], 110, True)

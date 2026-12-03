@@ -1,387 +1,627 @@
-[gd_resource type="SpriteFrames" load_steps=65 format=3]
+[gd_resource type="SpriteFrames" load_steps=113 format=3]
 
 [ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d0_0.png" id="1_92626"]
 [ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d0_1.png" id="2_43337"]
 [ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d0_2.png" id="3_59426"]
 [ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d0_3.png" id="4_64029"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_0.png" id="5_07576"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_1.png" id="6_64464"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_2.png" id="7_15371"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_3.png" id="8_02649"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_0.png" id="9_22266"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_1.png" id="10_88139"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_2.png" id="11_17139"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_3.png" id="12_04911"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_0.png" id="13_24851"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_1.png" id="14_59469"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_2.png" id="15_80228"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_3.png" id="16_15704"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_0.png" id="17_49769"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_1.png" id="18_83813"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_2.png" id="19_26544"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_3.png" id="20_52986"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_0.png" id="21_43248"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_1.png" id="22_49982"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_2.png" id="23_25541"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_3.png" id="24_10810"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_0.png" id="25_24970"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_1.png" id="26_98433"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_2.png" id="27_61556"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_3.png" id="28_70632"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_0.png" id="29_79620"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_1.png" id="30_29829"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_2.png" id="31_33354"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_3.png" id="32_28996"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_0.png" id="33_17667"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_1.png" id="34_71585"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_2.png" id="35_83318"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_3.png" id="36_58802"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_0.png" id="37_59977"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_1.png" id="38_22937"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_2.png" id="39_47170"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_3.png" id="40_23204"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_0.png" id="41_15402"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_1.png" id="42_30477"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_2.png" id="43_21370"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_3.png" id="44_14796"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_0.png" id="45_68132"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_1.png" id="46_59424"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_2.png" id="47_28282"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_3.png" id="48_54970"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_0.png" id="49_10707"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_1.png" id="50_57611"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_2.png" id="51_34645"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_3.png" id="52_89400"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_0.png" id="53_28305"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_1.png" id="54_41867"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_2.png" id="55_41000"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_3.png" id="56_19491"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_0.png" id="57_39334"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_1.png" id="58_22462"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_2.png" id="59_86722"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_3.png" id="60_05247"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_0.png" id="61_96917"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_1.png" id="62_03773"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_2.png" id="63_90124"]
-[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_3.png" id="64_75330"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d0_4.png" id="5_62088"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d0_5.png" id="6_36238"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d0_6.png" id="7_60155"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_0.png" id="8_07576"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_1.png" id="9_64464"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_2.png" id="10_15371"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_3.png" id="11_02649"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_4.png" id="12_63473"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_5.png" id="13_77852"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d10_6.png" id="14_86435"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_0.png" id="15_22266"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_1.png" id="16_88139"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_2.png" id="17_17139"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_3.png" id="18_04911"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_4.png" id="19_76973"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_5.png" id="20_90866"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d11_6.png" id="21_21477"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_0.png" id="22_24851"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_1.png" id="23_59469"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_2.png" id="24_80228"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_3.png" id="25_15704"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_4.png" id="26_15442"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_5.png" id="27_68499"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d12_6.png" id="28_90965"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_0.png" id="29_49769"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_1.png" id="30_83813"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_2.png" id="31_26544"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_3.png" id="32_52986"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_4.png" id="33_64098"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_5.png" id="34_26181"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d13_6.png" id="35_26556"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_0.png" id="36_43248"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_1.png" id="37_49982"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_2.png" id="38_25541"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_3.png" id="39_10810"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_4.png" id="40_15377"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_5.png" id="41_13207"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d14_6.png" id="42_96625"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_0.png" id="43_24970"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_1.png" id="44_98433"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_2.png" id="45_61556"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_3.png" id="46_70632"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_4.png" id="47_86437"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_5.png" id="48_60468"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d15_6.png" id="49_56443"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_0.png" id="50_79620"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_1.png" id="51_29829"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_2.png" id="52_33354"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_3.png" id="53_28996"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_4.png" id="54_38421"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_5.png" id="55_21540"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d1_6.png" id="56_57885"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_0.png" id="57_17667"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_1.png" id="58_71585"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_2.png" id="59_83318"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_3.png" id="60_58802"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_4.png" id="61_67796"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_5.png" id="62_22346"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d2_6.png" id="63_66867"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_0.png" id="64_59977"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_1.png" id="65_22937"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_2.png" id="66_47170"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_3.png" id="67_23204"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_4.png" id="68_43444"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_5.png" id="69_97435"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d3_6.png" id="70_29593"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_0.png" id="71_15402"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_1.png" id="72_30477"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_2.png" id="73_21370"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_3.png" id="74_14796"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_4.png" id="75_18457"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_5.png" id="76_61506"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d4_6.png" id="77_10108"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_0.png" id="78_68132"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_1.png" id="79_59424"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_2.png" id="80_28282"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_3.png" id="81_54970"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_4.png" id="82_69997"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_5.png" id="83_79792"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d5_6.png" id="84_50293"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_0.png" id="85_10707"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_1.png" id="86_57611"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_2.png" id="87_34645"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_3.png" id="88_89400"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_4.png" id="89_54140"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_5.png" id="90_49000"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d6_6.png" id="91_27709"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_0.png" id="92_28305"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_1.png" id="93_41867"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_2.png" id="94_41000"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_3.png" id="95_19491"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_4.png" id="96_95476"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_5.png" id="97_66593"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d7_6.png" id="98_23339"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_0.png" id="99_39334"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_1.png" id="100_22462"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_2.png" id="101_86722"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_3.png" id="102_05247"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_4.png" id="103_44048"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_5.png" id="104_45615"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d8_6.png" id="105_14410"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_0.png" id="106_96917"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_1.png" id="107_03773"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_2.png" id="108_90124"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_3.png" id="109_75330"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_4.png" id="110_25370"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_5.png" id="111_60263"]
+[ext_resource type="Texture2D" path="res://art/holy_cleave_t3/fx_slash_t3_d9_6.png" id="112_07087"]
 
 [resource]
 animations = [{
 "frames": [{
-"duration": 0.45,
+"duration": 0.30,
 "texture": ExtResource("1_92626")
 },
 {
-"duration": 0.55,
+"duration": 0.30,
 "texture": ExtResource("2_43337")
 },
 {
-"duration": 0.70,
+"duration": 0.35,
 "texture": ExtResource("3_59426")
 },
 {
-"duration": 0.80,
+"duration": 0.40,
 "texture": ExtResource("4_64029")
+},
+{
+"duration": 0.45,
+"texture": ExtResource("5_62088")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_36238")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("7_60155")
 }],
 "loop": false,
 "name": &"d0",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("50_79620")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("51_29829")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("52_33354")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("53_28996")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("29_79620")
+"texture": ExtResource("54_38421")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("55_21540")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("30_29829")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("31_33354")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("32_28996")
+"texture": ExtResource("56_57885")
 }],
 "loop": false,
 "name": &"d1",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("8_07576")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("9_64464")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("10_15371")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("11_02649")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("5_07576")
+"texture": ExtResource("12_63473")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("13_77852")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("6_64464")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("7_15371")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("8_02649")
+"texture": ExtResource("14_86435")
 }],
 "loop": false,
 "name": &"d10",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("15_22266")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("16_88139")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("17_17139")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("18_04911")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("9_22266")
+"texture": ExtResource("19_76973")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("20_90866")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("10_88139")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("11_17139")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("12_04911")
+"texture": ExtResource("21_21477")
 }],
 "loop": false,
 "name": &"d11",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("22_24851")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("23_59469")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("24_80228")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("25_15704")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("13_24851")
+"texture": ExtResource("26_15442")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("27_68499")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("14_59469")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("15_80228")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("16_15704")
+"texture": ExtResource("28_90965")
 }],
 "loop": false,
 "name": &"d12",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("29_49769")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("30_83813")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("31_26544")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("32_52986")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("17_49769")
+"texture": ExtResource("33_64098")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("34_26181")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("18_83813")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("19_26544")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("20_52986")
+"texture": ExtResource("35_26556")
 }],
 "loop": false,
 "name": &"d13",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("36_43248")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("37_49982")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("38_25541")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("39_10810")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("21_43248")
+"texture": ExtResource("40_15377")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("41_13207")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("22_49982")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("23_25541")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("24_10810")
+"texture": ExtResource("42_96625")
 }],
 "loop": false,
 "name": &"d14",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("43_24970")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("44_98433")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("45_61556")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("46_70632")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("25_24970")
+"texture": ExtResource("47_86437")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("48_60468")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("26_98433")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("27_61556")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("28_70632")
+"texture": ExtResource("49_56443")
 }],
 "loop": false,
 "name": &"d15",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("57_17667")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("58_71585")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("59_83318")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("60_58802")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("33_17667")
+"texture": ExtResource("61_67796")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("62_22346")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("34_71585")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("35_83318")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("36_58802")
+"texture": ExtResource("63_66867")
 }],
 "loop": false,
 "name": &"d2",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("64_59977")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("65_22937")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("66_47170")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("67_23204")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("37_59977")
+"texture": ExtResource("68_43444")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("69_97435")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("38_22937")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("39_47170")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("40_23204")
+"texture": ExtResource("70_29593")
 }],
 "loop": false,
 "name": &"d3",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("71_15402")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("72_30477")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("73_21370")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("74_14796")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("41_15402")
+"texture": ExtResource("75_18457")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("76_61506")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("42_30477")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("43_21370")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("44_14796")
+"texture": ExtResource("77_10108")
 }],
 "loop": false,
 "name": &"d4",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("78_68132")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("79_59424")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("80_28282")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("81_54970")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("45_68132")
+"texture": ExtResource("82_69997")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("83_79792")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("46_59424")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("47_28282")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("48_54970")
+"texture": ExtResource("84_50293")
 }],
 "loop": false,
 "name": &"d5",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("85_10707")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("86_57611")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("87_34645")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("88_89400")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("49_10707")
+"texture": ExtResource("89_54140")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("90_49000")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("50_57611")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("51_34645")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("52_89400")
+"texture": ExtResource("91_27709")
 }],
 "loop": false,
 "name": &"d6",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("92_28305")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("93_41867")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("94_41000")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("95_19491")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("53_28305")
+"texture": ExtResource("96_95476")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("97_66593")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("54_41867")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("55_41000")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("56_19491")
+"texture": ExtResource("98_23339")
 }],
 "loop": false,
 "name": &"d7",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("99_39334")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("100_22462")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("101_86722")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("102_05247")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("57_39334")
+"texture": ExtResource("103_44048")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("104_45615")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("58_22462")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("59_86722")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("60_05247")
+"texture": ExtResource("105_14410")
 }],
 "loop": false,
 "name": &"d8",
 "speed": 10.0
 }, {
 "frames": [{
+"duration": 0.30,
+"texture": ExtResource("106_96917")
+},
+{
+"duration": 0.30,
+"texture": ExtResource("107_03773")
+},
+{
+"duration": 0.35,
+"texture": ExtResource("108_90124")
+},
+{
+"duration": 0.40,
+"texture": ExtResource("109_75330")
+},
+{
 "duration": 0.45,
-"texture": ExtResource("61_96917")
+"texture": ExtResource("110_25370")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("111_60263")
 },
 {
 "duration": 0.55,
-"texture": ExtResource("62_03773")
-},
-{
-"duration": 0.70,
-"texture": ExtResource("63_90124")
-},
-{
-"duration": 0.80,
-"texture": ExtResource("64_75330")
+"texture": ExtResource("112_07087")
 }],
 "loop": false,
 "name": &"d9",

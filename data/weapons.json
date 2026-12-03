@@ -27,7 +27,7 @@
       "tune_cooldown": 1.0,
       "tune_range": 70,
       "tune_reach": 54,
-      "tune_arc_degrees": 110,
+      "tune_width": 0.6,
       "tune_shoulder": [
         0,
         -16

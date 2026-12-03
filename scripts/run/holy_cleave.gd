@@ -80,16 +80,25 @@ func swing(damage_mult := 1.0, reach_mult := 1.0, at_angle := INF) -> Array[Enem
 	s.play("d%d" % k)
 	_pose(angle)
 	combat.sfx.play(def["sfx_fire"], -8.0)
-	var half_arc := deg_to_rad(float(def["tune_arc_degrees"])) / 2.0
 	var damage := float(def["tune_damage"]) * GameState.weapon_pct("damage") * damage_mult
 	var hit: Array[EnemyManager.Enemy] = []
 	for e in enemies.query_circle(origin, reach):
 		var to := e.center() - origin
-		if absf(angle_difference(angle, to.angle())) <= half_arc or to.length() < 10.0:
+		if _in_slash(to, k, reach):
 			combat.hit(e, damage, "cleave")
 			e.push = to.normalized() * float(def["tune_knockback"])
 			hit.append(e)
 	return hit
+
+
+## True when `to` (enemy centre minus shoulder) is inside the drawn crescent: the half ellipse in front,
+## `reach` forward and reach * tune_width to each side, turned to sprite direction `k` (the art is the hit box).
+func _in_slash(to: Vector2, k: int, reach: float) -> bool:
+	if to.length() < 10.0:
+		return true
+	var d := to.rotated(-k * PI / 8.0)
+	var b := reach * float(def["tune_width"])
+	return d.x >= -4.0 and (d.x / reach) * (d.x / reach) + (d.y / b) * (d.y / b) <= 1.0
 
 
 ## A normal swing plus everything the Radiance trunk adds to it.
@@ -141,10 +150,9 @@ func _tick_bands(delta: float) -> void:
 		s.scale = Vector2.ONE * (reach / float(def["tune_reach"]))
 		s.modulate = Color(1.6, 1.4, 0.6, 0.8)  # the cleave's own art, replayed as golden light
 		s.play("d%d" % posmod(roundi(angle / (PI / 8.0)), 16))
-		var half_arc := deg_to_rad(float(def["tune_arc_degrees"])) / 2.0
 		for e in enemies.query_circle(origin, reach):
 			var to := e.center() - origin
-			if absf(angle_difference(angle, to.angle())) <= half_arc:
+			if _in_slash(to, posmod(roundi(angle / (PI / 8.0)), 16), reach):
 				if GameState.has("radiance_1", 3):
 					e.apply_slow(_m("radiance_1", 3, "tune_slow"), _m("radiance_1", 3, "tune_time"))
 				var killed := combat.hit(e, _band_damage(), "band", "", false, false)
