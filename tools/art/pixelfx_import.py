@@ -55,6 +55,7 @@ def frames_of(key, cfg):
         out = [recolor(c, cfg["recolor"]) for c in out]
     if cfg.get("crop"):                                              # keep only the middle (pivot stays centred)
         cw, ch = cfg["crop"]; out = [_safe_crop(c, c.width // 2, c.height // 2, cw // 2, ch // 2) for c in out]
+        out = [_fade_edges(c) for c in out]                             # no hard box edge where the crop cuts a glow
     ms = [max(30, int(f["duration"] * cfg.get("step", 1))) for f in fr]
     return out, ms
 
@@ -67,6 +68,20 @@ def recolor(im, ramp):
         for x in range(out.width):
             r, g, b, a = px[x, y]
             if a: px[x, y] = cols[min(n, int((0.3 * r + 0.55 * g + 0.15 * b) / 256 * (n + 1)))] + (a,)
+    return out
+
+
+def _fade_edges(im, band=0.3):
+    """alpha fades to 0 towards the crop box (rounded-rectangle falloff over the outer `band` of the half size),
+    so a glow cut by the crop ends softly instead of showing the box as a bright square (user, 3 Dec 2026)."""
+    out = im.copy(); px = out.load(); hw, hh = im.width / 2, im.height / 2
+    for y in range(out.height):
+        for x in range(out.width):
+            r, g, b, a = px[x, y]
+            if not a: continue
+            d = ((abs(x + 0.5 - hw) / hw) ** 4 + (abs(y + 0.5 - hh) / hh) ** 4) ** 0.25
+            k = min(1.0, max(0.0, (1.0 - d) / band))
+            px[x, y] = (r, g, b, int(a * k))
     return out
 
 
