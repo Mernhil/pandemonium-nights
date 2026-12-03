@@ -21,7 +21,7 @@ arm = lever.crop((0, 0, raw.width, HINGE_Y)); hinge = lever.crop((0, HINGE_Y, ra
 
 def frame(drop=0):
     """the arm (knob + shaft) slides down `drop` px behind the fixed hinge."""
-    c = body.copy(); c.alpha_composite(arm, (0, drop)); c.alpha_composite(hinge, (0, HINGE_Y)); return c
+    c = body.copy(); c.alpha_composite(arm, (-round(drop / 8), drop)); c.alpha_composite(hinge, (0, HINGE_Y)); return c  # along the shaft (1 px left per 8 down)
 
 os.makedirs(OUT, exist_ok=True)
 seq = {'idle': [frame(), frame()], 'pull': [frame(), frame(8), frame(16), frame(8), frame()],
