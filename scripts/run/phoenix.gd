@@ -49,6 +49,7 @@ func _process(delta: float) -> void:
 			_back_to_bird()
 	else:
 		_diving = false
+		_back_to_bird()  # never orbit as a comet
 		_angle += delta * 2.2
 		var home := player.position + FLY_HEIGHT + Vector2.from_angle(_angle) * _m(1, "tune_orbit")
 		var to_home := home - _sprite.position
@@ -67,10 +68,6 @@ func _process(delta: float) -> void:
 
 func _start_dives() -> void:
 	var from := combat.player.position
-	if sun != null and GameState.has("fire_final", 3):
-		_sprite.position = sun.sun_origin()
-		_sprite.sprite_frames = GameData.sprite_frames("fx_comet")
-		_sprite.play("default")
 	var n := 1 + int(GameState.sstat(PART, "dives"))
 	var skip: Array = []
 	for i in n:
@@ -81,6 +78,10 @@ func _start_dives() -> void:
 		skip.append(e)
 		from = e.pos
 	_diving = not _dives.is_empty()
+	if _diving and sun != null and GameState.has("fire_final", 3):  # a comet only while it really dives
+		_sprite.position = sun.sun_origin()
+		_sprite.sprite_frames = GameData.sprite_frames("fx_comet")
+		_sprite.play("default")
 
 
 func _back_to_bird() -> void:
