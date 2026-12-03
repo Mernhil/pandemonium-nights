@@ -35,16 +35,16 @@ from vivid import apply as vivid_apply
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ART = os.path.join(ROOT, "art")
 HERO_KEYS = [  # multi-animation keys; longer prefixes first
-    "paladin_crusader_acc_banner", "paladin_crusader_acc_hammers", "paladin_crusader_acc_charge", "paladin_crusader",
-    "paladin_bastion_acc_guardian", "paladin_bastion_acc_aura", "paladin_bastion_acc_judgment", "paladin_bastion",
+    "paladin_crusader",
+    "paladin_bastion",
     "paladin_dawnbreaker", "paladin_saint", "summon_guardian", "summon_sun_standard", "summon_banner",
-    "demon_butler_service_acc_footman", "demon_butler_service_acc_sommelier", "demon_butler_service_acc_valet", "demon_butler_service",
-    "demon_butler_time_acc_chime", "demon_butler_time_acc_rewind", "demon_butler_time_acc_hourglass", "demon_butler_time",
+    "demon_butler_service",
+    "demon_butler_time",
     "demon_butler_lord", "demon_butler_master", "summon_imp", "summon_footman",
     "mage_lich_ghost", "mage_lich", "mage_sun", "fx_living_sun", "prop_phylactery", "summon_bone_colossus",
     "minion_flask_carrier", "field_slot", "prop_cursed_altar", "prop_shrine",
-    "mage_necro_acc_doctor_apron", "mage_necro_acc_poison_flasks", "mage_necro_acc_ghost_spirits", "mage_necro",
-    "mage_fire_acc_companion_feather", "mage_fire_acc_zone_hem", "mage_fire_acc_barrage_meteor", "mage_fire",
+    "mage_necro",
+    "mage_fire",
     "paladin", "mage", "demon_butler", "skeleton",
     "enemy_peasant", "enemy_crow", "enemy_wisp", "enemy_scarecrow_elite",
     "boss_scarecrow_lord_p2", "boss_scarecrow_lord",
@@ -82,6 +82,8 @@ def main():
     S, A = {}, {}
     for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras, build_details, build_paladin_tree, build_butler_tree, build_dash, build_city, build_ember_enemies, build_pixelfx, build_summons):
         s, a = fn(); S.update(s); A.update(a)
+    S = {k: v for k, v in S.items() if "_acc_" not in k}   # subclass accessory layers removed (user, 3 Dec 2026)
+    A = {k: v for k, v in A.items() if "_acc_" not in k}
     print(f"{pixellab_override(S)} frames from PixelLab (tools/art/pixellab/)")
     creatures = [k for k in HERO_KEYS if not k.startswith(("fx_", "prop_", "hub_", "hero_machine", "field_slot"))]
     print(f"vivid pass on {len(vivid_apply(S, creatures))} creatures (tools/art/vivid.py)")
