@@ -59,7 +59,6 @@ B = {'minion_skeleton':      ('sk', (1, 4, 0), None, (16, 29, 5, 1)),
      'summon_doctor_golem':  ('go', (3, 4, 0), None, (32, 58, 14, 3)),
      'summon_bone_colossus': ('co', (1, 4, 3), (1, 1, 1, .7, .4, .15), (40, 74, 16, 3)),
      'summon_guardian':      ('gu', (1, 2, 3), (1, 1, .8, .55, .3, .1), (24, 39, 8, 2)),
-     'summon_imp':           ('imv1', (1, 2, 3), (1, 1, 1, .6, .3, .1), (12, 22, 5, 1)),
      'summon_footman':       ('fo', (2, 3, 4), None, (20, 37, 7, 1))}
 for key, (p, atk, fades, sh) in B.items():
     os.makedirs(OUT + key, exist_ok=True)
