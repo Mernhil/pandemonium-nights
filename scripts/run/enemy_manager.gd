@@ -45,6 +45,7 @@ class Enemy:
 	var last_source := ""  # what dealt the last hit ("bolt", "explosion", "beam", ...)
 	var damage_taken := 1.0  # armored elites take less
 	var tint := Color.WHITE  # elite affix colour under the status tints
+	var fam: Dictionary = {}  # data/enemy_fx.json family: hurt tint and death puff
 	var tag := ""  # who owns this enemy (an event, an affix child)
 	# Behaviour state: the charger's plant/charge, the smog wraith's next patch.
 	var act := ""  # "", "plant", "charge"
@@ -200,6 +201,8 @@ func _take(id: String) -> Enemy:
 	var e := Enemy.new()
 	e.id = id
 	e.def = GameData.enemy(id)
+	var efx := GameData.file("enemy_fx")
+	e.fam = efx.get("families", {}).get(String(efx.get("enemies", {}).get(id, "")), {})
 	e.speed = float(e.def["tune_speed"])
 	e.radius = float(e.def["tune_radius"])
 	e.space = float(e.def.get("tune_space_radius", e.radius))
@@ -325,6 +328,9 @@ func _tick_status(e: Enemy, delta: float) -> void:
 		tint = Color(0.75, 0.9, 1.25)
 	if e.weak_left > 0.0:
 		tint = tint * Color(1.2, 0.75, 0.75)
+	if e.hurt_left > 0.0 and e.fam.has("hurt_tint"):
+		var h: Array = e.fam["hurt_tint"]
+		tint = tint * Color(h[0], h[1], h[2])
 	if e.sprite.modulate != tint:
 		e.sprite.modulate = tint
 
@@ -461,6 +467,8 @@ func damage(e: Enemy, amount: float, source := "") -> void:
 	if e.hp <= 0.0:
 		e.dying = true
 		e.sprite.play("death")
+		if fx != null and e.fam.has("death"):
+			fx.play(String(e.fam["death"]), e.center(), float(e.fam["death_scale"]) * clampf(e.radius / 8.0, 0.7, 1.8))
 		enemy_killed.emit(e)
 	elif e.act == "":
 		e.hurt_left = HURT_FLASH

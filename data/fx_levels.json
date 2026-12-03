@@ -1,0 +1,49 @@
+{
+ "_doc": "Effects grow with the tree. Each line's main effect looks bigger at level 3 and switches to its brighter _l6 art at level 6, with extra sparks of the line around it. The level is the highest level among the line's parts working this run (GameState.levels). Read by FxPool.play.",
+ "l3": {
+  "scale": 1.15,
+  "sparks": 2
+ },
+ "l6": {
+  "scale": 1.35,
+  "sparks": 3
+ },
+ "effects": {
+  "fx_arcane_impact": {
+   "line": "arcane",
+   "spark": "fx_hit_arcane"
+  },
+  "fx_mage_fire_explosion": {
+   "line": "fire",
+   "spark": "fx_hit_fire"
+  },
+  "fx_hit_necro": {
+   "line": "necromancy",
+   "spark": ""
+  },
+  "fx_holy_flash": {
+   "line": "radiance",
+   "spark": "fx_hit_holy"
+  },
+  "fx_slam_shockwave": {
+   "line": "crusader",
+   "spark": "fx_hit_crusader"
+  },
+  "fx_shield_block": {
+   "line": "bastion",
+   "spark": "fx_hit_bastion"
+  },
+  "fx_hellfire_explosion": {
+   "line": "hellfire",
+   "spark": "fx_hit_hellfire"
+  },
+  "fx_wine_explosion": {
+   "line": "service",
+   "spark": "fx_hit_service"
+  },
+  "fx_chime_burst": {
+   "line": "timekeeping",
+   "spark": "fx_hit_time"
+  }
+ }
+}

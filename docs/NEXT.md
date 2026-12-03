@@ -125,6 +125,13 @@ After the creature art pass: every attack gets its own effects. The plan is in `
   own effects. Timekeeping: every chime sends out a teal-and-brass ring burst (`fx_chime_burst`); Rewind and the hourglass
   use phase 1's effects. Not redone: pool merge (inferno), the stored-time release, the bell and chime sprites. Preview:
   `docs/previews/fx_p4_butler.png`.
+- Phase 5 done (3 Dec 2026): level growth and enemy reactions. Each line's main effect (arcane impact, fire explosion,
+  necro spark, holy flash, slam shockwave, shield block, hellfire explosion, wine explosion, chime burst) is 15% bigger
+  with 2 extra line sparks at level 3, and at level 6 plays its brighter `_l6` art 35% bigger with 3 sparks
+  (`data/fx_levels.json`, read by `FxPool.play`; the level is the highest level among the line's parts this run; the
+  necro spark gets no extra sparks). Enemies (`data/enemy_fx.json`): families flesh, flyer and spirit, each with a hurt
+  tint while the hurt frame shows and a death puff (`fx_death_flesh / flyer / spirit`). Previews:
+  `docs/previews/fx_p5_levels.png`, `docs/previews/fx_p5_enemies.png`.
 
 ## Phase 3: Poker demon (next hero, becomes the starting hero)
 
