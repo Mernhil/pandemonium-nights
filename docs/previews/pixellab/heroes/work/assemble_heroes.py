@@ -4,6 +4,7 @@ extras are dropped by clean(); ground shadow and hurt flash are local. Run from 
 import os
 from PIL import Image
 from assemble import clean, flash, shadow
+from fix_saint_halo import fix as saint_halo
 OUT = '../../../../../tools/art/pixellab/'
 W = [1, 2, 3, 4]
 # key: {anim: frame indices}; hurt name
@@ -24,6 +25,7 @@ for key, (anims, hn) in C.items():
     os.makedirs(OUT + key, exist_ok=True); fr = {}
     for an, idx in anims.items():
         fr[an] = [clean(Image.open(f'hanim/{key}_{an}_{i}.png').convert('RGBA')) for i in idx]
+        if key == 'paladin_saint': fr[an] = [saint_halo(f) for f in fr[an]]
         for j, f in enumerate(fr[an]): shadow(f).save(f'{OUT}{key}/{key}_{an}_{j}.png')
     if hn is not False: shadow(flash(fr['idle'][0])).save(f'{OUT}{key}/{hn or key + "_hurt_0"}.png')
     print(key, {a: len(f) for a, f in fr.items()})
