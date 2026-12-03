@@ -76,7 +76,29 @@ Items 1 to 11 of the old "Still to do in Phase 2" list are done:
     (`tune_cloud_*` in `data/world_ember.json`); nobody can walk into it (`tune_cloud_block_px`).
 
 Still open from this pass: without god mode every hero dies at about 1:00 to 1:20 on Ember Street
-(also before this pass); that belongs to the balance pass.
+(also before this pass); that belongs to the balance pass. **Done in the balance pass, District 1 (3 Dec 2026):**
+see below.
+
+## Balance pass, District 1 (3 Dec 2026, branch `district1-finish`)
+
+Plan: `docs/plan_balance.md` (steps 1 to 5 done). Average seconds until death, 4 runs each
+(`py -3 tools/balance_runs.py --runs 4`):
+
+| Hero | p0 novice | p0 decent | p1 novice | p1 decent |
+| --- | --- | --- | --- | --- |
+| Mage | 236 | 298 | 552 | 666, 1/4 wins |
+| Paladin | 191 | 560 | 489, 1/4 wins | 440 |
+| Demon Butler | 96 | 425 | 127 | 564 |
+
+- A fresh hero (p0) played by the decent bot now lasts 5:00 to 9:20 on average (target 4+ min); one
+  Mage run in four still dies early (about 2:00).
+- p1 heroes reach the Doorman in about half of their runs; the Mage wins some, the Paladin and Butler mostly
+  lose the fight. The bots never read telegraphs (slam rings, toss), which is the margin a real player adds.
+- Boss fight with god mode: about 1 to 3 min for a p1 hero (Doorman 5000 hp).
+- Smoke bots now close in on the boss to their base weapon's reach (`Player._bot_reach`); before, the
+  Paladin never hit the Doorman. The pocket watch beam prefers the boss, like the base weapons.
+- Not changed: boon slot pacing (`data/progression.json`, 50 kills then +25 each); heroes get only about
+  4 boons by 5:00. Worth a look in the full balance pass.
 
 ## District 2: Casino Row (decided 2 Dec 2026)
 
@@ -100,7 +122,7 @@ approved before building.
 - **Polish:** collision feel, performance, details.
 - **Balance pass** with everything in:
   - Fire is strongest.
-  - The Mage without god mode dies early in smoke runs.
+  - The Mage without god mode dies early in smoke runs (better after the District 1 pass).
   - The Paladin and Butler base weapons are slow against bosses.
   - The dash weakens the Valet's blink, Rewind and the Paladin's block.
 - **Later ideas** (`docs/ideas.md` and the roadmap): more districts, MonKee (a monkey whose staff is a

@@ -1,10 +1,10 @@
 {
-  "_doc": "Drops and collection. value = rank XP, coins or materials. Elites and bosses drop materials. tune_ values are starting points.",
+  "_doc": "Drops and collection. value = rank XP, coins or materials. Elites and bosses drop materials. tune_ values are starting points. Balance pass 3 Dec 2026: tune_heal_chance 0.012 (was 0.006); with no regeneration, a 10-minute run had almost no healing.",
   "tune_pickup_radius": 26,
   "tune_collect_radius": 7,
   "tune_pull_speed": 220,
   "tune_max_active": 350,
-  "tune_heal_chance": 0.006,
+  "tune_heal_chance": 0.012,
   "tune_heal_amount": 25,
   "xp_gems": [
     {"art": "pickup_xp_small",  "min_value": 0,  "sound": "pickup_xp"},

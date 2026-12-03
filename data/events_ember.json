@@ -1,5 +1,5 @@
 {
-  "_doc": "Ember Street map events. Same fields as data/events.json (the meadow's); art = the event prop (else prop_<kind>).",
+  "_doc": "Ember Street map events. Same fields as data/events.json (the meadow's); art = the event prop (else prop_<kind>). Balance pass 3 Dec 2026: the Fight pit Bouncer has x1.5 health (was x2); it was the main early killer of a fresh hero.",
   "pois": {
     "tune_first_after": 45,
     "tune_every": 75,
@@ -57,7 +57,7 @@
       "tune_ring_radius": 80,
       "tune_stones": 12,
       "enemy": "bouncer",
-      "tune_health_mult": 2.0,
+      "tune_health_mult": 1.5,
       "tune_affixes": [
         1,
         2

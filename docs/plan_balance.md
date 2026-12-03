@@ -73,7 +73,26 @@ First District 1 table (before any tuning; death time in seconds, 2 runs each, n
 | Paladin | 70 | 178 | 84 | 219 |
 | Demon Butler | 39 | 141 | 30 | 132 |
 
-Next (step 4): tune District 1 data until p0 decent lasts 4+ min and p1 decent wins some runs with a 2–3 min
+Steps 4 and 5 are done (3 Dec 2026). Final District 1 table (average death time in seconds, 4 runs each):
+
+| Hero | p0 novice | p0 decent | p1 novice | p1 decent |
+| --- | --- | --- | --- | --- |
+| Mage | 236 | 298 | 552 | 666, 1/4 wins |
+| Paladin | 191 | 560 | 489, 1/4 wins | 440 |
+| Demon Butler | 96 | 425 | 127 | 564 |
+
+What changed (reasons in each file's `_doc`): Ember waves slower and the alive cap 160 (`horde_ember.json`);
+ghoul, moth, wraith and Bouncer lighter, moths slower (`enemies.json`); Fight pit Bouncer x1.5 health
+(`events_ember.json`); Doorman 5000 hp with softer hits and rarer summons/slams (`bosses.json`); hero
+invulnerability after a hit 0.55 s (`heroes.json`); Rune Bolt cooldown 0.65 and Hellfire Pool radius 28x14
+(`weapons.json`); heal drop chance 1.2% (`pickups.json`). Code: smoke bots close in on the boss
+(`player.gd`), the pocket watch beam prefers the boss (`pocket_watch.gd`).
+
+Result against the targets: p0 decent lasts 4+ min for every hero (met on average; about one Mage run in
+four dies near 2:00). p1 decent wins only some Mage runs; the others reach the boss and lose to telegraphs
+the bot cannot read. Boss fight 1 to 3 min with god mode.
+
+Old note (before step 4): tune District 1 data until p0 decent lasts 4+ min and p1 decent wins some runs with a 2–3 min
 boss fight. Candidates: contact damage of ghoul / moth / wraith / Bouncer, `tune_health_growth_per_minute`
 (0.16; the meadow has 0.12), the per-wave counts from 2:00 on. The Butler is weakest (slow pool), so check
 him separately before changing shared numbers.

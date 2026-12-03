@@ -1,5 +1,5 @@
 {
-  "_doc": "Enemies of every district. behaviour: chase | swarm | zigzag | smog (zigzag that leaves slowing smog) | charger (elite: plants its feet, then charges in a line). radius = body size for hits and spacing (px). ground_offset = AnimatedSprite2D offset so the node position is the feet or shadow. tune_ values are starting points.",
+  "_doc": "Enemies of every district. behaviour: chase | swarm | zigzag | smog (zigzag that leaves slowing smog) | charger (elite: plants its feet, then charges in a line). radius = body size for hits and spacing (px). ground_offset = AnimatedSprite2D offset so the node position is the feet or shadow. tune_ values are starting points. Balance pass 3 Dec 2026 (docs/plan_balance.md): Ember Street enemies lighter so a fresh hero lasts 4+ min: ghoul 12 hp / 3 dmg and wraith 13 hp / 3 dmg (one Rune Bolt each), moth 8 hp / 2 dmg / speed 58 (a hero can outrun the swarm), flocks 3-5, Bouncer 240 hp / 6 contact / 9 charge.",
   "enemies": {
     "peasant": {
       "art": "enemy_peasant",
@@ -79,9 +79,9 @@
         -17
       ],
       "behaviour": "chase",
-      "tune_health": 18,
+      "tune_health": 12,
       "tune_speed": 31,
-      "tune_contact_damage": 7,
+      "tune_contact_damage": 3,
       "tune_radius": 7,
       "tune_space_radius": 9,
       "tune_rank_xp": 1,
@@ -96,16 +96,16 @@
       ],
       "behaviour": "swarm",
       "flying": true,
-      "tune_health": 9,
-      "tune_speed": 66,
-      "tune_contact_damage": 5,
+      "tune_health": 8,
+      "tune_speed": 58,
+      "tune_contact_damage": 2,
       "tune_radius": 5,
       "tune_space_radius": 10,
       "tune_rank_xp": 1,
       "tune_coins": 0.5,
       "tune_flock_size": [
-        4,
-        6
+        3,
+        5
       ]
     },
     "smog_wraith": {
@@ -117,9 +117,9 @@
       ],
       "behaviour": "smog",
       "flying": true,
-      "tune_health": 16,
+      "tune_health": 13,
       "tune_speed": 32,
-      "tune_contact_damage": 6,
+      "tune_contact_damage": 3,
       "tune_radius": 6,
       "tune_space_radius": 11,
       "tune_rank_xp": 1,
@@ -145,9 +145,9 @@
       ],
       "behaviour": "charger",
       "elite": true,
-      "tune_health": 380,
+      "tune_health": 240,
       "tune_speed": 24,
-      "tune_contact_damage": 18,
+      "tune_contact_damage": 6,
       "tune_radius": 12,
       "tune_space_radius": 16,
       "tune_rank_xp": 15,
@@ -158,7 +158,7 @@
       "tune_charge_speed": 230,
       "tune_charge_time": 0.6,
       "tune_charge_cooldown": 3.5,
-      "tune_charge_damage": 22,
+      "tune_charge_damage": 9,
       "tune_charge_width": 14
     }
   }

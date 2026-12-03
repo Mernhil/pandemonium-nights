@@ -72,6 +72,10 @@ func _process(delta: float) -> void:
 		else:
 			_autopilot_angle += delta * 0.35
 			dir = Vector2.from_angle(_autopilot_angle)
+			var boss: EnemyManager.Enemy = enemies.boss_in_range(position, 100000.0) if enemies != null and arena_radius > 0.0 else null
+			if boss != null:  # boss fight: circle the boss at the base weapon's reach
+				var to := boss.center() - position
+				dir = (to.orthogonal().normalized() + to.normalized() * clampf((to.length() - _bot_reach()) / 40.0, -1.0, 1.0)).normalized()
 	if dir != Vector2.ZERO:
 		_facing = dir.normalized()
 	_tick_dash(delta)
@@ -199,6 +203,11 @@ func _autopilot_wants_dash() -> bool:
 	return true
 
 
+## Smoke bots in a boss fight stay this close to the boss: inside the base weapon's range.
+func _bot_reach() -> float:
+	return float(GameData.file("weapons")["weapons"][def["weapon"]]["tune_range"]) * 0.6
+
+
 ## The decent smoke bot (a stand-in for a new player who plays sensibly): every 0.12 s it scores 16
 ## headings by the crowd ahead, walls, and the arena edge, and keeps its heading unless another is clearly
 ## better. No telegraph reading: that is the skill margin a real player adds.
@@ -207,11 +216,21 @@ func _bot_move(delta: float) -> Vector2:
 	if _bot_think > 0.0 or enemies == null:
 		return _bot_dir
 	_bot_think = 0.12
+	# Boss fight: close in to the base weapon's reach (else a melee hero never hits the boss), but not into him.
+	var to_boss := Vector2.ZERO
+	var boss_pull := 0.0
+	var boss: EnemyManager.Enemy = enemies.boss_in_range(position, 100000.0) if arena_radius > 0.0 else null
+	if boss != null:
+		var reach := _bot_reach()
+		var dist := position.distance_to(boss.center())
+		to_boss = (boss.center() - position) / maxf(dist, 0.001)
+		boss_pull = 2.5 if dist > reach else (-3.0 if dist < boss.radius + 26.0 else 0.0)
 	var best := _bot_dir
 	var best_s := -INF
 	for k in 16:
 		var d := Vector2.from_angle(TAU * k / 16.0)
 		var s := d.dot(_bot_dir) * 0.6
+		s += d.dot(to_boss) * boss_pull
 		for r: float in [24.0, 56.0, 96.0]:
 			var p := position + d * r
 			if world_map != null and world_map.is_blocked(p):
