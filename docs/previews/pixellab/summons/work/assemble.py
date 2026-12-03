@@ -3,7 +3,7 @@ Run from this folder. Local fixes: idle breathing, hurt flash, fades, colossus w
 import os
 from PIL import Image
 from bright import GAMMA, lift
-from footman_fix import fix as fm_fix, base_face as fm_face   # footman: Butler coat colours, outline, try 1's face on every frame (user, 3 Dec)   # dark sprites lifted for the night background (user, 3 Dec)
+from footman_fix import fix as fm_fix, base_head as fm_face   # footman: Butler coat colours, outline, try 1's face on every frame (user, 3 Dec)   # dark sprites lifted for the night background (user, 3 Dec)
 R = 'raw/'; OUT = '../../../../../tools/art/pixellab/'
 def ld(n): return Image.open(R + n + '.png').convert('RGBA')
 def flash(im):
@@ -71,7 +71,7 @@ for key, (p, atk, fades, sh) in B.items():
           'death': [ld(f'{p}_death_{i}') for i in range(1, 7)]}
     if fades: fr['death'] = [fade(f, k) for f, k in zip(fr['death'], fades)]
     if key == 'summon_footman':
-        fm_base = fm_fix(ld('footman_placed'))[0]
+        fm_base = ld('footman_placed')
         fr = {a: [fm_fix(f)[0] for f in fs] for a, fs in fr.items()}
         fr = {a: [fm_face(f, fm_base) if a != 'death' or i < 2 else f for i, f in enumerate(fs)] for a, fs in fr.items()}
     fr['hurt'] = [flash(fr['walk'][0])]

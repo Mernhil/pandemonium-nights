@@ -10,11 +10,12 @@ def is_skin(p):
 def fix(im):
     o = im.copy(); p = o.load(); src = im.load(); W, H = o.size
     solid = lambda x, y: 0 <= x < W and 0 <= y < H and src[x, y][3] >= 128 and src[x, y][3] != 90
-    eyes = []
+    eyes = []; hb = head_box(src, W, H)
     for y in range(H):
         for x in range(W):
             c = src[x, y]
             if c[3] < 128 or c[3] == 90: continue
+            if hb and hb[0] - 2 <= x <= hb[0] + 13 and y < hb[1] + 14: continue   # head untouched
             h, s, v = hsv(c)
             edge = not all(solid(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
             if edge and v < .45: p[x, y] = OUT + (c[3],); continue
@@ -74,5 +75,28 @@ def base_face(im, base):
             c, s = p[x, y], b[bx, by]
             if c[3] < 128 or s[3] < 128: continue
             h, sat, v = hsv(c)
-            if is_skin(c) or (v > .85 and (.06 < h < .2 or sat < .25)): p[x, y] = s[:3] + (c[3],)
+            p[x, y] = s[:3] + (c[3],)   # the face exactly as in try 1
+    return o
+def base_head(im, base):
+    """replace the frame's whole head with try 1's head (horns, face, wink), shifted to where the frame's head is.
+    The shift is the one (within 3 px) where try 1's head pixels best match the frame."""
+    o = im.copy(); p = o.load(); b = base.load(); W, H = o.size
+    hb = head_box(b, W, H)
+    if not hb: return o
+    x0, y0 = hb; X0, X1, Y1 = x0 - 4, x0 + 13, y0 + 14          # head area of try 1 (collar starts at y0 + 14)
+    head = [(x, y) for y in range(0, Y1) for x in range(max(0, X0), min(W, X1)) if b[x, y][3] >= 128]
+    def cost(dx, dy):
+        c = 0
+        for x, y in head:
+            X, Y = x + dx, y + dy
+            q = p[X, Y] if 0 <= X < W and 0 <= Y < H else (0, 0, 0, 0)
+            c += 255 if q[3] < 128 else sum(abs(q[i] - b[x, y][i]) for i in range(3)) / 3
+        return c
+    dx, dy = min(((dx, dy) for dx in range(-3, 4) for dy in range(-3, 4)), key=lambda d: cost(*d))
+    for y in range(0, Y1 + dy):                                  # clear the frame's own head (not flames/tray)
+        for x in range(max(0, X0 + dx), min(W, X1 + dx)):
+            if p[x, y][3] >= 128 and not (.02 < hsv(p[x, y])[0] < .17 and hsv(p[x, y])[1] > .6): p[x, y] = (0, 0, 0, 0)
+    for x, y in head:
+        X, Y = x + dx, y + dy
+        if 0 <= X < W and 0 <= Y < H: p[X, Y] = b[x, y]
     return o
