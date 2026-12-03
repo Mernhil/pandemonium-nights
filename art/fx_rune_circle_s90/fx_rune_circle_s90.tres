@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_rune_circle_s90/fx_rune_circle_s90_0.png" id="1_55441"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_circle_s90/fx_rune_circle_s90_1.png" id="2_76726"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_circle_s90/fx_rune_circle_s90_2.png" id="3_41903"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_circle_s90/fx_rune_circle_s90_3.png" id="4_19542"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_circle_s90/fx_rune_circle_s90_4.png" id="5_01445"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_circle_s90/fx_rune_circle_s90_5.png" id="6_61437"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_55441")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("2_76726")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("3_41903")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("4_19542")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("5_01445")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("6_61437")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

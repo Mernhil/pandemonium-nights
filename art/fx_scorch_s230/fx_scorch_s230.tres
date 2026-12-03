@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_scorch_s230/fx_scorch_s230_0.png" id="1_13201"]
+[ext_resource type="Texture2D" path="res://art/fx_scorch_s230/fx_scorch_s230_1.png" id="2_57107"]
+[ext_resource type="Texture2D" path="res://art/fx_scorch_s230/fx_scorch_s230_2.png" id="3_61522"]
+[ext_resource type="Texture2D" path="res://art/fx_scorch_s230/fx_scorch_s230_3.png" id="4_61782"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.40,
+"texture": ExtResource("1_13201")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("2_57107")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("3_61522")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("4_61782")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

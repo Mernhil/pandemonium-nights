@@ -10,7 +10,6 @@ extends Node2D
 
 const MUZZLE := Vector2(0, -18)
 const SEGMENT := 16.0
-const CIRCLE_OFFSET_POP := Vector2(0, -8)  # fx_necro_circle_pop: 64x80, ground centre (32, 48)
 const EAT_OFFSET := Vector2(0, -16)  # fx_necro_eat: 32x64, ground (16, 48)
 
 var combat: Combat
@@ -162,10 +161,9 @@ func _circle_radius() -> float:
 
 func _open_circle(at: Vector2, pops: int) -> void:
 	var k := _circle_radius() / 32.0
-	var s := combat.sprite("fx_necro_circle_open", at, ground_layer, 0)
-	s.scale = Vector2.ONE * k
+	var s := combat.sprite(GameData.sized("fx_necro_circle_open", k), at, ground_layer, 0)  # drawn at that size
 	s.animation_finished.connect(func() -> void:
-		s.sprite_frames = GameData.sprite_frames("fx_necro_circle")
+		s.sprite_frames = GameData.sprite_frames(GameData.sized("fx_necro_circle", k))
 		s.play("default"))
 	_circles.append({"pos": at, "left": _m("necro_2", 1, "tune_life"), "sprite": s, "pops": pops})
 	combat.sfx.play("mage_necro_summon", -8.0)
@@ -195,9 +193,7 @@ func _pop(at: Vector2, pops: int) -> void:
 	var r := _circle_radius()
 	if lich != null:
 		lich.on_circle_popped(at)
-	var pop := combat.sprite("fx_necro_circle_pop", at, get_parent(), -1)
-	pop.offset = CIRCLE_OFFSET_POP
-	pop.scale = Vector2.ONE * (r / 32.0)
+	var pop := combat.sprite(GameData.sized("fx_necro_circle_pop", r / 32.0), at, get_parent(), -1)  # ground centre = frame centre
 	pop.animation_finished.connect(pop.queue_free)
 	combat.sfx.play("mage_necro_eat", -6.0)
 	var eat_limit := _m("necro_3", 1, "tune_eat_health")

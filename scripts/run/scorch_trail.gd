@@ -71,9 +71,8 @@ func add_patch(at: Vector2, art: String) -> void:
 	if _patches.size() >= MAX_PATCHES:
 		var old: Dictionary = _patches.pop_front()
 		(old["sprite"] as Node).queue_free()
-	var s := combat.sprite(art, at, ground_layer, 0)
 	var k := GameState.spct(PART, "size") * GameState.pct("area_pct")
-	s.scale = Vector2.ONE * k
+	var s := combat.sprite(GameData.sized(art, k), at, ground_layer, 0)  # drawn at that size
 	var life := float(_m(1, "tune_duration")) * GameState.spct(PART, "duration")
 	_patches.append({"pos": at, "left": life, "sprite": s})
 

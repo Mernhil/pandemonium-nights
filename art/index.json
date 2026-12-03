@@ -231,6 +231,72 @@
    "default"
   ]
  },
+ "fx_aegis_aura_s115": {
+  "tres": "res://art/fx_aegis_aura_s115/fx_aegis_aura_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s130": {
+  "tres": "res://art/fx_aegis_aura_s130/fx_aegis_aura_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s150": {
+  "tres": "res://art/fx_aegis_aura_s150/fx_aegis_aura_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s175": {
+  "tres": "res://art/fx_aegis_aura_s175/fx_aegis_aura_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s200": {
+  "tres": "res://art/fx_aegis_aura_s200/fx_aegis_aura_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s230": {
+  "tres": "res://art/fx_aegis_aura_s230/fx_aegis_aura_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s265": {
+  "tres": "res://art/fx_aegis_aura_s265/fx_aegis_aura_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s300": {
+  "tres": "res://art/fx_aegis_aura_s300/fx_aegis_aura_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s70": {
+  "tres": "res://art/fx_aegis_aura_s70/fx_aegis_aura_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s80": {
+  "tres": "res://art/fx_aegis_aura_s80/fx_aegis_aura_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_aegis_aura_s90": {
+  "tres": "res://art/fx_aegis_aura_s90/fx_aegis_aura_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_arcane_cast": {
   "tres": "res://art/fx_arcane_cast/fx_arcane_cast.tres",
   "animations": [
@@ -335,6 +401,78 @@
  },
  "fx_chime_ring": {
   "tres": "res://art/fx_chime_ring/fx_chime_ring.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s115": {
+  "tres": "res://art/fx_chime_ring_s115/fx_chime_ring_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s130": {
+  "tres": "res://art/fx_chime_ring_s130/fx_chime_ring_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s150": {
+  "tres": "res://art/fx_chime_ring_s150/fx_chime_ring_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s175": {
+  "tres": "res://art/fx_chime_ring_s175/fx_chime_ring_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s200": {
+  "tres": "res://art/fx_chime_ring_s200/fx_chime_ring_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s230": {
+  "tres": "res://art/fx_chime_ring_s230/fx_chime_ring_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s265": {
+  "tres": "res://art/fx_chime_ring_s265/fx_chime_ring_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s50": {
+  "tres": "res://art/fx_chime_ring_s50/fx_chime_ring_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s60": {
+  "tres": "res://art/fx_chime_ring_s60/fx_chime_ring_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s70": {
+  "tres": "res://art/fx_chime_ring_s70/fx_chime_ring_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s80": {
+  "tres": "res://art/fx_chime_ring_s80/fx_chime_ring_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_ring_s90": {
+  "tres": "res://art/fx_chime_ring_s90/fx_chime_ring_s90.tres",
   "animations": [
    "default"
   ]
@@ -591,14 +729,230 @@
    "default"
   ]
  },
+ "fx_hellfire_pool_s115": {
+  "tres": "res://art/fx_hellfire_pool_s115/fx_hellfire_pool_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s130": {
+  "tres": "res://art/fx_hellfire_pool_s130/fx_hellfire_pool_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s150": {
+  "tres": "res://art/fx_hellfire_pool_s150/fx_hellfire_pool_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s175": {
+  "tres": "res://art/fx_hellfire_pool_s175/fx_hellfire_pool_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s200": {
+  "tres": "res://art/fx_hellfire_pool_s200/fx_hellfire_pool_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s230": {
+  "tres": "res://art/fx_hellfire_pool_s230/fx_hellfire_pool_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s265": {
+  "tres": "res://art/fx_hellfire_pool_s265/fx_hellfire_pool_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s300": {
+  "tres": "res://art/fx_hellfire_pool_s300/fx_hellfire_pool_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s60": {
+  "tres": "res://art/fx_hellfire_pool_s60/fx_hellfire_pool_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s70": {
+  "tres": "res://art/fx_hellfire_pool_s70/fx_hellfire_pool_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s80": {
+  "tres": "res://art/fx_hellfire_pool_s80/fx_hellfire_pool_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_s90": {
+  "tres": "res://art/fx_hellfire_pool_s90/fx_hellfire_pool_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_hellfire_pool_t2": {
   "tres": "res://art/fx_hellfire_pool_t2/fx_hellfire_pool_t2.tres",
   "animations": [
    "default"
   ]
  },
+ "fx_hellfire_pool_t2_s115": {
+  "tres": "res://art/fx_hellfire_pool_t2_s115/fx_hellfire_pool_t2_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s130": {
+  "tres": "res://art/fx_hellfire_pool_t2_s130/fx_hellfire_pool_t2_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s150": {
+  "tres": "res://art/fx_hellfire_pool_t2_s150/fx_hellfire_pool_t2_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s175": {
+  "tres": "res://art/fx_hellfire_pool_t2_s175/fx_hellfire_pool_t2_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s200": {
+  "tres": "res://art/fx_hellfire_pool_t2_s200/fx_hellfire_pool_t2_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s230": {
+  "tres": "res://art/fx_hellfire_pool_t2_s230/fx_hellfire_pool_t2_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s265": {
+  "tres": "res://art/fx_hellfire_pool_t2_s265/fx_hellfire_pool_t2_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s300": {
+  "tres": "res://art/fx_hellfire_pool_t2_s300/fx_hellfire_pool_t2_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s60": {
+  "tres": "res://art/fx_hellfire_pool_t2_s60/fx_hellfire_pool_t2_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s70": {
+  "tres": "res://art/fx_hellfire_pool_t2_s70/fx_hellfire_pool_t2_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s80": {
+  "tres": "res://art/fx_hellfire_pool_t2_s80/fx_hellfire_pool_t2_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t2_s90": {
+  "tres": "res://art/fx_hellfire_pool_t2_s90/fx_hellfire_pool_t2_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_hellfire_pool_t3": {
   "tres": "res://art/fx_hellfire_pool_t3/fx_hellfire_pool_t3.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s115": {
+  "tres": "res://art/fx_hellfire_pool_t3_s115/fx_hellfire_pool_t3_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s130": {
+  "tres": "res://art/fx_hellfire_pool_t3_s130/fx_hellfire_pool_t3_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s150": {
+  "tres": "res://art/fx_hellfire_pool_t3_s150/fx_hellfire_pool_t3_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s175": {
+  "tres": "res://art/fx_hellfire_pool_t3_s175/fx_hellfire_pool_t3_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s200": {
+  "tres": "res://art/fx_hellfire_pool_t3_s200/fx_hellfire_pool_t3_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s230": {
+  "tres": "res://art/fx_hellfire_pool_t3_s230/fx_hellfire_pool_t3_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s265": {
+  "tres": "res://art/fx_hellfire_pool_t3_s265/fx_hellfire_pool_t3_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s300": {
+  "tres": "res://art/fx_hellfire_pool_t3_s300/fx_hellfire_pool_t3_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s60": {
+  "tres": "res://art/fx_hellfire_pool_t3_s60/fx_hellfire_pool_t3_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s70": {
+  "tres": "res://art/fx_hellfire_pool_t3_s70/fx_hellfire_pool_t3_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s80": {
+  "tres": "res://art/fx_hellfire_pool_t3_s80/fx_hellfire_pool_t3_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_pool_t3_s90": {
+  "tres": "res://art/fx_hellfire_pool_t3_s90/fx_hellfire_pool_t3_s90.tres",
   "animations": [
    "default"
   ]
@@ -717,6 +1071,78 @@
    "default"
   ]
  },
+ "fx_hourglass_zone_s115": {
+  "tres": "res://art/fx_hourglass_zone_s115/fx_hourglass_zone_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s130": {
+  "tres": "res://art/fx_hourglass_zone_s130/fx_hourglass_zone_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s150": {
+  "tres": "res://art/fx_hourglass_zone_s150/fx_hourglass_zone_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s175": {
+  "tres": "res://art/fx_hourglass_zone_s175/fx_hourglass_zone_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s200": {
+  "tres": "res://art/fx_hourglass_zone_s200/fx_hourglass_zone_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s230": {
+  "tres": "res://art/fx_hourglass_zone_s230/fx_hourglass_zone_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s265": {
+  "tres": "res://art/fx_hourglass_zone_s265/fx_hourglass_zone_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s300": {
+  "tres": "res://art/fx_hourglass_zone_s300/fx_hourglass_zone_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s60": {
+  "tres": "res://art/fx_hourglass_zone_s60/fx_hourglass_zone_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s70": {
+  "tres": "res://art/fx_hourglass_zone_s70/fx_hourglass_zone_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s80": {
+  "tres": "res://art/fx_hourglass_zone_s80/fx_hourglass_zone_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_zone_s90": {
+  "tres": "res://art/fx_hourglass_zone_s90/fx_hourglass_zone_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_judgment_strike": {
   "tres": "res://art/fx_judgment_strike/fx_judgment_strike.tres",
   "animations": [
@@ -731,6 +1157,66 @@
  },
  "fx_light_ring": {
   "tres": "res://art/fx_light_ring/fx_light_ring.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s115": {
+  "tres": "res://art/fx_light_ring_s115/fx_light_ring_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s130": {
+  "tres": "res://art/fx_light_ring_s130/fx_light_ring_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s150": {
+  "tres": "res://art/fx_light_ring_s150/fx_light_ring_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s175": {
+  "tres": "res://art/fx_light_ring_s175/fx_light_ring_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s200": {
+  "tres": "res://art/fx_light_ring_s200/fx_light_ring_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s230": {
+  "tres": "res://art/fx_light_ring_s230/fx_light_ring_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s60": {
+  "tres": "res://art/fx_light_ring_s60/fx_light_ring_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s70": {
+  "tres": "res://art/fx_light_ring_s70/fx_light_ring_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s80": {
+  "tres": "res://art/fx_light_ring_s80/fx_light_ring_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_light_ring_s90": {
+  "tres": "res://art/fx_light_ring_s90/fx_light_ring_s90.tres",
   "animations": [
    "default"
   ]
@@ -820,8 +1306,224 @@
    "default"
   ]
  },
+ "fx_necro_circle_open_s115": {
+  "tres": "res://art/fx_necro_circle_open_s115/fx_necro_circle_open_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s130": {
+  "tres": "res://art/fx_necro_circle_open_s130/fx_necro_circle_open_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s150": {
+  "tres": "res://art/fx_necro_circle_open_s150/fx_necro_circle_open_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s175": {
+  "tres": "res://art/fx_necro_circle_open_s175/fx_necro_circle_open_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s200": {
+  "tres": "res://art/fx_necro_circle_open_s200/fx_necro_circle_open_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s230": {
+  "tres": "res://art/fx_necro_circle_open_s230/fx_necro_circle_open_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s265": {
+  "tres": "res://art/fx_necro_circle_open_s265/fx_necro_circle_open_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s300": {
+  "tres": "res://art/fx_necro_circle_open_s300/fx_necro_circle_open_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s60": {
+  "tres": "res://art/fx_necro_circle_open_s60/fx_necro_circle_open_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s70": {
+  "tres": "res://art/fx_necro_circle_open_s70/fx_necro_circle_open_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s80": {
+  "tres": "res://art/fx_necro_circle_open_s80/fx_necro_circle_open_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_open_s90": {
+  "tres": "res://art/fx_necro_circle_open_s90/fx_necro_circle_open_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_necro_circle_pop": {
   "tres": "res://art/fx_necro_circle_pop/fx_necro_circle_pop.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s115": {
+  "tres": "res://art/fx_necro_circle_pop_s115/fx_necro_circle_pop_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s130": {
+  "tres": "res://art/fx_necro_circle_pop_s130/fx_necro_circle_pop_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s150": {
+  "tres": "res://art/fx_necro_circle_pop_s150/fx_necro_circle_pop_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s175": {
+  "tres": "res://art/fx_necro_circle_pop_s175/fx_necro_circle_pop_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s200": {
+  "tres": "res://art/fx_necro_circle_pop_s200/fx_necro_circle_pop_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s230": {
+  "tres": "res://art/fx_necro_circle_pop_s230/fx_necro_circle_pop_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s265": {
+  "tres": "res://art/fx_necro_circle_pop_s265/fx_necro_circle_pop_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s300": {
+  "tres": "res://art/fx_necro_circle_pop_s300/fx_necro_circle_pop_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s60": {
+  "tres": "res://art/fx_necro_circle_pop_s60/fx_necro_circle_pop_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s70": {
+  "tres": "res://art/fx_necro_circle_pop_s70/fx_necro_circle_pop_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s80": {
+  "tres": "res://art/fx_necro_circle_pop_s80/fx_necro_circle_pop_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_pop_s90": {
+  "tres": "res://art/fx_necro_circle_pop_s90/fx_necro_circle_pop_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s115": {
+  "tres": "res://art/fx_necro_circle_s115/fx_necro_circle_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s130": {
+  "tres": "res://art/fx_necro_circle_s130/fx_necro_circle_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s150": {
+  "tres": "res://art/fx_necro_circle_s150/fx_necro_circle_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s175": {
+  "tres": "res://art/fx_necro_circle_s175/fx_necro_circle_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s200": {
+  "tres": "res://art/fx_necro_circle_s200/fx_necro_circle_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s230": {
+  "tres": "res://art/fx_necro_circle_s230/fx_necro_circle_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s265": {
+  "tres": "res://art/fx_necro_circle_s265/fx_necro_circle_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s300": {
+  "tres": "res://art/fx_necro_circle_s300/fx_necro_circle_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s60": {
+  "tres": "res://art/fx_necro_circle_s60/fx_necro_circle_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s70": {
+  "tres": "res://art/fx_necro_circle_s70/fx_necro_circle_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s80": {
+  "tres": "res://art/fx_necro_circle_s80/fx_necro_circle_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_circle_s90": {
+  "tres": "res://art/fx_necro_circle_s90/fx_necro_circle_s90.tres",
   "animations": [
    "default"
   ]
@@ -880,8 +1582,152 @@
    "default"
   ]
  },
+ "fx_poison_zone_green_s115": {
+  "tres": "res://art/fx_poison_zone_green_s115/fx_poison_zone_green_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s130": {
+  "tres": "res://art/fx_poison_zone_green_s130/fx_poison_zone_green_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s150": {
+  "tres": "res://art/fx_poison_zone_green_s150/fx_poison_zone_green_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s175": {
+  "tres": "res://art/fx_poison_zone_green_s175/fx_poison_zone_green_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s200": {
+  "tres": "res://art/fx_poison_zone_green_s200/fx_poison_zone_green_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s230": {
+  "tres": "res://art/fx_poison_zone_green_s230/fx_poison_zone_green_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s265": {
+  "tres": "res://art/fx_poison_zone_green_s265/fx_poison_zone_green_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s300": {
+  "tres": "res://art/fx_poison_zone_green_s300/fx_poison_zone_green_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s60": {
+  "tres": "res://art/fx_poison_zone_green_s60/fx_poison_zone_green_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s70": {
+  "tres": "res://art/fx_poison_zone_green_s70/fx_poison_zone_green_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s80": {
+  "tres": "res://art/fx_poison_zone_green_s80/fx_poison_zone_green_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_green_s90": {
+  "tres": "res://art/fx_poison_zone_green_s90/fx_poison_zone_green_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_poison_zone_purple": {
   "tres": "res://art/fx_poison_zone_purple/fx_poison_zone_purple.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s115": {
+  "tres": "res://art/fx_poison_zone_purple_s115/fx_poison_zone_purple_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s130": {
+  "tres": "res://art/fx_poison_zone_purple_s130/fx_poison_zone_purple_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s150": {
+  "tres": "res://art/fx_poison_zone_purple_s150/fx_poison_zone_purple_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s175": {
+  "tres": "res://art/fx_poison_zone_purple_s175/fx_poison_zone_purple_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s200": {
+  "tres": "res://art/fx_poison_zone_purple_s200/fx_poison_zone_purple_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s230": {
+  "tres": "res://art/fx_poison_zone_purple_s230/fx_poison_zone_purple_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s265": {
+  "tres": "res://art/fx_poison_zone_purple_s265/fx_poison_zone_purple_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s300": {
+  "tres": "res://art/fx_poison_zone_purple_s300/fx_poison_zone_purple_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s60": {
+  "tres": "res://art/fx_poison_zone_purple_s60/fx_poison_zone_purple_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s70": {
+  "tres": "res://art/fx_poison_zone_purple_s70/fx_poison_zone_purple_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s80": {
+  "tres": "res://art/fx_poison_zone_purple_s80/fx_poison_zone_purple_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_purple_s90": {
+  "tres": "res://art/fx_poison_zone_purple_s90/fx_poison_zone_purple_s90.tres",
   "animations": [
    "default"
   ]
@@ -892,8 +1738,152 @@
    "default"
   ]
  },
+ "fx_poison_zone_red_s115": {
+  "tres": "res://art/fx_poison_zone_red_s115/fx_poison_zone_red_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s130": {
+  "tres": "res://art/fx_poison_zone_red_s130/fx_poison_zone_red_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s150": {
+  "tres": "res://art/fx_poison_zone_red_s150/fx_poison_zone_red_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s175": {
+  "tres": "res://art/fx_poison_zone_red_s175/fx_poison_zone_red_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s200": {
+  "tres": "res://art/fx_poison_zone_red_s200/fx_poison_zone_red_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s230": {
+  "tres": "res://art/fx_poison_zone_red_s230/fx_poison_zone_red_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s265": {
+  "tres": "res://art/fx_poison_zone_red_s265/fx_poison_zone_red_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s300": {
+  "tres": "res://art/fx_poison_zone_red_s300/fx_poison_zone_red_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s60": {
+  "tres": "res://art/fx_poison_zone_red_s60/fx_poison_zone_red_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s70": {
+  "tres": "res://art/fx_poison_zone_red_s70/fx_poison_zone_red_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s80": {
+  "tres": "res://art/fx_poison_zone_red_s80/fx_poison_zone_red_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_red_s90": {
+  "tres": "res://art/fx_poison_zone_red_s90/fx_poison_zone_red_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_poison_zone_yellow": {
   "tres": "res://art/fx_poison_zone_yellow/fx_poison_zone_yellow.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s115": {
+  "tres": "res://art/fx_poison_zone_yellow_s115/fx_poison_zone_yellow_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s130": {
+  "tres": "res://art/fx_poison_zone_yellow_s130/fx_poison_zone_yellow_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s150": {
+  "tres": "res://art/fx_poison_zone_yellow_s150/fx_poison_zone_yellow_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s175": {
+  "tres": "res://art/fx_poison_zone_yellow_s175/fx_poison_zone_yellow_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s200": {
+  "tres": "res://art/fx_poison_zone_yellow_s200/fx_poison_zone_yellow_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s230": {
+  "tres": "res://art/fx_poison_zone_yellow_s230/fx_poison_zone_yellow_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s265": {
+  "tres": "res://art/fx_poison_zone_yellow_s265/fx_poison_zone_yellow_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s300": {
+  "tres": "res://art/fx_poison_zone_yellow_s300/fx_poison_zone_yellow_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s60": {
+  "tres": "res://art/fx_poison_zone_yellow_s60/fx_poison_zone_yellow_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s70": {
+  "tres": "res://art/fx_poison_zone_yellow_s70/fx_poison_zone_yellow_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s80": {
+  "tres": "res://art/fx_poison_zone_yellow_s80/fx_poison_zone_yellow_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_poison_zone_yellow_s90": {
+  "tres": "res://art/fx_poison_zone_yellow_s90/fx_poison_zone_yellow_s90.tres",
   "animations": [
    "default"
   ]
@@ -1054,6 +2044,72 @@
    "default"
   ]
  },
+ "fx_rune_circle_s115": {
+  "tres": "res://art/fx_rune_circle_s115/fx_rune_circle_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s130": {
+  "tres": "res://art/fx_rune_circle_s130/fx_rune_circle_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s150": {
+  "tres": "res://art/fx_rune_circle_s150/fx_rune_circle_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s175": {
+  "tres": "res://art/fx_rune_circle_s175/fx_rune_circle_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s200": {
+  "tres": "res://art/fx_rune_circle_s200/fx_rune_circle_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s230": {
+  "tres": "res://art/fx_rune_circle_s230/fx_rune_circle_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s50": {
+  "tres": "res://art/fx_rune_circle_s50/fx_rune_circle_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s60": {
+  "tres": "res://art/fx_rune_circle_s60/fx_rune_circle_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s70": {
+  "tres": "res://art/fx_rune_circle_s70/fx_rune_circle_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s80": {
+  "tres": "res://art/fx_rune_circle_s80/fx_rune_circle_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_circle_s90": {
+  "tres": "res://art/fx_rune_circle_s90/fx_rune_circle_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_rune_impact": {
   "tres": "res://art/fx_rune_impact/fx_rune_impact.tres",
   "animations": [
@@ -1074,6 +2130,48 @@
  },
  "fx_scorch": {
   "tres": "res://art/fx_scorch/fx_scorch.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_scorch_s115": {
+  "tres": "res://art/fx_scorch_s115/fx_scorch_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_scorch_s130": {
+  "tres": "res://art/fx_scorch_s130/fx_scorch_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_scorch_s150": {
+  "tres": "res://art/fx_scorch_s150/fx_scorch_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_scorch_s175": {
+  "tres": "res://art/fx_scorch_s175/fx_scorch_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_scorch_s200": {
+  "tres": "res://art/fx_scorch_s200/fx_scorch_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_scorch_s230": {
+  "tres": "res://art/fx_scorch_s230/fx_scorch_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_scorch_s265": {
+  "tres": "res://art/fx_scorch_s265/fx_scorch_s265.tres",
   "animations": [
    "default"
   ]
@@ -1144,6 +2242,66 @@
    "default"
   ]
  },
+ "fx_sunrise_crater_s115": {
+  "tres": "res://art/fx_sunrise_crater_s115/fx_sunrise_crater_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_sunrise_crater_s130": {
+  "tres": "res://art/fx_sunrise_crater_s130/fx_sunrise_crater_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_sunrise_crater_s150": {
+  "tres": "res://art/fx_sunrise_crater_s150/fx_sunrise_crater_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_sunrise_crater_s175": {
+  "tres": "res://art/fx_sunrise_crater_s175/fx_sunrise_crater_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_sunrise_crater_s200": {
+  "tres": "res://art/fx_sunrise_crater_s200/fx_sunrise_crater_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_sunrise_crater_s50": {
+  "tres": "res://art/fx_sunrise_crater_s50/fx_sunrise_crater_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_sunrise_crater_s60": {
+  "tres": "res://art/fx_sunrise_crater_s60/fx_sunrise_crater_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_sunrise_crater_s70": {
+  "tres": "res://art/fx_sunrise_crater_s70/fx_sunrise_crater_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_sunrise_crater_s80": {
+  "tres": "res://art/fx_sunrise_crater_s80/fx_sunrise_crater_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_sunrise_crater_s90": {
+  "tres": "res://art/fx_sunrise_crater_s90/fx_sunrise_crater_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_supernova": {
   "tres": "res://art/fx_supernova/fx_supernova.tres",
   "animations": [
@@ -1182,6 +2340,72 @@
  },
  "fx_time_stop": {
   "tres": "res://art/fx_time_stop/fx_time_stop.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s115": {
+  "tres": "res://art/fx_time_stop_s115/fx_time_stop_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s130": {
+  "tres": "res://art/fx_time_stop_s130/fx_time_stop_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s150": {
+  "tres": "res://art/fx_time_stop_s150/fx_time_stop_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s175": {
+  "tres": "res://art/fx_time_stop_s175/fx_time_stop_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s200": {
+  "tres": "res://art/fx_time_stop_s200/fx_time_stop_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s230": {
+  "tres": "res://art/fx_time_stop_s230/fx_time_stop_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s50": {
+  "tres": "res://art/fx_time_stop_s50/fx_time_stop_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s60": {
+  "tres": "res://art/fx_time_stop_s60/fx_time_stop_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s70": {
+  "tres": "res://art/fx_time_stop_s70/fx_time_stop_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s80": {
+  "tres": "res://art/fx_time_stop_s80/fx_time_stop_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_time_stop_s90": {
+  "tres": "res://art/fx_time_stop_s90/fx_time_stop_s90.tres",
   "animations": [
    "default"
   ]

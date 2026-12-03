@@ -113,9 +113,8 @@ func cast(count: int) -> void:
 ## Opens a pool at a ground point. scale_k makes it bigger (infernos), jumps = how often it may spread.
 func open_pool(at: Vector2, scale_k := 1.0, life := -1.0, mult := 1.0, jumps := -1, inferno := false) -> Dictionary:
 	combat.fx.play("fx_hellfire_open", at + Vector2(0, -6), scale_k)
-	var s := combat.sprite(def["art"], at, ground_layer, 0)
 	var r := radii(scale_k)
-	s.scale = Vector2.ONE * (r.x / 22.0)
+	var s := combat.sprite(GameData.sized(def["art"], r.x / 22.0), at, ground_layer, 0)  # drawn at that size
 	if inferno:
 		s.modulate = Color(1.4, 1.1, 0.8)
 	if life < 0.0:

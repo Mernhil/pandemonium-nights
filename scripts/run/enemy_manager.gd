@@ -576,10 +576,9 @@ func _tick_smog_drop(e: Enemy, delta: float) -> void:
 		return
 	e.cd = float(e.def["tune_smog_every"])
 	var s := AnimatedSprite2D.new()
-	s.sprite_frames = GameData.sprite_frames("fx_smog_patch")
 	s.position = e.pos
 	var r := GameData.vec2(e.def["tune_smog_radii"])
-	s.scale = Vector2.ONE * (r.x / 20.0)
+	s.sprite_frames = GameData.sprite_frames(GameData.sized("fx_smog_patch", r.x / 20.0))  # drawn at radii 20 x 10
 	ground_layer.add_child(s)
 	s.play("default")
 	_sound(e.def, "sfx_smog")

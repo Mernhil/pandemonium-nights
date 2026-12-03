@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_poison_zone_red_s80/fx_poison_zone_red_s80_0.png" id="1_20839"]
+[ext_resource type="Texture2D" path="res://art/fx_poison_zone_red_s80/fx_poison_zone_red_s80_1.png" id="2_23844"]
+[ext_resource type="Texture2D" path="res://art/fx_poison_zone_red_s80/fx_poison_zone_red_s80_2.png" id="3_70879"]
+[ext_resource type="Texture2D" path="res://art/fx_poison_zone_red_s80/fx_poison_zone_red_s80_3.png" id="4_38472"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.50,
+"texture": ExtResource("1_20839")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("2_23844")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("3_70879")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("4_38472")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

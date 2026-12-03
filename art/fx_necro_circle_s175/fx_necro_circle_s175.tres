@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_necro_circle_s175/fx_necro_circle_s175_0.png" id="1_74960"]
+[ext_resource type="Texture2D" path="res://art/fx_necro_circle_s175/fx_necro_circle_s175_1.png" id="2_36074"]
+[ext_resource type="Texture2D" path="res://art/fx_necro_circle_s175/fx_necro_circle_s175_2.png" id="3_26891"]
+[ext_resource type="Texture2D" path="res://art/fx_necro_circle_s175/fx_necro_circle_s175_3.png" id="4_95755"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.30,
+"texture": ExtResource("1_74960")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("2_36074")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("3_26891")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("4_95755")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

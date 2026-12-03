@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_chime_ring_s90/fx_chime_ring_s90_0.png" id="1_48012"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_ring_s90/fx_chime_ring_s90_1.png" id="2_55353"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_ring_s90/fx_chime_ring_s90_2.png" id="3_91544"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_ring_s90/fx_chime_ring_s90_3.png" id="4_82543"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_48012")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("2_55353")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("3_91544")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("4_82543")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

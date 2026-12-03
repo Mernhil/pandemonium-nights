@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_time_stop_s175/fx_time_stop_s175_0.png" id="1_46592"]
+[ext_resource type="Texture2D" path="res://art/fx_time_stop_s175/fx_time_stop_s175_1.png" id="2_84098"]
+[ext_resource type="Texture2D" path="res://art/fx_time_stop_s175/fx_time_stop_s175_2.png" id="3_22053"]
+[ext_resource type="Texture2D" path="res://art/fx_time_stop_s175/fx_time_stop_s175_3.png" id="4_76101"]
+[ext_resource type="Texture2D" path="res://art/fx_time_stop_s175/fx_time_stop_s175_4.png" id="5_54498"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.40,
+"texture": ExtResource("1_46592")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_84098")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("3_22053")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("4_76101")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("5_54498")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

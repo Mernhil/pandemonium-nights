@@ -244,8 +244,7 @@ func _tick_stop(delta: float) -> void:
 		_stop_left = 1.0
 		return
 	_stop_time = _m("time_2", 1, "tune_time") * GameState.weapon_pct("stop_time")
-	var ring := combat.sprite("fx_time_stop", player.position, ground_layer, 1)
-	ring.scale = Vector2.ONE * (r / 96.0)  # fx_time_stop is drawn at 2x: last ring 92 px each side
+	var ring := combat.sprite(GameData.sized("fx_time_stop", r / 96.0), player.position, ground_layer, 1)  # wave radius 96 at size 1
 	ring.animation_finished.connect(ring.queue_free)
 	_stopped.clear()
 	for e in near:
@@ -289,8 +288,7 @@ func _chime() -> void:
 		_chimes -= 1
 		return
 	combat.fx.play("fx_chime_burst", player.position + Vector2(0, -8), r / 40.0 if not screen else 3.0)
-	var ring := combat.sprite("fx_chime_ring", player.position, ground_layer, 1)
-	ring.scale = Vector2.ONE * (minf(r, 160.0) / 64.0)  # fx_chime_ring is drawn at 2x
+	var ring := combat.sprite(GameData.sized("fx_chime_ring", minf(r, 160.0) / 64.0), player.position, ground_layer, 1)  # ring radius 64 at size 1
 	ring.animation_finished.connect(ring.queue_free)
 	var bell := combat.sprite("fx_bell", player.position + Vector2(0, -40), self, 3)
 	get_tree().create_timer(0.6).timeout.connect(bell.queue_free)
@@ -373,7 +371,6 @@ func _tick_glasses(delta: float) -> void:
 func _drop_glass(at: Vector2) -> void:
 	var p := "time_hourglass"
 	var r := _m(p, 1, "tune_radius") * GameState.spct(p, "size") * GameState.pct("area_pct")
-	var zone := combat.sprite("fx_hourglass_zone", at, ground_layer, 0)
-	zone.scale = Vector2.ONE * (r / 28.0)
+	var zone := combat.sprite(GameData.sized("fx_hourglass_zone", r / 28.0), at, ground_layer, 0)  # drawn at that size
 	var glass := combat.sprite("fx_hourglass", at + Vector2(0, -12), self, 2)
 	_glasses.append({"pos": at, "r": r, "left": _m(p, 1, "tune_life") * GameState.spct(p, "duration"), "zone": zone, "glass": glass})

@@ -109,8 +109,7 @@ func _shatter(at: Vector2, type: String) -> void:
 	combat.sfx.play("mage_flask_shatter", -10.0)
 	combat.fx.play({"glass": "fx_flask_shatter_yellow", "poison": "fx_flask_shatter_green", "weaken": "fx_flask_shatter_red"}[type], at)
 	var zone: String = {"glass": "fx_poison_zone_yellow", "poison": "fx_poison_zone_green", "weaken": "fx_poison_zone_red"}[type]
-	var splash := combat.sprite(zone, at, ground_layer, 0)
-	splash.scale = Vector2.ONE * (r / 24.0)
+	var splash := combat.sprite(GameData.sized(zone, r / 24.0), at, ground_layer, 0)  # drawn at that size
 	var damage := _m(1, "tune_damage") * GameState.spct(PART, "damage")
 	for e in combat.enemies.query_circle(at, r):
 		combat.hit(e, damage, "poison")

@@ -25,8 +25,7 @@ func _ready() -> void:
 	minions.minion_died.connect(_on_died)
 	combat.enemies.enemy_killed.connect(_on_killed)
 	if GameState.has(PART, 6):
-		_circle = combat.sprite("fx_necro_circle", Vector2.ZERO, ground_layer, 0)
-		_circle.scale = Vector2.ONE * (float(_m(6, "tune_radius")) / 32.0)
+		_circle = combat.sprite(GameData.sized("fx_necro_circle", float(_m(6, "tune_radius")) / 32.0), Vector2.ZERO, ground_layer, 0)
 		_circle.visible = false
 
 

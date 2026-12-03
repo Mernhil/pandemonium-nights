@@ -93,7 +93,10 @@ func _on_minion_died(m: Minions.Minion) -> void:
 func _tick_aura(delta: float) -> void:
 	var r := _m("bastion_aura", 1, "tune_radius") * GameState.spct("bastion_aura", "size") * GameState.pct("area_pct")
 	_aura.position = combat.player.position
-	_aura.scale = Vector2.ONE * (r / 34.0)
+	var frames := GameData.sprite_frames(GameData.sized("fx_aegis_aura", r / 34.0))  # drawn at that size
+	if _aura.sprite_frames != frames:
+		_aura.sprite_frames = frames
+		_aura.play("default")
 	_aura_tick -= delta
 	if _aura_tick > 0.0:
 		return

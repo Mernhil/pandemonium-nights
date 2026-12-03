@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_zone_s80/fx_hourglass_zone_s80_0.png" id="1_00784"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_zone_s80/fx_hourglass_zone_s80_1.png" id="2_47951"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_zone_s80/fx_hourglass_zone_s80_2.png" id="3_67356"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_zone_s80/fx_hourglass_zone_s80_3.png" id="4_11680"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.00,
+"texture": ExtResource("1_00784")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("2_47951")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("3_67356")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("4_11680")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

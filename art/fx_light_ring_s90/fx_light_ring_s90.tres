@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_light_ring_s90/fx_light_ring_s90_0.png" id="1_75599"]
+[ext_resource type="Texture2D" path="res://art/fx_light_ring_s90/fx_light_ring_s90_1.png" id="2_20279"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.00,
+"texture": ExtResource("1_75599")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("2_20279")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

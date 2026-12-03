@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_pool_t3_s230/fx_hellfire_pool_t3_s230_0.png" id="1_59098"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_pool_t3_s230/fx_hellfire_pool_t3_s230_1.png" id="2_41886"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_pool_t3_s230/fx_hellfire_pool_t3_s230_2.png" id="3_46265"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_pool_t3_s230/fx_hellfire_pool_t3_s230_3.png" id="4_07588"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.10,
+"texture": ExtResource("1_59098")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("2_41886")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("3_46265")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("4_07588")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

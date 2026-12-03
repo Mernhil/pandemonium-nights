@@ -209,8 +209,7 @@ func _spin() -> void:
 	for e in enemies.query_circle(origin, reach):
 		combat.hit(e, damage, "cleave")
 	if GameState.has("radiance_3", 6):
-		var ring := combat.sprite("fx_light_ring", player.position, get_parent().get("ground_layer"), 0)
-		ring.scale = Vector2.ONE * (reach / 56.0)  # fx_light_ring is drawn at 2x
+		var ring := combat.sprite(GameData.sized("fx_light_ring", reach / 56.0), player.position, get_parent().get("ground_layer"), 0)  # band radius 56 at size 1
 		_rings.append({"pos": player.position, "left": _m("radiance_3", 6, "tune_life"), "sprite": ring, "r": reach})
 
 

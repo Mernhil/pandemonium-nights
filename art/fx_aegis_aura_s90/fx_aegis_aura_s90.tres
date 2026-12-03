@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_aegis_aura_s90/fx_aegis_aura_s90_0.png" id="1_99238"]
+[ext_resource type="Texture2D" path="res://art/fx_aegis_aura_s90/fx_aegis_aura_s90_1.png" id="2_36577"]
+[ext_resource type="Texture2D" path="res://art/fx_aegis_aura_s90/fx_aegis_aura_s90_2.png" id="3_40390"]
+[ext_resource type="Texture2D" path="res://art/fx_aegis_aura_s90/fx_aegis_aura_s90_3.png" id="4_42557"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.50,
+"texture": ExtResource("1_99238")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("2_36577")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("3_40390")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("4_42557")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

@@ -138,9 +138,7 @@ func _crater(at: Vector2, r: float, slam_damage: float) -> void:
 	while _craters.size() >= int(_m("crusader_final", 1, "tune_max_craters")):
 		var old: Dictionary = _craters.pop_front()
 		(old["sprite"] as Node).queue_free()
-	var s := combat.sprite("fx_sunrise_crater", at, ground_layer, 0)
-	s.offset = Vector2(0, -12)  # 144x96 (drawn at 3x), ground centre (72, 60)
-	s.scale = Vector2(r / 66.0, r / 66.0)  # the sprite's dish is 66 px wide (radius)
+	var s := combat.sprite(GameData.sized("fx_sunrise_crater", r / 66.0), at, ground_layer, 0)  # dish radius 66 at size 1, centred
 	_craters.append({"at": at, "r": r, "left": _m("crusader_final", 1, "tune_crater_life") * GameState.weapon_pct("duration"),
 		"sprite": s, "slam": slam_damage, "dps": slam_damage * _m("crusader_final", 1, "tune_crater_dps"), "flare_left": 0.4})
 
