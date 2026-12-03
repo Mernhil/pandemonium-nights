@@ -75,7 +75,7 @@ Damage and cooldown exist in every form and always carry over unchanged.
 | Mage | Hooded wanderer, dark grey robe with glowing runes, white beard, crystal staff | Rune Bolt: a homing bolt | Bullet |
 | Demon Butler | Old upright demon, black tailcoat, monocle, bone horns, white handlebar moustache, cane | Hellfire Pool: a burning puddle that damages over time | Area |
 
-Families recolour the hero; each subclass adds an accessory layer drawn on the same frame grid, so accessories stack. The final class gets a full redesign.
+Families recolour the hero (subclass accessory layers were removed by the user, 3 Dec 2026). The final class gets a full redesign.
 
 ## Mage prototype tree
 

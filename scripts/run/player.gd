@@ -45,17 +45,11 @@ func setup(id: String) -> void:
 	def = GameData.hero(id)
 	hit_radius = float(def["tune_hit_radius"])
 	sprite = AnimatedSprite2D.new()
-	# The active family recolours the hero; each owned subclass adds its accessory layer on top.
+	# The active family recolours the hero (subclass accessory layers removed by the user, 3 Dec 2026).
 	sprite.sprite_frames = GameData.sprite_frames(Upgrades.look(id))
 	sprite.offset = Vector2(0, -17)
 	sprite.animation_finished.connect(_on_animation_finished)
 	add_child(sprite)
-	for acc in Upgrades.accessories(id):
-		var layer := AnimatedSprite2D.new()
-		layer.sprite_frames = GameData.sprite_frames(acc)
-		layer.offset = sprite.offset
-		add_child(layer)
-		_layers.append(layer)
 	max_health = _max_health()
 	health = max_health
 	dash_max = int(def["tune_dash_charges"])

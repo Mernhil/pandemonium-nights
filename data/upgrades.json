@@ -344,8 +344,7 @@
           "icon": "icon_sub_fire_companion",
           "subclass_of": "fire",
           "tune_cap_materials": 6,
-          "gives_token": "fire",
-          "accessory": "mage_fire_acc_companion_feather",
+          "gives_token": "fire",
           "summary": "A phoenix circles you and dives at enemies.",
           "levels": [
             {
@@ -389,8 +388,7 @@
           "icon": "icon_sub_fire_zone",
           "subclass_of": "fire",
           "tune_cap_materials": 6,
-          "gives_token": "fire",
-          "accessory": "mage_fire_acc_zone_hem",
+          "gives_token": "fire",
           "summary": "You leave a trail of scorched ground that burns.",
           "levels": [
             {
@@ -433,8 +431,7 @@
           "icon": "icon_sub_fire_barrage",
           "subclass_of": "fire",
           "tune_cap_materials": 6,
-          "gives_token": "fire",
-          "accessory": "mage_fire_acc_barrage_meteor",
+          "gives_token": "fire",
           "summary": "Every few seconds a meteor falls on the densest group.",
           "levels": [
             {
@@ -703,8 +700,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "mage_necro_acc_doctor_apron",
+          ],
           "tune_cap_materials": 6,
           "gives_token": "necromancy"
         },
@@ -749,8 +745,7 @@
               },
               "stats_text": "+1 projectile"
             }
-          ],
-          "accessory": "mage_necro_acc_poison_flasks",
+          ],
           "tune_cap_materials": 6,
           "gives_token": "necromancy"
         },
@@ -797,8 +792,7 @@
               },
               "stats_text": "+40% duration"
             }
-          ],
-          "accessory": "mage_necro_acc_ghost_spirits",
+          ],
           "tune_cap_materials": 6,
           "gives_token": "necromancy"
         },
@@ -1220,8 +1214,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "paladin_crusader_acc_banner"
+          ]
         },
         {
           "id": "crusader_hammers",
@@ -1264,8 +1257,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "paladin_crusader_acc_hammers"
+          ]
         },
         {
           "id": "crusader_charge",
@@ -1308,8 +1300,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "paladin_crusader_acc_charge"
+          ]
         },
         {
           "id": "crusader_final",
@@ -1536,8 +1527,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "paladin_bastion_acc_guardian"
+          ]
         },
         {
           "id": "bastion_aura",
@@ -1579,8 +1569,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "paladin_bastion_acc_aura"
+          ]
         },
         {
           "id": "bastion_judgment",
@@ -1623,8 +1612,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "paladin_bastion_acc_judgment"
+          ]
         },
         {
           "id": "bastion_final",
@@ -2041,8 +2029,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "demon_butler_service_acc_footman"
+          ]
         },
         {
           "id": "service_sommelier",
@@ -2085,8 +2072,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "demon_butler_service_acc_sommelier"
+          ]
         },
         {
           "id": "service_valet",
@@ -2128,8 +2114,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "demon_butler_service_acc_valet"
+          ]
         },
         {
           "id": "service_final",
@@ -2354,8 +2339,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "demon_butler_time_acc_chime"
+          ]
         },
         {
           "id": "time_rewind",
@@ -2395,8 +2379,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "demon_butler_time_acc_rewind"
+          ]
         },
         {
           "id": "time_hourglass",
@@ -2439,8 +2422,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
-          "accessory": "demon_butler_time_acc_hourglass"
+          ]
         },
         {
           "id": "time_final",

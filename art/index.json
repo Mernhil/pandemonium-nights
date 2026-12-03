@@ -104,62 +104,8 @@
    "walk"
   ]
  },
- "demon_butler_service_acc_footman": {
-  "tres": "res://art/demon_butler_service_acc_footman/demon_butler_service_acc_footman.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "demon_butler_service_acc_sommelier": {
-  "tres": "res://art/demon_butler_service_acc_sommelier/demon_butler_service_acc_sommelier.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "demon_butler_service_acc_valet": {
-  "tres": "res://art/demon_butler_service_acc_valet/demon_butler_service_acc_valet.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
  "demon_butler_time": {
   "tres": "res://art/demon_butler_time/demon_butler_time.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "demon_butler_time_acc_chime": {
-  "tres": "res://art/demon_butler_time_acc_chime/demon_butler_time_acc_chime.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "demon_butler_time_acc_hourglass": {
-  "tres": "res://art/demon_butler_time_acc_hourglass/demon_butler_time_acc_hourglass.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "demon_butler_time_acc_rewind": {
-  "tres": "res://art/demon_butler_time_acc_rewind/demon_butler_time_acc_rewind.tres",
   "animations": [
    "attack",
    "hurt",
@@ -1194,33 +1140,6 @@
    "walk"
   ]
  },
- "mage_fire_acc_barrage_meteor": {
-  "tres": "res://art/mage_fire_acc_barrage_meteor/mage_fire_acc_barrage_meteor.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "mage_fire_acc_companion_feather": {
-  "tres": "res://art/mage_fire_acc_companion_feather/mage_fire_acc_companion_feather.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "mage_fire_acc_zone_hem": {
-  "tres": "res://art/mage_fire_acc_zone_hem/mage_fire_acc_zone_hem.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
  "mage_lich": {
   "tres": "res://art/mage_lich/mage_lich.tres",
   "animations": [
@@ -1239,33 +1158,6 @@
  },
  "mage_necro": {
   "tres": "res://art/mage_necro/mage_necro.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "mage_necro_acc_doctor_apron": {
-  "tres": "res://art/mage_necro_acc_doctor_apron/mage_necro_acc_doctor_apron.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "mage_necro_acc_ghost_spirits": {
-  "tres": "res://art/mage_necro_acc_ghost_spirits/mage_necro_acc_ghost_spirits.tres",
-  "animations": [
-   "attack",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "mage_necro_acc_poison_flasks": {
-  "tres": "res://art/mage_necro_acc_poison_flasks/mage_necro_acc_poison_flasks.tres",
   "animations": [
    "attack",
    "hurt",
@@ -1331,74 +1223,8 @@
    "walk"
   ]
  },
- "paladin_bastion_acc_aura": {
-  "tres": "res://art/paladin_bastion_acc_aura/paladin_bastion_acc_aura.tres",
-  "animations": [
-   "attack",
-   "attack_down",
-   "attack_up",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "paladin_bastion_acc_guardian": {
-  "tres": "res://art/paladin_bastion_acc_guardian/paladin_bastion_acc_guardian.tres",
-  "animations": [
-   "attack",
-   "attack_down",
-   "attack_up",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "paladin_bastion_acc_judgment": {
-  "tres": "res://art/paladin_bastion_acc_judgment/paladin_bastion_acc_judgment.tres",
-  "animations": [
-   "attack",
-   "attack_down",
-   "attack_up",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
  "paladin_crusader": {
   "tres": "res://art/paladin_crusader/paladin_crusader.tres",
-  "animations": [
-   "attack",
-   "attack_down",
-   "attack_up",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "paladin_crusader_acc_banner": {
-  "tres": "res://art/paladin_crusader_acc_banner/paladin_crusader_acc_banner.tres",
-  "animations": [
-   "attack",
-   "attack_down",
-   "attack_up",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "paladin_crusader_acc_charge": {
-  "tres": "res://art/paladin_crusader_acc_charge/paladin_crusader_acc_charge.tres",
-  "animations": [
-   "attack",
-   "attack_down",
-   "attack_up",
-   "hurt",
-   "idle",
-   "walk"
-  ]
- },
- "paladin_crusader_acc_hammers": {
-  "tres": "res://art/paladin_crusader_acc_hammers/paladin_crusader_acc_hammers.tres",
   "animations": [
    "attack",
    "attack_down",

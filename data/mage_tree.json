@@ -36,20 +36,17 @@
         {
           "id": "fire_companion",
           "role": "companion",
-          "adds": "a phoenix that flies around and attacks",
-          "accessory": "mage_fire_acc_companion_feather"
+          "adds": "a phoenix that flies around and attacks"
         },
         {
           "id": "fire_zone",
           "role": "zone",
-          "adds": "a trail of scorched ground that burns",
-          "accessory": "mage_fire_acc_zone_hem"
+          "adds": "a trail of scorched ground that burns"
         },
         {
           "id": "fire_barrage",
           "role": "barrage",
-          "adds": "a meteor shower on the densest group",
-          "accessory": "mage_fire_acc_barrage_meteor"
+          "adds": "a meteor shower on the densest group"
         }
       ],
       "final_class": {

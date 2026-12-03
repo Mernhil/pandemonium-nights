@@ -6,7 +6,7 @@ Godot 4.7 project with the art, data and design ready for Claude Code.
 
 1. Install [Godot 4.7](https://godotengine.org/download) (standard build, not .NET) and Python 3 with Pillow (`pip install pillow`).
 2. Unzip, then in this folder: `git init && git add -A && git commit -m "Starter repo"`.
-3. Open the folder in Godot once (Project Manager → Import → `project.godot`) and press F5: the asset preview shows the three heroes and the Fire Mage. Keys 1/2/3 toggle its accessories, A/W switch attack and walk.
+3. Open the folder in Godot once (Project Manager → Import → `project.godot`) and press F5: the asset preview shows the three heroes and the Fire Mage. A/W switch attack and walk.
 4. Open the folder with Claude Code. It reads `CLAUDE.md` automatically; ask it to start the vertical slice described there.
 
 ## Layout

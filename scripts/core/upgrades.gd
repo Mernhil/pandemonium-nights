@@ -281,17 +281,6 @@ static func look(hero: String) -> String:
 	return data()["heroes"][hero]["line_looks"].get(active_line(hero), hero)
 
 
-static func accessories(hero: String) -> Array[String]:
-	var out: Array[String] = []
-	if part(hero, current_part(hero)).has("look"):
-		return out  # the final class redesign already wears everything
-	for id: String in subclasses(hero):
-		var acc: String = part(hero, id).get("accessory", "")
-		if acc != "":
-			out.append(acc)
-	return out
-
-
 # --- Permanent Upgrades (coins) ----------------------------------------------------------------
 
 static func buff_tier(boon_id: String) -> int:
