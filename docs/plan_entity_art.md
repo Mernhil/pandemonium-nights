@@ -85,7 +85,7 @@ frame, a little dust is left at the colossus' feet. Sources: `tools/art/pixellab
 scripts: `docs/previews/pixellab/summons/`. 80 generations in this phase (55 images + 25 animations).
 Follow-up (user): PixelLab's dark palettes melted into the night background, so the brute, skeleton, red banner
 and flask carrier have their fill lifted (V ** 0.7-0.8) and a near-black outer edge (`work/bright.py`). The footman
-is try 1 with the Butler coat ramp of `summons.py`, a near-black outline and try 1's own head and wink face (pixel for pixel) copied onto
+is try 1 with the Butler coat ramp of `summons.py`, a near-black outline and try 1's whole head (horns, wink, eye; pixel for pixel, aligned by matching) put onto
 every upright frame (animate_image had smeared it into blobs; `work/footman_fix.py`). A footman redo and an imp
 redo (24×24 is too small for Pro Flash: noise) were not used; the imp is still the first PixelLab try. 90
 generations in this phase.
