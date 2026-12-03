@@ -79,8 +79,7 @@ for the Paladins, ghost idle + walk only. Prompts describe only the body's motio
 possible); floating extras removed, hurt = white flash of idle 0, ground shadow local. Holy Cleave still sits on the
 new Paladin shoulder. The Saint's halo, bent by PixelLab, is put back from the still (`fix_saint_halo.py`); the
 Mage walk was redone once with the same wording as the other walks (the first test dropped the staff). The Demon Butler line was dropped after failed tries and stays code-drawn.
-Open: accessory layers (`*_acc_*`) are still the old drawings and
-do not yet fit the new bodies (user to choose: redraw in code / PixelLab / hide). Review page and sheets:
+The subclass accessory layers were removed on main (user's choice), so none are fitted. Review page and sheets:
 `docs/previews/pixellab/heroes/`.
 
 ## PixelLab phase 2: summons (3 Dec 2026)
