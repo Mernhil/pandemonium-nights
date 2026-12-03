@@ -240,8 +240,7 @@ func _tick_banquet(delta: float) -> void:
 
 func _lay_banquet(at: Vector2) -> void:
 	var r := _m("service_3", 1, "tune_radius") * GameState.weapon_pct("size") * GameState.pct("area_pct")
-	var ring := combat.sprite("evo_banquet_ring", at, ground_layer, 0)
-	ring.scale = Vector2.ONE * (r / 48.0)
+	var ring := combat.sprite(GameData.sized("evo_banquet_ring", r / 48.0), at, ground_layer, 0)  # drawn at that size
 	var table := Sprite2D.new()
 	table.texture = load("res://art/props/fx_banquet_table.png")
 	table.offset = Vector2(0, -11)  # 40x26, ground (20, 24)

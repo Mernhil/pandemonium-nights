@@ -1235,6 +1235,281 @@ def nest_awaken(f, i, n, s):
             f.px(x, y, at(blood, .95)); f.px(x + 2, y, at(blood, .95))
 
 
+# ---------------------------------------------------------------- phase 4: objects and icons (same frame and anchor as before)
+
+@fx("fx_bell", 16, 18, 4, 120)
+def bell(f, i, n, s):
+    """The service bell over the Butler (loop): a brass bell swinging from its knob, clapper swinging back."""
+    br = PAL["brass"]; px_, py_ = 8, 1; a = math.sin(i / n * TAU) * .22
+    P = lambda x, y: (px_ + rot(x, y, a)[0], py_ + rot(x, y, a)[1])
+    f.glow(8, 10, 9, at(PAL["gold"], .7), .3)
+    f.line(*P(0, 0), *P(0, 2), at(br, .45))
+    body = [(-3, 3), (3, 3), (4.4, 9), (6.5, 12.5), (6.5, 14), (-6.5, 14), (-6.5, 12.5), (-4.4, 9)]
+    cl = P(-math.sin(a) * 9, 15.5)
+    f.disc(*cl, 1.2, at(br, .35))
+    f.poly([P(x, y) for x, y in body], at(br, .5))
+    f.poly([P(x, y) for x, y in [(-2.4, 3.5), (1, 3.5), (1.5, 9), (2, 12.5), (-5.5, 12.5), (-3.6, 9)]], at(br, .62))
+    f.line(*P(-1.6, 4.5), *P(-3.6, 11.5), at(br, .85))
+    f.line(*P(-6, 13.3), *P(6, 13.3), at(br, .35))
+    f.px(*P(-2, 5), (255, 255, 255))
+
+
+@fx("fx_hourglass", 16, 24, 4, 250)
+def hourglass(f, i, n, s):
+    """The pocket-watch hourglass (loop): brass frame, glass bulbs, gold sand running down."""
+    br, gl, sand = PAL["brass"], PAL["glass"], PAL["gold"]; t = i / n
+    f.glow(8, 12, 11, at(PAL["teal"], .6), .3)
+    top = [(4, 4), (12, 4), (8.5, 11.5), (7.5, 11.5)]; bot = [(7.5, 12.5), (8.5, 12.5), (12, 20), (4, 20)]
+    f.poly(top, at(gl, .4), .55); f.poly(bot, at(gl, .4), .55)
+    lv = 5 + t * 4.5                                    # top sand sinks
+    w = (11.5 - lv) / 7.5 * 4
+    if w > .4: f.poly([(8 - w, lv), (8 + w, lv), (8.3, 11.4), (7.7, 11.4)], at(sand, .6))
+    h = 2 + t * 3                                       # bottom pile grows
+    f.poly([(4.5, 19.5), (11.5, 19.5), (8, 19.5 - h)], at(sand, .55))
+    f.line(8, 19.5 - h, 8, 19.5, at(sand, .75))
+    for y in range(12, int(19.5 - h)):                  # the running stream
+        if (y + i) % 2 == 0: f.px(8, y, at(sand, .85))
+    f.line(5, 5, 7.3, 10.5, at(gl, .9), 1, .7); f.line(5, 19, 7.3, 13.5, at(gl, .8), 1, .5)
+    for y0 in (1, 20):
+        f.ell(8, y0 + 1.5, 6.5, 1.6, at(br, .45)); f.line(2.5, y0 + 1, 13.5, y0 + 1, at(br, .7))
+    for x in (2.5, 13.5): f.line(x, 3, x, 20, at(br, .55))
+    f.px(2.5, 6 + i * 3, at(br, .9))
+
+
+@fx("fx_halo", 24, 10, 4, 120)
+def halo(f, i, n, s):
+    """A holy halo (loop): a gold ring of light, two glints travelling round it."""
+    pal = PAL["holy"]; cx, cy = 12, 5
+    f.glow_ring(cx, cy, 9, 3, 2, at(pal, .7), .5)
+    f.ring(cx, cy, 9, 3, 1.6, at(pal, .6)); f.ring(cx, cy, 9, 3, .8, at(pal, .85), 1, (math.pi, TAU))
+    for q in range(2):
+        a = i / n * TAU + q * math.pi
+        f.px(cx + math.cos(a) * 9, cy + math.sin(a) * 3, (255, 255, 255))
+        f.glow(cx + math.cos(a) * 9, cy + math.sin(a) * 3, 3, at(pal, .9), .5)
+
+
+@fx("fx_ghost", 16, 18, 4, 120)
+def ghost(f, i, n, s):
+    """A mage's ghost (loop): a pale wisp bobbing, wavy tail, hollow eyes."""
+    pal = PAL["ice"]; oy = math.sin(i / n * TAU) * 1
+    f.glow(8, 9 + oy, 8, at(pal, .6), .45)
+    tail = [(3, 7 + oy), (13, 7 + oy)]
+    for k in range(11):
+        x = 13 - k
+        tail.append((x, 14 + oy + math.sin(x * 1.3 + i / n * TAU) * 1.5 + k * .1))
+    f.poly(tail, at(pal, .7), .85)
+    f.disc(8, 7 + oy, 5, at(pal, .7), .9)
+    f.disc(7, 6 + oy, 3, at(pal, .85), .9)
+    for x in (6, 10): f.px(x, 7 + oy, at(PAL["rune"], .05)); f.px(x, 8 + oy, at(PAL["rune"], .15))
+    f.px(8, 10 + oy, at(PAL["rune"], .15))
+
+
+@fx("fx_ghost_portal", 32, 40, 4, 110)
+def ghost_portal(f, i, n, s):
+    """A ghost portal (loop): an upright dark oval, its rim of pale spirit fire turning, motes drawn in."""
+    ice, deep = PAL["ice"], PAL["rune"]; cx, cy = 16, 20; rx, ry = 10, 16; t = i / n
+    f.glow_ell(cx, cy, rx + 3, ry + 3, at(ice, .6), .45)
+    f.ell(cx, cy, rx, ry, at(deep, .05), .95)
+    for q in range(30):                                  # inward spiral
+        u = q / 30; a = u * TAU * 1.6 + t * TAU
+        f.px(cx + math.cos(a) * rx * (1 - u) * .85, cy + math.sin(a) * ry * (1 - u) * .85, at(deep, .25 + u * .4), .9)
+    f.ring(cx, cy, rx, ry, 1.6, at(ice, .55))
+    for q in range(3):
+        a0 = q / 3 * TAU + t * TAU / 3
+        f.ring(cx, cy, rx, ry, 1, at(ice, .9), 1, (a0, a0 + 1.1))
+    r = Rng(301)
+    for q in range(5):
+        a = r.random() * TAU; u = (r.random() + t) % 1
+        f.px(cx + math.cos(a) * (rx + 4) * (1 - u), cy + math.sin(a) * (ry + 4) * (1 - u), at(ice, .9 - u * .4))
+
+
+def _living_sun(f, i, n, kind):
+    gold, fire = PAL["gold"], PAL["fire"]; cx, cy = 16, 16
+    k = 1.0 if kind == "idle" else (1.6, 1.3, 1.1)[i]
+    R = 6.5 * (1 if kind == "idle" else (1.15, 1.05, 1.0)[i])
+    f.glow(cx, cy, 13 * k, at(fire, .6), .55 * k)
+    for q in range(12):                                  # corona flames
+        a = q / 12 * TAU + i * .14
+        L = (3 + 2 * math.sin(q * 2.3 + i * 1.7)) * k
+        x0, y0 = cx + math.cos(a) * (R - 1), cy + math.sin(a) * (R - 1)
+        x1, y1 = cx + math.cos(a) * (R + L), cy + math.sin(a) * (R + L)
+        f.line(x0, y0, x1, y1, at(fire, .6), 2); f.line(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2, at(gold, .7))
+    f.disc(cx, cy, R, at(fire, .62)); f.disc(cx - .5, cy - .5, R - 1.5, at(gold, .6))
+    f.disc(cx - 1.5, cy - 1.5, R * .45, at(gold, .85)); f.px(cx - 2, cy - 2, (255, 255, 255))
+    if kind == "fire":
+        f.glow(cx, cy, 7, (255, 255, 230), (.9, .5, .2)[i])
+        if i < 2: f.glow_ring(cx, cy, R + 3 + i * 4, R + 3 + i * 4, 2, at(gold, .8), .7 - i * .3)
+
+
+fx("fx_living_sun_idle", 32, 32, 4, 120)(lambda f, i, n, s: _living_sun(f, i, n, "idle"))
+fx("fx_living_sun_fire", 32, 32, 3, (60, 80, 120), loop=False)(lambda f, i, n, s: _living_sun(f, i, n, "fire"))
+
+
+@fx("fx_orbit_shield", 14, 16, 2, (300, 120))
+def orbit_shield(f, i, n, s):
+    """An orbiting holy shield (loop): steel-blue face, gold rim and cross; a glint passes on frame 2."""
+    gold, face = PAL["holy"], PAL["ice"]
+    f.glow(7, 7, 7, at(gold, .7), .3 + .3 * i)
+    f.poly([(1, 1), (13, 1), (13, 8), (7, 15), (1, 8)], at(gold, .45))
+    f.poly([(2, 2), (12, 2), (12, 7.6), (7, 13.6), (2, 7.6)], at(face, .45))
+    f.poly([(2, 2), (7, 2), (7, 13.6), (2, 7.6)], at(face, .6))
+    f.line(7, 3, 7, 11, at(gold, .8)); f.line(4, 5.5, 10, 5.5, at(gold, .8)); f.px(7, 5.5, at(gold, .95))
+    if i == 1:
+        f.line(3, 9, 10, 2, (255, 255, 255), 1, .85); f.glow(7, 6, 5, (255, 255, 240), .5)
+
+
+@fx("fx_rune_mark", 16, 12, 4, (80, 300, 300, 120), loop=False)
+def rune_mark(f, i, n, s):
+    """A rune mark on a foe (one-shot): a violet circle draws, the rune burns bright, then fades."""
+    pal = PAL["rune"]; cx, cy = 8, 6; k = (.5, 1, .85, .4)[i]; rr = (.7, 1, 1, 1.05)[i]
+    f.glow_ell(cx, cy, 8, 5, at(pal, .7), .4 * k)
+    f.ring(cx, cy, 6.5 * rr, 4 * rr, 1, at(pal, .55 + .3 * k), .5 + .5 * k)
+    if i:                                                # the glyph: a diamond and a stroke
+        c = at(pal, .97 if i in (1, 2) else .7)
+        f.line(cx, cy - 3, cx + 2.5, cy, c, 1, k); f.line(cx + 2.5, cy, cx, cy + 3, c, 1, k)
+        f.line(cx, cy + 3, cx - 2.5, cy, c, 1, k); f.line(cx - 2.5, cy, cx, cy - 3, c, 1, k)
+        f.line(cx, cy - 1, cx, cy + 1, c, 1, k)
+        f.glow(cx, cy, 3, at(pal, .9), .5 * k)
+    if i == 1: f.px(cx, 0, (255, 255, 255)); f.px(cx, 1, at(pal, .9))
+
+
+def _elite(f, i, n, kind):
+    t = i / n; cx, cy = 8, 8
+    if kind == "swift":
+        pal = PAL["ice"]
+        for q, y in enumerate((4, 8, 12)):
+            x = 14 - ((t + q * .37) % 1) * 12
+            f.line(x, y, x + 5, y, at(pal, .55), 1, .8); f.px(x, y, at(pal, .95))
+            f.glow(x + 1, y, 2.5, at(pal, .7), .35)
+    elif kind == "armored":
+        pal = PAL["steel"]
+        f.glow(cx, cy, 7, at(pal, .7), .35)
+        f.poly([(3, 3), (13, 3), (13, 8), (8, 14), (3, 8)], at(pal, .4))
+        f.poly([(4, 4), (12, 4), (12, 7.6), (8, 12.6), (4, 7.6)], at(pal, .6))
+        f.poly([(4, 4), (8, 4), (8, 12.6), (4, 7.6)], at(pal, .72))
+        gx = 3 + t * 12
+        f.line(gx, 4, gx - 3, 11, (255, 255, 255), 1, .7)
+    elif kind == "splits":
+        pal = PAL["poison"]; d = 1 + 2.5 * (.5 - .5 * math.cos(t * TAU))
+        f.glow(cx, cy, 6, at(pal, .7), .4)
+        for sx in (-1, 1):
+            f.disc(cx + sx * d, cy, 2.6, at(pal, .5)); f.disc(cx + sx * d - .5, cy - .5, 1.4, at(pal, .8))
+        if d < 1.6: f.disc(cx, cy, 2.6, at(pal, .55))
+    elif kind == "summoner":
+        pal = PAL["toxic_purple"]
+        f.ring(cx, cy + 2, 6, 2.5, 1, at(pal, .45), .8)
+        for q in range(3):
+            a = t * TAU + q / 3 * TAU
+            for b in range(3):
+                aa = a - b * .35
+                f.px(cx + math.cos(aa) * 6, cy + 2 + math.sin(aa) * 2.5 - 3, at(pal, .95 - b * .25))
+            f.glow(cx + math.cos(a) * 6, cy - 1 + math.sin(a) * 2.5, 2.5, at(pal, .8), .5)
+    else:                                                # burning
+        pal = PAL["fire"]; r = Rng(311)
+        f.glow(cx, cy + 3, 6, at(pal, .6), .5)
+        for q in range(3):
+            ph = (r.random() + t) % 1
+            _tongue(f, 4 + q * 4, 14, (5 + 3 * r.random()) * (.5 + .5 * math.sin(ph * math.pi)), 2, pal, ph * .3)
+
+
+for _m in ("swift", "armored", "splits", "summoner", "burning"):
+    fx(f"fx_elite_{_m}", 16, 16, 4, 110)(lambda f, i, n, s, _m=_m: _elite(f, i, n, _m))
+
+
+@fx("fx_dash_dust", 32, 20, 4, (50, 60, 70, 80), loop=False)
+def dash_dust(f, i, n, s):
+    """Dash start (ground centre (16, 13), flipped with the dash): dust kicked back, pebbles flying."""
+    dust = PAL["dust"]; cx, cy = 16, 13; t = (i + .5) / n; k = 1 - t
+    r = Rng(321)
+    for q in range(5):
+        u = r.random(); x = cx + 2 - (4 + u * 10) * (.4 + .6 * t); y = cy - u * 2 * t
+        rr = (2 + u * 2.5) * (.6 + .6 * t)
+        f.disc(x, y, rr, at(dust, .5 + .2 * k), .4 + .5 * k)
+        f.disc(x - .5, y - .7, rr * .55, at(dust, .7 + .25 * k), .4 + .5 * k)
+    _debris(f, cx, cy, 13, t, _parts(322, 5, .9, math.pi - .45), dust, .5, .3, streak=False)
+
+
+@fx("fx_smoke", 60, 28, 4, 180, sizes=ZB(.5, 3.0))
+def smoke(f, i, n, s):
+    """Hellfire smoke on the ground (loop; radius 24 at size 1): dark billows rolling round."""
+    pal = PAL["smoke"]; cx, cy = f.w / 2, f.h / 2; rx, ry = 26 * s, 10 * s; t = i / n
+    r = Rng(331)
+    f.blob(cx, cy, rx * .85, ry * .75, at(pal, .3), .55, .15, 3 + t * 2)
+    for q in range(max(5, int(7 * s))):
+        a = r.random() * TAU + t * TAU / 4 * (1 if q % 2 else -1)
+        d = r.random() ** .5
+        x, y = cx + math.cos(a) * rx * d * .7, cy + math.sin(a) * ry * d * .5
+        rr = (6 + r.random() * 4) * s
+        f.ell(x, y, rr, rr * .7, at(pal, .4), .75)
+        f.ell(x - rr * .2, y - rr * .25, rr * .65, rr * .45, at(pal, .6), .75)
+        f.ell(x - rr * .35, y - rr * .4, rr * .3, rr * .2, at(pal, .8), .6)
+    f.glow_ell(cx, cy + 2 * s, rx * .5, ry * .4, at(PAL["hell"], .5), .18)
+
+
+@fx("evo_banquet_ring", 104, 80, 4, 110, sizes=ZB(.6, 2.65))
+def banquet_ring(f, i, n, s):
+    """Infernal Banquet (loop; radius 48 at size 1, ground centre at the frame centre): a ring of hellfire."""
+    hell, fire = PAL["hell"], PAL["fire"]; cx, cy = f.w / 2, f.h / 2; rx, ry = 44 * s, 20 * s
+    f.glow_ring(cx, cy, rx, ry, 4 * s, at(hell, .6), .45)
+    f.ring(cx, cy, rx, ry, max(1, 2 * s), at(hell, .45))
+    f.ring(cx, cy, rx, ry, 1, at(fire, .6), 1, (math.pi, TAU))
+    m = int(22 * s)
+    for q in range(m):
+        a = q / m * TAU + i / n * TAU / m * 2
+        x, y = cx + math.cos(a) * rx, cy + math.sin(a) * ry
+        ph = (q * .37 + i / n) % 1
+        _tongue(f, x, y, (8 + 8 * ((q * 7) % 5) / 5) * s * (.5 + .5 * math.sin(ph * math.pi)) * (1 if math.sin(a) > 0 else .7),
+                max(2.5, 3 * s), fire if q % 3 else hell, ph * .3)
+
+
+# ---------------------------------------------------------------- phase 4: telegraphs (readable first: clear red shapes, a glow, a pulse)
+
+TELE_MS = (150, 150, 150, 150, 120)                      # outline, pulse, filling, filling, flash: 720 ms as before
+
+
+def _tele(f, i, cx, cy, rx, ry, half=False):
+    pal = PAL["blood"]; fill = (0, .15, .45, .8, 1)[i]; pulse = (.5, 1, .6, 1, 1.4)[i]
+    f.glow_ring(cx, cy, rx, ry, 3, at(pal, .7), .35 * pulse)
+    f.ell(cx, cy, rx, ry, at(pal, .3), .3)
+    for y in range(int(cy - ry), int(cy + ry) + 1):      # hatching drifting outward
+        for x in range(int(cx - rx), int(cx + rx) + 1):
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= .96 and (x + y + i) % 6 == 0:
+                f.px(x, y, at(pal, .55), .55)
+    if fill:
+        if i == 4:
+            f.ell(cx, cy, rx, ry, at(pal, .75), .7)
+        else:
+            f.ell(cx, cy, rx * fill, ry * fill, at(pal, .45), .65)
+            f.ring(cx, cy, rx * fill, ry * fill, 1, at(pal, .7), .8)
+    f.ring(cx, cy, rx, ry, 2, at(pal, .7) if i < 4 else (255, 255, 255))
+    f.ring(cx, cy, rx, ry, 1, at(pal, .9) if i < 4 else (255, 255, 255), .9)
+    if half:
+        x0 = int(cx); f.col[:, :x0] = 0; f.lit[:, :x0] = 0
+
+
+fx("fx_telegraph_circle", 48, 28, 5, TELE_MS, loop=False)(lambda f, i, n, s: _tele(f, i, 24, 14, 22, 11))
+fx("fx_telegraph_circle_big", 100, 56, 5, TELE_MS, loop=False)(lambda f, i, n, s: _tele(f, i, 50, 28, 48, 24))
+fx("fx_telegraph_sweep", 128, 88, 5, TELE_MS, loop=False)(lambda f, i, n, s: _tele(f, i, 40, 60, 76, 24, True))
+
+
+def _tele_lane(f, i, n, half):
+    """A lane segment (tiles every 32 px along x): red edges, chevrons running forward, a soft glow."""
+    pal = PAL["blood"]; cy = f.h / 2
+    f.glow_band(cy, half + 2, at(pal, .6), .3)
+    f.col[int(cy - half):int(cy + half) + 1, :, :3] = at(pal, .3); f.col[int(cy - half):int(cy + half) + 1, :, 3] = 70
+    P = 8 if half < 8 else 16                           # chevrons point forward (+x) and run forward
+    for x in range(32):
+        for side in (-1, 1):
+            f.px(x, cy + side * half, at(pal, .85))
+        ph = (i * P // n - x) % P
+        for y in range(int(cy - half) + 1, int(cy + half)):
+            if abs(ph - abs(y - cy) * (P / 2) / max(half, 1)) < 1: f.px(x, y, at(pal, .7), .8)
+
+
+fx("fx_telegraph_line", 32, 12, 4, 60)(lambda f, i, n, s: _tele_lane(f, i, n, 4))
+fx("fx_telegraph_lane", 32, 56, 4, 60)(lambda f, i, n, s: _tele_lane(f, i, n, 26))
+
+
 # ---------------------------------------------------------------- build
 
 def build_fx_unify():

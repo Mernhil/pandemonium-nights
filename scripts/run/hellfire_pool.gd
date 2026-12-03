@@ -178,9 +178,8 @@ func _merge() -> void:
 
 
 func _smoke_at(at: Vector2) -> void:
-	var s := combat.sprite("fx_smoke", at, ground_layer, 1)
 	var r := _m("hellfire_2", 1, "tune_radius") * GameState.weapon_pct("smoke_size")
-	s.scale = Vector2.ONE * (r / 24.0)
+	var s := combat.sprite(GameData.sized("fx_smoke", r / 24.0), at, ground_layer, 1)  # drawn at that size
 	s.modulate.a = 0.85
 	_smokes.append({"pos": at, "left": _m("hellfire_2", 1, "tune_life"), "sprite": s, "r": r})
 

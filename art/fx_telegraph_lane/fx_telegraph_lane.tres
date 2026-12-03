@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_telegraph_lane/fx_telegraph_lane_0.png" id="1_48858"]
+[ext_resource type="Texture2D" path="res://art/fx_telegraph_lane/fx_telegraph_lane_1.png" id="2_67375"]
+[ext_resource type="Texture2D" path="res://art/fx_telegraph_lane/fx_telegraph_lane_2.png" id="3_22391"]
+[ext_resource type="Texture2D" path="res://art/fx_telegraph_lane/fx_telegraph_lane_3.png" id="4_57583"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.60,
+"texture": ExtResource("1_48858")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("2_67375")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("3_22391")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("4_57583")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

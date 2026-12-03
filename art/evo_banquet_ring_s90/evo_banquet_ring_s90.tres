@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/evo_banquet_ring_s90/evo_banquet_ring_s90_0.png" id="1_25591"]
+[ext_resource type="Texture2D" path="res://art/evo_banquet_ring_s90/evo_banquet_ring_s90_1.png" id="2_69250"]
+[ext_resource type="Texture2D" path="res://art/evo_banquet_ring_s90/evo_banquet_ring_s90_2.png" id="3_93460"]
+[ext_resource type="Texture2D" path="res://art/evo_banquet_ring_s90/evo_banquet_ring_s90_3.png" id="4_58260"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.10,
+"texture": ExtResource("1_25591")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("2_69250")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("3_93460")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("4_58260")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

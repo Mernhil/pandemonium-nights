@@ -1,22 +1,32 @@
-[gd_resource type="SpriteFrames" load_steps=4 format=3]
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fx_telegraph_circle_big/fx_telegraph_circle_big_0.png" id="1_36707"]
 [ext_resource type="Texture2D" path="res://art/fx_telegraph_circle_big/fx_telegraph_circle_big_1.png" id="2_84137"]
 [ext_resource type="Texture2D" path="res://art/fx_telegraph_circle_big/fx_telegraph_circle_big_2.png" id="3_55458"]
+[ext_resource type="Texture2D" path="res://art/fx_telegraph_circle_big/fx_telegraph_circle_big_3.png" id="4_53870"]
+[ext_resource type="Texture2D" path="res://art/fx_telegraph_circle_big/fx_telegraph_circle_big_4.png" id="5_25289"]
 
 [resource]
 animations = [{
 "frames": [{
-"duration": 3.00,
+"duration": 1.50,
 "texture": ExtResource("1_36707")
 },
 {
-"duration": 3.00,
+"duration": 1.50,
 "texture": ExtResource("2_84137")
 },
 {
-"duration": 1.20,
+"duration": 1.50,
 "texture": ExtResource("3_55458")
+},
+{
+"duration": 1.50,
+"texture": ExtResource("4_53870")
+},
+{
+"duration": 1.20,
+"texture": ExtResource("5_25289")
 }],
 "loop": false,
 "name": &"default",

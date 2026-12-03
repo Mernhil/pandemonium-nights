@@ -551,11 +551,11 @@ func _show_tele(e: Enemy, length: float) -> void:
 	ground_layer.add_child(root)
 	for k in int(ceil(length / 32.0)):
 		var s := AnimatedSprite2D.new()
-		s.sprite_frames = GameData.sprite_frames("fx_telegraph_line")
+		s.sprite_frames = GameData.sprite_frames("fx_telegraph_lane")
 		s.centered = false
-		s.offset = Vector2(0, -6)  # 32x12, centre-left origin
+		s.offset = Vector2(0, -28)  # 32x56, centre-left origin, drawn at half width 26
 		s.position = Vector2(k * 32, 0)
-		s.scale.y = (e.radius + float(e.def["tune_charge_width"])) / 6.0
+		s.scale.y = (e.radius + float(e.def["tune_charge_width"])) / 26.0  # 1.0 with today's numbers
 		s.play("default")
 		root.add_child(s)
 	e.tele = [root]
