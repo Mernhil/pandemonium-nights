@@ -28,6 +28,7 @@ timings). PixelLab calls cost the user money: only on the user's yes, within the
 balance after each try. Images: `create_image_pro_flash` (one image, 5 generations), one try per creature; the
 user decides on a redo, never retry on your own. Text descriptions only, never a picture as base or reference
 (animating a PixelLab-made sprite with `animate_image` is fine). Show the user previews of new art.
+**One look for all creatures** (user, 3 Dec 2026): `tools/art/vivid.py` runs in `build_art.py` on every creature frame, new animations included: solid pixels (no half-see-through fringe), dark ink outline, and dull creatures get more saturation and contrast so they match the vivid PixelLab ones. Ghosts and `_acc_` overlays are skipped. Do not undo it per sprite; tune it there.
 
 - **All sprites come from `art/`.** Load them through the generated SpriteFrames: `res://art/<key>/<key>.tres`. The list of keys and their animations is in `art/index.json`.
 - **Never draw, generate or download placeholder art** (no coloured rectangles, no Godot icon, no stock assets). If an asset is missing, stop and ask for it, and list it in `docs/missing_art.md`. A temporary stand-in is allowed only when the user agrees, and its file name must start with `TEMP_`.
