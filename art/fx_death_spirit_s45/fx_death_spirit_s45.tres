@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_death_spirit_s45/fx_death_spirit_s45_0.png" id="1_74549"]
+[ext_resource type="Texture2D" path="res://art/fx_death_spirit_s45/fx_death_spirit_s45_1.png" id="2_91834"]
+[ext_resource type="Texture2D" path="res://art/fx_death_spirit_s45/fx_death_spirit_s45_2.png" id="3_88570"]
+[ext_resource type="Texture2D" path="res://art/fx_death_spirit_s45/fx_death_spirit_s45_3.png" id="4_89329"]
+[ext_resource type="Texture2D" path="res://art/fx_death_spirit_s45/fx_death_spirit_s45_4.png" id="5_84164"]
+[ext_resource type="Texture2D" path="res://art/fx_death_spirit_s45/fx_death_spirit_s45_5.png" id="6_19889"]
+[ext_resource type="Texture2D" path="res://art/fx_death_spirit_s45/fx_death_spirit_s45_6.png" id="7_18300"]
+[ext_resource type="Texture2D" path="res://art/fx_death_spirit_s45/fx_death_spirit_s45_7.png" id="8_28874"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_74549")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("2_91834")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_88570")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("4_89329")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_84164")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("6_19889")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("7_18300")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("8_28874")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

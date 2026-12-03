@@ -1,0 +1,24 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_necro_beam_hit_s400/fx_necro_beam_hit_s400_0.png" id="1_33263"]
+[ext_resource type="Texture2D" path="res://art/fx_necro_beam_hit_s400/fx_necro_beam_hit_s400_1.png" id="2_38371"]
+[ext_resource type="Texture2D" path="res://art/fx_necro_beam_hit_s400/fx_necro_beam_hit_s400_2.png" id="3_65359"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.70,
+"texture": ExtResource("1_33263")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("2_38371")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("3_65359")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

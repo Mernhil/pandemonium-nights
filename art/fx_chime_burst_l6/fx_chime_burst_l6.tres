@@ -1,21 +1,12 @@
-[gd_resource type="SpriteFrames" load_steps=17 format=3]
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_0.png" id="1_91725"]
 [ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_1.png" id="2_35860"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_10.png" id="3_25625"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_11.png" id="4_26658"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_12.png" id="5_63799"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_13.png" id="6_32788"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_14.png" id="7_77583"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_15.png" id="8_39909"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_2.png" id="9_97560"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_3.png" id="10_98048"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_4.png" id="11_01555"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_5.png" id="12_22314"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_6.png" id="13_44454"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_7.png" id="14_15770"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_8.png" id="15_63396"]
-[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_9.png" id="16_67237"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_2.png" id="3_97560"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_3.png" id="4_98048"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_4.png" id="5_01555"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_5.png" id="6_22314"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_l6/fx_chime_burst_l6_6.png" id="7_44454"]
 
 [resource]
 animations = [{
@@ -29,59 +20,23 @@ animations = [{
 },
 {
 "duration": 0.50,
-"texture": ExtResource("9_97560")
+"texture": ExtResource("3_97560")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("10_98048")
+"texture": ExtResource("4_98048")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("11_01555")
+"texture": ExtResource("5_01555")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("12_22314")
+"texture": ExtResource("6_22314")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("13_44454")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("14_15770")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("15_63396")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("16_67237")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("3_25625")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("4_26658")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("5_63799")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("6_32788")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("7_77583")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("8_39909")
+"texture": ExtResource("7_44454")
 }],
 "loop": false,
 "name": &"default",

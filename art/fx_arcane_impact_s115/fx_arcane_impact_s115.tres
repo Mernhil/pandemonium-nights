@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_arcane_impact_s115/fx_arcane_impact_s115_0.png" id="1_32811"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_impact_s115/fx_arcane_impact_s115_1.png" id="2_81019"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_impact_s115/fx_arcane_impact_s115_2.png" id="3_38496"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_impact_s115/fx_arcane_impact_s115_3.png" id="4_46185"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_impact_s115/fx_arcane_impact_s115_4.png" id="5_31471"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_impact_s115/fx_arcane_impact_s115_5.png" id="6_51641"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_32811")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_81019")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_38496")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_46185")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_31471")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_51641")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

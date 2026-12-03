@@ -1,9 +1,10 @@
-[gd_resource type="SpriteFrames" load_steps=5 format=3]
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fx_blink/fx_blink_0.png" id="1_74846"]
 [ext_resource type="Texture2D" path="res://art/fx_blink/fx_blink_1.png" id="2_27973"]
 [ext_resource type="Texture2D" path="res://art/fx_blink/fx_blink_2.png" id="3_81673"]
 [ext_resource type="Texture2D" path="res://art/fx_blink/fx_blink_3.png" id="4_89041"]
+[ext_resource type="Texture2D" path="res://art/fx_blink/fx_blink_4.png" id="5_51194"]
 
 [resource]
 animations = [{
@@ -20,8 +21,12 @@ animations = [{
 "texture": ExtResource("3_81673")
 },
 {
-"duration": 0.90,
+"duration": 0.80,
 "texture": ExtResource("4_89041")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_51194")
 }],
 "loop": false,
 "name": &"default",

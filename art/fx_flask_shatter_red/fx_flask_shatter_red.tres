@@ -1,17 +1,12 @@
-[gd_resource type="SpriteFrames" load_steps=13 format=3]
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_0.png" id="1_51728"]
 [ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_1.png" id="2_17987"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_10.png" id="3_11828"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_11.png" id="4_11056"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_2.png" id="5_94300"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_3.png" id="6_19591"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_4.png" id="7_50967"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_5.png" id="8_88053"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_6.png" id="9_24807"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_7.png" id="10_26722"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_8.png" id="11_70997"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_9.png" id="12_15459"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_2.png" id="3_94300"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_3.png" id="4_19591"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_4.png" id="5_50967"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_5.png" id="6_88053"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_red/fx_flask_shatter_red_6.png" id="7_24807"]
 
 [resource]
 animations = [{
@@ -25,43 +20,23 @@ animations = [{
 },
 {
 "duration": 0.50,
-"texture": ExtResource("5_94300")
+"texture": ExtResource("3_94300")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("6_19591")
+"texture": ExtResource("4_19591")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("7_50967")
+"texture": ExtResource("5_50967")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("8_88053")
+"texture": ExtResource("6_88053")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("9_24807")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("10_26722")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("11_70997")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("12_15459")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("3_11828")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("4_11056")
+"texture": ExtResource("7_24807")
 }],
 "loop": false,
 "name": &"default",

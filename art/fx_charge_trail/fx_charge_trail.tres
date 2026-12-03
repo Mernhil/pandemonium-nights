@@ -9,23 +9,23 @@
 [resource]
 animations = [{
 "frames": [{
-"duration": 1.00,
+"duration": 0.70,
 "texture": ExtResource("1_56900")
 },
 {
-"duration": 1.00,
+"duration": 0.70,
 "texture": ExtResource("2_61809")
 },
 {
-"duration": 1.00,
+"duration": 0.70,
 "texture": ExtResource("3_70335")
 },
 {
-"duration": 1.00,
+"duration": 0.70,
 "texture": ExtResource("4_57031")
 },
 {
-"duration": 1.00,
+"duration": 0.70,
 "texture": ExtResource("5_67805")
 }],
 "loop": false,

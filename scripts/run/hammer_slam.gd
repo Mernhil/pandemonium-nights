@@ -182,9 +182,7 @@ func _tick_craters(delta: float) -> void:
 		if not near:
 			continue
 		c["flare_left"] = _m("crusader_final", 3, "tune_flare_every")
-		var f := combat.sprite("fx_crater_flare", at, get_parent(), 2)
-		f.offset = Vector2(0, -32)  # 128x128 drawn at 2x, ground centre (64, 96)
-		f.scale = Vector2.ONE * clampf(r / 44.0, 0.35, 1.0)
+		var f := combat.sprite(GameData.sized("fx_crater_flare", clampf(r / 44.0, 0.35, 1.0)), at, get_parent(), 2)  # ground centre = frame centre
 		f.animation_finished.connect(f.queue_free)
 		for e in enemies.query_circle(at, r * 1.2):
 			combat.hit(e, float(c["slam"]) * _m("crusader_final", 3, "tune_flare_ratio"), "slam")

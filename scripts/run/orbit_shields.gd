@@ -179,8 +179,7 @@ func _tick_trail(delta: float) -> void:
 	if _trail_left <= 0.0:
 		_trail_left = _m("bastion_1", 6, "tune_every")
 		for sh in _shields:
-			var s := combat.sprite("fx_holy_fire", sh["pos"] + Vector2(0, 12), ground_layer, 0)
-			s.scale = Vector2.ONE * 0.5
+			var s := combat.sprite(GameData.sized("fx_holy_fire", 0.5), sh["pos"] + Vector2(0, 12), ground_layer, 0)
 			_trail.append({"pos": sh["pos"] + Vector2(0, 12), "left": _m("bastion_1", 6, "tune_life"), "sprite": s})
 	_trail_tick -= delta
 	var tick := _trail_tick <= 0.0

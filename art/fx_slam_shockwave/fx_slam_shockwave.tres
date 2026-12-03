@@ -1,97 +1,47 @@
-[gd_resource type="SpriteFrames" load_steps=19 format=3]
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_0.png" id="1_63319"]
 [ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_1.png" id="2_65236"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_10.png" id="3_78621"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_11.png" id="4_53303"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_12.png" id="5_99409"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_13.png" id="6_42196"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_14.png" id="7_23421"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_15.png" id="8_16606"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_16.png" id="9_67182"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_17.png" id="10_19848"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_2.png" id="11_80544"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_3.png" id="12_60647"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_4.png" id="13_75567"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_5.png" id="14_10395"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_6.png" id="15_55728"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_7.png" id="16_74538"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_8.png" id="17_03584"]
-[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_9.png" id="18_70087"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_2.png" id="3_80544"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_3.png" id="4_60647"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_4.png" id="5_75567"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_5.png" id="6_10395"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_6.png" id="7_55728"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave/fx_slam_shockwave_7.png" id="8_74538"]
 
 [resource]
 animations = [{
 "frames": [{
-"duration": 0.67,
+"duration": 0.50,
 "texture": ExtResource("1_63319")
 },
 {
-"duration": 0.67,
+"duration": 0.50,
 "texture": ExtResource("2_65236")
 },
 {
-"duration": 0.67,
-"texture": ExtResource("11_80544")
+"duration": 0.50,
+"texture": ExtResource("3_80544")
 },
 {
-"duration": 0.67,
-"texture": ExtResource("12_60647")
+"duration": 0.50,
+"texture": ExtResource("4_60647")
 },
 {
-"duration": 0.67,
-"texture": ExtResource("13_75567")
+"duration": 0.50,
+"texture": ExtResource("5_75567")
 },
 {
-"duration": 0.67,
-"texture": ExtResource("14_10395")
+"duration": 0.50,
+"texture": ExtResource("6_10395")
 },
 {
-"duration": 0.67,
-"texture": ExtResource("15_55728")
+"duration": 0.50,
+"texture": ExtResource("7_55728")
 },
 {
-"duration": 0.67,
-"texture": ExtResource("16_74538")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("17_03584")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("18_70087")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("3_78621")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("4_53303")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("5_99409")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("6_42196")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("7_23421")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("8_16606")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("9_67182")
-},
-{
-"duration": 0.67,
-"texture": ExtResource("10_19848")
+"duration": 0.50,
+"texture": ExtResource("8_74538")
 }],
 "loop": false,
 "name": &"default",

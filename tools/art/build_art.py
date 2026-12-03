@@ -114,6 +114,8 @@ def main():
         with open(os.path.join(ART, key, key + ".tres"), "w") as fh: fh.write(tres(key, anims, files))
     index = {k: {"tres": f"res://art/{k}/{k}.tres", "animations": sorted(v)} for k, v in sorted(groups.items())}
     with open(os.path.join(ART, "index.json"), "w") as fh: json.dump(index, fh, indent=1)
+    from pixelfx_import import SIZES as pixelfx_sizes
+    fx_sizes = {k: v for k, v in sorted({**pixelfx_sizes, **fx_sizes}.items())}
     with open(os.path.join(ART, "fx_sizes.json"), "w") as fh: json.dump(fx_sizes, fh, indent=1)
     print(f"{len(S)} sprites, {len(groups)} SpriteFrames -> {ART}")
 

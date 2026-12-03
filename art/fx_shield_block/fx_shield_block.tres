@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=9 format=3]
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fx_shield_block/fx_shield_block_0.png" id="1_44023"]
 [ext_resource type="Texture2D" path="res://art/fx_shield_block/fx_shield_block_1.png" id="2_16048"]
@@ -6,8 +6,6 @@
 [ext_resource type="Texture2D" path="res://art/fx_shield_block/fx_shield_block_3.png" id="4_81525"]
 [ext_resource type="Texture2D" path="res://art/fx_shield_block/fx_shield_block_4.png" id="5_24166"]
 [ext_resource type="Texture2D" path="res://art/fx_shield_block/fx_shield_block_5.png" id="6_05159"]
-[ext_resource type="Texture2D" path="res://art/fx_shield_block/fx_shield_block_6.png" id="7_91868"]
-[ext_resource type="Texture2D" path="res://art/fx_shield_block/fx_shield_block_7.png" id="8_66765"]
 
 [resource]
 animations = [{
@@ -34,14 +32,6 @@ animations = [{
 {
 "duration": 0.50,
 "texture": ExtResource("6_05159")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("7_91868")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("8_66765")
 }],
 "loop": false,
 "name": &"default",

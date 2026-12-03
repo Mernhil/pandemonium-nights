@@ -89,8 +89,7 @@ func _on_killed(e: EnemyManager.Enemy) -> void:
 func _supernova() -> void:
 	var player := combat.player
 	var r := _m(1, "tune_supernova_radius") * GameState.pct("area_pct")
-	var nova := combat.sprite("fx_supernova", player.position + Vector2(0, -8), get_parent(), 9)
-	nova.scale = Vector2.ONE * (r * 2.0 / 160.0)
+	var nova := combat.sprite(GameData.sized("fx_supernova", r / 80.0), player.position + Vector2(0, -8), get_parent(), 9)  # ring radius 80 at size 1
 	nova.animation_finished.connect(nova.queue_free)
 	combat.sfx.play("mage_fire_explosion", -2.0)
 	var base := float(GameData.weapon("rune_bolt")["tune_damage"]) * GameState.weapon_pct("damage")

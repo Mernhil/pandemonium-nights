@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_shield_block_l6_s115/fx_shield_block_l6_s115_0.png" id="1_32421"]
+[ext_resource type="Texture2D" path="res://art/fx_shield_block_l6_s115/fx_shield_block_l6_s115_1.png" id="2_44700"]
+[ext_resource type="Texture2D" path="res://art/fx_shield_block_l6_s115/fx_shield_block_l6_s115_2.png" id="3_85000"]
+[ext_resource type="Texture2D" path="res://art/fx_shield_block_l6_s115/fx_shield_block_l6_s115_3.png" id="4_80604"]
+[ext_resource type="Texture2D" path="res://art/fx_shield_block_l6_s115/fx_shield_block_l6_s115_4.png" id="5_53290"]
+[ext_resource type="Texture2D" path="res://art/fx_shield_block_l6_s115/fx_shield_block_l6_s115_5.png" id="6_89008"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_32421")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_44700")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_85000")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_80604")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_53290")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_89008")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_arcane_mark_s350/fx_arcane_mark_s350_0.png" id="1_46065"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_mark_s350/fx_arcane_mark_s350_1.png" id="2_65449"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_mark_s350/fx_arcane_mark_s350_2.png" id="3_94983"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_mark_s350/fx_arcane_mark_s350_3.png" id="4_83994"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_mark_s350/fx_arcane_mark_s350_4.png" id="5_91852"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_mark_s350/fx_arcane_mark_s350_5.png" id="6_53746"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_mark_s350/fx_arcane_mark_s350_6.png" id="7_88313"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_mark_s350/fx_arcane_mark_s350_7.png" id="8_87490"]
+[ext_resource type="Texture2D" path="res://art/fx_arcane_mark_s350/fx_arcane_mark_s350_8.png" id="9_18378"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_46065")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_65449")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_94983")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_83994")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_91852")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_53746")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_88313")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_87490")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_18378")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

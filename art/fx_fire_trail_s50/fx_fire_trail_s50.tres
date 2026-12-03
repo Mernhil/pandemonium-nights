@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_fire_trail_s50/fx_fire_trail_s50_0.png" id="1_46017"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_trail_s50/fx_fire_trail_s50_1.png" id="2_11158"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_trail_s50/fx_fire_trail_s50_2.png" id="3_56202"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_trail_s50/fx_fire_trail_s50_3.png" id="4_37360"]
+[ext_resource type="Texture2D" path="res://art/fx_fire_trail_s50/fx_fire_trail_s50_4.png" id="5_63903"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_46017")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("2_11158")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_56202")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("4_37360")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_63903")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

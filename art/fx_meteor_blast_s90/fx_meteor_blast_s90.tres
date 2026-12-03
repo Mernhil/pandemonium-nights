@@ -1,0 +1,64 @@
+[gd_resource type="SpriteFrames" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_0.png" id="1_57329"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_1.png" id="2_87077"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_10.png" id="3_57264"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_2.png" id="4_86898"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_3.png" id="5_48691"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_4.png" id="6_36059"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_5.png" id="7_42432"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_6.png" id="8_99897"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_7.png" id="9_32518"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_8.png" id="10_69743"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s90/fx_meteor_blast_s90_9.png" id="11_34913"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_57329")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_87077")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_86898")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_48691")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_36059")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_42432")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_99897")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_32518")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("10_69743")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("11_34913")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_57264")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

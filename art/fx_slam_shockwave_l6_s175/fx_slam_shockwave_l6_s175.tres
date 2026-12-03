@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave_l6_s175/fx_slam_shockwave_l6_s175_0.png" id="1_93284"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave_l6_s175/fx_slam_shockwave_l6_s175_1.png" id="2_22246"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave_l6_s175/fx_slam_shockwave_l6_s175_2.png" id="3_08487"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave_l6_s175/fx_slam_shockwave_l6_s175_3.png" id="4_40076"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave_l6_s175/fx_slam_shockwave_l6_s175_4.png" id="5_08017"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave_l6_s175/fx_slam_shockwave_l6_s175_5.png" id="6_64952"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave_l6_s175/fx_slam_shockwave_l6_s175_6.png" id="7_43333"]
+[ext_resource type="Texture2D" path="res://art/fx_slam_shockwave_l6_s175/fx_slam_shockwave_l6_s175_7.png" id="8_94272"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_93284")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_22246")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_08487")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_40076")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_08017")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_64952")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_43333")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_94272")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

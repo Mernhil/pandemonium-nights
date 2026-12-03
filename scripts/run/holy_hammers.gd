@@ -53,8 +53,7 @@ func drop_on(at: Vector2, n: int) -> void:
 
 func _impact(at: Vector2, giant: bool) -> void:
 	var r := _m(1, "tune_radius") * GameState.spct(PART, "size") * GameState.pct("area_pct") * (_m(6, "tune_scale") if giant else 1.0)
-	var wave := combat.sprite("fx_hammer_impact", at, ground_layer, 1)
-	wave.scale = Vector2.ONE * (r / 32.0)
+	var wave := combat.sprite(GameData.sized("fx_hammer_impact", r / 32.0), at, ground_layer, 1)  # drawn at that size
 	wave.animation_finished.connect(wave.queue_free)
 	combat.sfx.play("paladin_holy_cleave", -8.0)
 	for e in combat.enemies.query_circle(at, r):
@@ -62,8 +61,7 @@ func _impact(at: Vector2, giant: bool) -> void:
 		if GameState.has(PART, 5):
 			e.stun_left = maxf(e.stun_left, _m(5, "tune_stun"))
 	if giant:
-		var fire := combat.sprite("fx_holy_fire", at, ground_layer, 0)
-		fire.scale = Vector2.ONE * (r / 24.0)
+		var fire := combat.sprite(GameData.sized("fx_holy_fire", r / 24.0), at, ground_layer, 0)  # drawn at that size
 		_fires.append({"pos": at, "left": _m(6, "tune_fire_life"), "sprite": fire, "r": r})
 
 

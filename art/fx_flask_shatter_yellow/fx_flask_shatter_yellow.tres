@@ -1,17 +1,12 @@
-[gd_resource type="SpriteFrames" load_steps=13 format=3]
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_0.png" id="1_63479"]
 [ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_1.png" id="2_79884"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_10.png" id="3_27094"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_11.png" id="4_67952"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_2.png" id="5_06837"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_3.png" id="6_82506"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_4.png" id="7_78672"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_5.png" id="8_56593"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_6.png" id="9_88610"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_7.png" id="10_55312"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_8.png" id="11_65280"]
-[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_9.png" id="12_60111"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_2.png" id="3_06837"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_3.png" id="4_82506"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_4.png" id="5_78672"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_5.png" id="6_56593"]
+[ext_resource type="Texture2D" path="res://art/fx_flask_shatter_yellow/fx_flask_shatter_yellow_6.png" id="7_88610"]
 
 [resource]
 animations = [{
@@ -25,43 +20,23 @@ animations = [{
 },
 {
 "duration": 0.50,
-"texture": ExtResource("5_06837")
+"texture": ExtResource("3_06837")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("6_82506")
+"texture": ExtResource("4_82506")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("7_78672")
+"texture": ExtResource("5_78672")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("8_56593")
+"texture": ExtResource("6_56593")
 },
 {
 "duration": 0.50,
-"texture": ExtResource("9_88610")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("10_55312")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("11_65280")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("12_60111")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("3_27094")
-},
-{
-"duration": 0.50,
-"texture": ExtResource("4_67952")
+"texture": ExtResource("7_88610")
 }],
 "loop": false,
 "name": &"default",

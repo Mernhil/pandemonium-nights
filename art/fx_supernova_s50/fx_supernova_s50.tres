@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_supernova_s50/fx_supernova_s50_0.png" id="1_86524"]
+[ext_resource type="Texture2D" path="res://art/fx_supernova_s50/fx_supernova_s50_1.png" id="2_82740"]
+[ext_resource type="Texture2D" path="res://art/fx_supernova_s50/fx_supernova_s50_2.png" id="3_28694"]
+[ext_resource type="Texture2D" path="res://art/fx_supernova_s50/fx_supernova_s50_3.png" id="4_30890"]
+[ext_resource type="Texture2D" path="res://art/fx_supernova_s50/fx_supernova_s50_4.png" id="5_35365"]
+[ext_resource type="Texture2D" path="res://art/fx_supernova_s50/fx_supernova_s50_5.png" id="6_21702"]
+[ext_resource type="Texture2D" path="res://art/fx_supernova_s50/fx_supernova_s50_6.png" id="7_63185"]
+[ext_resource type="Texture2D" path="res://art/fx_supernova_s50/fx_supernova_s50_7.png" id="8_46878"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.40,
+"texture": ExtResource("1_86524")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_82740")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("3_28694")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("4_30890")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("5_35365")
+},
+{
+"duration": 0.90,
+"texture": ExtResource("6_21702")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("7_63185")
+},
+{
+"duration": 1.40,
+"texture": ExtResource("8_46878")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

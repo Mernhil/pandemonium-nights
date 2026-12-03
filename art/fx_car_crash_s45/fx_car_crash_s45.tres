@@ -1,0 +1,109 @@
+[gd_resource type="SpriteFrames" load_steps=21 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_0.png" id="1_08109"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_1.png" id="2_73288"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_10.png" id="3_84490"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_11.png" id="4_58096"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_12.png" id="5_07909"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_13.png" id="6_80657"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_14.png" id="7_37643"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_15.png" id="8_92745"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_16.png" id="9_38088"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_17.png" id="10_00958"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_18.png" id="11_46038"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_19.png" id="12_84230"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_2.png" id="13_50952"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_3.png" id="14_94217"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_4.png" id="15_55647"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_5.png" id="16_10725"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_6.png" id="17_48828"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_7.png" id="18_49648"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_8.png" id="19_03233"]
+[ext_resource type="Texture2D" path="res://art/fx_car_crash_s45/fx_car_crash_s45_9.png" id="20_65685"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.01,
+"texture": ExtResource("1_08109")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("2_73288")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("13_50952")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("14_94217")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("15_55647")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("16_10725")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("17_48828")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("18_49648")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("19_03233")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("20_65685")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("3_84490")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("4_58096")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("5_07909")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("6_80657")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("7_37643")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("8_92745")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("9_38088")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("10_00958")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("11_46038")
+},
+{
+"duration": 2.01,
+"texture": ExtResource("12_84230")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

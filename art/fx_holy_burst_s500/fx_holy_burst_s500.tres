@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_holy_burst_s500/fx_holy_burst_s500_0.png" id="1_97677"]
+[ext_resource type="Texture2D" path="res://art/fx_holy_burst_s500/fx_holy_burst_s500_1.png" id="2_56220"]
+[ext_resource type="Texture2D" path="res://art/fx_holy_burst_s500/fx_holy_burst_s500_2.png" id="3_01286"]
+[ext_resource type="Texture2D" path="res://art/fx_holy_burst_s500/fx_holy_burst_s500_3.png" id="4_43827"]
+[ext_resource type="Texture2D" path="res://art/fx_holy_burst_s500/fx_holy_burst_s500_4.png" id="5_42497"]
+[ext_resource type="Texture2D" path="res://art/fx_holy_burst_s500/fx_holy_burst_s500_5.png" id="6_68129"]
+[ext_resource type="Texture2D" path="res://art/fx_holy_burst_s500/fx_holy_burst_s500_6.png" id="7_80342"]
+[ext_resource type="Texture2D" path="res://art/fx_holy_burst_s500/fx_holy_burst_s500_7.png" id="8_84176"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_97677")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_56220")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_01286")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_43827")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_42497")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_68129")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_80342")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_84176")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

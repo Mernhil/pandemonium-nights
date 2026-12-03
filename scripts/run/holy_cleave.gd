@@ -200,8 +200,7 @@ func _spin() -> void:
 	if GameState.has("radiance_3", 3):
 		for e in enemies.query_circle(origin, reach * 1.6):
 			e.push = (origin - e.center()).normalized() * _m("radiance_3", 3, "tune_pull")
-	var s := combat.sprite("fx_spin_cleave", origin, self, 1)
-	s.scale = Vector2.ONE * (reach / 44.0)
+	var s := combat.sprite(GameData.sized("fx_spin_cleave", reach / 44.0), origin, self, 1)  # reach 44 at size 1
 	s.animation_finished.connect(s.queue_free)
 	player.play_attack("attack")
 	combat.sfx.play(def["sfx_fire"], -6.0)

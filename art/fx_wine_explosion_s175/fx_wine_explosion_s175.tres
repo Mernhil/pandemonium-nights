@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_wine_explosion_s175/fx_wine_explosion_s175_0.png" id="1_22332"]
+[ext_resource type="Texture2D" path="res://art/fx_wine_explosion_s175/fx_wine_explosion_s175_1.png" id="2_26393"]
+[ext_resource type="Texture2D" path="res://art/fx_wine_explosion_s175/fx_wine_explosion_s175_2.png" id="3_22324"]
+[ext_resource type="Texture2D" path="res://art/fx_wine_explosion_s175/fx_wine_explosion_s175_3.png" id="4_72476"]
+[ext_resource type="Texture2D" path="res://art/fx_wine_explosion_s175/fx_wine_explosion_s175_4.png" id="5_21398"]
+[ext_resource type="Texture2D" path="res://art/fx_wine_explosion_s175/fx_wine_explosion_s175_5.png" id="6_92484"]
+[ext_resource type="Texture2D" path="res://art/fx_wine_explosion_s175/fx_wine_explosion_s175_6.png" id="7_55659"]
+[ext_resource type="Texture2D" path="res://art/fx_wine_explosion_s175/fx_wine_explosion_s175_7.png" id="8_67040"]
+[ext_resource type="Texture2D" path="res://art/fx_wine_explosion_s175/fx_wine_explosion_s175_8.png" id="9_79199"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_22332")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_26393")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_22324")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_72476")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_21398")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_92484")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_55659")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_67040")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_79199")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80_0.png" id="1_31301"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80_1.png" id="2_67522"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80_2.png" id="3_45871"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80_3.png" id="4_17589"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80_4.png" id="5_74375"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80_5.png" id="6_20699"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80_6.png" id="7_06972"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80_7.png" id="8_21135"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80_8.png" id="9_63164"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_31301")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_67522")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_45871")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_17589")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_74375")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_20699")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_06972")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_21135")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_63164")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

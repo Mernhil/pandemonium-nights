@@ -42,6 +42,7 @@ PAL = {k: [hexc(c) for c in v] for k, v in dict(
     neon=["#1a0516", "#3d0a33", "#701560", "#b0228f", "#f53cd1", "#ff86e6", "#ffd2f6", "#ffffff"],
     rope=["#140c08", "#2e1c10", "#4c3018", "#6e4a26", "#946838", "#b88c54", "#dcb87c"],
     stone=["#0e0e12", "#1c1c24", "#2c2c38", "#42424f", "#5c5c6b", "#7d7d8c", "#a4a4b2", "#d0d0da"],
+    dust=["#1c1610", "#33281c", "#4f3f2c", "#6e5a40", "#927a58", "#b89f78", "#dcc8a2"],
     ice=["#0c1430", "#162c5c", "#1f4f94", "#2f7fcc", "#58b4ec", "#9bdcff", "#d8f4ff", "#ffffff"],
     glass=["#0c1418", "#1a2c34", "#2c4a56", "#467080", "#6c9cae", "#a4ccdc", "#e0f6ff", "#ffffff"],
 ).items()}

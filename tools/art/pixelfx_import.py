@@ -80,6 +80,22 @@ def _half(im):
     return out
 
 
+def _reduce(im, s):
+    """Smaller copy at size s (< 1) with the _half rule: each new pixel keeps the most opaque, then brightest,
+    source pixel of its block, so the effect keeps 1-pixel sparks and its pixels stay 1:1 in the game."""
+    W, H = max(1, round(im.width * s)), max(1, round(im.height * s))
+    src = im.load(); out = Image.new("RGBA", (W, H)); o = out.load(); k = 1 / s
+    for y in range(H):
+        for x in range(W):
+            px = [src[min(im.width - 1, int(x * k + dx)), min(im.height - 1, int(y * k + dy))]
+                  for dx in range(max(1, int(k + .5))) for dy in range(max(1, int(k + .5)))]
+            o[x, y] = max(px, key=lambda c: (c[3], c[0] + c[1] + c[2]))
+    return out
+
+
+SIZES = {}   # key -> sizes drawn ("sizes" in the list), merged into art/fx_sizes.json by build_art.py
+
+
 def _trim(frames):
     """crop every frame to the union of what they draw, symmetric round the centre (the pivot stays centred)."""
     W, H = frames[0].size; cx, cy = W // 2, H // 2; hw = hh = 1
@@ -108,6 +124,13 @@ def build_pixelfx(refresh=False):
         names = [f"{key}_{i}" for i in range(len(frames))]
         for n, im in zip(names, frames): S[n] = im
         A[key] = dict(frames=names, ms=ms, loop=bool(cfg.get("loop", False)))
+        for s in cfg.get("sizes", []):                               # shown smaller in the game: drawn at that size
+            if abs(s - 1) < 1e-6: continue
+            k = f"{key}_s{round(s * 100)}"
+            small = _trim([_reduce(im, s) for im in frames])
+            A[k] = dict(frames=[f"{k}_{i}" for i in range(len(small))], ms=ms, loop=A[key]["loop"])
+            for n, im in zip(A[k]["frames"], small): S[n] = im
+        if cfg.get("sizes"): SIZES[key] = sorted(set([1.0] + cfg["sizes"]))
     return S, A
 
 

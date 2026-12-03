@@ -1,62 +1,52 @@
-[gd_resource type="SpriteFrames" load_steps=12 format=3]
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_0.png" id="1_88392"]
 [ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_1.png" id="2_38240"]
-[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_10.png" id="3_54286"]
-[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_2.png" id="4_31535"]
-[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_3.png" id="5_27474"]
-[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_4.png" id="6_88594"]
-[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_5.png" id="7_77213"]
-[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_6.png" id="8_03297"]
-[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_7.png" id="9_32210"]
-[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_8.png" id="10_97828"]
-[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_9.png" id="11_69529"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_2.png" id="3_31535"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_3.png" id="4_27474"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_4.png" id="5_88594"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_5.png" id="6_77213"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_6.png" id="7_03297"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_7.png" id="8_32210"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst/fx_rewind_burst_8.png" id="9_97828"]
 
 [resource]
 animations = [{
 "frames": [{
-"duration": 1.00,
+"duration": 0.50,
 "texture": ExtResource("1_88392")
 },
 {
-"duration": 1.00,
+"duration": 0.50,
 "texture": ExtResource("2_38240")
 },
 {
-"duration": 1.00,
-"texture": ExtResource("4_31535")
+"duration": 0.50,
+"texture": ExtResource("3_31535")
 },
 {
-"duration": 1.00,
-"texture": ExtResource("5_27474")
+"duration": 0.50,
+"texture": ExtResource("4_27474")
 },
 {
-"duration": 1.00,
-"texture": ExtResource("6_88594")
+"duration": 0.50,
+"texture": ExtResource("5_88594")
 },
 {
-"duration": 1.00,
-"texture": ExtResource("7_77213")
+"duration": 0.50,
+"texture": ExtResource("6_77213")
 },
 {
-"duration": 1.00,
-"texture": ExtResource("8_03297")
+"duration": 0.50,
+"texture": ExtResource("7_03297")
 },
 {
-"duration": 1.00,
-"texture": ExtResource("9_32210")
+"duration": 0.50,
+"texture": ExtResource("8_32210")
 },
 {
-"duration": 1.00,
-"texture": ExtResource("10_97828")
-},
-{
-"duration": 1.00,
-"texture": ExtResource("11_69529")
-},
-{
-"duration": 1.00,
-"texture": ExtResource("3_54286")
+"duration": 0.50,
+"texture": ExtResource("9_97828")
 }],
 "loop": false,
 "name": &"default",

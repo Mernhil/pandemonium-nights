@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_s115/fx_chime_burst_s115_0.png" id="1_42365"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_s115/fx_chime_burst_s115_1.png" id="2_97147"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_s115/fx_chime_burst_s115_2.png" id="3_00381"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_s115/fx_chime_burst_s115_3.png" id="4_85111"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_s115/fx_chime_burst_s115_4.png" id="5_67093"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_s115/fx_chime_burst_s115_5.png" id="6_64321"]
+[ext_resource type="Texture2D" path="res://art/fx_chime_burst_s115/fx_chime_burst_s115_6.png" id="7_72619"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_42365")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_97147")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_00381")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_85111")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_67093")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_64321")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_72619")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_dawn_slam_s90/fx_dawn_slam_s90_0.png" id="1_03560"]
+[ext_resource type="Texture2D" path="res://art/fx_dawn_slam_s90/fx_dawn_slam_s90_1.png" id="2_48826"]
+[ext_resource type="Texture2D" path="res://art/fx_dawn_slam_s90/fx_dawn_slam_s90_2.png" id="3_82913"]
+[ext_resource type="Texture2D" path="res://art/fx_dawn_slam_s90/fx_dawn_slam_s90_3.png" id="4_39299"]
+[ext_resource type="Texture2D" path="res://art/fx_dawn_slam_s90/fx_dawn_slam_s90_4.png" id="5_61398"]
+[ext_resource type="Texture2D" path="res://art/fx_dawn_slam_s90/fx_dawn_slam_s90_5.png" id="6_25104"]
+[ext_resource type="Texture2D" path="res://art/fx_dawn_slam_s90/fx_dawn_slam_s90_6.png" id="7_26403"]
+[ext_resource type="Texture2D" path="res://art/fx_dawn_slam_s90/fx_dawn_slam_s90_7.png" id="8_92603"]
+[ext_resource type="Texture2D" path="res://art/fx_dawn_slam_s90/fx_dawn_slam_s90_8.png" id="9_18897"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.55,
+"texture": ExtResource("1_03560")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("2_48826")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("3_82913")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("4_39299")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("5_61398")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("6_25104")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("7_26403")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("8_92603")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("9_18897")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

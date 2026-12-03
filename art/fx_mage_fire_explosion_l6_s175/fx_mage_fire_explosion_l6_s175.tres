@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175_0.png" id="1_34520"]
+[ext_resource type="Texture2D" path="res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175_1.png" id="2_69387"]
+[ext_resource type="Texture2D" path="res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175_2.png" id="3_39665"]
+[ext_resource type="Texture2D" path="res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175_3.png" id="4_96346"]
+[ext_resource type="Texture2D" path="res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175_4.png" id="5_17209"]
+[ext_resource type="Texture2D" path="res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175_5.png" id="6_28701"]
+[ext_resource type="Texture2D" path="res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175_6.png" id="7_91086"]
+[ext_resource type="Texture2D" path="res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175_7.png" id="8_18596"]
+[ext_resource type="Texture2D" path="res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175_8.png" id="9_50679"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_34520")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_69387")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_39665")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_96346")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_17209")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_28701")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_91086")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_18596")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_50679")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

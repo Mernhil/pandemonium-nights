@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175_0.png" id="1_62626"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175_1.png" id="2_95136"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175_2.png" id="3_73142"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175_3.png" id="4_94333"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175_4.png" id="5_93853"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175_5.png" id="6_25733"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175_6.png" id="7_08241"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175_7.png" id="8_58317"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175_8.png" id="9_81936"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_62626")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_95136")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_73142")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_94333")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_93853")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_25733")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_08241")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_58317")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_81936")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_crater_flare_s35/fx_crater_flare_s35_0.png" id="1_83823"]
+[ext_resource type="Texture2D" path="res://art/fx_crater_flare_s35/fx_crater_flare_s35_1.png" id="2_11576"]
+[ext_resource type="Texture2D" path="res://art/fx_crater_flare_s35/fx_crater_flare_s35_2.png" id="3_27342"]
+[ext_resource type="Texture2D" path="res://art/fx_crater_flare_s35/fx_crater_flare_s35_3.png" id="4_01186"]
+[ext_resource type="Texture2D" path="res://art/fx_crater_flare_s35/fx_crater_flare_s35_4.png" id="5_52137"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.40,
+"texture": ExtResource("1_83823")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_11576")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("3_27342")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("4_01186")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_52137")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

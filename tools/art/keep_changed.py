@@ -46,6 +46,9 @@ def main():
         if not os.path.isdir(os.path.dirname(path)):
             gone.append(path)                                   # a key the generators no longer make
             continue
+        if not os.path.exists(path):
+            gone.append(path)                                   # a frame the generators no longer make
+            continue
         if code == "??":
             keep.append(path)                                   # new file: PNG, .tres, .import
         elif path.endswith(".png") and path.split("/")[1] not in SKIP and pixels_differ(path):
@@ -68,7 +71,7 @@ def main():
             data = open(p, "rb").read().replace(b"\r\n", b"\n")
             open(p, "wb").write(data)
     for p in gone:
-        os.remove(p)
+        if os.path.exists(p): os.remove(p)
     for d in sorted({os.path.dirname(p) for p in gone}, reverse=True):
         if os.path.isdir(d) and not os.listdir(d):
             os.rmdir(d)

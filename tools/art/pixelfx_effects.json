@@ -29,20 +29,29 @@
           "#ff86e6",
           "#ffffff"
         ]
-      }
+      },
+      "sizes": [
+        0.7
+      ]
     },
     "fx_guest_smoke": {
       "id": "explosions/smoke-bomb",
       "fps": 15,
       "from": 14,
       "to": 64,
-      "step": 2
+      "step": 2,
+      "sizes": [
+        0.35
+      ]
     },
     "fx_car_crash": {
       "id": "explosions/barrel-explosion",
       "fps": 15,
       "step": 3,
-      "to": 60
+      "to": 60,
+      "sizes": [
+        0.45
+      ]
     },
     "fx_dawn_slam": {
       "id": "impacts/ground-slam",
@@ -74,7 +83,10 @@
           "#d0c8dc",
           "#ffffff"
         ]
-      }
+      },
+      "sizes": [
+        0.5
+      ]
     },
     "fx_doorman_death": {
       "id": "shadow/dark-explosion",
@@ -89,7 +101,10 @@
           "#ff86e6",
           "#ffffff"
         ]
-      }
+      },
+      "sizes": [
+        0.6
+      ]
     },
     "fx_arena_warp": {
       "id": "spawn/poof",
@@ -103,7 +118,10 @@
           "#ffd2f6",
           "#ffffff"
         ]
-      }
+      },
+      "sizes": [
+        0.6
+      ]
     },
     "fx_hit_holy": {
       "id": "impacts/hit-spark",
@@ -552,7 +570,11 @@
         ],
         "size": 0.35,
         "seed": 5
-      }
+      },
+      "sizes": [
+        0.5,
+        0.6
+      ]
     },
     "fx_meteor_blast": {
       "id": "explosions/big-explosion",
@@ -1066,7 +1088,14 @@
           "#ffffff"
         ],
         "seed": 33
-      }
+      },
+      "sizes": [
+        0.35,
+        0.45,
+        0.55,
+        0.7,
+        0.9
+      ]
     },
     "fx_hit_arcane": {
       "id": "impacts/hit-spark",

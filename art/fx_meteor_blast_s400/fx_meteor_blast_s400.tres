@@ -1,0 +1,64 @@
+[gd_resource type="SpriteFrames" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_0.png" id="1_92444"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_1.png" id="2_32427"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_10.png" id="3_92467"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_2.png" id="4_61846"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_3.png" id="5_75565"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_4.png" id="6_41255"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_5.png" id="7_48263"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_6.png" id="8_79357"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_7.png" id="9_54305"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_8.png" id="10_35113"]
+[ext_resource type="Texture2D" path="res://art/fx_meteor_blast_s400/fx_meteor_blast_s400_9.png" id="11_34746"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_92444")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_32427")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_61846")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_75565")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_41255")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_48263")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_79357")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_54305")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("10_35113")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("11_34746")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_92467")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

@@ -315,14 +315,194 @@
    "default"
   ]
  },
+ "fx_arcane_impact_l6_s115": {
+  "tres": "res://art/fx_arcane_impact_l6_s115/fx_arcane_impact_l6_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact_l6_s135": {
+  "tres": "res://art/fx_arcane_impact_l6_s135/fx_arcane_impact_l6_s135.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact_l6_s180": {
+  "tres": "res://art/fx_arcane_impact_l6_s180/fx_arcane_impact_l6_s180.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact_l6_s210": {
+  "tres": "res://art/fx_arcane_impact_l6_s210/fx_arcane_impact_l6_s210.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact_l6_s245": {
+  "tres": "res://art/fx_arcane_impact_l6_s245/fx_arcane_impact_l6_s245.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact_s115": {
+  "tres": "res://art/fx_arcane_impact_s115/fx_arcane_impact_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact_s135": {
+  "tres": "res://art/fx_arcane_impact_s135/fx_arcane_impact_s135.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact_s180": {
+  "tres": "res://art/fx_arcane_impact_s180/fx_arcane_impact_s180.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact_s210": {
+  "tres": "res://art/fx_arcane_impact_s210/fx_arcane_impact_s210.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_impact_s245": {
+  "tres": "res://art/fx_arcane_impact_s245/fx_arcane_impact_s245.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_arcane_mark": {
   "tres": "res://art/fx_arcane_mark/fx_arcane_mark.tres",
   "animations": [
    "default"
   ]
  },
+ "fx_arcane_mark_s115": {
+  "tres": "res://art/fx_arcane_mark_s115/fx_arcane_mark_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s130": {
+  "tres": "res://art/fx_arcane_mark_s130/fx_arcane_mark_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s150": {
+  "tres": "res://art/fx_arcane_mark_s150/fx_arcane_mark_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s175": {
+  "tres": "res://art/fx_arcane_mark_s175/fx_arcane_mark_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s200": {
+  "tres": "res://art/fx_arcane_mark_s200/fx_arcane_mark_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s230": {
+  "tres": "res://art/fx_arcane_mark_s230/fx_arcane_mark_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s265": {
+  "tres": "res://art/fx_arcane_mark_s265/fx_arcane_mark_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s300": {
+  "tres": "res://art/fx_arcane_mark_s300/fx_arcane_mark_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s35": {
+  "tres": "res://art/fx_arcane_mark_s35/fx_arcane_mark_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s350": {
+  "tres": "res://art/fx_arcane_mark_s350/fx_arcane_mark_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s40": {
+  "tres": "res://art/fx_arcane_mark_s40/fx_arcane_mark_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s400": {
+  "tres": "res://art/fx_arcane_mark_s400/fx_arcane_mark_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s50": {
+  "tres": "res://art/fx_arcane_mark_s50/fx_arcane_mark_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s500": {
+  "tres": "res://art/fx_arcane_mark_s500/fx_arcane_mark_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s60": {
+  "tres": "res://art/fx_arcane_mark_s60/fx_arcane_mark_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s600": {
+  "tres": "res://art/fx_arcane_mark_s600/fx_arcane_mark_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s70": {
+  "tres": "res://art/fx_arcane_mark_s70/fx_arcane_mark_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s80": {
+  "tres": "res://art/fx_arcane_mark_s80/fx_arcane_mark_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arcane_mark_s90": {
+  "tres": "res://art/fx_arcane_mark_s90/fx_arcane_mark_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_arena_warp": {
   "tres": "res://art/fx_arena_warp/fx_arena_warp.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_arena_warp_s60": {
+  "tres": "res://art/fx_arena_warp_s60/fx_arena_warp_s60.tres",
   "animations": [
    "default"
   ]
@@ -369,6 +549,12 @@
    "default"
   ]
  },
+ "fx_bouncer_stomp_s50": {
+  "tres": "res://art/fx_bouncer_stomp_s50/fx_bouncer_stomp_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_burn": {
   "tres": "res://art/fx_burn/fx_burn.tres",
   "animations": [
@@ -377,6 +563,12 @@
  },
  "fx_car_crash": {
   "tres": "res://art/fx_car_crash/fx_car_crash.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_car_crash_s45": {
+  "tres": "res://art/fx_car_crash_s45/fx_car_crash_s45.tres",
   "animations": [
    "default"
   ]
@@ -395,6 +587,30 @@
  },
  "fx_chime_burst_l6": {
   "tres": "res://art/fx_chime_burst_l6/fx_chime_burst_l6.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_burst_l6_s115": {
+  "tres": "res://art/fx_chime_burst_l6_s115/fx_chime_burst_l6_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_burst_l6_s135": {
+  "tres": "res://art/fx_chime_burst_l6_s135/fx_chime_burst_l6_s135.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_burst_s115": {
+  "tres": "res://art/fx_chime_burst_s115/fx_chime_burst_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_burst_s135": {
+  "tres": "res://art/fx_chime_burst_s135/fx_chime_burst_s135.tres",
   "animations": [
    "default"
   ]
@@ -501,6 +717,36 @@
    "default"
   ]
  },
+ "fx_crater_flare_s35": {
+  "tres": "res://art/fx_crater_flare_s35/fx_crater_flare_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_crater_flare_s45": {
+  "tres": "res://art/fx_crater_flare_s45/fx_crater_flare_s45.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_crater_flare_s55": {
+  "tres": "res://art/fx_crater_flare_s55/fx_crater_flare_s55.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_crater_flare_s70": {
+  "tres": "res://art/fx_crater_flare_s70/fx_crater_flare_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_crater_flare_s85": {
+  "tres": "res://art/fx_crater_flare_s85/fx_crater_flare_s85.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_dash_dust": {
   "tres": "res://art/fx_dash_dust/fx_dash_dust.tres",
   "animations": [
@@ -509,6 +755,120 @@
  },
  "fx_dawn_slam": {
   "tres": "res://art/fx_dawn_slam/fx_dawn_slam.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s115": {
+  "tres": "res://art/fx_dawn_slam_s115/fx_dawn_slam_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s130": {
+  "tres": "res://art/fx_dawn_slam_s130/fx_dawn_slam_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s150": {
+  "tres": "res://art/fx_dawn_slam_s150/fx_dawn_slam_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s175": {
+  "tres": "res://art/fx_dawn_slam_s175/fx_dawn_slam_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s200": {
+  "tres": "res://art/fx_dawn_slam_s200/fx_dawn_slam_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s230": {
+  "tres": "res://art/fx_dawn_slam_s230/fx_dawn_slam_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s265": {
+  "tres": "res://art/fx_dawn_slam_s265/fx_dawn_slam_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s300": {
+  "tres": "res://art/fx_dawn_slam_s300/fx_dawn_slam_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s35": {
+  "tres": "res://art/fx_dawn_slam_s35/fx_dawn_slam_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s350": {
+  "tres": "res://art/fx_dawn_slam_s350/fx_dawn_slam_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s40": {
+  "tres": "res://art/fx_dawn_slam_s40/fx_dawn_slam_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s400": {
+  "tres": "res://art/fx_dawn_slam_s400/fx_dawn_slam_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s50": {
+  "tres": "res://art/fx_dawn_slam_s50/fx_dawn_slam_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s500": {
+  "tres": "res://art/fx_dawn_slam_s500/fx_dawn_slam_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s60": {
+  "tres": "res://art/fx_dawn_slam_s60/fx_dawn_slam_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s600": {
+  "tres": "res://art/fx_dawn_slam_s600/fx_dawn_slam_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s70": {
+  "tres": "res://art/fx_dawn_slam_s70/fx_dawn_slam_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s80": {
+  "tres": "res://art/fx_dawn_slam_s80/fx_dawn_slam_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_dawn_slam_s90": {
+  "tres": "res://art/fx_dawn_slam_s90/fx_dawn_slam_s90.tres",
   "animations": [
    "default"
   ]
@@ -531,14 +891,56 @@
    "default"
   ]
  },
+ "fx_death_spirit_s35": {
+  "tres": "res://art/fx_death_spirit_s35/fx_death_spirit_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_death_spirit_s45": {
+  "tres": "res://art/fx_death_spirit_s45/fx_death_spirit_s45.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_death_spirit_s55": {
+  "tres": "res://art/fx_death_spirit_s55/fx_death_spirit_s55.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_death_spirit_s70": {
+  "tres": "res://art/fx_death_spirit_s70/fx_death_spirit_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_death_spirit_s90": {
+  "tres": "res://art/fx_death_spirit_s90/fx_death_spirit_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_door_slam": {
   "tres": "res://art/fx_door_slam/fx_door_slam.tres",
   "animations": [
    "default"
   ]
  },
+ "fx_door_slam_s70": {
+  "tres": "res://art/fx_door_slam_s70/fx_door_slam_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_doorman_death": {
   "tres": "res://art/fx_doorman_death/fx_doorman_death.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_doorman_death_s60": {
+  "tres": "res://art/fx_doorman_death_s60/fx_doorman_death_s60.tres",
   "animations": [
    "default"
   ]
@@ -587,6 +989,18 @@
  },
  "fx_fire_trail": {
   "tres": "res://art/fx_fire_trail/fx_fire_trail.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fire_trail_s50": {
+  "tres": "res://art/fx_fire_trail_s50/fx_fire_trail_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fire_trail_s60": {
+  "tres": "res://art/fx_fire_trail_s60/fx_fire_trail_s60.tres",
   "animations": [
    "default"
   ]
@@ -693,6 +1107,12 @@
    "default"
   ]
  },
+ "fx_guest_smoke_s35": {
+  "tres": "res://art/fx_guest_smoke_s35/fx_guest_smoke_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_halo": {
   "tres": "res://art/fx_halo/fx_halo.tres",
   "animations": [
@@ -701,6 +1121,120 @@
  },
  "fx_hammer_impact": {
   "tres": "res://art/fx_hammer_impact/fx_hammer_impact.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s115": {
+  "tres": "res://art/fx_hammer_impact_s115/fx_hammer_impact_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s130": {
+  "tres": "res://art/fx_hammer_impact_s130/fx_hammer_impact_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s150": {
+  "tres": "res://art/fx_hammer_impact_s150/fx_hammer_impact_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s175": {
+  "tres": "res://art/fx_hammer_impact_s175/fx_hammer_impact_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s200": {
+  "tres": "res://art/fx_hammer_impact_s200/fx_hammer_impact_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s230": {
+  "tres": "res://art/fx_hammer_impact_s230/fx_hammer_impact_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s265": {
+  "tres": "res://art/fx_hammer_impact_s265/fx_hammer_impact_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s300": {
+  "tres": "res://art/fx_hammer_impact_s300/fx_hammer_impact_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s35": {
+  "tres": "res://art/fx_hammer_impact_s35/fx_hammer_impact_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s350": {
+  "tres": "res://art/fx_hammer_impact_s350/fx_hammer_impact_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s40": {
+  "tres": "res://art/fx_hammer_impact_s40/fx_hammer_impact_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s400": {
+  "tres": "res://art/fx_hammer_impact_s400/fx_hammer_impact_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s50": {
+  "tres": "res://art/fx_hammer_impact_s50/fx_hammer_impact_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s500": {
+  "tres": "res://art/fx_hammer_impact_s500/fx_hammer_impact_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s60": {
+  "tres": "res://art/fx_hammer_impact_s60/fx_hammer_impact_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s600": {
+  "tres": "res://art/fx_hammer_impact_s600/fx_hammer_impact_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s70": {
+  "tres": "res://art/fx_hammer_impact_s70/fx_hammer_impact_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s80": {
+  "tres": "res://art/fx_hammer_impact_s80/fx_hammer_impact_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hammer_impact_s90": {
+  "tres": "res://art/fx_hammer_impact_s90/fx_hammer_impact_s90.tres",
   "animations": [
    "default"
   ]
@@ -717,8 +1251,284 @@
    "default"
   ]
  },
+ "fx_hellfire_explosion_l6_s115": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s115/fx_hellfire_explosion_l6_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s130": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s130/fx_hellfire_explosion_l6_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s150": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s150/fx_hellfire_explosion_l6_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s175": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s175/fx_hellfire_explosion_l6_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s200": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s200/fx_hellfire_explosion_l6_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s230": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s230/fx_hellfire_explosion_l6_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s265": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s265/fx_hellfire_explosion_l6_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s300": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s300/fx_hellfire_explosion_l6_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s35": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s35/fx_hellfire_explosion_l6_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s350": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s350/fx_hellfire_explosion_l6_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s40": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s40/fx_hellfire_explosion_l6_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s400": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s400/fx_hellfire_explosion_l6_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s50": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s50/fx_hellfire_explosion_l6_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s500": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s500/fx_hellfire_explosion_l6_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s60": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s60/fx_hellfire_explosion_l6_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s600": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s600/fx_hellfire_explosion_l6_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s70": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s70/fx_hellfire_explosion_l6_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s80": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s80/fx_hellfire_explosion_l6_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_l6_s90": {
+  "tres": "res://art/fx_hellfire_explosion_l6_s90/fx_hellfire_explosion_l6_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s115": {
+  "tres": "res://art/fx_hellfire_explosion_s115/fx_hellfire_explosion_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s130": {
+  "tres": "res://art/fx_hellfire_explosion_s130/fx_hellfire_explosion_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s150": {
+  "tres": "res://art/fx_hellfire_explosion_s150/fx_hellfire_explosion_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s175": {
+  "tres": "res://art/fx_hellfire_explosion_s175/fx_hellfire_explosion_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s200": {
+  "tres": "res://art/fx_hellfire_explosion_s200/fx_hellfire_explosion_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s230": {
+  "tres": "res://art/fx_hellfire_explosion_s230/fx_hellfire_explosion_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s265": {
+  "tres": "res://art/fx_hellfire_explosion_s265/fx_hellfire_explosion_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s300": {
+  "tres": "res://art/fx_hellfire_explosion_s300/fx_hellfire_explosion_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s35": {
+  "tres": "res://art/fx_hellfire_explosion_s35/fx_hellfire_explosion_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s350": {
+  "tres": "res://art/fx_hellfire_explosion_s350/fx_hellfire_explosion_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s40": {
+  "tres": "res://art/fx_hellfire_explosion_s40/fx_hellfire_explosion_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s400": {
+  "tres": "res://art/fx_hellfire_explosion_s400/fx_hellfire_explosion_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s50": {
+  "tres": "res://art/fx_hellfire_explosion_s50/fx_hellfire_explosion_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s500": {
+  "tres": "res://art/fx_hellfire_explosion_s500/fx_hellfire_explosion_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s60": {
+  "tres": "res://art/fx_hellfire_explosion_s60/fx_hellfire_explosion_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s600": {
+  "tres": "res://art/fx_hellfire_explosion_s600/fx_hellfire_explosion_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s70": {
+  "tres": "res://art/fx_hellfire_explosion_s70/fx_hellfire_explosion_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s80": {
+  "tres": "res://art/fx_hellfire_explosion_s80/fx_hellfire_explosion_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_explosion_s90": {
+  "tres": "res://art/fx_hellfire_explosion_s90/fx_hellfire_explosion_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_hellfire_open": {
   "tres": "res://art/fx_hellfire_open/fx_hellfire_open.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_open_s115": {
+  "tres": "res://art/fx_hellfire_open_s115/fx_hellfire_open_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_open_s130": {
+  "tres": "res://art/fx_hellfire_open_s130/fx_hellfire_open_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_open_s150": {
+  "tres": "res://art/fx_hellfire_open_s150/fx_hellfire_open_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_open_s175": {
+  "tres": "res://art/fx_hellfire_open_s175/fx_hellfire_open_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_open_s60": {
+  "tres": "res://art/fx_hellfire_open_s60/fx_hellfire_open_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_open_s70": {
+  "tres": "res://art/fx_hellfire_open_s70/fx_hellfire_open_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_open_s80": {
+  "tres": "res://art/fx_hellfire_open_s80/fx_hellfire_open_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_open_s90": {
+  "tres": "res://art/fx_hellfire_open_s90/fx_hellfire_open_s90.tres",
   "animations": [
    "default"
   ]
@@ -1023,8 +1833,200 @@
    "default"
   ]
  },
+ "fx_holy_burst_s115": {
+  "tres": "res://art/fx_holy_burst_s115/fx_holy_burst_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s130": {
+  "tres": "res://art/fx_holy_burst_s130/fx_holy_burst_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s150": {
+  "tres": "res://art/fx_holy_burst_s150/fx_holy_burst_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s175": {
+  "tres": "res://art/fx_holy_burst_s175/fx_holy_burst_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s200": {
+  "tres": "res://art/fx_holy_burst_s200/fx_holy_burst_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s230": {
+  "tres": "res://art/fx_holy_burst_s230/fx_holy_burst_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s265": {
+  "tres": "res://art/fx_holy_burst_s265/fx_holy_burst_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s300": {
+  "tres": "res://art/fx_holy_burst_s300/fx_holy_burst_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s35": {
+  "tres": "res://art/fx_holy_burst_s35/fx_holy_burst_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s350": {
+  "tres": "res://art/fx_holy_burst_s350/fx_holy_burst_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s40": {
+  "tres": "res://art/fx_holy_burst_s40/fx_holy_burst_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s400": {
+  "tres": "res://art/fx_holy_burst_s400/fx_holy_burst_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s50": {
+  "tres": "res://art/fx_holy_burst_s50/fx_holy_burst_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s500": {
+  "tres": "res://art/fx_holy_burst_s500/fx_holy_burst_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s60": {
+  "tres": "res://art/fx_holy_burst_s60/fx_holy_burst_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s600": {
+  "tres": "res://art/fx_holy_burst_s600/fx_holy_burst_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s70": {
+  "tres": "res://art/fx_holy_burst_s70/fx_holy_burst_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s80": {
+  "tres": "res://art/fx_holy_burst_s80/fx_holy_burst_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_burst_s90": {
+  "tres": "res://art/fx_holy_burst_s90/fx_holy_burst_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_holy_fire": {
   "tres": "res://art/fx_holy_fire/fx_holy_fire.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s115": {
+  "tres": "res://art/fx_holy_fire_s115/fx_holy_fire_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s130": {
+  "tres": "res://art/fx_holy_fire_s130/fx_holy_fire_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s150": {
+  "tres": "res://art/fx_holy_fire_s150/fx_holy_fire_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s175": {
+  "tres": "res://art/fx_holy_fire_s175/fx_holy_fire_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s200": {
+  "tres": "res://art/fx_holy_fire_s200/fx_holy_fire_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s230": {
+  "tres": "res://art/fx_holy_fire_s230/fx_holy_fire_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s265": {
+  "tres": "res://art/fx_holy_fire_s265/fx_holy_fire_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s300": {
+  "tres": "res://art/fx_holy_fire_s300/fx_holy_fire_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s50": {
+  "tres": "res://art/fx_holy_fire_s50/fx_holy_fire_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s60": {
+  "tres": "res://art/fx_holy_fire_s60/fx_holy_fire_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s70": {
+  "tres": "res://art/fx_holy_fire_s70/fx_holy_fire_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s80": {
+  "tres": "res://art/fx_holy_fire_s80/fx_holy_fire_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_fire_s90": {
+  "tres": "res://art/fx_holy_fire_s90/fx_holy_fire_s90.tres",
   "animations": [
    "default"
   ]
@@ -1037,6 +2039,30 @@
  },
  "fx_holy_flash_l6": {
   "tres": "res://art/fx_holy_flash_l6/fx_holy_flash_l6.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_flash_l6_s115": {
+  "tres": "res://art/fx_holy_flash_l6_s115/fx_holy_flash_l6_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_flash_l6_s135": {
+  "tres": "res://art/fx_holy_flash_l6_s135/fx_holy_flash_l6_s135.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_flash_s115": {
+  "tres": "res://art/fx_holy_flash_s115/fx_holy_flash_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_holy_flash_s135": {
+  "tres": "res://art/fx_holy_flash_s135/fx_holy_flash_s135.tres",
   "animations": [
    "default"
   ]
@@ -1061,6 +2087,120 @@
  },
  "fx_hourglass_shatter": {
   "tres": "res://art/fx_hourglass_shatter/fx_hourglass_shatter.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s115": {
+  "tres": "res://art/fx_hourglass_shatter_s115/fx_hourglass_shatter_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s130": {
+  "tres": "res://art/fx_hourglass_shatter_s130/fx_hourglass_shatter_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s150": {
+  "tres": "res://art/fx_hourglass_shatter_s150/fx_hourglass_shatter_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s175": {
+  "tres": "res://art/fx_hourglass_shatter_s175/fx_hourglass_shatter_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s200": {
+  "tres": "res://art/fx_hourglass_shatter_s200/fx_hourglass_shatter_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s230": {
+  "tres": "res://art/fx_hourglass_shatter_s230/fx_hourglass_shatter_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s265": {
+  "tres": "res://art/fx_hourglass_shatter_s265/fx_hourglass_shatter_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s300": {
+  "tres": "res://art/fx_hourglass_shatter_s300/fx_hourglass_shatter_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s35": {
+  "tres": "res://art/fx_hourglass_shatter_s35/fx_hourglass_shatter_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s350": {
+  "tres": "res://art/fx_hourglass_shatter_s350/fx_hourglass_shatter_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s40": {
+  "tres": "res://art/fx_hourglass_shatter_s40/fx_hourglass_shatter_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s400": {
+  "tres": "res://art/fx_hourglass_shatter_s400/fx_hourglass_shatter_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s50": {
+  "tres": "res://art/fx_hourglass_shatter_s50/fx_hourglass_shatter_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s500": {
+  "tres": "res://art/fx_hourglass_shatter_s500/fx_hourglass_shatter_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s60": {
+  "tres": "res://art/fx_hourglass_shatter_s60/fx_hourglass_shatter_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s600": {
+  "tres": "res://art/fx_hourglass_shatter_s600/fx_hourglass_shatter_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s70": {
+  "tres": "res://art/fx_hourglass_shatter_s70/fx_hourglass_shatter_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s80": {
+  "tres": "res://art/fx_hourglass_shatter_s80/fx_hourglass_shatter_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hourglass_shatter_s90": {
+  "tres": "res://art/fx_hourglass_shatter_s90/fx_hourglass_shatter_s90.tres",
   "animations": [
    "default"
   ]
@@ -1240,6 +2380,234 @@
    "default"
   ]
  },
+ "fx_mage_fire_explosion_l6_s115": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s115/fx_mage_fire_explosion_l6_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s130": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s130/fx_mage_fire_explosion_l6_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s150": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s150/fx_mage_fire_explosion_l6_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s175": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s175/fx_mage_fire_explosion_l6_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s200": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s200/fx_mage_fire_explosion_l6_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s230": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s230/fx_mage_fire_explosion_l6_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s265": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s265/fx_mage_fire_explosion_l6_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s300": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s300/fx_mage_fire_explosion_l6_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s35": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s35/fx_mage_fire_explosion_l6_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s350": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s350/fx_mage_fire_explosion_l6_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s40": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s40/fx_mage_fire_explosion_l6_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s400": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s400/fx_mage_fire_explosion_l6_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s50": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s50/fx_mage_fire_explosion_l6_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s500": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s500/fx_mage_fire_explosion_l6_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s60": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s60/fx_mage_fire_explosion_l6_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s600": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s600/fx_mage_fire_explosion_l6_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s70": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s70/fx_mage_fire_explosion_l6_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s80": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s80/fx_mage_fire_explosion_l6_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_l6_s90": {
+  "tres": "res://art/fx_mage_fire_explosion_l6_s90/fx_mage_fire_explosion_l6_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s115": {
+  "tres": "res://art/fx_mage_fire_explosion_s115/fx_mage_fire_explosion_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s130": {
+  "tres": "res://art/fx_mage_fire_explosion_s130/fx_mage_fire_explosion_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s150": {
+  "tres": "res://art/fx_mage_fire_explosion_s150/fx_mage_fire_explosion_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s175": {
+  "tres": "res://art/fx_mage_fire_explosion_s175/fx_mage_fire_explosion_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s200": {
+  "tres": "res://art/fx_mage_fire_explosion_s200/fx_mage_fire_explosion_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s230": {
+  "tres": "res://art/fx_mage_fire_explosion_s230/fx_mage_fire_explosion_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s265": {
+  "tres": "res://art/fx_mage_fire_explosion_s265/fx_mage_fire_explosion_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s300": {
+  "tres": "res://art/fx_mage_fire_explosion_s300/fx_mage_fire_explosion_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s35": {
+  "tres": "res://art/fx_mage_fire_explosion_s35/fx_mage_fire_explosion_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s350": {
+  "tres": "res://art/fx_mage_fire_explosion_s350/fx_mage_fire_explosion_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s40": {
+  "tres": "res://art/fx_mage_fire_explosion_s40/fx_mage_fire_explosion_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s400": {
+  "tres": "res://art/fx_mage_fire_explosion_s400/fx_mage_fire_explosion_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s50": {
+  "tres": "res://art/fx_mage_fire_explosion_s50/fx_mage_fire_explosion_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s500": {
+  "tres": "res://art/fx_mage_fire_explosion_s500/fx_mage_fire_explosion_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s60": {
+  "tres": "res://art/fx_mage_fire_explosion_s60/fx_mage_fire_explosion_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s600": {
+  "tres": "res://art/fx_mage_fire_explosion_s600/fx_mage_fire_explosion_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s70": {
+  "tres": "res://art/fx_mage_fire_explosion_s70/fx_mage_fire_explosion_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s80": {
+  "tres": "res://art/fx_mage_fire_explosion_s80/fx_mage_fire_explosion_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_mage_fire_explosion_s90": {
+  "tres": "res://art/fx_mage_fire_explosion_s90/fx_mage_fire_explosion_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_mark_burst": {
   "tres": "res://art/fx_mark_burst/fx_mark_burst.tres",
   "animations": [
@@ -1248,6 +2616,120 @@
  },
  "fx_meteor_blast": {
   "tres": "res://art/fx_meteor_blast/fx_meteor_blast.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s115": {
+  "tres": "res://art/fx_meteor_blast_s115/fx_meteor_blast_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s130": {
+  "tres": "res://art/fx_meteor_blast_s130/fx_meteor_blast_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s150": {
+  "tres": "res://art/fx_meteor_blast_s150/fx_meteor_blast_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s175": {
+  "tres": "res://art/fx_meteor_blast_s175/fx_meteor_blast_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s200": {
+  "tres": "res://art/fx_meteor_blast_s200/fx_meteor_blast_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s230": {
+  "tres": "res://art/fx_meteor_blast_s230/fx_meteor_blast_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s265": {
+  "tres": "res://art/fx_meteor_blast_s265/fx_meteor_blast_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s300": {
+  "tres": "res://art/fx_meteor_blast_s300/fx_meteor_blast_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s35": {
+  "tres": "res://art/fx_meteor_blast_s35/fx_meteor_blast_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s350": {
+  "tres": "res://art/fx_meteor_blast_s350/fx_meteor_blast_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s40": {
+  "tres": "res://art/fx_meteor_blast_s40/fx_meteor_blast_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s400": {
+  "tres": "res://art/fx_meteor_blast_s400/fx_meteor_blast_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s50": {
+  "tres": "res://art/fx_meteor_blast_s50/fx_meteor_blast_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s500": {
+  "tres": "res://art/fx_meteor_blast_s500/fx_meteor_blast_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s60": {
+  "tres": "res://art/fx_meteor_blast_s60/fx_meteor_blast_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s600": {
+  "tres": "res://art/fx_meteor_blast_s600/fx_meteor_blast_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s70": {
+  "tres": "res://art/fx_meteor_blast_s70/fx_meteor_blast_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s80": {
+  "tres": "res://art/fx_meteor_blast_s80/fx_meteor_blast_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_meteor_blast_s90": {
+  "tres": "res://art/fx_meteor_blast_s90/fx_meteor_blast_s90.tres",
   "animations": [
    "default"
   ]
@@ -1278,6 +2760,78 @@
  },
  "fx_necro_beam_hit": {
   "tres": "res://art/fx_necro_beam_hit/fx_necro_beam_hit.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s115": {
+  "tres": "res://art/fx_necro_beam_hit_s115/fx_necro_beam_hit_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s130": {
+  "tres": "res://art/fx_necro_beam_hit_s130/fx_necro_beam_hit_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s150": {
+  "tres": "res://art/fx_necro_beam_hit_s150/fx_necro_beam_hit_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s175": {
+  "tres": "res://art/fx_necro_beam_hit_s175/fx_necro_beam_hit_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s200": {
+  "tres": "res://art/fx_necro_beam_hit_s200/fx_necro_beam_hit_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s230": {
+  "tres": "res://art/fx_necro_beam_hit_s230/fx_necro_beam_hit_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s265": {
+  "tres": "res://art/fx_necro_beam_hit_s265/fx_necro_beam_hit_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s300": {
+  "tres": "res://art/fx_necro_beam_hit_s300/fx_necro_beam_hit_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s350": {
+  "tres": "res://art/fx_necro_beam_hit_s350/fx_necro_beam_hit_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s400": {
+  "tres": "res://art/fx_necro_beam_hit_s400/fx_necro_beam_hit_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s500": {
+  "tres": "res://art/fx_necro_beam_hit_s500/fx_necro_beam_hit_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_hit_s600": {
+  "tres": "res://art/fx_necro_beam_hit_s600/fx_necro_beam_hit_s600.tres",
   "animations": [
    "default"
   ]
@@ -1900,6 +3454,120 @@
    "default"
   ]
  },
+ "fx_rewind_burst_s115": {
+  "tres": "res://art/fx_rewind_burst_s115/fx_rewind_burst_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s130": {
+  "tres": "res://art/fx_rewind_burst_s130/fx_rewind_burst_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s150": {
+  "tres": "res://art/fx_rewind_burst_s150/fx_rewind_burst_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s175": {
+  "tres": "res://art/fx_rewind_burst_s175/fx_rewind_burst_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s200": {
+  "tres": "res://art/fx_rewind_burst_s200/fx_rewind_burst_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s230": {
+  "tres": "res://art/fx_rewind_burst_s230/fx_rewind_burst_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s265": {
+  "tres": "res://art/fx_rewind_burst_s265/fx_rewind_burst_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s300": {
+  "tres": "res://art/fx_rewind_burst_s300/fx_rewind_burst_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s35": {
+  "tres": "res://art/fx_rewind_burst_s35/fx_rewind_burst_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s350": {
+  "tres": "res://art/fx_rewind_burst_s350/fx_rewind_burst_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s40": {
+  "tres": "res://art/fx_rewind_burst_s40/fx_rewind_burst_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s400": {
+  "tres": "res://art/fx_rewind_burst_s400/fx_rewind_burst_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s50": {
+  "tres": "res://art/fx_rewind_burst_s50/fx_rewind_burst_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s500": {
+  "tres": "res://art/fx_rewind_burst_s500/fx_rewind_burst_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s60": {
+  "tres": "res://art/fx_rewind_burst_s60/fx_rewind_burst_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s600": {
+  "tres": "res://art/fx_rewind_burst_s600/fx_rewind_burst_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s70": {
+  "tres": "res://art/fx_rewind_burst_s70/fx_rewind_burst_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s80": {
+  "tres": "res://art/fx_rewind_burst_s80/fx_rewind_burst_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rewind_burst_s90": {
+  "tres": "res://art/fx_rewind_burst_s90/fx_rewind_burst_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_ring_piece": {
   "tres": "res://art/fx_ring_piece/fx_ring_piece.tres",
   "animations": [
@@ -2188,6 +3856,30 @@
    "default"
   ]
  },
+ "fx_shield_block_l6_s115": {
+  "tres": "res://art/fx_shield_block_l6_s115/fx_shield_block_l6_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_shield_block_l6_s135": {
+  "tres": "res://art/fx_shield_block_l6_s135/fx_shield_block_l6_s135.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_shield_block_s115": {
+  "tres": "res://art/fx_shield_block_s115/fx_shield_block_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_shield_block_s135": {
+  "tres": "res://art/fx_shield_block_s135/fx_shield_block_s135.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_shockwave": {
   "tres": "res://art/fx_shockwave/fx_shockwave.tres",
   "animations": [
@@ -2212,6 +3904,234 @@
    "default"
   ]
  },
+ "fx_slam_shockwave_l6_s115": {
+  "tres": "res://art/fx_slam_shockwave_l6_s115/fx_slam_shockwave_l6_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s130": {
+  "tres": "res://art/fx_slam_shockwave_l6_s130/fx_slam_shockwave_l6_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s150": {
+  "tres": "res://art/fx_slam_shockwave_l6_s150/fx_slam_shockwave_l6_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s175": {
+  "tres": "res://art/fx_slam_shockwave_l6_s175/fx_slam_shockwave_l6_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s200": {
+  "tres": "res://art/fx_slam_shockwave_l6_s200/fx_slam_shockwave_l6_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s230": {
+  "tres": "res://art/fx_slam_shockwave_l6_s230/fx_slam_shockwave_l6_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s265": {
+  "tres": "res://art/fx_slam_shockwave_l6_s265/fx_slam_shockwave_l6_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s300": {
+  "tres": "res://art/fx_slam_shockwave_l6_s300/fx_slam_shockwave_l6_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s35": {
+  "tres": "res://art/fx_slam_shockwave_l6_s35/fx_slam_shockwave_l6_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s350": {
+  "tres": "res://art/fx_slam_shockwave_l6_s350/fx_slam_shockwave_l6_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s40": {
+  "tres": "res://art/fx_slam_shockwave_l6_s40/fx_slam_shockwave_l6_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s400": {
+  "tres": "res://art/fx_slam_shockwave_l6_s400/fx_slam_shockwave_l6_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s50": {
+  "tres": "res://art/fx_slam_shockwave_l6_s50/fx_slam_shockwave_l6_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s500": {
+  "tres": "res://art/fx_slam_shockwave_l6_s500/fx_slam_shockwave_l6_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s60": {
+  "tres": "res://art/fx_slam_shockwave_l6_s60/fx_slam_shockwave_l6_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s600": {
+  "tres": "res://art/fx_slam_shockwave_l6_s600/fx_slam_shockwave_l6_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s70": {
+  "tres": "res://art/fx_slam_shockwave_l6_s70/fx_slam_shockwave_l6_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s80": {
+  "tres": "res://art/fx_slam_shockwave_l6_s80/fx_slam_shockwave_l6_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_l6_s90": {
+  "tres": "res://art/fx_slam_shockwave_l6_s90/fx_slam_shockwave_l6_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s115": {
+  "tres": "res://art/fx_slam_shockwave_s115/fx_slam_shockwave_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s130": {
+  "tres": "res://art/fx_slam_shockwave_s130/fx_slam_shockwave_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s150": {
+  "tres": "res://art/fx_slam_shockwave_s150/fx_slam_shockwave_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s175": {
+  "tres": "res://art/fx_slam_shockwave_s175/fx_slam_shockwave_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s200": {
+  "tres": "res://art/fx_slam_shockwave_s200/fx_slam_shockwave_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s230": {
+  "tres": "res://art/fx_slam_shockwave_s230/fx_slam_shockwave_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s265": {
+  "tres": "res://art/fx_slam_shockwave_s265/fx_slam_shockwave_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s300": {
+  "tres": "res://art/fx_slam_shockwave_s300/fx_slam_shockwave_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s35": {
+  "tres": "res://art/fx_slam_shockwave_s35/fx_slam_shockwave_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s350": {
+  "tres": "res://art/fx_slam_shockwave_s350/fx_slam_shockwave_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s40": {
+  "tres": "res://art/fx_slam_shockwave_s40/fx_slam_shockwave_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s400": {
+  "tres": "res://art/fx_slam_shockwave_s400/fx_slam_shockwave_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s50": {
+  "tres": "res://art/fx_slam_shockwave_s50/fx_slam_shockwave_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s500": {
+  "tres": "res://art/fx_slam_shockwave_s500/fx_slam_shockwave_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s60": {
+  "tres": "res://art/fx_slam_shockwave_s60/fx_slam_shockwave_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s600": {
+  "tres": "res://art/fx_slam_shockwave_s600/fx_slam_shockwave_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s70": {
+  "tres": "res://art/fx_slam_shockwave_s70/fx_slam_shockwave_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s80": {
+  "tres": "res://art/fx_slam_shockwave_s80/fx_slam_shockwave_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_slam_shockwave_s90": {
+  "tres": "res://art/fx_slam_shockwave_s90/fx_slam_shockwave_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_smog_patch": {
   "tres": "res://art/fx_smog_patch/fx_smog_patch.tres",
   "animations": [
@@ -2230,8 +4150,116 @@
    "default"
   ]
  },
+ "fx_solar_flare_s115": {
+  "tres": "res://art/fx_solar_flare_s115/fx_solar_flare_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_solar_flare_s130": {
+  "tres": "res://art/fx_solar_flare_s130/fx_solar_flare_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_solar_flare_s150": {
+  "tres": "res://art/fx_solar_flare_s150/fx_solar_flare_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_solar_flare_s175": {
+  "tres": "res://art/fx_solar_flare_s175/fx_solar_flare_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_solar_flare_s200": {
+  "tres": "res://art/fx_solar_flare_s200/fx_solar_flare_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_solar_flare_s230": {
+  "tres": "res://art/fx_solar_flare_s230/fx_solar_flare_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_solar_flare_s265": {
+  "tres": "res://art/fx_solar_flare_s265/fx_solar_flare_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_spin_cleave": {
   "tres": "res://art/fx_spin_cleave/fx_spin_cleave.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s115": {
+  "tres": "res://art/fx_spin_cleave_s115/fx_spin_cleave_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s130": {
+  "tres": "res://art/fx_spin_cleave_s130/fx_spin_cleave_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s150": {
+  "tres": "res://art/fx_spin_cleave_s150/fx_spin_cleave_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s175": {
+  "tres": "res://art/fx_spin_cleave_s175/fx_spin_cleave_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s200": {
+  "tres": "res://art/fx_spin_cleave_s200/fx_spin_cleave_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s230": {
+  "tres": "res://art/fx_spin_cleave_s230/fx_spin_cleave_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s265": {
+  "tres": "res://art/fx_spin_cleave_s265/fx_spin_cleave_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s60": {
+  "tres": "res://art/fx_spin_cleave_s60/fx_spin_cleave_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s70": {
+  "tres": "res://art/fx_spin_cleave_s70/fx_spin_cleave_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s80": {
+  "tres": "res://art/fx_spin_cleave_s80/fx_spin_cleave_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_spin_cleave_s90": {
+  "tres": "res://art/fx_spin_cleave_s90/fx_spin_cleave_s90.tres",
   "animations": [
    "default"
   ]
@@ -2304,6 +4332,96 @@
  },
  "fx_supernova": {
   "tres": "res://art/fx_supernova/fx_supernova.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s115": {
+  "tres": "res://art/fx_supernova_s115/fx_supernova_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s130": {
+  "tres": "res://art/fx_supernova_s130/fx_supernova_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s150": {
+  "tres": "res://art/fx_supernova_s150/fx_supernova_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s175": {
+  "tres": "res://art/fx_supernova_s175/fx_supernova_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s200": {
+  "tres": "res://art/fx_supernova_s200/fx_supernova_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s230": {
+  "tres": "res://art/fx_supernova_s230/fx_supernova_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s265": {
+  "tres": "res://art/fx_supernova_s265/fx_supernova_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s300": {
+  "tres": "res://art/fx_supernova_s300/fx_supernova_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s35": {
+  "tres": "res://art/fx_supernova_s35/fx_supernova_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s40": {
+  "tres": "res://art/fx_supernova_s40/fx_supernova_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s50": {
+  "tres": "res://art/fx_supernova_s50/fx_supernova_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s60": {
+  "tres": "res://art/fx_supernova_s60/fx_supernova_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s70": {
+  "tres": "res://art/fx_supernova_s70/fx_supernova_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s80": {
+  "tres": "res://art/fx_supernova_s80/fx_supernova_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_supernova_s90": {
+  "tres": "res://art/fx_supernova_s90/fx_supernova_s90.tres",
   "animations": [
    "default"
   ]
@@ -2448,6 +4566,234 @@
  },
  "fx_wine_explosion_l6": {
   "tres": "res://art/fx_wine_explosion_l6/fx_wine_explosion_l6.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s115": {
+  "tres": "res://art/fx_wine_explosion_l6_s115/fx_wine_explosion_l6_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s130": {
+  "tres": "res://art/fx_wine_explosion_l6_s130/fx_wine_explosion_l6_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s150": {
+  "tres": "res://art/fx_wine_explosion_l6_s150/fx_wine_explosion_l6_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s175": {
+  "tres": "res://art/fx_wine_explosion_l6_s175/fx_wine_explosion_l6_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s200": {
+  "tres": "res://art/fx_wine_explosion_l6_s200/fx_wine_explosion_l6_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s230": {
+  "tres": "res://art/fx_wine_explosion_l6_s230/fx_wine_explosion_l6_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s265": {
+  "tres": "res://art/fx_wine_explosion_l6_s265/fx_wine_explosion_l6_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s300": {
+  "tres": "res://art/fx_wine_explosion_l6_s300/fx_wine_explosion_l6_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s35": {
+  "tres": "res://art/fx_wine_explosion_l6_s35/fx_wine_explosion_l6_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s350": {
+  "tres": "res://art/fx_wine_explosion_l6_s350/fx_wine_explosion_l6_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s40": {
+  "tres": "res://art/fx_wine_explosion_l6_s40/fx_wine_explosion_l6_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s400": {
+  "tres": "res://art/fx_wine_explosion_l6_s400/fx_wine_explosion_l6_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s50": {
+  "tres": "res://art/fx_wine_explosion_l6_s50/fx_wine_explosion_l6_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s500": {
+  "tres": "res://art/fx_wine_explosion_l6_s500/fx_wine_explosion_l6_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s60": {
+  "tres": "res://art/fx_wine_explosion_l6_s60/fx_wine_explosion_l6_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s600": {
+  "tres": "res://art/fx_wine_explosion_l6_s600/fx_wine_explosion_l6_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s70": {
+  "tres": "res://art/fx_wine_explosion_l6_s70/fx_wine_explosion_l6_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s80": {
+  "tres": "res://art/fx_wine_explosion_l6_s80/fx_wine_explosion_l6_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_l6_s90": {
+  "tres": "res://art/fx_wine_explosion_l6_s90/fx_wine_explosion_l6_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s115": {
+  "tres": "res://art/fx_wine_explosion_s115/fx_wine_explosion_s115.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s130": {
+  "tres": "res://art/fx_wine_explosion_s130/fx_wine_explosion_s130.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s150": {
+  "tres": "res://art/fx_wine_explosion_s150/fx_wine_explosion_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s175": {
+  "tres": "res://art/fx_wine_explosion_s175/fx_wine_explosion_s175.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s200": {
+  "tres": "res://art/fx_wine_explosion_s200/fx_wine_explosion_s200.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s230": {
+  "tres": "res://art/fx_wine_explosion_s230/fx_wine_explosion_s230.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s265": {
+  "tres": "res://art/fx_wine_explosion_s265/fx_wine_explosion_s265.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s300": {
+  "tres": "res://art/fx_wine_explosion_s300/fx_wine_explosion_s300.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s35": {
+  "tres": "res://art/fx_wine_explosion_s35/fx_wine_explosion_s35.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s350": {
+  "tres": "res://art/fx_wine_explosion_s350/fx_wine_explosion_s350.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s40": {
+  "tres": "res://art/fx_wine_explosion_s40/fx_wine_explosion_s40.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s400": {
+  "tres": "res://art/fx_wine_explosion_s400/fx_wine_explosion_s400.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s50": {
+  "tres": "res://art/fx_wine_explosion_s50/fx_wine_explosion_s50.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s500": {
+  "tres": "res://art/fx_wine_explosion_s500/fx_wine_explosion_s500.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s60": {
+  "tres": "res://art/fx_wine_explosion_s60/fx_wine_explosion_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s600": {
+  "tres": "res://art/fx_wine_explosion_s600/fx_wine_explosion_s600.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s70": {
+  "tres": "res://art/fx_wine_explosion_s70/fx_wine_explosion_s70.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s80": {
+  "tres": "res://art/fx_wine_explosion_s80/fx_wine_explosion_s80.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_explosion_s90": {
+  "tres": "res://art/fx_wine_explosion_s90/fx_wine_explosion_s90.tres",
   "animations": [
    "default"
   ]

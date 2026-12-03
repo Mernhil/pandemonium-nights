@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst_s230/fx_rewind_burst_s230_0.png" id="1_93909"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst_s230/fx_rewind_burst_s230_1.png" id="2_84816"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst_s230/fx_rewind_burst_s230_2.png" id="3_39991"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst_s230/fx_rewind_burst_s230_3.png" id="4_47424"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst_s230/fx_rewind_burst_s230_4.png" id="5_28387"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst_s230/fx_rewind_burst_s230_5.png" id="6_00855"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst_s230/fx_rewind_burst_s230_6.png" id="7_88785"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst_s230/fx_rewind_burst_s230_7.png" id="8_86403"]
+[ext_resource type="Texture2D" path="res://art/fx_rewind_burst_s230/fx_rewind_burst_s230_8.png" id="9_85491"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_93909")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_84816")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_39991")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_47424")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_28387")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_00855")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_88785")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_86403")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_85491")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

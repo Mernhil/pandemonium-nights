@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_spin_cleave_s80/fx_spin_cleave_s80_0.png" id="1_06398"]
+[ext_resource type="Texture2D" path="res://art/fx_spin_cleave_s80/fx_spin_cleave_s80_1.png" id="2_51511"]
+[ext_resource type="Texture2D" path="res://art/fx_spin_cleave_s80/fx_spin_cleave_s80_2.png" id="3_81833"]
+[ext_resource type="Texture2D" path="res://art/fx_spin_cleave_s80/fx_spin_cleave_s80_3.png" id="4_19196"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.40,
+"texture": ExtResource("1_06398")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_51511")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("3_81833")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("4_19196")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

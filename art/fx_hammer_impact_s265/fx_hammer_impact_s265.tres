@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hammer_impact_s265/fx_hammer_impact_s265_0.png" id="1_97888"]
+[ext_resource type="Texture2D" path="res://art/fx_hammer_impact_s265/fx_hammer_impact_s265_1.png" id="2_87740"]
+[ext_resource type="Texture2D" path="res://art/fx_hammer_impact_s265/fx_hammer_impact_s265_2.png" id="3_12527"]
+[ext_resource type="Texture2D" path="res://art/fx_hammer_impact_s265/fx_hammer_impact_s265_3.png" id="4_05207"]
+[ext_resource type="Texture2D" path="res://art/fx_hammer_impact_s265/fx_hammer_impact_s265_4.png" id="5_10770"]
+[ext_resource type="Texture2D" path="res://art/fx_hammer_impact_s265/fx_hammer_impact_s265_5.png" id="6_01189"]
+[ext_resource type="Texture2D" path="res://art/fx_hammer_impact_s265/fx_hammer_impact_s265_6.png" id="7_56000"]
+[ext_resource type="Texture2D" path="res://art/fx_hammer_impact_s265/fx_hammer_impact_s265_7.png" id="8_19731"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.55,
+"texture": ExtResource("1_97888")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("2_87740")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("3_12527")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("4_05207")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("5_10770")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("6_01189")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("7_56000")
+},
+{
+"duration": 0.55,
+"texture": ExtResource("8_19731")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
