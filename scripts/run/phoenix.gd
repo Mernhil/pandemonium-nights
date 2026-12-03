@@ -10,6 +10,7 @@ var combat: Combat
 var sun: LivingSun  # Living Sun L3: dives start from the sun as a comet
 var _sprite: AnimatedSprite2D
 var _angle := 0.0
+var _trail_left := 0.0
 var _attack_left := 1.0
 var _burst_left := 0.0
 var _dives: Array[EnemyManager.Enemy] = []  # targets still to dive at this attack
@@ -41,6 +42,10 @@ func _process(delta: float) -> void:
 			else:
 				_sprite.flip_h = to.x < 0.0
 			_sprite.position += to.limit_length(speed * 1.6 * delta)
+			_trail_left -= delta
+			if _trail_left <= 0.0:  # a fire trail, so the dive reads on screen
+				_trail_left = 0.05
+				combat.fx.play("fx_fire_trail", _sprite.position, 0.5)
 			if to.length() <= _m(1, "tune_hit_radius"):
 				_strike(target)
 				_dives.pop_front()
@@ -68,7 +73,7 @@ func _process(delta: float) -> void:
 
 func _start_dives() -> void:
 	var from := combat.player.position
-	var n := 1 + int(GameState.sstat(PART, "dives"))
+	var n := int(_m(1, "tune_dives")) + int(GameState.sstat(PART, "dives"))
 	var skip: Array = []
 	for i in n:
 		var e := combat.enemies.nearest(from, _m(1, "tune_range"), skip)

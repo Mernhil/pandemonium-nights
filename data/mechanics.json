@@ -108,9 +108,10 @@
   },
   "fire_companion": {
     "1": {
-      "display": "A phoenix circles you and dives at enemies",
-      "tune_damage": 12,
-      "tune_every": 2.0,
+      "display": "A phoenix circles you and dives through 2 enemies in a row",
+      "tune_damage": 18,
+      "tune_every": 1.25,
+      "tune_dives": 2,
       "tune_orbit": 40,
       "tune_speed": 190,
       "tune_hit_radius": 10,

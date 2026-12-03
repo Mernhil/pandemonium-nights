@@ -344,8 +344,8 @@
           "icon": "icon_sub_fire_companion",
           "subclass_of": "fire",
           "tune_cap_materials": 6,
-          "gives_token": "fire",
-          "summary": "A phoenix circles you and dives at enemies.",
+          "gives_token": "fire",
+          "summary": "A phoenix circles you and dives through enemies.",
           "levels": [
             {
               "text": "x% damage and attack speed",
@@ -388,7 +388,7 @@
           "icon": "icon_sub_fire_zone",
           "subclass_of": "fire",
           "tune_cap_materials": 6,
-          "gives_token": "fire",
+          "gives_token": "fire",
           "summary": "You leave a trail of scorched ground that burns.",
           "levels": [
             {
@@ -431,7 +431,7 @@
           "icon": "icon_sub_fire_barrage",
           "subclass_of": "fire",
           "tune_cap_materials": 6,
-          "gives_token": "fire",
+          "gives_token": "fire",
           "summary": "Every few seconds a meteor falls on the densest group.",
           "levels": [
             {
@@ -700,7 +700,7 @@
               "stats": {},
               "stats_text": ""
             }
-          ],
+          ],
           "tune_cap_materials": 6,
           "gives_token": "necromancy"
         },
@@ -745,7 +745,7 @@
               },
               "stats_text": "+1 projectile"
             }
-          ],
+          ],
           "tune_cap_materials": 6,
           "gives_token": "necromancy"
         },
@@ -792,7 +792,7 @@
               },
               "stats_text": "+40% duration"
             }
-          ],
+          ],
           "tune_cap_materials": 6,
           "gives_token": "necromancy"
         },
