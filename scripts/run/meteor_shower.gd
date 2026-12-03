@@ -68,7 +68,7 @@ func _impact(at: Vector2, giant: bool) -> void:
 	var r := _m(1, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct") * scale_k
 	var damage := _m(1, "tune_damage") * GameState.spct(PART, "damage") * (_m(6, "tune_damage_mult") if giant else 1.0)
 	var s := combat.sprite("fx_meteor_blast", at, get_parent(), -1)
-	s.scale = Vector2.ONE * (r / 36.0)
+	s.scale = Vector2.ONE * combat.fx.fit("fx_meteor_blast", r)  # the blast you see = the area hit
 	s.animation_finished.connect(s.queue_free)
 	combat.sfx.play("mage_fire_explosion", -8.0)
 	for e in combat.enemies.query_circle(at, r):

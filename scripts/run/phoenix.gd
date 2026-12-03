@@ -11,6 +11,7 @@ var sun: LivingSun  # Living Sun L3: dives start from the sun as a comet
 var _sprite: AnimatedSprite2D
 var _angle := 0.0
 var _trail_left := 0.0
+var _squash: Tween
 var _attack_left := 1.0
 var _burst_left := 0.0
 var _dives: Array[EnemyManager.Enemy] = []  # targets still to dive at this attack
@@ -39,8 +40,12 @@ func _process(delta: float) -> void:
 			if _sprite.sprite_frames.has_animation("default") and _sprite.sprite_frames.resource_path.contains("comet"):
 				_sprite.flip_h = false
 				_sprite.rotation = to.angle()
-			else:
+			else:  # the bird dives head first: tilted toward the target, stretched by the speed
 				_sprite.flip_h = to.x < 0.0
+				var tilt := wrapf(to.angle() - (PI if _sprite.flip_h else 0.0), -PI, PI)
+				_sprite.rotation = clampf(tilt, -1.0, 1.0)
+				if _squash == null or not _squash.is_running():
+					_sprite.scale = Vector2(1.2, 0.85)
 			_sprite.position += to.limit_length(speed * 1.6 * delta)
 			_trail_left -= delta
 			if _trail_left <= 0.0:  # a fire trail, so the dive reads on screen
@@ -55,6 +60,9 @@ func _process(delta: float) -> void:
 	else:
 		_diving = false
 		_back_to_bird()  # never orbit as a comet
+		_sprite.rotation = lerpf(_sprite.rotation, 0.0, minf(1.0, delta * 10.0))
+		if _squash == null or not _squash.is_running():
+			_sprite.scale = _sprite.scale.lerp(Vector2.ONE, minf(1.0, delta * 10.0))
 		_angle += delta * 2.2
 		var home := player.position + FLY_HEIGHT + Vector2.from_angle(_angle) * _m(1, "tune_orbit")
 		var to_home := home - _sprite.position
@@ -98,17 +106,25 @@ func _back_to_bird() -> void:
 
 func _strike(e: EnemyManager.Enemy) -> void:
 	var damage := _m(1, "tune_damage") * GameState.spct(PART, "damage")
+	# the slam: the bird squashes on the enemy and flashes white-hot, then springs back
+	if _squash != null:
+		_squash.kill()
+	_sprite.scale = Vector2(1.45, 0.6)
+	_sprite.modulate = Color(2.6, 1.9, 1.2)
+	_squash = create_tween().set_parallel()
+	_squash.tween_property(_sprite, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_squash.tween_property(_sprite, "modulate", Color.WHITE, 0.22)
 	if GameState.has(PART, 3):
 		var r := _m(3, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct")
 		combat.hit(e, damage, "phoenix", "", true)
-		combat.area(e.pos, r, damage * _m(3, "tune_ratio"), "phoenix", "fx_mage_fire_explosion", r / 24.0, true)
+		combat.area(e.pos, r, damage * _m(3, "tune_ratio"), "phoenix", "fx_mage_fire_explosion", combat.fx.fit("fx_mage_fire_explosion", r), true)
 	else:
-		combat.hit(e, damage, "phoenix", "fx_mage_fire_explosion", true)
+		combat.hit(e, damage, "phoenix", "fx_hit_fire", true)
 
 
 func _rebirth() -> void:
 	var r := _m(6, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct")
-	combat.area(_sprite.position - FLY_HEIGHT, r, _m(6, "tune_damage") * GameState.spct(PART, "damage"), "phoenix", "fx_mage_fire_explosion", r / 24.0, true)
+	combat.area(_sprite.position - FLY_HEIGHT, r, _m(6, "tune_damage") * GameState.spct(PART, "damage"), "phoenix", "fx_mage_fire_explosion", combat.fx.fit("fx_mage_fire_explosion", r), true)
 	combat.sfx.play("mage_fire_explosion", -6.0)
 	# Reborn from the ashes: a short flash.
 	_sprite.modulate = Color(3, 2, 1)

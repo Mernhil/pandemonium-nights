@@ -252,7 +252,7 @@ func _burst(index: int, mult: float) -> void:
 	var base := GameData.mech("arcane_1", 1)
 	var damage := _damage() * float(base["tune_damage_ratio"]) * GameState.weapon_pct("mark_damage") * mult
 	var radius := float(base["tune_area"]) * GameState.weapon_pct("mark_area") * GameState.pct("area_pct")
-	var killed := combat.area(at + Vector2(0, -8), radius, damage, "mark", "fx_arcane_mark", radius / 24.0)
+	var killed := combat.area(at + Vector2(0, -8), radius, damage, "mark", "fx_arcane_mark", combat.fx.fit("fx_arcane_mark", radius))
 	if not killed.is_empty() and GameState.has("arcane_1", 6):
 		var next := enemies.nearest(at, float(GameData.mech("arcane_1", 6)["tune_range"]), killed)
 		if next != null:

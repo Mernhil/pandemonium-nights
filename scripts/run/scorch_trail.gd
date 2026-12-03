@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 			s.queue_free()
 			if GameState.has(PART, 6):
 				var r := float(_m(6, "tune_area")) * GameState.spct(PART, "size")
-				combat.area(p["pos"], r, float(_m(6, "tune_damage")) * GameState.spct(PART, "damage"), "scorch", "fx_mage_fire_explosion", r / 24.0, true)
+				combat.area(p["pos"], r, float(_m(6, "tune_damage")) * GameState.spct(PART, "damage"), "scorch", "fx_mage_fire_explosion", combat.fx.fit("fx_mage_fire_explosion", r), true)
 	_tick_left -= delta
 	if _tick_left <= 0.0:
 		_tick_left = TICK

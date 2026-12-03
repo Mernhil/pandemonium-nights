@@ -5,6 +5,7 @@ extends Node2D
 var _free: Dictionary = {}  # art key -> Array of AnimatedSprite2D
 var _lv_hash := -1
 var _line_lv: Dictionary = {}  # line -> highest level of its parts this run
+var _half_w: Dictionary = {}  # art key -> half the frame width (fit)
 
 
 func _ready() -> void:
@@ -42,6 +43,15 @@ func _line_level(line: String) -> int:
 			var l := String(Upgrades.part(GameState.hero_id, id).get("line", ""))
 			_line_lv[l] = maxi(int(_line_lv.get(l, 0)), int(lv[id]))
 	return int(_line_lv.get(line, 0))
+
+
+## Scale that makes an area effect as big as the area it damages: its frame (whole effect, half width)
+## covers `radius` * 1.2, so the blast you see is the blast that hits (user, 3 Dec 2026).
+func fit(art_key: String, radius: float) -> float:
+	if not _half_w.has(art_key):
+		var tex := GameData.sprite_frames(art_key).get_frame_texture("default", 0)
+		_half_w[art_key] = maxf(4.0, tex.get_width() / 2.0) if tex != null else 24.0
+	return radius * 1.2 / float(_half_w[art_key])
 
 
 func _play(art_key: String, pos: Vector2, scale_by: float = 1.0) -> void:

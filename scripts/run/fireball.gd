@@ -135,7 +135,7 @@ func _explode(at: Vector2, damage: float, radius: float, primary: bool, depth: i
 		var m := GameData.mech("fire_final", 5)
 		for k in int(m["tune_flares"]):
 			scorch.call("add_patch", at + Vector2.from_angle(TAU * k / float(m["tune_flares"]) + randf()) * float(m["tune_ring"]), "fx_solar_flare")
-	var killed := combat.area(at, radius, damage, "explosion", "fx_mage_fire_explosion", radius / 24.0, true)
+	var killed := combat.area(at, radius, damage, "explosion", "fx_mage_fire_explosion", combat.fx.fit("fx_mage_fire_explosion", radius), true)
 	if GameState.has("fire_1", 3):
 		var push := _m("fire_1", 3, "tune_push")
 		for e in enemies.query_circle(at, radius):

@@ -112,6 +112,7 @@ func _tick_storm(delta: float) -> void:
 			_storm.remove_at(i)
 			s.queue_free()
 			var hit := combat.sprite("fx_meteor_blast", f["target"], get_parent(), -1)
-			hit.scale = Vector2.ONE * 0.7
+			var storm_r := 26.0 * GameState.pct("area_pct")
+			hit.scale = Vector2.ONE * combat.fx.fit("fx_meteor_blast", storm_r)
 			hit.animation_finished.connect(hit.queue_free)
-			combat.area(f["target"], 26.0 * GameState.pct("area_pct"), _m(1, "tune_storm_damage") * GameState.weapon_pct("damage"), "meteor", "", 1.0, true)
+			combat.area(f["target"], storm_r, _m(1, "tune_storm_damage") * GameState.weapon_pct("damage"), "meteor", "", 1.0, true)
