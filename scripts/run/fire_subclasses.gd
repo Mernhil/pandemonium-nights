@@ -16,6 +16,8 @@ static func add_all(run: Node, combat: Combat, ground_layer: Node2D, fireball: F
 		p.combat = combat
 		p.sun = sun
 		run.add_child(p)
+		if sun != null:
+			fireball.phoenix = p  # Living Sun: the phoenix shoots the fireballs, the sun only charges (user, 3 Dec 2026)
 	if GameState.has("fire_zone"):
 		var s := ScorchTrail.new()
 		s.combat = combat

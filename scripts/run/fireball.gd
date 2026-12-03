@@ -15,7 +15,8 @@ var combat: Combat
 var player: Player
 var enemies: EnemyManager
 var def: Dictionary
-var sun: LivingSun  # Living Sun: fireballs leave from the sun
+var sun: LivingSun  # Living Sun: the second sun (L6) also casts
+var phoenix: Phoenix  # Living Sun: fireballs leave from the phoenix
 var scorch: Node  # ScorchTrail, for the Living Sun's solar flares
 var _alternate := false
 var _cooldown_left := 0.6
@@ -78,7 +79,10 @@ func _cast(giant: bool) -> void:
 	var origin := player.staff_tip()
 	if sun != null:
 		_alternate = not _alternate and sun.has_second_sun()
-		origin = sun.sun_origin(_alternate)
+		if _alternate:
+			origin = sun.sun_origin(true)
+		elif phoenix != null:
+			origin = phoenix.shoot_origin()
 	var target := enemies.nearest(origin, float(def["tune_range"]))
 	if target == null:
 		return

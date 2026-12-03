@@ -1,6 +1,7 @@
 class_name LivingSun
 extends Node2D
-## Fire final class. A sun hovers over the hero and launches the fireballs. Kills build Heat; at full
+## Fire final class. A sun hovers over the hero and charges up (it grows and brightens) as kills build Heat;
+## the phoenix shoots the fireballs. At full
 ## Heat the sun goes Supernova: a burst around the hero and a meteor storm, then Heat resets.
 ##   L3 the Phoenix dives out of the sun as a comet (Phoenix asks for sun_origin())
 ##   L5 explosions light a ring of solar flares (Fireball asks flares())
@@ -61,6 +62,10 @@ func _process(delta: float) -> void:
 	_bob += delta * 2.0
 	var player := combat.player
 	_sun.position = player.position + Vector2(-10, _m(1, "tune_height") + sin(_bob) * 2.0)
+	# the sun shows its charge: small and dim when empty, full size and blazing at full Heat
+	var k := heat_ratio()
+	_sun.scale = Vector2.ONE * lerpf(0.45, 1.15, k)
+	_sun.modulate = Color(0.55, 0.45, 0.4, 0.75).lerp(Color(1.4, 1.25, 1.0, 1.0), k)
 	if _second != null:
 		_second.position = player.position + Vector2(14, _m(1, "tune_height") - 6.0 + cos(_bob) * 2.0)
 		_second_left -= delta

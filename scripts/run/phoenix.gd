@@ -79,6 +79,14 @@ func _process(delta: float) -> void:
 			_rebirth()
 
 
+## Living Sun: a fireball leaves the phoenix's beak; it flashes as it shoots.
+func shoot_origin() -> Vector2:
+	if _squash == null or not _squash.is_running():
+		_sprite.modulate = Color(2.0, 1.6, 1.1)
+		create_tween().tween_property(_sprite, "modulate", Color.WHITE, 0.15)
+	return _sprite.position
+
+
 func _start_dives() -> void:
 	var from := combat.player.position
 	var n := int(_m(1, "tune_dives")) + int(GameState.sstat(PART, "dives"))

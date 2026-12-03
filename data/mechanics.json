@@ -319,7 +319,7 @@
   },
   "fire_final": {
     "1": {
-      "display": "A living sun launches your fireballs; kills build Heat, full Heat = Supernova",
+      "display": "The phoenix shoots your fireballs; kills charge the sun, a full sun goes Supernova",
       "tune_heat_max": 120,
       "tune_heat_per_kill": 1,
       "tune_height": -44,
