@@ -1,5 +1,7 @@
 extends Control
 ## Weapon tree: the hero's parts as a map (lines left to right, subclasses under their family).
+## Any number of lines; a root part with its own line (the Poker Demon's card_throw) sits at the start of the
+## first row. A tree taller than the screen scrolls: the view follows the focused node up and down.
 ## Pick a part to see its levels and act on it: level up (skill point), raise the level cap
 ## (materials), evolve into it, unlock a subclass (token), or make its line the one you fight with.
 ## Esc goes back (from the actions to the map, from the map to the hub).
@@ -9,12 +11,16 @@ const NODE := Vector2(36, 36)
 const COL := 62.0
 const ORIGIN := Vector2(34, 74)
 const ROW := 50.0
+const VIEW := Rect2(0, 38, 392, 302)  # where the map shows; taller trees scroll inside it
 
 var hero := "mage"
 var _nodes: Dictionary = {}  # part id -> Button
 var _pos: Dictionary = {}  # part id -> centre
 var _selected := ""
 var _map: Control
+var _view: Control
+var _scroll := 0.0
+var _height := 0.0  # lowest node centre on the map
 var _detail: Control
 var _currencies: Label
 var _sfx: SfxPlayer
@@ -32,9 +38,16 @@ func _ready() -> void:
 	_currencies = UiKit.label("", Rect2(320, 12, 304, 24), Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT)
 	add_child(_currencies)
 	add_child(UiKit.label("Arrows choose   Enter open   Esc back", Rect2(0, 344, 640, 10), Color(1, 1, 1, 0.4), HORIZONTAL_ALIGNMENT_CENTER))
+	_view = Control.new()
+	_view.position = VIEW.position
+	_view.size = VIEW.size
+	_view.clip_contents = true
+	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_view)
 	_map = Control.new()
+	_map.position = -VIEW.position  # map coordinates stay screen coordinates while not scrolled
 	_map.draw.connect(_draw_wires)
-	add_child(_map)
+	_view.add_child(_map)
 	_detail = UiKit.panel(Rect2(392, 44, 232, 292))
 	add_child(_detail)
 	_layout()
@@ -55,11 +68,14 @@ func _layout() -> void:
 		if p.has("line"):
 			col[p["id"]] = _col_of(p, parts, col)
 	# Rows: one per line in the order the hero lists them, a subclass row under each family.
+	# A root with its own line (not in "lines") goes at the start of the first row.
+	var root := Upgrades.root_line(hero)
 	var row := 0
 	for line: String in Upgrades.data()["heroes"][hero]["lines"]:
 		var first_col := 99
 		for p: Dictionary in parts:
-			if p.get("line", "") == line:
+			var here: bool = p.get("line", "") == line or (row == 0 and root != "" and p.get("line", "") == root)
+			if here:
 				_pos[p["id"]] = ORIGIN + Vector2(col[p["id"]] * COL, row * ROW)
 				first_col = mini(first_col, col[p["id"]])
 		row += 1
@@ -70,6 +86,11 @@ func _layout() -> void:
 				i += 1
 		if i > 0:
 			row += 1
+	for id: String in _pos:
+		_height = maxf(_height, (_pos[id] as Vector2).y)
+	# Sized to the content: Godot culls a Control's own drawing (the wires) by its rect when scrolled.
+	_map.size = Vector2(VIEW.end.x, maxf(VIEW.end.y, _height + ROW))
+	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func _col_of(p: Dictionary, parts: Array, col: Dictionary) -> int:
@@ -99,7 +120,9 @@ func _build_nodes() -> void:
 		frame.name = "Frame"
 		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(frame)
-		b.add_child(UiKit.icon_fit("res://art/icons/%s.png" % p["icon"], Rect2(Vector2(2, 2), NODE - Vector2(4, 4))))
+		var icon_path := "res://art/icons/%s.png" % p["icon"]
+		if ResourceLoader.exists(icon_path):  # icons of parts not built yet come with their art (docs/missing_art.md)
+			b.add_child(UiKit.icon_fit(icon_path, Rect2(Vector2(2, 2), NODE - Vector2(4, 4))))
 		var lvl := UiKit.label("", Rect2(-8, 37, 52, 10), Color(1, 1, 1, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
 		lvl.name = "Level"
 		b.add_child(lvl)
@@ -183,8 +206,19 @@ func _draw_wires() -> void:
 
 func _select(id: String) -> void:
 	_selected = id
+	_follow(id)
 	_refresh_nodes()
 	_build_detail()
+
+
+## Scroll so the node (with its level label) is inside the view; trees that fit never scroll.
+func _follow(id: String) -> void:
+	var bottom := VIEW.end.y - 2.0
+	var y: float = (_pos[id] as Vector2).y
+	var most := maxf(0.0, _height + NODE.y / 2.0 + 12.0 - bottom)
+	# Never above where the first row sits, never so low that the level label is cut.
+	_scroll = clampf(clampf(_scroll, y + NODE.y / 2.0 + 12.0 - bottom, y - ORIGIN.y), 0.0, most)
+	_map.position.y = -VIEW.position.y - _scroll
 
 
 func _build_detail() -> void:
@@ -195,7 +229,8 @@ func _build_detail() -> void:
 	var owned := Upgrades.owned(hero, id)
 	var x := 10.0
 	var y := 10.0
-	_detail.add_child(UiKit.icon_fit("res://art/icons/%s.png" % p["icon"], Rect2(x, y, 32, 32)))
+	if ResourceLoader.exists("res://art/icons/%s.png" % p["icon"]):
+		_detail.add_child(UiKit.icon_fit("res://art/icons/%s.png" % p["icon"], Rect2(x, y, 32, 32)))
 	_detail.add_child(UiKit.label(String(p["name"]).to_upper(), Rect2(x + 40, y + 2, 170, 10), Color(1, 0.85, 0.5)))
 	var kind := "Subclass of %s" % p["subclass_of"] if p.has("subclass_of") else "%s line" % String(p["line"]).capitalize()
 	var state := "Not unlocked"

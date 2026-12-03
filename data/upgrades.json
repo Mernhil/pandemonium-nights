@@ -199,6 +199,186 @@
           ]
         },
         {
+          "id": "arcane_runesmith",
+          "name": "Runesmith",
+          "icon": "icon_sub_arcane_runesmith",
+          "locked": "Not built yet",
+          "subclass_of": "arcane",
+          "tune_cap_materials": 6,
+          "gives_token": "arcane",
+          "summary": "Bolts that miss or kill leave a rune on the ground. The rune explodes when an enemy steps on it.",
+          "tag": "traps",
+          "levels": [
+            {
+              "text": "x% rune damage",
+              "stats": {
+                "rune_damage": 25
+              },
+              "stats_text": "+25% rune damage"
+            },
+            {
+              "text": "a rune that explodes leaves a smaller rune behind, once",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% rune area",
+              "stats": {
+                "rune_area": 20
+              },
+              "stats_text": "+20% rune area"
+            },
+            {
+              "text": "+x runes on the ground at once",
+              "stats": {
+                "runes": 2
+              },
+              "stats_text": "+2 runes"
+            },
+            {
+              "text": "three runes close together link into a triangle that zaps everything inside it",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "arcane_tomes",
+          "name": "Orbiting Tomes",
+          "icon": "icon_sub_arcane_tomes",
+          "locked": "Not built yet",
+          "subclass_of": "arcane",
+          "tune_cap_materials": 6,
+          "gives_token": "arcane",
+          "summary": "Spellbooks orbit you and fire small bolts of their own.",
+          "tag": "orbit",
+          "levels": [
+            {
+              "text": "x% tome damage and fire rate",
+              "stats": {
+                "damage": 20,
+                "attack_speed": 15
+              },
+              "stats_text": "+20% damage, +15% attack speed"
+            },
+            {
+              "text": "a tome that hits an enemy up close slams it shut for bonus damage",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% orbit size",
+              "stats": {
+                "orbit_size": 20
+              },
+              "stats_text": "+20% orbit size"
+            },
+            {
+              "text": "+1 tome",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "when you cast a Sigil, each tome casts a small copy of it",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "arcane_blink",
+          "name": "Blink Mage",
+          "icon": "icon_sub_arcane_blink",
+          "locked": "Not built yet",
+          "subclass_of": "arcane",
+          "tune_cap_materials": 6,
+          "gives_token": "arcane",
+          "summary": "Your dash becomes a blink. A rune echo at both ends of the blink fires bolts at enemies nearby.",
+          "tag": "dash",
+          "levels": [
+            {
+              "text": "x% echo damage",
+              "stats": {
+                "echo_damage": 25
+              },
+              "stats_text": "+25% echo damage"
+            },
+            {
+              "text": "blinking through enemies marks them (Arcane mark)",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% dash recharge speed",
+              "stats": {
+                "dash_recharge": 20
+              },
+              "stats_text": "+20% dash recharge speed"
+            },
+            {
+              "text": "+1 dash charge",
+              "stats": {
+                "dash_charges": 1
+              },
+              "stats_text": "+1 dash charge"
+            },
+            {
+              "text": "the echoes stay for 3 s and keep firing",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "arcane_final",
+          "name": "Archmage",
+          "icon": "icon_family_arcane",
+          "locked": "Not built yet",
+          "line": "arcane",
+          "step": 4,
+          "after": "arcane_3",
+          "final_of": "arcane",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "Your bolts gather in an orbit around you before they fly. At x bolts they all launch at once as a homing storm. Runes, tomes and echoes feed the orbit.",
+          "levels": [
+            {
+              "text": "x% bolt damage",
+              "stats": {
+                "damage": 20
+              },
+              "stats_text": "+20% damage"
+            },
+            {
+              "text": "every bolt in the storm splits into 3 on its first hit",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "fewer bolts needed for the storm",
+              "stats": {
+                "storm_bolts": -2
+              },
+              "stats_text": "-2 bolts needed"
+            },
+            {
+              "text": "a Sigil also launches the orbit at once",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "while the orbit is full you take x% less damage (the bolts shield you)",
+              "stats": {
+                "reduction": 15
+              },
+              "stats_text": "+15% damage reduction"
+            }
+          ]
+        },
+        {
           "id": "fire_1",
           "name": "Fire I",
           "icon": "icon_line_fire_1",
@@ -849,6 +1029,12 @@
         "arcane": "mage",
         "fire": "mage_fire",
         "necromancy": "mage_necro"
+      },
+      "hook": {
+        "id": "sigil",
+        "name": "Sigil",
+        "part": "rune_bolt",
+        "text": "Every bolt carves a rune. After 4 runes a Sigil goes off, cast in the line you have levelled most: an Arcane nova, a Fire wave, or Necromancy raising the dead from the bodies around you."
       }
     },
     "paladin": {
@@ -1033,6 +1219,188 @@
               "text": "the spin cleave leaves a ring of light that lingers x seconds",
               "stats": {},
               "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "radiance_lantern",
+          "name": "Lantern Bearer",
+          "icon": "icon_sub_radiance_lantern",
+          "locked": "Not built yet",
+          "subclass_of": "radiance",
+          "tune_cap_materials": 6,
+          "gives_token": "radiance",
+          "summary": "A holy lantern circles you and burns the enemies it passes through.",
+          "tag": "orbit",
+          "levels": [
+            {
+              "text": "x% lantern damage and speed",
+              "stats": {
+                "damage": 20,
+                "speed": 15
+              },
+              "stats_text": "+20% damage, +15% speed"
+            },
+            {
+              "text": "the lantern lights up enemies: lit enemies take x% more cleave damage",
+              "stats": {
+                "lit_damage": 15
+              },
+              "stats_text": "+15% damage to lit enemies"
+            },
+            {
+              "text": "x% orbit size",
+              "stats": {
+                "orbit_size": 20
+              },
+              "stats_text": "+20% orbit size"
+            },
+            {
+              "text": "+1 lantern",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "every Holy Verdict makes the lanterns flare in a ring of light",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "radiance_sunblade",
+          "name": "Sun Blade",
+          "icon": "icon_sub_radiance_sunblade",
+          "locked": "Not built yet",
+          "subclass_of": "radiance",
+          "tune_cap_materials": 6,
+          "gives_token": "radiance",
+          "summary": "Every 4th swing throws the arc forward as a flying crescent of light.",
+          "tag": "ranged",
+          "levels": [
+            {
+              "text": "x% crescent damage",
+              "stats": {
+                "crescent_damage": 25
+              },
+              "stats_text": "+25% crescent damage"
+            },
+            {
+              "text": "crescents pierce every enemy in their path",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% crescent size",
+              "stats": {
+                "size": 20
+              },
+              "stats_text": "+20% area"
+            },
+            {
+              "text": "a swing throws one more crescent",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "crescents come back to you like a boomerang and hit again",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "radiance_mirror",
+          "name": "Mirror Knight",
+          "icon": "icon_sub_radiance_mirror",
+          "locked": "Not built yet",
+          "subclass_of": "radiance",
+          "tune_cap_materials": 6,
+          "gives_token": "radiance",
+          "summary": "A knight made of light stands behind you and copies your swings at x% damage.",
+          "tag": "echo",
+          "levels": [
+            {
+              "text": "x% echo damage",
+              "stats": {
+                "echo_damage": 25
+              },
+              "stats_text": "+25% echo damage"
+            },
+            {
+              "text": "the echo faces the other way and covers your back",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% echo swing size",
+              "stats": {
+                "size": 20
+              },
+              "stats_text": "+20% area"
+            },
+            {
+              "text": "the echo also copies your dash and strikes where it ends",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "a Holy Verdict splits the echo into 3 knights for 5 s",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "radiance_final",
+          "name": "High Templar",
+          "icon": "icon_family_radiance",
+          "locked": "Not built yet",
+          "line": "radiance",
+          "step": 4,
+          "after": "radiance_3",
+          "final_of": "radiance",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "Every cleave leaves a short wall of light that blocks enemies and burns them. Lanterns, crescents and the echo all leave walls too.",
+          "levels": [
+            {
+              "text": "x% wall damage",
+              "stats": {
+                "wall_damage": 25
+              },
+              "stats_text": "+25% wall damage"
+            },
+            {
+              "text": "walls that touch each other join into a ring that traps enemies",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% wall duration",
+              "stats": {
+                "duration": 25
+              },
+              "stats_text": "+25% duration"
+            },
+            {
+              "text": "a Holy Verdict carves a sun cross into the ground that burns for x s",
+              "stats": {
+                "cross_time": 3
+              },
+              "stats_text": "+3s sun cross"
+            },
+            {
+              "text": "standing next to a wall, your swings are x% faster",
+              "stats": {
+                "attack_speed": 20
+              },
+              "stats_text": "+20% attack speed"
             }
           ]
         },
@@ -1665,6 +2033,12 @@
         "radiance": "paladin",
         "crusader": "paladin_crusader",
         "bastion": "paladin_bastion"
+      },
+      "hook": {
+        "id": "faith",
+        "name": "Faith",
+        "part": "holy_cleave",
+        "text": "Every enemy cleaved and every hit taken fills Faith. At full Faith the next swing is a Holy Verdict shaped by your strongest line: a giant light arc (Radiance), a leaping crater slam (Crusader), or a shield wall that judges what it touches (Bastion)."
       }
     },
     "demon_butler": {
@@ -1850,6 +2224,183 @@
               "text": "an inferno that lasts its whole time erupts in a pillar of fire",
               "stats": {},
               "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hellfire_flambe",
+          "name": "Flambé Chef",
+          "icon": "icon_sub_hellfire_flambe",
+          "locked": "Not built yet",
+          "subclass_of": "hellfire",
+          "tune_cap_materials": 6,
+          "gives_token": "hellfire",
+          "summary": "He tosses flaming pans of sauce. A new pool opens where each one lands.",
+          "tag": "thrown",
+          "levels": [
+            {
+              "text": "x% pan damage",
+              "stats": {
+                "pan_damage": 25
+              },
+              "stats_text": "+25% pan damage"
+            },
+            {
+              "text": "pans bounce once and open a second pool",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% throw speed",
+              "stats": {
+                "speed": 20
+              },
+              "stats_text": "+20% speed"
+            },
+            {
+              "text": "+1 pan",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "a pan landing in an existing pool flares it into a burst of flame",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hellfire_cigar",
+          "name": "Cigar Smoke",
+          "icon": "icon_sub_hellfire_cigar",
+          "locked": "Not built yet",
+          "subclass_of": "hellfire",
+          "tune_cap_materials": 6,
+          "gives_token": "hellfire",
+          "summary": "He leaves a trail of hellish cigar smoke behind him. Enemies inside lose track of him and smoulder.",
+          "tag": "trail",
+          "levels": [
+            {
+              "text": "x% smoke damage",
+              "stats": {
+                "smoke_damage": 25
+              },
+              "stats_text": "+25% smoke damage"
+            },
+            {
+              "text": "confused enemies in the smoke hit each other",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% trail duration",
+              "stats": {
+                "duration": 25
+              },
+              "stats_text": "+25% duration"
+            },
+            {
+              "text": "dashing leaves a thick smoke cloud",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "smoke drifting over a pool ignites into a fire cloud",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hellfire_stoker",
+          "name": "Furnace Stoker",
+          "icon": "icon_sub_hellfire_stoker",
+          "locked": "Not built yet",
+          "subclass_of": "hellfire",
+          "tune_cap_materials": 6,
+          "gives_token": "hellfire",
+          "summary": "Standing in his own pools makes him faster and makes the pool grow.",
+          "tag": "self buff",
+          "levels": [
+            {
+              "text": "x% speed in pools",
+              "stats": {
+                "pool_speed": 20
+              },
+              "stats_text": "+20% speed in pools"
+            },
+            {
+              "text": "standing in a pool slowly heals him",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% pool growth",
+              "stats": {
+                "pool_growth": 25
+              },
+              "stats_text": "+25% pool growth"
+            },
+            {
+              "text": "leaving a pool drops a small pool at his feet",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "after x s in a pool he erupts and every pool on screen flares",
+              "stats": {
+                "erupt_time": 4
+              },
+              "stats_text": "+4s to erupt"
+            }
+          ]
+        },
+        {
+          "id": "hellfire_final",
+          "name": "Inferno Steward",
+          "icon": "icon_family_hellfire",
+          "locked": "Not built yet",
+          "line": "hellfire",
+          "step": 4,
+          "after": "hellfire_3",
+          "final_of": "hellfire",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "Lines of fire join every pool to its neighbours, and enemies caught between pools burn. Pans, smoke and his own steps all add to the network.",
+          "levels": [
+            {
+              "text": "x% fire line damage",
+              "stats": {
+                "line_damage": 25
+              },
+              "stats_text": "+25% fire line damage"
+            },
+            {
+              "text": "fire lines pull enemies toward the nearest pool",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% fire line length",
+              "stats": {
+                "line_length": 25
+              },
+              "stats_text": "+25% fire line length"
+            },
+            {
+              "text": "presenting the bill sets every fire line ablaze at once",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "while 5 or more pools are open, all his fire deals x% more damage",
+              "stats": {
+                "fire_damage": 20
+              },
+              "stats_text": "+20% fire damage"
             }
           ]
         },
@@ -2475,7 +3026,1351 @@
         "hellfire": "demon_butler",
         "service": "demon_butler_service",
         "timekeeping": "demon_butler_time"
+      },
+      "hook": {
+        "id": "tab",
+        "name": "Tab",
+        "part": "hellfire_pool",
+        "text": "Every enemy burning in your fire runs up a tab. When the tab is full, he presents the bill in the style of your strongest line: every burning enemy takes the stored damage at once (Hellfire), the staff serves one big course (Service), or time stops and the bill is paid twice (Timekeeping)."
       }
+    },
+    "poker_demon": {
+      "lines": [
+        "spades",
+        "hearts",
+        "diamonds",
+        "clubs"
+      ],
+      "line_looks": {},
+      "parts": [
+        {
+          "id": "card_throw",
+          "name": "Card Throw",
+          "icon": "icon_card_throw",
+          "line": "deck",
+          "step": 0,
+          "tune_cap_materials": 3,
+          "summary": "He flicks a card at the nearest enemy. Each card has a suit and a rank. Every 5 cards make a poker hand that pays out: a pair fires a fan of cards, a flush fires that suit's big effect, a full house sets off a chip explosion, and a royal flush is a jackpot card storm.",
+          "tag": "base weapon",
+          "levels": [
+            {
+              "text": "x% damage and throw speed",
+              "stats": {
+                "damage": 20,
+                "speed": 15
+              },
+              "stats_text": "+20% damage, +15% speed"
+            },
+            {
+              "text": "+1 card per throw (both count toward the hand)",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "x% hand pay-out damage",
+              "stats": {
+                "hand_damage": 25
+              },
+              "stats_text": "+25% hand pay-out damage"
+            },
+            {
+              "text": "cards pierce 1 enemy",
+              "stats": {
+                "pierce": 1
+              },
+              "stats_text": "+1 pierce"
+            },
+            {
+              "text": "the hand holds 6 cards and scores its best 5",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "spades_1",
+          "name": "Spades I",
+          "icon": "icon_line_spades_1",
+          "locked": "Not built yet",
+          "line": "spades",
+          "step": 1,
+          "after": "card_throw",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Spade cards become blades: they pierce and can crit. More spades are dealt.",
+          "tag": "blades",
+          "levels": [
+            {
+              "text": "x% spade damage and crit chance",
+              "stats": {
+                "damage": 15,
+                "crit_chance": 10
+              },
+              "stats_text": "+15% damage, +10% crit chance"
+            },
+            {
+              "text": "crits leave a bleeding cut (damage over time)",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "+1 pierce",
+              "stats": {
+                "pierce": 1
+              },
+              "stats_text": "+1 pierce"
+            },
+            {
+              "text": "x% crit damage",
+              "stats": {
+                "crit_damage": 30
+              },
+              "stats_text": "+30% crit damage"
+            },
+            {
+              "text": "a spade crit splits into 2 smaller blades",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "spades_2",
+          "name": "Spades II",
+          "icon": "icon_line_spades_2",
+          "locked": "Not built yet",
+          "line": "spades",
+          "step": 2,
+          "after": "spades_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Spade crits cut a second slash behind the target.",
+          "levels": [
+            {
+              "text": "x% slash damage",
+              "stats": {
+                "slash_damage": 25
+              },
+              "stats_text": "+25% slash damage"
+            },
+            {
+              "text": "the slash leaves a black cut on the ground for 2 s",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% slash size",
+              "stats": {
+                "slash_size": 20
+              },
+              "stats_text": "+20% slash size"
+            },
+            {
+              "text": "+1 slash",
+              "stats": {
+                "slashes": 1
+              },
+              "stats_text": "+1 slash"
+            },
+            {
+              "text": "a slash that kills jumps to the next enemy",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "spades_3",
+          "name": "Spades III",
+          "icon": "icon_line_spades_3",
+          "locked": "Not built yet",
+          "line": "spades",
+          "step": 3,
+          "after": "spades_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "spades",
+          "summary": "A spade flush rains black blades on the densest crowd.",
+          "levels": [
+            {
+              "text": "x% blade rain damage",
+              "stats": {
+                "rain_damage": 25
+              },
+              "stats_text": "+25% blade rain damage"
+            },
+            {
+              "text": "blades pin enemies in place for a moment",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% rain area",
+              "stats": {
+                "rain_area": 20
+              },
+              "stats_text": "+20% rain area"
+            },
+            {
+              "text": "+x blades",
+              "stats": {
+                "blades": 3
+              },
+              "stats_text": "+3 blades"
+            },
+            {
+              "text": "the rain follows the densest crowd while it lasts",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "spades_cardsharp",
+          "name": "Cardsharp",
+          "icon": "icon_sub_spades_cardsharp",
+          "locked": "Not built yet",
+          "subclass_of": "spades",
+          "tune_cap_materials": 6,
+          "gives_token": "spades",
+          "summary": "Every 3rd card is a guaranteed crit and pierces everything.",
+          "tag": "crits",
+          "levels": [
+            {
+              "text": "x% crit damage",
+              "stats": {
+                "crit_damage": 30
+              },
+              "stats_text": "+30% crit damage"
+            },
+            {
+              "text": "the sure-crit card is always an ace and counts as two cards for the hand",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "fewer cards between sure crits",
+              "stats": {
+                "sure_crit_every": -1
+              },
+              "stats_text": "-1 card between sure crits"
+            },
+            {
+              "text": "x% crit chance on every card",
+              "stats": {
+                "crit_chance": 10
+              },
+              "stats_text": "+10% crit chance"
+            },
+            {
+              "text": "a crit makes the next throw instant",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "spades_executioner",
+          "name": "Executioner",
+          "icon": "icon_sub_spades_executioner",
+          "locked": "Not built yet",
+          "subclass_of": "spades",
+          "tune_cap_materials": 6,
+          "gives_token": "spades",
+          "summary": "Cards instantly kill enemies under x% health (bosses take bonus damage instead).",
+          "tag": "finisher",
+          "levels": [
+            {
+              "text": "x% kill threshold",
+              "stats": {
+                "execute_threshold": 25
+              },
+              "stats_text": "+25% kill threshold"
+            },
+            {
+              "text": "an execution sends a skull card to the next weak enemy",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% bonus damage on bosses",
+              "stats": {
+                "boss_damage": 25
+              },
+              "stats_text": "+25% damage on bosses"
+            },
+            {
+              "text": "executions heal x health",
+              "stats": {
+                "execute_heal": 2
+              },
+              "stats_text": "+2 health per execution"
+            },
+            {
+              "text": "each execution adds a free spade to your hand",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "spades_shadow",
+          "name": "Shadow Dealer",
+          "icon": "icon_sub_spades_shadow",
+          "locked": "Not built yet",
+          "subclass_of": "spades",
+          "tune_cap_materials": 6,
+          "gives_token": "spades",
+          "summary": "A shadow copy of him follows behind and throws spade cards too.",
+          "tag": "clone",
+          "levels": [
+            {
+              "text": "x% shadow damage and throw speed",
+              "stats": {
+                "damage": 20,
+                "attack_speed": 10
+              },
+              "stats_text": "+20% damage, +10% attack speed"
+            },
+            {
+              "text": "the shadow copies your hand pay-outs at half strength",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% shadow throw speed",
+              "stats": {
+                "attack_speed": 20
+              },
+              "stats_text": "+20% attack speed"
+            },
+            {
+              "text": "+1 shadow",
+              "stats": {
+                "count": 1
+              },
+              "stats_text": "+1 projectile"
+            },
+            {
+              "text": "when you dash, you swap places with the shadow and it bursts into blades",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "spades_final",
+          "name": "Ace of Spades",
+          "icon": "icon_family_spades",
+          "locked": "Not built yet",
+          "line": "spades",
+          "step": 4,
+          "after": "spades_3",
+          "final_of": "spades",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "He becomes the death card. Every hand counts as a spade flush, and the shadow throws giant aces.",
+          "levels": [
+            {
+              "text": "x% damage",
+              "stats": {
+                "damage": 20
+              },
+              "stats_text": "+20% damage"
+            },
+            {
+              "text": "the shadows throw giant aces that pierce everything",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% blade rain area, shorter cooldown",
+              "stats": {
+                "rain_area": 20,
+                "cooldown": -15
+              },
+              "stats_text": "+20% rain area, -15% cooldown"
+            },
+            {
+              "text": "every execution calls a small blade rain",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "every 10th hand is a royal flush",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hearts_1",
+          "name": "Hearts I",
+          "icon": "icon_line_hearts_1",
+          "locked": "Not built yet",
+          "line": "hearts",
+          "step": 1,
+          "after": "card_throw",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Heart cards heal him a little on hit. More hearts are dealt.",
+          "tag": "luck and life",
+          "levels": [
+            {
+              "text": "x% heal and heart damage",
+              "stats": {
+                "heal": 20,
+                "damage": 15
+              },
+              "stats_text": "+20% healing, +15% damage"
+            },
+            {
+              "text": "healing past full health makes a short pink barrier",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% more hearts dealt",
+              "stats": {
+                "hearts_dealt": 20
+              },
+              "stats_text": "+20% hearts dealt"
+            },
+            {
+              "text": "heart cards pierce 1 enemy",
+              "stats": {
+                "pierce": 1
+              },
+              "stats_text": "+1 pierce"
+            },
+            {
+              "text": "heart hits have x% chance to drop a small heal",
+              "stats": {
+                "heal_drop_chance": 10
+              },
+              "stats_text": "+10% heal drop chance"
+            }
+          ]
+        },
+        {
+          "id": "hearts_2",
+          "name": "Hearts II",
+          "icon": "icon_line_hearts_2",
+          "locked": "Not built yet",
+          "line": "hearts",
+          "step": 2,
+          "after": "hearts_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Heart cards charm the enemy they hit for a moment.",
+          "levels": [
+            {
+              "text": "x% charm duration",
+              "stats": {
+                "charm_time": 25
+              },
+              "stats_text": "+25% charm duration"
+            },
+            {
+              "text": "charmed enemies attack the enemies around them",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% charm chance",
+              "stats": {
+                "charm_chance": 20
+              },
+              "stats_text": "+20% charm chance"
+            },
+            {
+              "text": "the charm spreads to one nearby enemy",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "charmed enemies that die drop a heal",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hearts_3",
+          "name": "Hearts III",
+          "icon": "icon_line_hearts_3",
+          "locked": "Not built yet",
+          "line": "hearts",
+          "step": 3,
+          "after": "hearts_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "hearts",
+          "summary": "A heart flush heals him and charms every enemy around for 4 s; charmed enemies fight for him.",
+          "levels": [
+            {
+              "text": "x% flush heal and charm area",
+              "stats": {
+                "heal": 20,
+                "charm_area": 20
+              },
+              "stats_text": "+20% healing, +20% charm area"
+            },
+            {
+              "text": "the flush also gives x% move speed for 4 s",
+              "stats": {
+                "flush_speed": 20
+              },
+              "stats_text": "+20% move speed after a flush"
+            },
+            {
+              "text": "x% charm duration",
+              "stats": {
+                "charm_time": 25
+              },
+              "stats_text": "+25% charm duration"
+            },
+            {
+              "text": "charmed enemies take x% more damage",
+              "stats": {
+                "charmed_damage": 20
+              },
+              "stats_text": "+20% damage to charmed enemies"
+            },
+            {
+              "text": "the flush heals over time and charms again when it ends",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hearts_heartbreaker",
+          "name": "Heartbreaker",
+          "icon": "icon_sub_hearts_heartbreaker",
+          "locked": "Not built yet",
+          "subclass_of": "hearts",
+          "tune_cap_materials": 6,
+          "gives_token": "hearts",
+          "summary": "Charmed enemies explode in a burst of hearts when the charm ends.",
+          "tag": "charm",
+          "levels": [
+            {
+              "text": "x% burst damage",
+              "stats": {
+                "burst_damage": 25
+              },
+              "stats_text": "+25% burst damage"
+            },
+            {
+              "text": "bursts charm the enemies they hit",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% burst area",
+              "stats": {
+                "burst_area": 20
+              },
+              "stats_text": "+20% burst area"
+            },
+            {
+              "text": "each burst throws 3 heart cards",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "bosses get heartbroken: slowed and take x% more damage for 3 s",
+              "stats": {
+                "boss_damage": 20
+              },
+              "stats_text": "+20% damage on bosses"
+            }
+          ]
+        },
+        {
+          "id": "hearts_luck",
+          "name": "Lover's Luck",
+          "icon": "icon_sub_hearts_luck",
+          "locked": "Not built yet",
+          "subclass_of": "hearts",
+          "tune_cap_materials": 6,
+          "gives_token": "hearts",
+          "summary": "Overhealing is stored as a pink shield.",
+          "tag": "heals",
+          "levels": [
+            {
+              "text": "x% shield cap",
+              "stats": {
+                "shield_cap": 25
+              },
+              "stats_text": "+25% shield cap"
+            },
+            {
+              "text": "when the shield breaks it bursts and knocks enemies back",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% healing",
+              "stats": {
+                "heal": 20
+              },
+              "stats_text": "+20% healing"
+            },
+            {
+              "text": "x% damage while the shield holds",
+              "stats": {
+                "shield_damage": 15
+              },
+              "stats_text": "+15% damage while shielded"
+            },
+            {
+              "text": "Lucky break: once per run a killing blow is cancelled and you heal to half",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hearts_suicide_king",
+          "name": "Suicide King",
+          "icon": "icon_sub_hearts_suicide_king",
+          "locked": "Not built yet",
+          "subclass_of": "hearts",
+          "tune_cap_materials": 6,
+          "gives_token": "hearts",
+          "summary": "He stabs himself with a card: he loses x% health for a big damage boost (with a wink).",
+          "tag": "risk",
+          "levels": [
+            {
+              "text": "x% damage boost",
+              "stats": {
+                "boost": 25
+              },
+              "stats_text": "+25% damage boost"
+            },
+            {
+              "text": "the stab costs no health while you are above 80%",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% boost duration",
+              "stats": {
+                "boost_time": 25
+              },
+              "stats_text": "+25% boost duration"
+            },
+            {
+              "text": "kills during the boost heal x",
+              "stats": {
+                "kill_heal": 1
+              },
+              "stats_text": "+1 health per kill"
+            },
+            {
+              "text": "at low health every hand is upgraded one rank",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "hearts_final",
+          "name": "King of Hearts",
+          "icon": "icon_family_hearts",
+          "locked": "Not built yet",
+          "line": "hearts",
+          "step": 4,
+          "after": "hearts_3",
+          "final_of": "hearts",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "He wears the crown. Charmed enemies become his court, and every heart card heals.",
+          "levels": [
+            {
+              "text": "x% heal and charm strength",
+              "stats": {
+                "heal": 20,
+                "charm_strength": 20
+              },
+              "stats_text": "+20% healing, +20% charm strength"
+            },
+            {
+              "text": "charmed enemies become a court of guards that follow you and fight for 10 s",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% court size",
+              "stats": {
+                "court_size": 25
+              },
+              "stats_text": "+25% court size"
+            },
+            {
+              "text": "every heart card heals x",
+              "stats": {
+                "card_heal": 1
+              },
+              "stats_text": "+1 health per heart card"
+            },
+            {
+              "text": "Royal decree: once a minute every enemy on screen is charmed for 3 s (bosses are slowed)",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "diamonds_1",
+          "name": "Diamonds I",
+          "icon": "icon_line_diamonds_1",
+          "locked": "Not built yet",
+          "line": "diamonds",
+          "step": 1,
+          "after": "spades_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Diamond cards ricochet to a second enemy. More diamonds are dealt.",
+          "tag": "money",
+          "levels": [
+            {
+              "text": "x% diamond damage",
+              "stats": {
+                "damage": 20
+              },
+              "stats_text": "+20% damage"
+            },
+            {
+              "text": "a ricochet that kills drops a coin",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "+1 ricochet",
+              "stats": {
+                "ricochets": 1
+              },
+              "stats_text": "+1 ricochet"
+            },
+            {
+              "text": "x% ricochet range",
+              "stats": {
+                "ricochet_range": 25
+              },
+              "stats_text": "+25% ricochet range"
+            },
+            {
+              "text": "a ricochet that hits the same enemy twice crits",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "diamonds_2",
+          "name": "Diamonds II",
+          "icon": "icon_line_diamonds_2",
+          "locked": "Not built yet",
+          "line": "diamonds",
+          "step": 2,
+          "after": "diamonds_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Enemies killed by diamonds drop extra coins.",
+          "levels": [
+            {
+              "text": "x% coin chance",
+              "stats": {
+                "coin_chance": 25
+              },
+              "stats_text": "+25% coin chance"
+            },
+            {
+              "text": "picking up coins gives x% damage for a few seconds",
+              "stats": {
+                "coin_damage": 15
+              },
+              "stats_text": "+15% damage after a coin"
+            },
+            {
+              "text": "x% coin pick-up range",
+              "stats": {
+                "pickup_range": 25
+              },
+              "stats_text": "+25% coin pick-up range"
+            },
+            {
+              "text": "diamond kills sometimes drop a gem worth extra XP",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "every 50 coins in a run fire a free diamond flush",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "diamonds_3",
+          "name": "Diamonds III",
+          "icon": "icon_line_diamonds_3",
+          "locked": "Not built yet",
+          "line": "diamonds",
+          "step": 3,
+          "after": "diamonds_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "diamonds",
+          "summary": "A diamond flush throws a big diamond that bursts into ricocheting shards.",
+          "levels": [
+            {
+              "text": "x% shard damage",
+              "stats": {
+                "shard_damage": 25
+              },
+              "stats_text": "+25% shard damage"
+            },
+            {
+              "text": "shards ricochet once",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "+x shards",
+              "stats": {
+                "shards": 2
+              },
+              "stats_text": "+2 shards"
+            },
+            {
+              "text": "x% diamond size",
+              "stats": {
+                "size": 20
+              },
+              "stats_text": "+20% area"
+            },
+            {
+              "text": "the burst leaves a glittering patch that slows enemies",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "diamonds_high_roller",
+          "name": "High Roller",
+          "icon": "icon_sub_diamonds_high_roller",
+          "locked": "Not built yet",
+          "subclass_of": "diamonds",
+          "tune_cap_materials": 6,
+          "gives_token": "diamonds",
+          "summary": "He bets coins collected this run: the more coins he holds, the harder his cards hit.",
+          "tag": "bet",
+          "levels": [
+            {
+              "text": "x% damage per coin held",
+              "stats": {
+                "coin_bonus": 25
+              },
+              "stats_text": "+25% bet bonus"
+            },
+            {
+              "text": "a full house doubles the bet bonus for 10 s",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% higher bonus cap",
+              "stats": {
+                "bonus_cap": 25
+              },
+              "stats_text": "+25% bonus cap"
+            },
+            {
+              "text": "big hands pay coins back",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "All in: dashing spends x coins on a huge card blast",
+              "stats": {
+                "all_in_coins": 20
+              },
+              "stats_text": "+20 coins per All in"
+            }
+          ]
+        },
+        {
+          "id": "diamonds_jeweller",
+          "name": "Jeweller",
+          "icon": "icon_sub_diamonds_jeweller",
+          "locked": "Not built yet",
+          "subclass_of": "diamonds",
+          "tune_cap_materials": 6,
+          "gives_token": "diamonds",
+          "summary": "Shards bounce x more times and grow with each bounce.",
+          "tag": "bounces",
+          "levels": [
+            {
+              "text": "x% shard damage",
+              "stats": {
+                "shard_damage": 25
+              },
+              "stats_text": "+25% shard damage"
+            },
+            {
+              "text": "a bouncing shard gets a gold glint and crits",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "+1 bounce",
+              "stats": {
+                "bounces": 1
+              },
+              "stats_text": "+1 bounce"
+            },
+            {
+              "text": "x% growth per bounce",
+              "stats": {
+                "bounce_growth": 15
+              },
+              "stats_text": "+15% growth per bounce"
+            },
+            {
+              "text": "the last bounce bursts into 3 small shards",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "diamonds_loan_shark",
+          "name": "Loan Shark",
+          "icon": "icon_sub_diamonds_loan_shark",
+          "locked": "Not built yet",
+          "subclass_of": "diamonds",
+          "tune_cap_materials": 6,
+          "gives_token": "diamonds",
+          "summary": "Hit enemies are marked as debtors: they take more damage and drop more when they die.",
+          "tag": "drops",
+          "levels": [
+            {
+              "text": "debtors take x% more damage",
+              "stats": {
+                "debt_damage": 20
+              },
+              "stats_text": "+20% damage to debtors"
+            },
+            {
+              "text": "a debtor that dies passes the mark to 2 enemies",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% mark duration",
+              "stats": {
+                "duration": 25
+              },
+              "stats_text": "+25% duration"
+            },
+            {
+              "text": "marked elites drop a chest of coins",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "bosses pay interest: their mark grows x% every 5 s",
+              "stats": {
+                "interest": 10
+              },
+              "stats_text": "+10% interest every 5 s"
+            }
+          ]
+        },
+        {
+          "id": "diamonds_final",
+          "name": "Diamond Tycoon",
+          "icon": "icon_family_diamonds",
+          "locked": "Not built yet",
+          "line": "diamonds",
+          "step": 4,
+          "after": "diamonds_3",
+          "final_of": "diamonds",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "Coins rain with every hand; a full house becomes a vault that bursts into diamonds.",
+          "levels": [
+            {
+              "text": "x% damage",
+              "stats": {
+                "damage": 20
+              },
+              "stats_text": "+20% damage"
+            },
+            {
+              "text": "the coin rain hurts enemies it falls on",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% vault burst area",
+              "stats": {
+                "vault_area": 25
+              },
+              "stats_text": "+25% vault burst area"
+            },
+            {
+              "text": "every coin you pick up fires a small diamond",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "the vault opens on two pair too",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "clubs_1",
+          "name": "Clubs I",
+          "icon": "icon_line_clubs_1",
+          "locked": "Not built yet",
+          "line": "clubs",
+          "step": 1,
+          "after": "hearts_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Club cards are big and heavy: they knock enemies back. More clubs are dealt.",
+          "tag": "muscle",
+          "levels": [
+            {
+              "text": "x% damage and knockback",
+              "stats": {
+                "damage": 15,
+                "knockback": 20
+              },
+              "stats_text": "+15% damage, +20% knockback"
+            },
+            {
+              "text": "enemies knocked into other enemies are stunned for a moment",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% card size",
+              "stats": {
+                "size": 20
+              },
+              "stats_text": "+20% area"
+            },
+            {
+              "text": "club cards pierce 1 enemy",
+              "stats": {
+                "pierce": 1
+              },
+              "stats_text": "+1 pierce"
+            },
+            {
+              "text": "every 4th club card is a giant club",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "clubs_2",
+          "name": "Clubs II",
+          "icon": "icon_line_clubs_2",
+          "locked": "Not built yet",
+          "line": "clubs",
+          "step": 2,
+          "after": "clubs_1",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "summary": "Club cards stun the first enemy hit.",
+          "levels": [
+            {
+              "text": "x% stun duration",
+              "stats": {
+                "stun": 25
+              },
+              "stats_text": "+25% stun length"
+            },
+            {
+              "text": "stunned enemies take x% more damage",
+              "stats": {
+                "stunned_damage": 20
+              },
+              "stats_text": "+20% damage to stunned enemies"
+            },
+            {
+              "text": "x% chance to stun other enemies hit",
+              "stats": {
+                "stun_chance": 15
+              },
+              "stats_text": "+15% stun chance"
+            },
+            {
+              "text": "a stun sends out a small shockwave",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "bosses fill a stagger bar and are stunned when it is full",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "clubs_3",
+          "name": "Clubs III",
+          "icon": "icon_line_clubs_3",
+          "locked": "Not built yet",
+          "line": "clubs",
+          "step": 3,
+          "after": "clubs_2",
+          "tune_evolve_sp": 3,
+          "tune_evolve_materials": 6,
+          "tune_cap_materials": 5,
+          "gives_token": "clubs",
+          "summary": "A club flush slams a giant club card down that knocks everything back.",
+          "levels": [
+            {
+              "text": "x% slam damage",
+              "stats": {
+                "slam_damage": 25
+              },
+              "stats_text": "+25% slam damage"
+            },
+            {
+              "text": "the slam leaves cracked ground that slows",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% slam area",
+              "stats": {
+                "slam_area": 20
+              },
+              "stats_text": "+20% slam area"
+            },
+            {
+              "text": "+1 aftershock",
+              "stats": {
+                "aftershocks": 1
+              },
+              "stats_text": "+1 aftershock"
+            },
+            {
+              "text": "the slam pulls enemies in before it knocks them back",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "clubs_soldiers",
+          "name": "Card Soldiers",
+          "icon": "icon_sub_clubs_soldiers",
+          "locked": "Not built yet",
+          "subclass_of": "clubs",
+          "tune_cap_materials": 6,
+          "gives_token": "clubs",
+          "summary": "Pairs summon walking card soldiers that hit with spears.",
+          "tag": "summons",
+          "levels": [
+            {
+              "text": "x% soldier damage and health",
+              "stats": {
+                "minion_damage": 20,
+                "minion_health": 20
+              },
+              "stats_text": "+20% minion damage, +20% minion health"
+            },
+            {
+              "text": "soldiers line up as a wall that blocks enemies",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% more soldiers per pair",
+              "stats": {
+                "soldiers": 25
+              },
+              "stats_text": "+25% soldiers per pair"
+            },
+            {
+              "text": "three of a kind summons a captain",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "a soldier that dies bursts into cards",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "clubs_bouncer",
+          "name": "Bouncer's Friend",
+          "icon": "icon_sub_clubs_bouncer",
+          "locked": "Not built yet",
+          "subclass_of": "clubs",
+          "tune_cap_materials": 6,
+          "gives_token": "clubs",
+          "summary": "Enemies knocked into other enemies take damage and knock them too.",
+          "tag": "knockback",
+          "levels": [
+            {
+              "text": "x% knock damage",
+              "stats": {
+                "knock_damage": 25
+              },
+              "stats_text": "+25% knock damage"
+            },
+            {
+              "text": "knocks chain from enemy to enemy",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% knockback",
+              "stats": {
+                "knockback": 25
+              },
+              "stats_text": "+25% knockback"
+            },
+            {
+              "text": "a knocked enemy sends out a shockwave where it lands",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "Not on the list: the first elite you hit is thrown far away",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "clubs_night",
+          "name": "Club Night",
+          "icon": "icon_sub_clubs_night",
+          "locked": "Not built yet",
+          "subclass_of": "clubs",
+          "tune_cap_materials": 6,
+          "gives_token": "clubs",
+          "summary": "Every x s a neon dance floor pulses under him and damages enemies around.",
+          "tag": "area",
+          "levels": [
+            {
+              "text": "x% pulse damage",
+              "stats": {
+                "pulse_damage": 25
+              },
+              "stats_text": "+25% pulse damage"
+            },
+            {
+              "text": "standing on the dance floor gives you x% speed",
+              "stats": {
+                "floor_speed": 15
+              },
+              "stats_text": "+15% speed on the floor"
+            },
+            {
+              "text": "x% floor area",
+              "stats": {
+                "floor_area": 20
+              },
+              "stats_text": "+20% floor area"
+            },
+            {
+              "text": "-x% pulse cooldown",
+              "stats": {
+                "cooldown": -15
+              },
+              "stats_text": "-15% cooldown"
+            },
+            {
+              "text": "the floor also pulses on every hand pay-out",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        },
+        {
+          "id": "clubs_final",
+          "name": "The House",
+          "icon": "icon_family_clubs",
+          "locked": "Not built yet",
+          "line": "clubs",
+          "step": 4,
+          "after": "clubs_3",
+          "final_of": "clubs",
+          "tune_evolve_sp": 5,
+          "tune_evolve_materials": 12,
+          "tune_cap_materials": 8,
+          "summary": "He becomes the House: card soldiers march in squads, and the house always wins (every 4th hand is upgraded one rank).",
+          "levels": [
+            {
+              "text": "x% damage",
+              "stats": {
+                "damage": 20
+              },
+              "stats_text": "+20% damage"
+            },
+            {
+              "text": "soldiers march in squads of 4",
+              "stats": {},
+              "stats_text": ""
+            },
+            {
+              "text": "x% squad health",
+              "stats": {
+                "minion_health": 25
+              },
+              "stats_text": "+25% minion health"
+            },
+            {
+              "text": "The house's cut: x% of damage dealt turns into coins",
+              "stats": {
+                "house_cut": 5
+              },
+              "stats_text": "+5% of damage as coins"
+            },
+            {
+              "text": "Last call: once a minute every soldier charges the densest crowd and bursts into cards",
+              "stats": {},
+              "stats_text": ""
+            }
+          ]
+        }
+      ],
+      "root_line": "deck"
     }
   },
   "buffs": {

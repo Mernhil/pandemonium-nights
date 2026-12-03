@@ -29,6 +29,7 @@ func _start() -> void:
 	await _key("ui_cancel")
 	_expect("Hub")
 	await _test_pause_menu()
+	await _test_poker_tree()
 	print("test_screens: %d errors" % errors)
 	get_tree().quit(1 if errors else 0)
 
@@ -158,3 +159,31 @@ func _press_all() -> void:
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
+
+
+## The Poker Demon's tree (root + 4 lines + subclass rows) is taller than the screen: the view follows focus.
+func _test_poker_tree() -> void:
+	var keep := GameState.hero_id
+	GameState.hero_id = "poker_demon"
+	get_tree().change_scene_to_file("res://scenes/tree.tscn")
+	await _wait(0.3)
+	_expect("Tree")
+	var screen := get_tree().current_scene
+	var map: Control = screen.get("_map")
+	_check((screen.get("_nodes") as Dictionary).size() == 29, "Poker tree shows all 29 parts")
+	var top := map.position.y
+	if Shots.enabled():  # needs a real window: run with --shots on a hidden desktop (headless never draws)
+		await Shots.take(screen, "screen_tree_poker")
+	for i in 8:
+		await _key("ui_down")
+	await _wait(0.1)
+	_check(map.position.y < top, "the view scrolls down with the focus (%s -> %s)" % [top, map.position.y])
+	if Shots.enabled():
+		await Shots.take(screen, "screen_tree_poker_scrolled")
+	((screen.get("_nodes") as Dictionary)["card_throw"] as Button).grab_focus()
+	await _wait(0.1)
+	_check(is_equal_approx(map.position.y, top), "and back up to the root")
+	await _key("ui_cancel")
+	await _wait(0.2)
+	_expect("Hub")
+	GameState.hero_id = keep

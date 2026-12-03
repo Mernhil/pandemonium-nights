@@ -53,7 +53,7 @@ func _line_parts(line: String) -> Array[String]:
 
 func _lines() -> Array[String]:
 	var out: Array[String] = []
-	for l: String in Upgrades.data()["heroes"][hero]["lines"]:
+	for l: String in Upgrades.all_lines(hero):  # a root's own line ("deck") first: the bare base weapon
 		if not _line_parts(l).is_empty():
 			out.append(l)
 	return out

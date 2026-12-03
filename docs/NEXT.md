@@ -157,10 +157,23 @@ After the creature art pass: every attack gets its own effects. The plan is in `
 
 ## Phase 3: Poker demon (next hero, becomes the starting hero)
 
-1. **4-line trees.** The tree screen, the Skill Tree Designer artifact and the tree data must handle
-   4 lines (one per suit). Mage, Paladin and Butler keep 3 for now.
-2. **Tree skeleton in the Skill Tree Designer** (permanent rule: every tree starts there). The user fills
-   it in, then it is imported with `tools/design/import_tree.py`.
+Plan: `docs/plan_poker_demon.md` (build phases A–E, approved 3 Dec 2026).
+
+1. **Phase A done (3 Dec 2026): trees with a root part and any number of lines; all 4 trees imported.**
+   - Data: a hero may have `root_line` (the Poker Demon: `card_throw` in `deck`, not one of his 4 `lines`);
+     `Upgrades.all_lines()` lists the root's line first. `poker_demon` has 29 parts in `data/upgrades.json`
+     (he is not in `heroes.json` yet, so he is not playable). Mage, Paladin and Butler each gained 3 base-line
+     subclasses and a final (`arcane_*`, `radiance_*`, `hellfire_*`). Each has a `hook` (Sigil, Faith, Tab).
+   - Every new part except `card_throw` has `"locked": "Not built yet"`: it shows in the tree but can never be
+     owned, so old parts and saves behave exactly as before. Remove the flag when a part's code lands (B, E).
+     Phase E also gives `arcane_3` / `radiance_3` / `hellfire_3` their `gives_token` (left out now: it would
+     hand out tokens for subclasses that cannot be unlocked yet).
+   - Tree screen: a root part sits at the start of the first row; taller trees scroll and follow the focus.
+     The Mage, Paladin and Butler trees now have one more (locked) row and scroll a little at the bottom.
+   - Icons of the new parts are missing (`docs/missing_art.md`); the tree shows an empty frame until then.
+   - Tests: `test_upgrades` has a 4-line + root fixture; `test_screens` checks the Poker tree scroll (with
+     `--shots` on a hidden desktop it saves `screen_tree_poker*.png`).
+2. **Phase B next:** the Poker Demon's code (card throw, poker hand, HUD hand row, the 4 suits).
 3. **Build:**
    - Base weapon: card throws that build a poker hand; a pair, flush or full house sets off a bigger effect.
    - 4 suit lines, subclasses, finals, and all the art, the same way as the Paladin and the Butler.

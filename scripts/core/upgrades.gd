@@ -19,6 +19,24 @@ static func part(hero: String, id: String) -> Dictionary:
 	return {}
 
 
+## The hero's lines in order. A tree with a root part (the Poker Demon's card_throw in "deck") lists the
+## root's line first; any number of lines works.
+static func all_lines(hero: String) -> Array[String]:
+	var h: Dictionary = data()["heroes"][hero]
+	var out: Array[String] = []
+	var root: String = h.get("root_line", "")
+	if root != "" and not (h["lines"] as Array).has(root):
+		out.append(root)
+	for l: String in h["lines"]:
+		out.append(l)
+	return out
+
+
+## The root's line ("" when the base weapon belongs to the first line, as in the first three heroes).
+static func root_line(hero: String) -> String:
+	return data()["heroes"][hero].get("root_line", "")
+
+
 static func max_level() -> int:
 	return int(data()["max_level"])
 
