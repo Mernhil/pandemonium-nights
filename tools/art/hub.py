@@ -1,6 +1,7 @@
 """Hub art: the big pseudo-3D slot-machine menu and the hero slot machine.
 
-hub_machine        200x240. idle (2), pull (5, lever down and back), jackpot (4).
+hub_machine        drawn here 200x240, but replaced by the PixelLab machine (tools/art/pixellab/hub_machine, 200x240,
+                   reel window at x 58..126, y 72..123). idle (2), pull (5, lever down and back), jackpot (4).
                    The reel window at x 56..143, y 72..175 (88x104) is transparent: put the reel
                    (option icons scrolling vertically) BEHIND the machine sprite, then hub_reel_glass on top.
 hub_reel_glass     88x104, glass shine + the selection band (middle row y 36..67).

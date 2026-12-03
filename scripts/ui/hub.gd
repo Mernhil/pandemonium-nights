@@ -5,10 +5,10 @@ extends Control
 ## Headless smoke test: godot --headless --path . --fixed-fps 60 -- --smoke [--smoke-short] [--smoke-god] [--shots]
 
 const RUN_SCENE := "res://scenes/run.tscn"
-const MACHINE := Vector2(220, 44)  # top-left of the 200x240 machine
-const WINDOW := Rect2(56, 72, 88, 104)  # reel window inside the machine
+const MACHINE := Vector2(220, 44)  # top-left of the 200x240 machine (PixelLab, 3 Dec 2026)
+const WINDOW := Rect2(58, 72, 69, 52)  # reel window inside the machine
 const ICON_STEP := 34.0
-const SELECTED_Y := 36.0  # icon top inside the window when it sits in the clear band
+const SELECTED_Y := 10.0  # icon top inside the window when it sits in the clear band
 const SPIN_TIME := 0.22
 
 var _options: Array = []
@@ -117,7 +117,10 @@ func _build() -> void:
 	add_child(_machine)
 	_machine.play("idle")
 	var glass := TextureRect.new()
-	glass.texture = load("res://art/hub/hub_reel_glass.png")
+	var glass_art := AtlasTexture.new()  # the 88x104 glass, cut to the PixelLab screen around its selection band
+	glass_art.atlas = load("res://art/hub/hub_reel_glass.png")
+	glass_art.region = Rect2(9, 26, WINDOW.size.x, WINDOW.size.y)
+	glass.texture = glass_art
 	glass.position = MACHINE + WINDOW.position
 	glass.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(glass)
