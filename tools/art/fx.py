@@ -13,32 +13,63 @@ SLASH_DIRS = 16          # every 22.5 degrees; 0 = right, clockwise (screen y po
 SLASH_SIZE = 64          # square canvas, pivot (the swinging shoulder) at the centre
 
 
-def cleave(f, ang=0.0):
-    """Crescent = outer ellipse minus a shifted inner ellipse, computed directly at
-    the requested angle (no bitmap rotation, so every direction stays crisp)."""
-    S = SLASH_SIZE; c = S / 2; img = new(S, S); rnd = random.Random(f * 31 + int(ang))
-    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    ocx, orx, ory = [(0, 20, 19), (1, 24, 21), (3, 25, 21), (5, 25, 20)][f]
-    shift = [7, 9, 6, 3][f]
-    for y in range(S):
-        for x in range(S):
-            dx, dy = x + .5 - c, y + .5 - c
-            u, v = dx * ca + dy * sa, -dx * sa + dy * ca          # local coords: u forward, v sideways
-            mo = ((u - ocx) / orx) ** 2 + (v / ory) ** 2
-            mi = ((u - ocx + shift) / (orx - 1)) ** 2 + (v / (ory - 1)) ** 2
-            if mo > 1 or mi <= 1 or u < -2: continue
-            if f == 0 and v > 6: continue                         # first frame: start of the swing only
-            if f == 3 and abs(v) > 14: continue                   # last frame: shrinking remnant
-            col = "w" if mo > .9 else ("y2" if mo > .76 else ("y1" if mo > .55 else "#c27a1a"))
-            if f == 2 and col == "w" and mo < .95: col = "y2"
-            if f == 3: col = {"w": "y2", "y2": "y1", "y1": "#c27a1a", "#c27a1a": "#c27a1a"}[col]
-            put(img, x, y, col)
-    for _ in (range(8) if f in (1, 2) else range(3 if f == 3 else 0)):      # holy sparks just past the edge
-        t = rnd.uniform(-1.2, 1.2); r = 1.06 + rnd.uniform(0, .1)
-        lu, lv = ocx + math.cos(t) * orx * r, math.sin(t) * ory * r
-        px_, py_ = c + lu * ca - lv * sa, c + lu * sa + lv * ca
-        if 1 <= px_ < S - 2 and 1 <= py_ < S - 2: put(img, px_, py_, rnd.choice(["w", "y2", "#8b4a9c"]))
+def _cleave_def():
+    import json
+    w = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "weapons.json"), encoding="utf-8"))
+    def find(o):
+        if isinstance(o, dict):
+            if o.get("art") == "holy_cleave" and "tune_reach" in o: return o
+            for v in o.values():
+                r = find(v)
+                if r: return r
+        elif isinstance(o, list):
+            for v in o:
+                r = find(v)
+                if r: return r
+    d = find(w); return float(d["tune_reach"]), float(d["tune_arc_degrees"])
+
+
+SLASH_REACH, SLASH_ARC = _cleave_def()   # the art matches the hit area: outer edge = reach, width = arc (user, 3 Dec 2026)
+
+
+def arc_slash(f, ang=0.0, tier=1):
+    """A ring sector round the shoulder (frame centre): outer edge exactly at the weapon's reach, as wide as the
+    arc that really hits, thick in the middle and thin at the tips. f0 = start of the swing, f1/f2 = full arc,
+    f3 = fading tail. Drawn per direction (no bitmap rotation)."""
+    R = SLASH_REACH; half = SLASH_ARC / 2; S = int(2 * (R + 4)); c = S / 2; img = new(S, S)
+    rnd = random.Random(f * 31 + int(ang) + tier * 7)
+    T = {1: 11, 2: 13, 3: 14}[tier] * [0.7, 1.0, 0.85, 0.45][f]
+    lo, hi = [(-half, -half * 0.2), (-half, half), (-half, half), (half * 0.1, half)][f]
+    gold_d, purple = "#c27a1a", "#8b4a9c"
+    if tier == 1: ramp = [(.15, "w"), (.4, "y2"), (.7, "y1"), (9, gold_d)]
+    else: ramp = [(.18, "w"), (.4, "y2"), (.62, "y1"), (.82, gold_d), (9, purple)]
+    if f == 2: ramp = [(.06, "w")] + [(t, "y2" if col == "w" else col) for t, col in ramp]
+    if f == 3: ramp = [(t, {"w": "y2", "y2": "y1", "y1": gold_d}.get(col, col)) for t, col in ramp]
+
+    def band(r_out, th, ramp_):
+        for y in range(S):
+            for x in range(S):
+                dx, dy = x + .5 - c, y + .5 - c; r = math.hypot(dx, dy)
+                if r > r_out or r < r_out - th * 1.0 - 1: continue
+                phi = (math.degrees(math.atan2(dy, dx)) - ang + 180) % 360 - 180
+                if phi < lo or phi > hi: continue
+                taper = max(0.22, math.cos(math.radians(phi / half * 80)))
+                t_th = th * taper
+                if r < r_out - t_th: continue
+                t = (r_out - r) / max(t_th, 1)
+                put(img, x, y, next(col for lim, col in ramp_ if t <= lim))
+    if tier == 3 and f in (1, 2, 3):          # Lv8: a second, smaller crescent just inside
+        band(R * 0.72, T * 0.6, [(.3, "y2"), (.65, "y1"), (9, gold_d)])
+    band(R, T, ramp)
+    for _ in (range(8 + 4 * (tier - 1)) if f in (1, 2) else range(3 if f == 3 else 0)):   # holy sparks past the edge
+        phi = math.radians(ang + rnd.uniform(lo, hi)); r = R + rnd.uniform(1, 3)
+        px_, py_ = c + math.cos(phi) * r, c + math.sin(phi) * r
+        if 0 <= px_ < S and 0 <= py_ < S: put(img, px_, py_, rnd.choice(["w", "y2", purple]))
     return img
+
+
+def cleave(f, ang=0.0):
+    return arc_slash(f, ang, 1)
 
 
 # ---------------------------------------------------------------- Mage: Rune Bolt (16x16) + impact (24x24)
@@ -176,7 +207,7 @@ def build_fx():
 if __name__ == "__main__":
     from PIL import Image
     S, A = build_fx()
-    wheel = new(64 * 8, 64 * 2)
-    for k in range(16): wheel.alpha_composite(S[f"fx_slash_d{k}_1"], ((k % 8) * 64, (k // 8) * 64))
+    Z = S["fx_slash_d0_1"].width; wheel = new(Z * 8, Z * 2)
+    for k in range(16): wheel.alpha_composite(S[f"fx_slash_d{k}_1"], ((k % 8) * Z, (k // 8) * Z))
     bg = Image.new("RGBA", wheel.size, (40, 44, 60, 255)); bg.alpha_composite(wheel)
     bg.resize((bg.width * 2, bg.height * 2), Image.NEAREST).save("/tmp/fx.png")

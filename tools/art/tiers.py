@@ -2,7 +2,7 @@
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import P, rgba, new, put, outline, line, blob, Off
-from fx import GLYPHS, SLASH_DIRS
+from fx import GLYPHS, SLASH_DIRS, arc_slash
 from weapons import sword_diag
 from PIL import Image
 
@@ -25,27 +25,7 @@ def crescent(img, S, ang, ocx, orx, ory, shift, f, ramp, clip=None):
 
 
 def slash(f, ang, tier):
-    S = 64 if tier == 1 else 80; img = new(S, S); rnd = random.Random(f * 31 + int(ang) + tier * 7)
-    k = 1.0 if tier == 1 else 1.2
-    ocx, orx, ory = [(0, 20, 19), (1, 24, 21), (3, 25, 21), (5, 25, 20)][f]
-    shift = [7, 9, 6, 3][f] * (1.15 if tier > 1 else 1)
-    clip = (lambda u, v: v <= 6) if f == 0 else ((lambda u, v: abs(v) <= 14 * k) if f == 3 else None)
-    if tier == 1:
-        ramp = [(.9, "w"), (.76, "y2"), (.55, "y1"), (-9, GOLD_D)]
-    else:   # Lv4+: thicker white edge, purple holy core
-        ramp = [(.86, "w"), (.72, "y2"), (.56, "y1"), (.42, GOLD_D), (-9, PURPLE)]
-    if f == 3: ramp = [(t, {"w": "y2", "y2": "y1", "y1": GOLD_D}.get(c, c)) for t, c in ramp]
-    if tier == 3 and f in (1, 2, 3):   # Lv8: a second, smaller crescent trailing just behind
-        crescent(img, S, ang, ocx - 8, orx * k * .72, ory * k * .72, shift * .8, f,
-                 [(.85, "y2"), (.6, "y1"), (-9, GOLD_D)], clip)
-    crescent(img, S, ang, ocx, orx * k, ory * k, shift, f, ramp, clip)
-    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    for _ in (range(8 + 4 * (tier - 1)) if f in (1, 2) else range(3 if f == 3 else 0)):
-        t = rnd.uniform(-1.2, 1.2); r = 1.06 + rnd.uniform(0, .1)
-        lu, lv = ocx + math.cos(t) * orx * k * r, math.sin(t) * ory * k * r
-        px_, py_ = S / 2 + lu * ca - lv * sa, S / 2 + lu * sa + lv * ca
-        if 1 <= px_ < S - 2 and 1 <= py_ < S - 2: put(img, px_, py_, rnd.choice(["w", "y2", PURPLE]))
-    return img
+    return arc_slash(f, ang, tier)   # same hit-area geometry as tier 1, richer colours (fx.arc_slash)
 
 
 # ====================================================================== Rune Bolt tiers
