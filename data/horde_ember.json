@@ -1,9 +1,9 @@
 {
-  "_doc": "Ember Street horde for the 10-minute run: fewer enemies than the meadow, each tougher. Same fields as data/horde.json (the meadow's).",
+  "_doc": "Ember Street horde for the 10-minute run: fewer enemies than the meadow, each tougher. Same fields as data/horde.json (the meadow's). Balance pass 3 Dec 2026 (docs/plan_balance.md): slower waves (about 1 enemy/s at 2-4 min, the kill rate of a level-1 base weapon), alive cap 160, health growth 0.08/min, Bouncers at 3/5/7/9 min only; a fresh hero was buried by 2:00 before.",
   "level": "ember_street",
   "tune_spawn_distance": 360,
-  "tune_max_alive": 300,
-  "tune_health_growth_per_minute": 0.16,
+  "tune_max_alive": 160,
+  "tune_health_growth_per_minute": 0.08,
   "tune_despawn_distance": 700,
   "phases": [
     {
@@ -16,17 +16,17 @@
     },
     {
       "from_second": 45,
-      "spawn_every": 1.4,
+      "spawn_every": 1.6,
       "per_wave": 1,
       "weights": {
-        "gutter_ghoul": 3,
+        "gutter_ghoul": 4,
         "neon_moth": 1
       }
     },
     {
       "from_second": 120,
-      "spawn_every": 1.2,
-      "per_wave": 2,
+      "spawn_every": 1.4,
+      "per_wave": 1,
       "weights": {
         "gutter_ghoul": 3,
         "neon_moth": 1,
@@ -35,8 +35,8 @@
     },
     {
       "from_second": 210,
-      "spawn_every": 1.0,
-      "per_wave": 3,
+      "spawn_every": 1.2,
+      "per_wave": 1,
       "weights": {
         "gutter_ghoul": 3,
         "neon_moth": 2,
@@ -45,8 +45,8 @@
     },
     {
       "from_second": 300,
-      "spawn_every": 0.9,
-      "per_wave": 3,
+      "spawn_every": 1.3,
+      "per_wave": 2,
       "weights": {
         "gutter_ghoul": 3,
         "neon_moth": 2,
@@ -55,8 +55,8 @@
     },
     {
       "from_second": 420,
-      "spawn_every": 0.8,
-      "per_wave": 5,
+      "spawn_every": 1.2,
+      "per_wave": 2,
       "weights": {
         "gutter_ghoul": 2,
         "neon_moth": 3,
@@ -65,8 +65,8 @@
     },
     {
       "from_second": 510,
-      "spawn_every": 0.7,
-      "per_wave": 6,
+      "spawn_every": 1.1,
+      "per_wave": 2,
       "weights": {
         "gutter_ghoul": 2,
         "neon_moth": 3,
@@ -76,7 +76,7 @@
   ],
   "elites": [
     {
-      "at_second": 150,
+      "at_second": 180,
       "enemy": "bouncer"
     },
     {
@@ -88,15 +88,7 @@
       "enemy": "bouncer"
     },
     {
-      "at_second": 480,
-      "enemy": "bouncer"
-    },
-    {
       "at_second": 540,
-      "enemy": "bouncer"
-    },
-    {
-      "at_second": 570,
       "enemy": "bouncer"
     }
   ]

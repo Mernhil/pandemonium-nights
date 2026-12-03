@@ -1,5 +1,5 @@
 {
-  "_doc": "Bosses. Times in seconds, distances in px. Every attack shows a telegraph before it hits. Phase 2 starts at progression.boss.phase_two_at_health. tune_ values are starting points.",
+  "_doc": "Bosses. Times in seconds, distances in px. Every attack shows a telegraph before it hits. Phase 2 starts at progression.boss.phase_two_at_health. tune_ values are starting points. Balance pass 3 Dec 2026: Doorman 5000 hp (fight about 1-3 min for a rank-5 hero) with softer hits (contact 4, lash 10, slam 6, toss 10, lasers 3), summon every 20 s, slam every 8 s; the old 1500 hp boss died in 20-50 s and his hits killed a full-health hero in 10 s.",
   "bosses": {
     "scarecrow_lord": {
       "level": "haunted_meadow",
@@ -70,9 +70,9 @@
         0,
         -56
       ],
-      "tune_health": 1500,
+      "tune_health": 5000,
       "tune_speed": 24,
-      "tune_contact_damage": 14,
+      "tune_contact_damage": 4,
       "tune_radius": 16,
       "tune_space_radius": 22,
       "tune_arena_radius": 200,
@@ -83,7 +83,7 @@
         "lash": {
           "tune_range": 150,
           "tune_windup": 0.8,
-          "tune_damage": 26,
+          "tune_damage": 10,
           "tune_length": 150,
           "tune_width": 14,
           "tune_cooldown": 3.0
@@ -91,18 +91,18 @@
         "slam": {
           "tune_range": 120,
           "tune_windup": 0.9,
-          "tune_damage": 20,
+          "tune_damage": 6,
           "tune_rings": 3,
           "tune_ring_every": 0.55,
           "tune_ring_speed": 120,
           "tune_gap": 0.9,
           "tune_ring_life": 1.6,
           "tune_ring_width": 8,
-          "tune_cooldown": 6.0
+          "tune_cooldown": 8.0
         },
         "toss": {
           "tune_windup": 1.0,
-          "tune_damage": 30,
+          "tune_damage": 10,
           "tune_lanes": 3,
           "tune_lane_width": 22,
           "tune_lane_length": 260,
@@ -113,7 +113,7 @@
           "tune_windup": 1.0,
           "tune_ghouls": 6,
           "tune_bouncers": 1,
-          "tune_cooldown": 14.0,
+          "tune_cooldown": 20.0,
           "tune_max_alive": 10
         }
       },
@@ -124,7 +124,7 @@
         "tune_laser_count": 2,
         "tune_laser_length": 220,
         "tune_laser_turn": 0.55,
-        "tune_laser_damage": 8,
+        "tune_laser_damage": 3,
         "tune_laser_width": 8,
         "tune_laser_tick": 0.25
       }

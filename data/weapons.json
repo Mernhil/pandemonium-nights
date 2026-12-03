@@ -1,5 +1,5 @@
 {
-  "_doc": "Weapon base stats at level 1. Speeds in px/s, ranges in px, times in seconds. tune_ values are starting points.",
+  "_doc": "Weapon base stats at level 1. Speeds in px/s, ranges in px, times in seconds. tune_ values are starting points. Balance pass 3 Dec 2026: Rune Bolt cooldown 0.65 (was 0.8) and Hellfire Pool radii 28x14 (was 22x11); both were too slow to keep up with a crowd at level 1.",
   "weapons": {
     "rune_bolt": {
       "form": "bullet",
@@ -8,7 +8,7 @@
       "sfx_fire": "mage_rune_bolt",
       "sfx_impact": "mage_rune_impact",
       "tune_damage": 14,
-      "tune_cooldown": 0.8,
+      "tune_cooldown": 0.65,
       "tune_projectile_speed": 170,
       "tune_count": 1,
       "tune_pierce": 0,
@@ -46,8 +46,8 @@
       "tune_duration": 3.0,
       "tune_range": 200,
       "tune_radii": [
-        22,
-        11
+        28,
+        14
       ],
       "tune_count": 1,
       "tune_tick": 0.25

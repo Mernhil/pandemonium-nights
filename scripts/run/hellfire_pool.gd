@@ -83,7 +83,8 @@ func _process(delta: float) -> void:
 func cast(count: int) -> void:
 	var range_px := float(def["tune_range"])
 	var spots: Array[Vector2] = []
-	var first := enemies.densest(player.position, range_px, 30.0)
+	var boss := enemies.boss_in_range(player.position, range_px)  # the boss first: summons cannot shield him
+	var first := boss.pos if boss != null else enemies.densest(player.position, range_px, 30.0)
 	if first == Vector2.INF:
 		return
 	spots.append(first)

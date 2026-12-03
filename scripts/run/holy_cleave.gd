@@ -68,7 +68,7 @@ func swing(damage_mult := 1.0, reach_mult := 1.0, at_angle := INF) -> Array[Enem
 	var origin := _shoulder()
 	var angle := at_angle
 	if angle == INF:
-		var target := enemies.nearest(origin, float(def["tune_range"]))
+		var target := enemies.nearest(origin, float(def["tune_range"]), [], true)
 		if target == null:
 			return []
 		angle = (target.center() - origin).angle()
@@ -96,7 +96,7 @@ func swing(damage_mult := 1.0, reach_mult := 1.0, at_angle := INF) -> Array[Enem
 ## A normal swing plus everything the Radiance trunk adds to it.
 func _tree_swing() -> void:
 	_swings += 1
-	var target := enemies.nearest(_shoulder(), float(def["tune_range"]))
+	var target := enemies.nearest(_shoulder(), float(def["tune_range"]), [], true)
 	if target == null:
 		return
 	var angle := (target.center() - _shoulder()).angle()
