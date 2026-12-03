@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_open/fx_hellfire_open_0.png" id="1_44157"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_open/fx_hellfire_open_1.png" id="2_89397"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_open/fx_hellfire_open_2.png" id="3_50370"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_open/fx_hellfire_open_3.png" id="4_49752"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_open/fx_hellfire_open_4.png" id="5_56715"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_open/fx_hellfire_open_5.png" id="6_10924"]
+[ext_resource type="Texture2D" path="res://art/fx_hellfire_open/fx_hellfire_open_6.png" id="7_29541"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_44157")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("2_89397")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_50370")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("4_49752")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_56715")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("6_10924")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("7_29541")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

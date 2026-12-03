@@ -1,0 +1,89 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_0.png" id="1_22146"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_1.png" id="2_70905"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_10.png" id="3_21268"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_11.png" id="4_17214"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_12.png" id="5_25849"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_13.png" id="6_99996"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_14.png" id="7_40845"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_15.png" id="8_98019"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_2.png" id="9_01811"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_3.png" id="10_23649"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_4.png" id="11_95596"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_5.png" id="12_05585"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_6.png" id="13_40992"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_7.png" id="14_29856"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_8.png" id="15_25752"]
+[ext_resource type="Texture2D" path="res://art/fx_valet_blink/fx_valet_blink_9.png" id="16_76951"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_22146")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_70905")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_01811")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("10_23649")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("11_95596")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("12_05585")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("13_40992")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("14_29856")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("15_25752")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("16_76951")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_21268")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_17214")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_25849")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_99996")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_40845")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_98019")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

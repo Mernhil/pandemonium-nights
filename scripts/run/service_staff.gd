@@ -335,7 +335,9 @@ func _blink() -> void:
 	var to := from
 	for step in 8:  # short steps so walls stop the blink like they stop walking
 		to = player.world_map.slide(to, away * dist / 8.0) if player.world_map else to + away * dist / 8.0
+	combat.fx.play("fx_valet_blink", from + Vector2(0, -12))
 	player.position = to
+	combat.fx.play("fx_valet_blink", to + Vector2(0, -12))
 	combat.fx.play("fx_blink", from + Vector2(0, -16))
 	combat.fx.play("fx_blink", to + Vector2(0, -16))
 	var dmg := GameState.spct(p, "damage")
@@ -363,6 +365,7 @@ func _tick_bell(delta: float) -> void:
 		if e.max_hp > target.max_hp:
 			target = e
 	_bell_time = _m("service_final", 6, "tune_time")
+	combat.fx.play("fx_bell_strike", target.center())
 	var bell := combat.sprite("fx_bell", combat.player.position + Vector2(0, -40), self, 3)
 	get_tree().create_timer(1.2).timeout.connect(bell.queue_free)
 	for m in minions.active:

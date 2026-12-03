@@ -321,6 +321,12 @@
    "default"
   ]
  },
+ "fx_bell_strike": {
+  "tres": "res://art/fx_bell_strike/fx_bell_strike.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_blink": {
   "tres": "res://art/fx_blink/fx_blink.tres",
   "animations": [
@@ -359,6 +365,12 @@
  },
  "fx_charge_trail": {
   "tres": "res://art/fx_charge_trail/fx_charge_trail.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_chime_burst": {
+  "tres": "res://art/fx_chime_burst/fx_chime_burst.tres",
   "animations": [
    "default"
   ]
@@ -545,6 +557,12 @@
  },
  "fx_hellfire_explosion": {
   "tres": "res://art/fx_hellfire_explosion/fx_hellfire_explosion.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_hellfire_open": {
+  "tres": "res://art/fx_hellfire_open/fx_hellfire_open.tres",
   "animations": [
    "default"
   ]
@@ -966,6 +984,12 @@
  },
  "fx_time_stop": {
   "tres": "res://art/fx_time_stop/fx_time_stop.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_valet_blink": {
+  "tres": "res://art/fx_valet_blink/fx_valet_blink.tres",
   "animations": [
    "default"
   ]

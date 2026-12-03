@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_0.png" id="1_55215"]
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_1.png" id="2_60941"]
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_2.png" id="3_46950"]
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_3.png" id="4_01711"]
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_4.png" id="5_31627"]
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_5.png" id="6_46321"]
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_6.png" id="7_27265"]
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_7.png" id="8_20510"]
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_8.png" id="9_78774"]
+[ext_resource type="Texture2D" path="res://art/fx_bell_strike/fx_bell_strike_9.png" id="10_00852"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_55215")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_60941")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_46950")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_01711")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_31627")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_46321")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_27265")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("8_20510")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("9_78774")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("10_00852")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

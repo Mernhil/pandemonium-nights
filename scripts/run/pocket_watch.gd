@@ -289,6 +289,7 @@ func _chime() -> void:
 		_chime_left = 0.5
 		_chimes -= 1
 		return
+	combat.fx.play("fx_chime_burst", player.position + Vector2(0, -8), r / 40.0 if not screen else 3.0)
 	var ring := combat.sprite("fx_chime_ring", player.position, ground_layer, 1)
 	ring.scale = Vector2.ONE * (minf(r, 160.0) / 32.0)
 	ring.animation_finished.connect(ring.queue_free)

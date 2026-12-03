@@ -836,6 +836,99 @@
         "stone": "#3a4458",
         "seed": 6
       }
+    },
+    "fx_hellfire_open": {
+      "id": "explosions/small-explosion",
+      "fps": 20,
+      "to": 14,
+      "step": 2,
+      "crop": [
+        40,
+        40
+      ],
+      "recolor": [
+        "#000000",
+        "#14020a",
+        "#3a0614",
+        "#6a0a1c",
+        "#a8102a",
+        "#d8203a",
+        "#ff4a5a",
+        "#ffa0b0",
+        "#ffe8ee"
+      ],
+      "opts": {
+        "size": 0.5,
+        "seed": 17
+      }
+    },
+    "fx_valet_blink": {
+      "id": "arcane/blink-out",
+      "fps": 20,
+      "to": 16,
+      "crop": [
+        48,
+        64
+      ],
+      "recolor": [
+        "#12040e",
+        "#2e0820",
+        "#4e1038",
+        "#7a1a50",
+        "#a8306a",
+        "#d0507a",
+        "#f0b232",
+        "#ffe08a",
+        "#fff8e0"
+      ],
+      "opts": {
+        "seed": 3
+      }
+    },
+    "fx_bell_strike": {
+      "id": "impacts/crit-hit",
+      "fps": 20,
+      "to": 10,
+      "crop": [
+        56,
+        48
+      ],
+      "recolor": [
+        "#12040e",
+        "#2e0820",
+        "#4e1038",
+        "#7a1a50",
+        "#a8306a",
+        "#d0507a",
+        "#f0b232",
+        "#ffe08a",
+        "#fff8e0"
+      ],
+      "opts": {
+        "height": 0,
+        "seed": 21
+      }
+    },
+    "fx_chime_burst": {
+      "id": "arcane/mana-burst",
+      "fps": 20,
+      "to": 16,
+      "crop": [
+        64,
+        96
+      ],
+      "opts": {
+        "palette": [
+          "#06161a",
+          "#0e3a40",
+          "#1a7a7a",
+          "#3cc4b4",
+          "#c8a040",
+          "#f4e0a0",
+          "#ffffff"
+        ],
+        "seed": 12
+      }
     }
   }
 }

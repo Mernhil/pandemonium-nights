@@ -119,6 +119,12 @@ After the creature art pass: every attack gets its own effects. The plan is in `
   slam and hammer impacts (phase 1). Bastion: shield hits flash `fx_shield_block`; Judgment strikes with
   `fx_judgment_strike` under the light pillar; `fx_holy_burst` is now a silver-blue ring burst. Not redone: the
   cleave arcs and their t2/t3 sizes, dawn wave, light band, aegis aura. Preview: `docs/previews/fx_p3_paladin.png`.
+- Phase 4 done (3 Dec 2026): Butler. Hellfire: every pool opens with a crimson burst (`fx_hellfire_open`), explosions
+  `fx_hellfire_explosion` (phase 1). Service: the Valet's blink leaves a wine-red flash where he leaves and lands
+  (`fx_valet_blink`); the dinner bell strikes its target with `fx_bell_strike`; banquet, bottles and plates use phase 1's
+  own effects. Timekeeping: every chime sends out a teal-and-brass ring burst (`fx_chime_burst`); Rewind and the hourglass
+  use phase 1's effects. Not redone: pool merge (inferno), the stored-time release, the bell and chime sprites. Preview:
+  `docs/previews/fx_p4_butler.png`.
 
 ## Phase 3: Poker demon (next hero, becomes the starting hero)
 
