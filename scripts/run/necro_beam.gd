@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 
 func _retarget() -> void:
 	var want := _ray_count()
-	var origin := player.position + MUZZLE
+	var origin := player.staff_tip()
 	var taken: Array = []
 	for r in _rays:
 		var e: EnemyManager.Enemy = r["target"]
@@ -105,7 +105,7 @@ func _new_ray() -> Dictionary:
 
 
 func _draw_rays() -> void:
-	var origin := player.position + MUZZLE
+	var origin := player.staff_tip()
 	var width := sqrt(GameState.weapon_pct("size"))
 	for r in _rays:
 		var root: Node2D = r["root"]

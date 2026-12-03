@@ -75,7 +75,7 @@ func _process(delta: float) -> void:
 
 
 func _cast(giant: bool) -> void:
-	var origin := player.position + MUZZLE
+	var origin := player.staff_tip()
 	if sun != null:
 		_alternate = not _alternate and sun.has_second_sun()
 		origin = sun.sun_origin(_alternate)

@@ -87,7 +87,7 @@ func _tick_fire(delta: float) -> void:
 
 
 func _fire_one(big: bool) -> void:
-	var origin := player.position + MUZZLE
+	var origin := player.staff_tip()
 	# Each bolt of a volley takes a different target when it can.
 	var taken: Array = []
 	for b in _shots:

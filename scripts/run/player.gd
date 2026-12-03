@@ -14,6 +14,10 @@ var max_health: float
 var hit_radius: float
 var velocity := Vector2.ZERO
 var _invulnerable := 0.0
+## Staff tip from the feet for the PixelLab mages, facing right (user, 3 Dec 2026: beams and bolts leave the staff).
+const STAFF_TIPS := {"mage_sun": Vector2(-6, -25), "mage_lich": Vector2(-1, -20)}
+const STAFF_TIP := Vector2(6, -23)
+var look := ""  # the SpriteFrames key the hero wears
 var _busy_anim := ""  # attack or hurt playing; walk/idle wait for it
 var _revived := false
 var _autopilot_angle := 0.0
@@ -46,7 +50,8 @@ func setup(id: String) -> void:
 	hit_radius = float(def["tune_hit_radius"])
 	sprite = AnimatedSprite2D.new()
 	# The active family recolours the hero (subclass accessory layers removed by the user, 3 Dec 2026).
-	sprite.sprite_frames = GameData.sprite_frames(Upgrades.look(id))
+	look = Upgrades.look(id)
+	sprite.sprite_frames = GameData.sprite_frames(look)
 	sprite.offset = Vector2(0, -17)
 	sprite.animation_finished.connect(_on_animation_finished)
 	add_child(sprite)
@@ -98,6 +103,12 @@ func _process(delta: float) -> void:
 	_invulnerable = maxf(_invulnerable - delta, 0.0)
 	if not GameState.has_jackpot("blood_price"):
 		heal(GameState.mod("regen_per_sec") * delta)
+
+
+## Where a staff shot starts: the staff tip, mirrored when the hero faces left.
+func staff_tip() -> Vector2:
+	var tip: Vector2 = STAFF_TIPS.get(look, STAFF_TIP)
+	return position + Vector2(-tip.x if sprite.flip_h else tip.x, tip.y)
 
 
 ## anim: attack, attack_up or attack_down (the Paladin). face: -1/1 turns the hero toward the swing.
