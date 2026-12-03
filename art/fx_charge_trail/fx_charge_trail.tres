@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_charge_trail/fx_charge_trail_0.png" id="1_56900"]
+[ext_resource type="Texture2D" path="res://art/fx_charge_trail/fx_charge_trail_1.png" id="2_61809"]
+[ext_resource type="Texture2D" path="res://art/fx_charge_trail/fx_charge_trail_2.png" id="3_70335"]
+[ext_resource type="Texture2D" path="res://art/fx_charge_trail/fx_charge_trail_3.png" id="4_57031"]
+[ext_resource type="Texture2D" path="res://art/fx_charge_trail/fx_charge_trail_4.png" id="5_67805"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_56900")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("2_61809")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_70335")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("4_57031")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_67805")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

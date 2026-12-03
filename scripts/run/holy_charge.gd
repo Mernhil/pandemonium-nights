@@ -5,11 +5,13 @@ extends Node2D
 ## Dawnbreaker L5: the charge ends in a huge slam (on_end is HammerSlam.charge_slam).
 
 const PART := "crusader_charge"
+const TRAIL_EVERY := 0.04  # seconds between dust puffs while charging
 
 var combat: Combat
 var ground_layer: Node2D
 var _left := 2.0
 var _dash: Dictionary = {}
+var _trail := 0.0
 var _fires: Array[Dictionary] = []
 var _fire_tick := 0.0
 var _drop_left := 0.0
@@ -34,6 +36,10 @@ func _process(delta: float) -> void:
 		var speed := _m(1, "tune_distance") * GameState.spct(PART, "distance") / _m(1, "tune_time")
 		var step: Vector2 = (_dash["dir"] as Vector2) * speed * delta
 		player.position = player.world_map.slide(player.position, step) if player.world_map else player.position + step
+		_trail += delta
+		if _trail >= TRAIL_EVERY:                                   # molten gold dust behind the charge
+			_trail = 0.0
+			combat.fx.play("fx_charge_trail", player.position + Vector2(0, -4))
 		for e in combat.enemies.query_circle(player.position + Vector2(0, -8), _m(1, "tune_radius")):
 			if not (_dash["hit"] as Array).has(e):
 				(_dash["hit"] as Array).append(e)

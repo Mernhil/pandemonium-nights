@@ -1,0 +1,69 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_0.png" id="1_52133"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_1.png" id="2_33315"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_10.png" id="3_70421"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_11.png" id="4_68486"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_2.png" id="5_31774"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_3.png" id="6_96954"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_4.png" id="7_54078"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_5.png" id="8_73967"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_6.png" id="9_70783"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_7.png" id="10_68874"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_8.png" id="11_35538"]
+[ext_resource type="Texture2D" path="res://art/fx_banner_plant/fx_banner_plant_9.png" id="12_38509"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_52133")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("2_33315")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_31774")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("6_96954")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("7_54078")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("8_73967")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("9_70783")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("10_68874")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("11_35538")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("12_38509")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_70421")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("4_68486")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

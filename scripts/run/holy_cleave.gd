@@ -80,6 +80,7 @@ func swing(damage_mult := 1.0, reach_mult := 1.0, at_angle := INF) -> Array[Enem
 	s.play("d%d" % k)
 	_pose(angle)
 	combat.sfx.play(def["sfx_fire"], -8.0)
+	combat.fx.play("fx_holy_flash", origin + Vector2.from_angle(angle) * 10.0)
 	var half_arc := deg_to_rad(float(def["tune_arc_degrees"])) / 2.0
 	var damage := float(def["tune_damage"]) * GameState.weapon_pct("damage") * damage_mult
 	var hit: Array[EnemyManager.Enemy] = []

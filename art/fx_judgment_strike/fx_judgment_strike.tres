@@ -1,0 +1,69 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_0.png" id="1_26212"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_1.png" id="2_71947"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_10.png" id="3_02601"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_11.png" id="4_94682"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_2.png" id="5_21850"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_3.png" id="6_46136"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_4.png" id="7_55638"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_5.png" id="8_30323"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_6.png" id="9_47373"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_7.png" id="10_71092"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_8.png" id="11_14816"]
+[ext_resource type="Texture2D" path="res://art/fx_judgment_strike/fx_judgment_strike_9.png" id="12_57832"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.00,
+"texture": ExtResource("1_26212")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("2_71947")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("5_21850")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("6_46136")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("7_55638")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("8_30323")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("9_47373")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("10_71092")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("11_14816")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("12_57832")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("3_02601")
+},
+{
+"duration": 1.00,
+"texture": ExtResource("4_94682")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

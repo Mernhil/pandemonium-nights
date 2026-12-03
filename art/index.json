@@ -309,6 +309,12 @@
    "default"
   ]
  },
+ "fx_banner_plant": {
+  "tres": "res://art/fx_banner_plant/fx_banner_plant.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_bell": {
   "tres": "res://art/fx_bell/fx_bell.tres",
   "animations": [
@@ -347,6 +353,12 @@
  },
  "fx_car_crash": {
   "tres": "res://art/fx_car_crash/fx_car_crash.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_charge_trail": {
+  "tres": "res://art/fx_charge_trail/fx_charge_trail.tres",
   "animations": [
    "default"
   ]
@@ -615,6 +627,12 @@
    "default"
   ]
  },
+ "fx_holy_flash": {
+  "tres": "res://art/fx_holy_flash/fx_holy_flash.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_holy_hammer": {
   "tres": "res://art/fx_holy_hammer/fx_holy_hammer.tres",
   "animations": [
@@ -635,6 +653,12 @@
  },
  "fx_hourglass_zone": {
   "tres": "res://art/fx_hourglass_zone/fx_hourglass_zone.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_judgment_strike": {
+  "tres": "res://art/fx_judgment_strike/fx_judgment_strike.tres",
   "animations": [
    "default"
   ]
@@ -852,6 +876,12 @@
  },
  "fx_scorch": {
   "tres": "res://art/fx_scorch/fx_scorch.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_shield_block": {
+  "tres": "res://art/fx_shield_block/fx_shield_block.tres",
   "animations": [
    "default"
   ]

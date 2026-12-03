@@ -131,7 +131,7 @@ func _touch(sh: Dictionary, delta: float) -> void:
 
 func _bash(e: EnemyManager.Enemy, sh: Dictionary) -> void:
 	(sh["hits"] as Dictionary)[e] = _m("bastion_1", 1, "tune_hit_every")
-	combat.hit(e, _damage(), "shield", "", false)
+	combat.hit(e, _damage(), "shield", "fx_shield_block", false)
 	if GameState.has("bastion_1", 3):
 		e.push = (e.pos - player.position).normalized() * _m("bastion_1", 3, "tune_push")
 

@@ -114,6 +114,11 @@ After the creature art pass: every attack gets its own effects. The plan is in `
   Living Sun's meteors. Poison: a flask shatter per colour (`fx_flask_shatter_<green / yellow / red>`).
   Necromancy hits use `fx_hit_necro` (phase 1). Not redone: Living Sun supernova, Lich soul pull, rune circle,
   scorch, phoenix trail, the necro beam and circle art (left as they are). Preview: `docs/previews/fx_p2_mage.png`.
+- Phase 3 done (3 Dec 2026): Paladin. Radiance: `fx_holy_flash` on every cleave swing (hits use `fx_hit_holy`).
+  Crusader: molten-gold dust trail while charging (`fx_charge_trail`), `fx_banner_plant` when a banner lands, own
+  slam and hammer impacts (phase 1). Bastion: shield hits flash `fx_shield_block`; Judgment strikes with
+  `fx_judgment_strike` under the light pillar; `fx_holy_burst` is now a silver-blue ring burst. Not redone: the
+  cleave arcs and their t2/t3 sizes, dawn wave, light band, aegis aura. Preview: `docs/previews/fx_p3_paladin.png`.
 
 ## Phase 3: Poker demon (next hero, becomes the starting hero)
 

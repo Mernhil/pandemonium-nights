@@ -1,538 +1,853 @@
 {
  "frames": [
   {
-   "filename": "shield-block 0",
+   "filename": "mana-burst 0",
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 1",
+   "filename": "mana-burst 1",
    "frame": {
-    "x": 148,
+    "x": 208,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 2",
+   "filename": "mana-burst 2",
    "frame": {
-    "x": 296,
+    "x": 416,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 3",
+   "filename": "mana-burst 3",
    "frame": {
-    "x": 444,
+    "x": 624,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 4",
+   "filename": "mana-burst 4",
    "frame": {
-    "x": 0,
-    "y": 104,
-    "w": 148,
-    "h": 104
+    "x": 832,
+    "y": 0,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 5",
+   "filename": "mana-burst 5",
    "frame": {
-    "x": 148,
-    "y": 104,
-    "w": 148,
-    "h": 104
+    "x": 1040,
+    "y": 0,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 6",
+   "filename": "mana-burst 6",
    "frame": {
-    "x": 296,
-    "y": 104,
-    "w": 148,
-    "h": 104
+    "x": 0,
+    "y": 150,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 7",
+   "filename": "mana-burst 7",
    "frame": {
-    "x": 444,
-    "y": 104,
-    "w": 148,
-    "h": 104
+    "x": 208,
+    "y": 150,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 8",
+   "filename": "mana-burst 8",
    "frame": {
-    "x": 0,
-    "y": 208,
-    "w": 148,
-    "h": 104
+    "x": 416,
+    "y": 150,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 9",
+   "filename": "mana-burst 9",
    "frame": {
-    "x": 148,
-    "y": 208,
-    "w": 148,
-    "h": 104
+    "x": 624,
+    "y": 150,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 10",
+   "filename": "mana-burst 10",
    "frame": {
-    "x": 296,
-    "y": 208,
-    "w": 148,
-    "h": 104
+    "x": 832,
+    "y": 150,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 11",
+   "filename": "mana-burst 11",
    "frame": {
-    "x": 444,
-    "y": 208,
-    "w": 148,
-    "h": 104
+    "x": 1040,
+    "y": 150,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 12",
+   "filename": "mana-burst 12",
    "frame": {
     "x": 0,
-    "y": 312,
-    "w": 148,
-    "h": 104
+    "y": 300,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 13",
+   "filename": "mana-burst 13",
    "frame": {
-    "x": 148,
-    "y": 312,
-    "w": 148,
-    "h": 104
+    "x": 208,
+    "y": 300,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 14",
+   "filename": "mana-burst 14",
    "frame": {
-    "x": 296,
-    "y": 312,
-    "w": 148,
-    "h": 104
+    "x": 416,
+    "y": 300,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 15",
+   "filename": "mana-burst 15",
    "frame": {
-    "x": 444,
-    "y": 312,
-    "w": 148,
-    "h": 104
+    "x": 624,
+    "y": 300,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 16",
+   "filename": "mana-burst 16",
    "frame": {
-    "x": 0,
-    "y": 416,
-    "w": 148,
-    "h": 104
+    "x": 832,
+    "y": 300,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
   },
   {
-   "filename": "shield-block 17",
+   "filename": "mana-burst 17",
    "frame": {
-    "x": 148,
-    "y": 416,
-    "w": 148,
-    "h": 104
+    "x": 1040,
+    "y": 300,
+    "w": 208,
+    "h": 150
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
    "sourceSize": {
-    "w": 148,
-    "h": 104
+    "w": 208,
+    "h": 150
    },
-   "duration": 67
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 18",
+   "frame": {
+    "x": 0,
+    "y": 450,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 19",
+   "frame": {
+    "x": 208,
+    "y": 450,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 20",
+   "frame": {
+    "x": 416,
+    "y": 450,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 21",
+   "frame": {
+    "x": 624,
+    "y": 450,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 22",
+   "frame": {
+    "x": 832,
+    "y": 450,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 23",
+   "frame": {
+    "x": 1040,
+    "y": 450,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 24",
+   "frame": {
+    "x": 0,
+    "y": 600,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 25",
+   "frame": {
+    "x": 208,
+    "y": 600,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 26",
+   "frame": {
+    "x": 416,
+    "y": 600,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 27",
+   "frame": {
+    "x": 624,
+    "y": 600,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 28",
+   "frame": {
+    "x": 832,
+    "y": 600,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 29",
+   "frame": {
+    "x": 1040,
+    "y": 600,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 30",
+   "frame": {
+    "x": 0,
+    "y": 750,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 31",
+   "frame": {
+    "x": 208,
+    "y": 750,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 32",
+   "frame": {
+    "x": 416,
+    "y": 750,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 33",
+   "frame": {
+    "x": 624,
+    "y": 750,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 34",
+   "frame": {
+    "x": 832,
+    "y": 750,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 35",
+   "frame": {
+    "x": 1040,
+    "y": 750,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
+  },
+  {
+   "filename": "mana-burst 36",
+   "frame": {
+    "x": 0,
+    "y": 900,
+    "w": 208,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 150
+   },
+   "duration": 50
   }
  ],
  "meta": {
   "app": "https://github.com/patch-gg/pixelfx",
   "version": "1",
-  "image": "shield-block.png",
+  "image": "mana-burst.png",
   "format": "RGBA8888",
   "size": {
-   "w": 592,
-   "h": 520
+   "w": 1248,
+   "h": 1050
   },
   "scale": "1",
   "frameTags": [
    {
-    "name": "shield-block",
+    "name": "mana-burst",
     "from": 0,
-    "to": 17,
+    "to": 36,
     "direction": "forward"
    }
   ],
   "pixelfx": {
-   "id": "impacts/shield-block",
-   "name": "Shield block",
-   "fps": 15,
+   "id": "arcane/mana-burst",
+   "name": "Mana burst",
+   "fps": 20,
    "loop": false,
-   "frames": 18,
+   "frames": 37,
    "frameSize": [
-    148,
-    104
+    208,
+    150
    ],
    "pivot": [
-    40,
-    88
+    104,
+    124
    ],
-   "columns": 4,
-   "act": {
-    "windup": 0.36,
-    "recovery": 0,
-    "onBody": false,
-    "targets": [],
-    "hits": [
-     {
-      "t": 0.005,
-      "freeze": 0.09,
-      "shake": 0.2,
-      "amp": 2,
-      "push": 1.2
-     }
-    ],
-    "poses": [
-     {
-      "t": -0.36,
-      "how": "smooth",
-      "pose": {
-       "crouch": 3,
-       "fx": 11,
-       "fy": -21,
-       "bx": 9,
-       "by": -21,
-       "ffx": 7,
-       "fbx": -7
-      }
-     },
-     {
-      "t": -0.1,
-      "how": "smooth",
-      "pose": {
-       "crouch": 4,
-       "fx": 13,
-       "fy": -28,
-       "bx": 6,
-       "by": -21,
-       "ffx": 9,
-       "fbx": -9,
-       "lean": 2
-      }
-     },
-     {
-      "t": 0,
-      "how": "snap",
-      "pose": {
-       "crouch": 6,
-       "fx": 10,
-       "fy": -26,
-       "bx": 6,
-       "by": -21,
-       "ffx": 9,
-       "fbx": -9,
-       "lean": -2,
-       "x": -3
-      }
-     },
-     {
-      "t": 0.18,
-      "how": "smooth",
-      "pose": {
-       "crouch": 5,
-       "fx": 13,
-       "fy": -28,
-       "bx": 6,
-       "by": -21,
-       "ffx": 9,
-       "fbx": -9,
-       "lean": 0,
-       "x": -4
-      }
-     },
-     {
-      "t": 0.65,
-      "how": "smooth",
-      "pose": {
-       "crouch": 4,
-       "fx": 13,
-       "fy": -28,
-       "bx": 6,
-       "by": -21,
-       "ffx": 9,
-       "fbx": -9,
-       "lean": 2,
-       "x": -3
-      }
-     },
-     {
-      "t": 1.1,
-      "how": "smooth",
-      "pose": {
-       "crouch": 3,
-       "fx": 11,
-       "fy": -21,
-       "bx": 9,
-       "by": -21,
-       "ffx": 7,
-       "fbx": -7,
-       "x": 0
-      }
-     }
-    ]
-   }
+   "columns": 6
   }
  }
 }

@@ -57,6 +57,7 @@ func plant(at: Vector2) -> void:
 	while _banners.size() >= max_n:
 		var old: Dictionary = _banners.pop_front()
 		(old["sprite"] as Node).queue_free()
+	combat.fx.play("fx_banner_plant", at + Vector2(0, -12))
 	var s := AnimatedSprite2D.new()
 	s.sprite_frames = GameData.sprite_frames("summon_sun_standard" if GameState.has("crusader_final", 3) else "summon_banner")
 	s.offset = Vector2(0, -20)  # 20x44, ground (10, 42)

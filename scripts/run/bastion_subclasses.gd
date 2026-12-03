@@ -110,6 +110,7 @@ func _pillar(e: EnemyManager.Enemy, chain := true) -> void:
 	if e == null or e.dying:
 		return
 	var p := "bastion_judgment"
+	combat.fx.play("fx_judgment_strike", e.pos + Vector2(0, -8))
 	var s := combat.sprite("fx_light_pillar", e.pos, get_parent(), 3)
 	s.offset = Vector2(0, -32)  # 24x72, ground (12, 68)
 	s.animation_finished.connect(s.queue_free)

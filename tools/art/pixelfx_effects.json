@@ -423,8 +423,13 @@
       ]
     },
     "fx_holy_burst": {
-      "id": "impacts/shield-block",
-      "fps": 15,
+      "id": "arcane/mana-burst",
+      "fps": 20,
+      "to": 16,
+      "crop": [
+        64,
+        96
+      ],
       "opts": {
         "palette": [
           "#0e1628",
@@ -433,22 +438,10 @@
           "#78a8d8",
           "#b8d8f4",
           "#e8f4ff",
-          "#f4faff",
-          "#ffffff"
+          "#f4faff"
         ],
-        "sparks": [
-          "#ffffff",
-          "#e8f4ff",
-          "#b8d8f4",
-          "#78a8d8"
-        ],
-        "seed": 12
-      },
-      "to": 14,
-      "crop": [
-        56,
-        56
-      ]
+        "seed": 6
+      }
     },
     "fx_slam_shockwave": {
       "id": "impacts/ground-slam",
@@ -725,6 +718,123 @@
       "opts": {
         "height": 0,
         "seed": 8
+      }
+    },
+    "fx_holy_flash": {
+      "id": "impacts/crit-hit",
+      "fps": 20,
+      "to": 8,
+      "crop": [
+        48,
+        40
+      ],
+      "recolor": [
+        "#2a1712",
+        "#7a4a10",
+        "#c27a1a",
+        "#feae34",
+        "#fee761",
+        "#fff6c8",
+        "#fffbe0",
+        "#ffffff"
+      ],
+      "opts": {
+        "height": 0,
+        "seed": 11
+      }
+    },
+    "fx_charge_trail": {
+      "id": "explosions/small-explosion",
+      "fps": 20,
+      "to": 10,
+      "step": 2,
+      "crop": [
+        28,
+        28
+      ],
+      "recolor": [
+        "#2a0e08",
+        "#7a2a10",
+        "#c4501a",
+        "#f7a622",
+        "#ffd84a",
+        "#fff2b0",
+        "#fffbe0",
+        "#ffffff"
+      ],
+      "opts": {
+        "size": 0.35,
+        "seed": 9
+      }
+    },
+    "fx_banner_plant": {
+      "id": "holy/blessing",
+      "fps": 20,
+      "to": 24,
+      "step": 2,
+      "crop": [
+        64,
+        80
+      ],
+      "opts": {
+        "palette": [
+          "#2a0e08",
+          "#7a2a10",
+          "#c4501a",
+          "#f7a622",
+          "#ffd84a",
+          "#fff2b0",
+          "#fffbe0",
+          "#ffffff"
+        ],
+        "seed": 4
+      }
+    },
+    "fx_shield_block": {
+      "id": "impacts/crit-hit",
+      "fps": 20,
+      "to": 8,
+      "crop": [
+        40,
+        36
+      ],
+      "recolor": [
+        "#0e1628",
+        "#24385e",
+        "#3e6aa0",
+        "#78a8d8",
+        "#b8d8f4",
+        "#e8f4ff",
+        "#f4faff",
+        "#ffffff"
+      ],
+      "opts": {
+        "height": 0,
+        "seed": 13
+      }
+    },
+    "fx_judgment_strike": {
+      "id": "holy/smite",
+      "fps": 20,
+      "to": 24,
+      "step": 2,
+      "crop": [
+        48,
+        96
+      ],
+      "opts": {
+        "palette": [
+          "#0e1628",
+          "#24385e",
+          "#3e6aa0",
+          "#78a8d8",
+          "#b8d8f4",
+          "#e8f4ff",
+          "#f4faff",
+          "#ffffff"
+        ],
+        "stone": "#3a4458",
+        "seed": 6
       }
     }
   }
