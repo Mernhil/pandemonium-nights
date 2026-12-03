@@ -91,7 +91,6 @@ func _cast(giant: bool) -> void:
 	var speed := float(def["tune_projectile_speed"]) * GameState.weapon_pct("speed")
 	_spawn_ball(origin, dir * speed, origin.distance_to(target.center()) / speed + 0.25, damage, scale_k, false, giant)
 	combat.sfx.play("mage_fireball_cast", -10.0)
-	combat.fx.play("fx_fire_cast", origin)
 
 
 func _spawn_ball(pos: Vector2, vel: Vector2, life: float, damage: float, scale_k: float, small: bool, giant: bool) -> void:

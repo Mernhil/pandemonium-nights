@@ -23,7 +23,7 @@ var lich: LichKing
 
 var _rays: Array[Dictionary] = []  # {target, serial, root: Node2D, segments: Array, hit: AnimatedSprite2D}
 var _tick_left := 0.0
-var _anim_left := 0.0
+var _beaming := false  # a ray was on last frame
 var _circle_left := 0.0
 var _circles: Array[Dictionary] = []  # {pos, left, sprite, pops}
 var _eaten_bank := 0.0
@@ -60,10 +60,10 @@ func _process(delta: float) -> void:
 			var e: EnemyManager.Enemy = r["target"]
 			if e != null and not e.dying:
 				combat.hit(e, dps * tick, "beam", "", false, false)
-	_anim_left -= delta
-	if _anim_left <= 0.0 and not _rays.is_empty():
-		_anim_left = 0.6
+	# The beam is continuous: raise the staff once when it starts, then walk/idle as usual (user, 3 Dec 2026).
+	if not _rays.is_empty() and not _beaming:
 		player.play_attack()
+	_beaming = not _rays.is_empty()
 	_circle_left -= delta
 	_tick_circles(delta)
 

@@ -112,7 +112,6 @@ func _fire_one(big: bool) -> void:
 		"radius": float(def["tune_hit_radius"]) * size, "scale": size, "damage": damage, "big": big, "homing": true,
 	})
 	combat.sfx.play(def["sfx_fire"], -10.0)
-	combat.fx.play("fx_arcane_cast", origin)
 
 
 func _launch(shot: Dictionary) -> void:
