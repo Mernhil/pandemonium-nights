@@ -1,4 +1,4 @@
-mage walk 1babe243-02fc-4087-b492-f0893a654bc3
+mage walk c58f152b-1112-4cbb-86ee-ec6a6af81e0e  (redo; test 1babe243 in hanim/test_v1)
 mage idle 4345faeb-ddf2-48c2-a3ba-dd767f5e14fb
 mage attack c3855d8e-78c4-40ce-a486-7abed1ec9361
 mage_fire idle 4c2de656-9e2a-4e3e-8bb7-6fdecbb02f70

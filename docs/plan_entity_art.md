@@ -77,7 +77,8 @@ right edge. Sources: `tools/art/pixellab/<key>/`; previews, video and scripts: `
 for the Paladins, ghost idle + walk only. Prompts describe only the body's motion. Frames picked per animation in
 `docs/previews/pixellab/heroes/work/assemble_heroes.py` (the ones with the biggest added slash arcs left out where
 possible); floating extras removed, hurt = white flash of idle 0, ground shadow local. Holy Cleave still sits on the
-new Paladin shoulder. The Demon Butler line was dropped after failed tries and stays code-drawn.
-Open: the Mage walk's staff drops in its last 2 frames; accessory layers (`*_acc_*`) are still the old drawings and
+new Paladin shoulder. The Saint's halo, bent by PixelLab, is put back from the still (`fix_saint_halo.py`); the
+Mage walk was redone once with the same wording as the other walks (the first test dropped the staff). The Demon Butler line was dropped after failed tries and stays code-drawn.
+Open: accessory layers (`*_acc_*`) are still the old drawings and
 do not yet fit the new bodies (user to choose: redraw in code / PixelLab / hide). Review page and sheets:
 `docs/previews/pixellab/heroes/`.
