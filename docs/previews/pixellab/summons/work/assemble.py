@@ -2,6 +2,8 @@
 Run from this folder. Local fixes: idle breathing, hurt flash, fades, colossus walk dust, ground shadows."""
 import os
 from PIL import Image
+from bright import GAMMA, lift
+from footman_fix import fix as fm_fix, base_face as fm_face   # footman: Butler coat colours, outline, try 1's face on every frame (user, 3 Dec)   # dark sprites lifted for the night background (user, 3 Dec)
 R = 'raw/'; OUT = '../../../../../tools/art/pixellab/'
 def ld(n): return Image.open(R + n + '.png').convert('RGBA')
 def flash(im):
@@ -42,7 +44,8 @@ def despeck(im, minsize):
                 if len(comp) < minsize:
                     for q in comp: p[q] = (0, 0, 0, 0)
     return o
-def shadow(im, cx, cy, rx, ry, a=90):
+def shadow(im, cx, cy, rx, ry, a=90, key=None):
+    if key in GAMMA: im = lift(im, GAMMA[key])
     # same look as tools/art/common.ground_shadow: colour (27,22,38), ellipse
     sh = Image.new('RGBA', im.size); p = sh.load()
     for y in range(-ry, ry + 1):
@@ -56,7 +59,7 @@ B = {'minion_skeleton':      ('sk', (1, 4, 0), None, (16, 29, 5, 1)),
      'summon_doctor_golem':  ('go', (3, 4, 0), None, (32, 58, 14, 3)),
      'summon_bone_colossus': ('co', (1, 4, 3), (1, 1, 1, .7, .4, .15), (40, 74, 16, 3)),
      'summon_guardian':      ('gu', (1, 2, 3), (1, 1, .8, .55, .3, .1), (24, 39, 8, 2)),
-     'summon_imp':           ('im', (1, 2, 3), (1, 1, 1, .6, .3, .1), (12, 22, 5, 1)),
+     'summon_imp':           ('imv1', (1, 2, 3), (1, 1, 1, .6, .3, .1), (12, 22, 5, 1)),
      'summon_footman':       ('fo', (2, 3, 4), None, (20, 37, 7, 1))}
 for key, (p, atk, fades, sh) in B.items():
     os.makedirs(OUT + key, exist_ok=True)
@@ -67,17 +70,21 @@ for key, (p, atk, fades, sh) in B.items():
           'attack': [ld(f'{p}_attack_{i}') for i in atk],
           'death': [ld(f'{p}_death_{i}') for i in range(1, 7)]}
     if fades: fr['death'] = [fade(f, k) for f, k in zip(fr['death'], fades)]
-    fr['hurt'] = [flash(walk[0])]
+    if key == 'summon_footman':
+        fm_base = fm_fix(ld('footman_placed'))[0]
+        fr = {a: [fm_fix(f)[0] for f in fs] for a, fs in fr.items()}
+        fr = {a: [fm_face(f, fm_base) if a != 'death' or i < 2 else f for i, f in enumerate(fs)] for a, fs in fr.items()}
+    fr['hurt'] = [flash(fr['walk'][0])]
     for an, fs in fr.items():
-        for i, f in enumerate(fs): shadow(f, *sh).save(f'{OUT}{key}/{key}_{an}_{i}.png')
+        for i, f in enumerate(fs): shadow(f, *sh, key=key).save(f'{OUT}{key}/{key}_{an}_{i}.png')
     print(key, {a: len(f) for a, f in fr.items()})
 # flask carrier: 32x32 balloon, shadow (16, 29) = node position (offset (0, -13) in poison_flasks.gd)
 key = 'minion_flask_carrier'; os.makedirs(OUT + key, exist_ok=True)
 fr = {'fly': [ld(f'ca_fly_{i}') for i in range(1, 5)], 'drop': [ld('ca_drop_1'), ld('ca_drop_2')]}
 for an, fs in fr.items():
-    for i, f in enumerate(fs): shadow(f, 16, 29, 5, 1, 80).save(f'{OUT}{key}/{key}_{an}_{i}.png')
+    for i, f in enumerate(fs): shadow(f, 16, 29, 5, 1, 80, key).save(f'{OUT}{key}/{key}_{an}_{i}.png')
 # banners 20x44, ground (10, 42)
 for key, p, idx in (('summon_banner', 'ba', (0, 1)), ('summon_sun_standard', 'su', (0, 2))):
     os.makedirs(OUT + key, exist_ok=True)
-    for i, n in enumerate(idx): shadow(ld(f'{p}_idle_{n}'), 9, 42, 5, 1).save(f'{OUT}{key}/{key}_idle_{i}.png')
+    for i, n in enumerate(idx): shadow(ld(f'{p}_idle_{n}'), 9, 42, 5, 1, key=key).save(f'{OUT}{key}/{key}_idle_{i}.png')
 print('done')
