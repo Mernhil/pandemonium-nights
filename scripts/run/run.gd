@@ -109,6 +109,7 @@ func _ready() -> void:
 
 	pickups = Pickups.new()
 	pickups.player = player
+	pickups.world_map = world_map
 	pickups.sfx = sfx
 	enemies.sfx = sfx
 	enemies.fx = fx

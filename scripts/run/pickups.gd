@@ -7,6 +7,7 @@ signal collected(kind: String, value: float)
 
 var player: Player
 var sfx: SfxPlayer
+var world_map: WorldMap  # drops that land on a roof or blocker are pushed to the nearest open ground
 var def: Dictionary
 var _items: Array[Dictionary] = []  # {kind, value, pos, sprite, pulled}
 var _free: Dictionary = {}  # art key -> Array of AnimatedSprite2D
@@ -38,6 +39,7 @@ func spawn(kind: String, value: float, at: Vector2) -> void:
 			if item["kind"] == "xp":
 				item["value"] = float(item["value"]) + value
 				return
+	at = _reachable(at)
 	var art := _art(kind, value)
 	var s := _take(art)
 	s.position = at
@@ -63,6 +65,19 @@ func _sound(kind: String) -> String:
 	if kind == "xp":
 		return def["xp_gems"][0]["sound"]
 	return def[kind]["sound"]
+
+
+## The nearest spot the hero can walk to, searched in rings of 8 px out to 320 px.
+func _reachable(at: Vector2) -> Vector2:
+	if world_map == null or not world_map.is_blocked(at):
+		return at
+	for r in range(8, 321, 8):
+		var n := maxi(8, int(TAU * r / 8.0))
+		for i in n:
+			var p := at + Vector2.from_angle(TAU * i / n) * float(r)
+			if not world_map.is_blocked(p):
+				return p
+	return at
 
 
 func _scatter() -> Vector2:
