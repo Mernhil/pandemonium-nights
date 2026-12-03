@@ -44,3 +44,13 @@ the attack effects plan.
 
 Large. Rough guess: 10 to 15% of a 5-hour limit per phase, so 40 to 60% in all. One session per phase,
 Opus at medium strength, no helper agents. Each phase starts after the user's yes to its size.
+
+## PixelLab test (3 Dec 2026)
+
+The user tested PixelLab on the bosses and chose the PixelLab versions of `boss_doorman` and
+`boss_scarecrow_lord` (both phases) over the code-drawn ones. Made from text descriptions only (no
+game sprites as a base, user's rule): `create_image_pro` 96×120 → padded to 128×128 → `animate_image` per
+animation → `edit_image` for the phase-2 idle; ground shadows added locally. 59 generations in all.
+Source frames: `tools/art/pixellab/`; previews and the comparison video: `docs/previews/pixellab/`.
+Phase 2 has its own idle only; its other animations use the phase-1 PixelLab frames for now.
+Whether the rest of the cast moves to PixelLab is the user's call (asked 3 Dec).

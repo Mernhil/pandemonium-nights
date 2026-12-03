@@ -20,7 +20,12 @@ district.) Numbers live in `data/*.json`, not in code.
 Art is made by Claude Code with the Python generators in `tools/art/` (since 30 Nov 2026). Visual
 **effects only** may also come from pixelfx (MIT, github.com/patch-gg/pixelfx) through
 `tools/art/pixelfx_import.py` and `tools/art/pixelfx_effects.json` (credited in `CREDITS.md`); characters,
-enemies, tiles and props always come from our own generators. Show the user previews of new art.
+enemies, tiles and props come from our own generators, except creatures the user chose to draw with
+**PixelLab** (pixellab.ai, the user's paid subscription; since 3 Dec 2026, so far the two bosses and both their
+phases): their frames are source PNGs in `tools/art/pixellab/<key>/`, named like the generator's frames, and
+`tools/art/pixellab_import.py` swaps them in during `build_art.py` (the generator still sets frame lists and
+timings). PixelLab calls cost the user money: only on the user's yes, within the cap they set, and report the
+balance after each try. Show the user previews of new art.
 
 - **All sprites come from `art/`.** Load them through the generated SpriteFrames: `res://art/<key>/<key>.tres`. The list of keys and their animations is in `art/index.json`.
 - **Never draw, generate or download placeholder art** (no coloured rectangles, no Godot icon, no stock assets). If an asset is missing, stop and ask for it, and list it in `docs/missing_art.md`. A temporary stand-in is allowed only when the user agrees, and its file name must start with `TEMP_`.
