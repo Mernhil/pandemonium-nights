@@ -67,3 +67,19 @@ the feet at (32, 64) and `ground_offset` (0, −29); `creatures.py` still draws 
 Weak spots: the peasant's walk barely moves, the scarecrow does not hop, the bouncer's charge arm touches the
 right edge. Sources: `tools/art/pixellab/<key>/`; previews, video and scripts: `docs/previews/pixellab/elites/`.
 97 generations in this phase (1034.3 → 937.3).
+
+## PixelLab phase 2: summons (3 Dec 2026)
+
+All ten summons are now PixelLab art (user: "All good"): `minion_skeleton`, `minion_brute`, `summon_doctor_golem`,
+`summon_bone_colossus`, `summon_guardian`, `summon_imp`, `summon_footman`, `minion_flask_carrier`, `summon_banner`,
+`summon_sun_standard`. Text only, `create_image_pro_flash` one image each. Pro Flash fills about 92% of the canvas
+height, so each was made at its game canvas or a little shorter (brute and guardian 48×40, colossus 80×76, footman
+40×36) and set with its feet on the game's ground point; no anchors changed. The flask carrier was redone once at
+the user's request as a skeleton in a balloon; its canvas is now 32×32 with the shadow at (16, 29) and offset
+(0, −13) in `scripts/run/poison_flasks.gd` (user's choice). Then `animate_image` (25 calls, 1 generation each):
+walk 6, attack 4 → 3 picked (wind-up, hit, recovery), death 6, carrier fly 4 and drop 2, banner sway 2. Idle =
+base + 1 px breathing done locally; hurt = white flash; ground shadows local; fades added to the colossus,
+guardian and imp deaths (they did not vanish), colossus walk dust removed. Weak spots: the colossus does not
+crumble (it loses a leg bone and fades), the imp's attack jab is small, the banner's cross blurs in its sway
+frame, a little dust is left at the colossus' feet. Sources: `tools/art/pixellab/<key>/`; previews, video and
+scripts: `docs/previews/pixellab/summons/`. 80 generations in this phase (55 images + 25 animations).
