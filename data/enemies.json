@@ -58,7 +58,7 @@
       "art": "enemy_scarecrow_elite",
       "ground_offset": [
         0,
-        -26
+        -29
       ],
       "behaviour": "chase",
       "elite": true,
@@ -141,7 +141,7 @@
       "sfx_charge": "bouncer_charge",
       "ground_offset": [
         0,
-        -26
+        -29
       ],
       "behaviour": "charger",
       "elite": true,

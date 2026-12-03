@@ -54,3 +54,16 @@ animation → `edit_image` for the phase-2 idle; ground shadows added locally. 5
 Source frames: `tools/art/pixellab/`; previews and the comparison video: `docs/previews/pixellab/`.
 Phase 2 has its own idle only; its other animations use the phase-1 PixelLab frames for now.
 Whether the rest of the cast moves to PixelLab is the user's call (asked 3 Dec).
+
+## PixelLab phase 1: elites and enemies (3 Dec 2026)
+
+`enemy_bouncer`, `enemy_scarecrow_elite`, `enemy_gutter_ghoul`, `enemy_neon_moth`, `enemy_smog_wraith`,
+`enemy_peasant`, `enemy_crow`, `enemy_wisp` are now PixelLab art (user: "all fine"). Text descriptions only:
+`create_image_pro` (one call each, 80 generations; the user then set Pro Flash, one image, one try, for later
+phases) → padded to the game canvas (moth mirrored to face right) → `animate_image` per animation (17 calls,
+1 generation each). Hurt = white flash of walk frame 0; ground shadows local; the ghoul's stray specks and the
+wisp's fade-out done locally. The elites came out 63 px tall, so (user's choice) their canvas is now 64×70 with
+the feet at (32, 64) and `ground_offset` (0, −29); `creatures.py` still draws 64×64 frames that PixelLab replaces.
+Weak spots: the peasant's walk barely moves, the scarecrow does not hop, the bouncer's charge arm touches the
+right edge. Sources: `tools/art/pixellab/<key>/`; previews, video and scripts: `docs/previews/pixellab/elites/`.
+97 generations in this phase (1034.3 → 937.3).
