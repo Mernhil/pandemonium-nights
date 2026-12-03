@@ -73,9 +73,11 @@ func _process(delta: float) -> void:
 			elif e.sprite.animation != "idle":
 				e.sprite.play("idle")
 		"lash", "slam", "toss", "summon":
+			e.sprite.frame = 0 if _t > _windup / 2.0 else 1
 			if _t <= 0.0:
 				_release(_act)
 		"recover":
+			e.sprite.frame = _recover_frame()
 			if _t <= 0.0:
 				_act = "chase"
 
@@ -86,7 +88,7 @@ func _start(attack: String) -> void:
 	_t = _windup
 	e.sprite.play("attack_" + attack)
 	e.sprite.pause()
-	e.sprite.frame = 1 if attack == "slam" or attack == "toss" else 0
+	e.sprite.frame = 0
 	sfx.play("boss_telegraph", -6.0)
 	match attack:
 		"lash":
@@ -160,7 +162,8 @@ func _release(attack: String) -> void:
 			for i in int(_a("summon", "tune_bouncers")):
 				enemies.spawn(String(GameData.district_def()["elite"]), e.pos + Vector2(randf_range(-60, 60), 50), 0.5)
 	_act = "recover"
-	_t = 0.45
+	_recover = 0.45
+	_t = _recover
 
 
 # --- Rings (door slam) ----------------------------------------------------------------------
@@ -235,7 +238,7 @@ func _tick_cars(delta: float) -> void:
 
 func _enter_phase_two() -> void:
 	super._enter_phase_two()
-	fx.play("fx_sign_sparks", e.pos + Vector2(-14 * _facing, -70), 2.0)
+	fx.play("fx_sign_sparks", e.pos + Vector2(-23 * _facing, -100), 2.0)  # the VIP sign above his back
 	sfx.play("doorman_sign_break")
 	var n := int(def["phase_two"]["tune_laser_count"])
 	for i in n:

@@ -1,6 +1,7 @@
 """The Scarecrow Lord, boss of the Haunted Meadow (side view, faces right, flip for left).
 
-boss_scarecrow_lord     96x96, feet at (48, 90). idle 2, walk 4, attack_sweep 4, attack_summon 3, hurt 1, death 5
+boss_scarecrow_lord     128x128, feet at (64, 120), offset (0, -56). idle 4, walk 6, attack_sweep 5, attack_summon 5
+                        (0 wind-up, 1 wind-up peak, 2 hit / crows released, 3 recovery, 4 settle), hurt 1, death 8
 boss_scarecrow_lord_p2  the same animations in phase 2 (on fire)
 fx_boss_sweep           128x80 scythe crescent in front of the boss, origin = boss feet at (40, 56). 3 frames
 fx_telegraph_sweep      128x80 red half-ellipse on the ground, same origin. 3 frames (outline, filling, flash)
@@ -9,7 +10,7 @@ fx_boss_fire_patch      32x20 burning straw left on the ground in phase 2, centr
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import P, rgba, new, put, outline, line, blob, poly
+from common import P, rgba, new, put, outline, line, blob, poly, Ramp, finish, pmap, limb, ell, ground_shadow, OUTLINE
 from heroes import thick, hurt
 
 BURLAP = ["#e0c08a", "#c9a26b", "#a8824f", "#7d5c34", "#57401f"]
@@ -28,155 +29,388 @@ def flame(img, x, y, h, phase):
             put(img, x + a + dx, y - k, c)
 
 
-def scythe(img, hx, hy, ang):
-    """shaft through the hand at angle ang (deg, 0 = right, -90 = up), blade at the far end."""
+# ------------------------------------------------------------------ THE SCARECROW LORD (128x128, creature art pass Dec 2026)
+# Pixel maps (sack head, hat, gloves, boots, crow) on a rigged body, shaded with the shared rules in common.py:
+# 3 tones, light from the top left, dark outline. Phase 2 is on fire, with an orange fire rim light.
+W = H = 128
+GX, GY = 64, 120
+
+SACK = Ramp("#e6c894", "#c49c64", "#86643a")
+HATC = Ramp("#4e4034", "#342a22", "#1c1612")
+BRIM = Ramp("#3e3228", "#2a2019", "#140f0b")
+BAND = Ramp("#a84a3a", "#7a2e26", "#4a1a14")
+CLOTH = Ramp("#6e6a40", "#4c4a2c", "#2c2a18")          # the long coat
+CLOTH_B = Ramp("#4c4a2c", "#383620", "#201e10")
+TROUS = Ramp("#6a5a44", "#4a3e2e", "#2a2218")
+TROUS_B = Ramp("#4a3e2e", "#352c20", "#1c1610")
+GLOVE = Ramp("#9a8a6a", "#6e6248", "#3e3628")
+GLOVE_B = Ramp("#6e6248", "#544a36", "#2e281c")
+PATCH_R = Ramp("#b0584a", "#86403a", "#542624")
+PATCH_B = Ramp("#5a72a0", "#3e5480", "#28344e")
+ROPE_C = Ramp("#c8a060", "#96703c", "#5a4020")
+BOOT = Ramp("#5a4636", "#3a2c22", "#1e1610")
+WOOD = Ramp("#a07040", "#6e4a26", "#3e2812")
+STEEL = Ramp("#f0f4fa", "#a8b4c8", "#5a6680")
+CROWC = Ramp("#5a5478", "#3a3550", "#1e1a2c")
+S_RAMPS = [SACK, HATC, BRIM, BAND, CLOTH, CLOTH_B, TROUS, TROUS_B, GLOVE, GLOVE_B, PATCH_R, PATCH_B, ROPE_C, BOOT, WOOD, STEEL, CROWC]
+FIRE_RIM = "#ff9a3a"
+
+
+def grid(rows, w):
+    for i, r in enumerate(rows):
+        if len(r) != w: print(f"  scarecrow map row {i} len {len(r)}: {r!r}")
+    return [r.ljust(w, ".")[:w] for r in rows]
+
+
+SACK_MAP = grid([
+    "........KKKKKKKKKKKK..........",
+    ".....KKKKKKKKKKKKKKKKKK.......",
+    "...KKKKKKKKKKKKKKKKKKKKKK.....",
+    "..KKKKKKKKKKKKKKKKKKKKKKKK....",
+    ".KKKKKKsKKKKKKKKKKKKKKKKKKK...",
+    ".KKKKKKsKKKKKKKKKKKKKKKKKKKK..",
+    "KKKKKKKsKKKKKKKbbbbKKKKKKKKK..",
+    "KKKKKKKsKKKKKKbEEEEbKKKXKKKXK.",
+    "KKKKKKKsKKKKKKbEoEobKKKKXKXKK.",
+    "KKKKKKKsKKKKKKbEEEEbKKKKKXKKK.",
+    "KKKKKKKsKKKKKKbEoEobKKKKXKXKK.",
+    "KKKKKKKsKKKKKKKbbbbKKKKXKKKXK.",
+    "KKKKKKKsKKKKKKKKKKKKKKKKKKKKK.",
+    "KKKKKKKsKKKKKKKKKKKKKKKKKKKKKK",
+    ".KKKKKKsKKKKKKKKKKKKKKKKKKKKKK",
+    ".KKKKKKsKKKKKMtMtMtMtMtMtMKKK.",
+    ".KKKKKKsKKKKKKMMMMMMMMMMMMKKK.",
+    "..KKKKKsKKKKKKtMtMtMtMtMtKKK..",
+    "...KKKKsKKKKKKKKKKKKKKKKKKK...",
+    "....KKKKKKKKKKKKKKKKKKKKKK....",
+    ".....KKKKKKKKKKKKKKKKKKKK.....",
+    "......rrrrrrrrrrrrrrrrrr......",
+    "......rrrrrrrrrrrrrrrrrr......",
+], 30)
+SACK_NECK = (15, 22)
+HAT_MAP = grid([
+    "..............hh........................",
+    ".............hhhh.......................",
+    "..............hhhh......................",
+    "...............hhhh.....................",
+    "................hhhh....................",
+    "................hhhhh...................",
+    "...............hhhhhh...................",
+    "..............hhhhhhhh..................",
+    ".............hhhhhhhhhh.................",
+    "............hhhhhhhhhhhh................",
+    "............hhhhPPPhhhhhh...............",
+    "...........hhhhhPPPhhhhhhh..............",
+    "...........hhhhhhhhhhhhhhhh.............",
+    "..........hhhhhhhhhhhhhhhhhh............",
+    "..........RRRRRRRRRRRRRRRfRR............",
+    "..........RRRRRRRRRRRRRRffRR............",
+    "..BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.....",
+    "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB..",
+    ".BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "....BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB....",
+], 40)
+HAT_CM = dict(h=HATC.mid, P=PATCH_B.mid, R=BAND.mid, f="#1e1a2c", B=BRIM.mid)
+GRIP = grid([
+    "..GGGGG...",
+    ".GGGGGGGG.",
+    "GGGGGGGGGa",
+    "GGGGGdGdGa",
+    "GGGGGdGdGa",
+    "GGGGGdGdGa",
+    "GGGGGGGGG.",
+    ".GGGGGGG..",
+], 10)
+CLAW = grid([                          # an open glove, long fingers up
+    ".G..G..G..",
+    ".G..G..G..",
+    ".GG.G.GG..",
+    "..GGGGG..G",
+    "..GGGGGGG.",
+    "..GGGGGGG.",
+    "...GGGGG..",
+    "....GGG...",
+], 10)
+CLAW_DOWN = list(reversed(CLAW))
+BOOT_MAP = grid([
+    "..XXXXX.......",
+    ".XXXXXXX......",
+    "XXXXXXXXXXX...",
+    "XXXXXXXXXXXXo.",
+    "XXXXXXXXXXXoyy",
+    "zzzzzzzzzzzz..",
+], 14)
+CROW_SIT = grid([
+    "........KKK...",
+    ".......KKKKe..",
+    "......KKKKKbb.",
+    "..KKKKKKKKK...",
+    ".KKKKKKKKKK...",
+    "KKKKKKKKKKK...",
+    "KK.KKKKKKK....",
+    "K....LL.L.....",
+    ".....L..L.....",
+], 14)
+CROW_FLY = grid([
+    "KK............KK",
+    ".KKK........KKK.",
+    "..KKKK....KKKK..",
+    "...KKKKKKKKKKKe.",
+    "....KKKKKKKKKKbb",
+    "......KKKKK.....",
+], 16)
+CROW_CM = dict(K=CROWC.mid, e="#ff4a4a", b="#e8c25a", L="#e8c25a")
+STRAWC = ["#fee761", "#feae34", "#c28a3a", "#8a5a24"]
+
+
+def sack_cm(fire, eyes="open"):
+    glow = "#ffffff" if fire else "#feae34"
+    return dict(K=SACK.mid, s="#7a5a30", b="#6a3a14", E=glow if eyes == "open" else "#6a3a14", o="#3a2010",
+                X="#fff2a0" if fire else "#fee761", M="#2a1a0c", t="#e8d0a0", r=ROPE_C.mid)
+
+
+def knee(hip, ankle, thigh=17, shin=16):
+    dx, dy = ankle[0] - hip[0], ankle[1] - hip[1]; d = max(1e-3, math.hypot(dx, dy))
+    if d >= thigh + shin: return ((hip[0] + ankle[0]) / 2, (hip[1] + ankle[1]) / 2)
+    a = (thigh * thigh - shin * shin + d * d) / (2 * d); h = math.sqrt(max(0, thigh * thigh - a * a))
+    mx, my = hip[0] + dx * a / d, hip[1] + dy * a / d; nx, ny = -dy / d, dx / d
+    if nx < 0: nx, ny = -nx, -ny
+    return (mx + nx * h, my + ny * h)
+
+
+def s_leg(img, hip, ankle, ramp, lift=0):
+    ankle = (ankle[0], ankle[1] - lift); k = knee(hip, ankle)
+    limb(img, [hip, k, ankle], [9, 8, 7], ramp.mid)
+    for j in range(3): put(img, k[0] - 2 + j * 2, k[1] + 1, PATCH_R.mid)           # a knee patch
+    pmap(img, BOOT_MAP, dict(X=BOOT.mid, o="#0e0a08", y="#fee761", z="#0a0806"), int(ankle[0]) - 5, int(ankle[1]) - 2)
+
+
+def straw_tuft(img, x, y, n=5, dx=0, dy=1, seed=0):
+    for k in range(n):
+        a = (k - n / 2) * .45 + math.atan2(dy, dx); L = 3 + (k * 7 + seed) % 3
+        line(img, x, y, x + math.cos(a) * L, y + math.sin(a) * L, STRAWC[(k + seed) % 4])
+
+
+def s_arm(img, sh, el, hand, cloth, glove, kind="grip", flip=False):
+    limb(img, [sh, el, hand], [8, 7, 6], cloth.mid)
+    straw_tuft(img, hand[0], hand[1], 4, hand[0] - el[0], hand[1] - el[1], int(sh[0]))
+    m = dict(grip=GRIP, claw=CLAW, down=CLAW_DOWN)[kind]
+    pmap(img, m, dict(G=glove.mid, d="#2e281c", a="#9a8a6a"), int(hand[0]) - 5, int(hand[1]) - 4, flip)
+
+
+def scythe(img, hx, hy, ang, fire=False):
+    """shaft through the hand at ang (deg, 0 = right, -90 = up); the blade at the far end curls back."""
     r = math.radians(ang); dx, dy = math.cos(r), math.sin(r)
-    a = (hx - dx * 12, hy - dy * 12); b = (hx + dx * 28, hy + dy * 28)
-    line(img, a[0], a[1], b[0], b[1], "#4f3218"); line(img, a[0] + .7, a[1] + .7, b[0] + .7, b[1] + .7, "#7a4f24")
-    # blade: curve sweeping back from the tip, perpendicular to the shaft
-    px, py = -dy, dx                                  # perpendicular (blade side)
-    for k in range(20):
-        t = k / 19
-        bx = b[0] + px * 16 * t - dx * (6 * t * t) ; by = b[1] + py * 16 * t - dy * (6 * t * t)
-        w = 3.2 * (1 - t) + .6
-        for j in range(int(w) + 1):
-            col = "s0" if j == 0 else "s1" if j < w - 1 else "s3"
-            put(img, bx + dx * j, by + dy * j, col)
-    put(img, b[0], b[1], "s3"); put(img, b[0] + 1, b[1], "s2")
+    a = (hx - dx * 22, hy - dy * 22); b = (hx + dx * 40, hy + dy * 40)
+    limb(img, [a, b], [3, 3], WOOD.mid)
+    px, py = -dy, dx                                    # blade side
+    if px < 0 and abs(dy) > .3: px, py = dy, -dx       # blade curls forward-down when held up
+    pts_out, pts_in = [], []
+    for k in range(13):
+        t = k / 12
+        cx = b[0] + px * 30 * t - dx * 9 * t * t; cy = b[1] + py * 30 * t - dy * 9 * t * t
+        w = 6.5 * (1 - t) + .8
+        pts_out.append((cx - dx * w * .3, cy - dy * w * .3)); pts_in.append((cx + dx * w, cy + dy * w))
+    poly(img, pts_out + pts_in[::-1], STEEL.mid)
+    for (x0, y0), (x1, y1) in zip(pts_out, pts_out[1:]): line(img, x0, y0, x1, y1, "#ffffff")   # the honed edge
+    for k in range(3): put(img, b[0] + dx * (k - 1), b[1] + dy * (k - 1), "#5a6680")           # collar
+    if fire: line(img, pts_in[3][0], pts_in[3][1], pts_in[9][0], pts_in[9][1], "#feae34")
 
 
-def crow_perch(img, x, y, f):
-    blob(img, x, y, 3.2, 2.2, ["#5a5478", "#3a3550", "#24203a"])
-    blob(img, x + 2, y - 2, 1.8, 1.6, ["#3a3550", "#24203a"])
-    put(img, x + 3, y - 2, "#ff4a4a"); put(img, x + 4, y - 2 + f, "#e8c25a")
-    line(img, x - 3, y, x - 5, y + 1, "#24203a")
-
-
-def body(pose, fire=False, f=0):
-    """pose: dict(bob, legs=(back, front), hand=(x, y), ang, back_hand=(x, y), crow=True)."""
-    S = new(96, 96); bob = pose.get("bob", 0)
-    bl, fl = pose.get("legs", (0, 0))
-    # legs: tied straw bundles
-    for hx, fx, cols in ((44, 44 + bl, ["#8a5a24", "#a8824f", "#8a5a24"]), (51, 51 + fl, ["#c28a3a", "y1", "#c28a3a"])):
-        for y in range(68 + bob, 89):
-            t = (y - 68 - bob) / (88 - 68 - bob); x = hx + (fx - hx) * t
-            for k, c in enumerate(cols): put(S, x + k, y, c)
-            if y % 6 == 0: put(S, x, y, "#57401f"); put(S, x + 1, y, "#57401f"); put(S, x + 2, y, "#57401f")   # rope ties
-        for k in range(-1, 5): put(S, fx + k, 89, "#c28a3a"); put(S, fx + k, 90, "#8a5a24")
-    # back arm (thin sleeve + straw hand)
-    sx, sy = 40, 40 + bob; bhx, bhy = pose.get("back_hand", (30, 50))
-    thick(S, sx, sy, bhx, bhy + bob, [COAT["lo"], COAT["edge"]])
-    for k in range(4): line(S, bhx, bhy + bob, bhx - 2 + k, bhy + bob + 4, STRAW[k % 4])
-    # coat
-    for y in range(34, 71):
-        t = (y - 34) / 36; xl = round(37 - t * 8); xr = round(61 + t * 6)
-        for x in range(xl, xr + 1):
-            c = COAT["mid"]
-            if x <= xl + 1: c = COAT["edge"]
-            elif x >= xr - 2: c = COAT["hi"]
-            elif (x * 3 + y * 5) % 23 == 0: c = COAT["lo"]
-            if y > 66 and (x * 7 + y) % 5 < 2: continue                      # torn hem
-            put(S, x, y + bob, c)
-    for x0, y0, c in ((41, 44, "#6b3a3a"), (54, 56, "#3a4a6b")):                # patches with stitches
-        for y in range(y0, y0 + 6):
-            for x in range(x0, x0 + 6): put(S, x, y + bob, c)
-        for k in range(0, 6, 2): put(S, x0 + k, y0 - 1 + bob, "#c9a26b"); put(S, x0 + k, y0 + 6 + bob, "#c9a26b")
-    for k in range(9):                                                         # straw under the hem
-        x = 32 + k * 4; line(S, x, 66 + bob, x + (k % 3) - 1, 72 + bob, STRAW[k % 3])
-    # rope belt
-    for x in range(34, 66): put(S, x, 52 + bob, "#8a5a24" if x % 3 else "#57401f")
-    # neck straw and head
-    for k in range(7): line(S, 46 + k, 34 + bob, 44 + k * 1.5, 30 + bob, STRAW[k % 3])
-    blob(S, 50, 23 + bob, 10, 9, BURLAP)
-    for x in range(41, 60): put(S, x, 32 + bob, "#57401f")                    # rope at the neck
-    eye = "w" if fire else ("#feae34" if f % 2 == 0 else "#fee761")
-    for ex in (46, 54):
-        for a, b in ((0, 0), (1, 0), (0, 1), (1, 1)): put(S, ex + a, 21 + b + bob, eye)
-        put(S, ex - 1, 20 + bob, "#57401f"); put(S, ex + 2, 20 + bob, "#57401f")
-    for x in range(44, 59):                                                    # stitched mouth
-        put(S, x, 28 + bob, "#3a2a14")
-        if x % 2 == 0: put(S, x, 27 + bob, "#3a2a14"); put(S, x, 29 + bob, "#3a2a14")
-    # hat: wide brim + bent, torn crown
-    for x in range(30, 72): put(S, x, 15 + bob, "#2a1e14"); put(S, x, 16 + bob, "#3a2a1e" if 33 < x < 69 else "#2a1e14")
-    for y in range(3, 15):
-        t = (y - 3) / 11; xl = round(40 + (1 - t) * 6); xr = round(58 - (1 - t) * 2)
-        for x in range(xl, xr + 1): put(S, x + round((1 - t) * 4), y + bob, "#3a2a1e" if (x + y) % 6 else "#2a1e14")
-    for x in range(41, 60): put(S, x, 13 + bob, "#6b3a3a")                    # hat band
-    # crow on the back shoulder
-    if pose.get("crow", True): crow_perch(S, 37, 32 + bob, f % 2)
+def s_layers(P, fire=False, f=0):
+    back, body, front = new(W, H), new(W, H), new(W, H)
+    lx, by = P.get("lean", 0), P.get("bob", 0)
+    T = lambda x, y: (x + lx, y + by)
+    hip = T(62, 86)
+    fb, ff = P.get("feet", (-5, 5)); kb, kf = P.get("lift", (0, 0))
+    s_leg(back, (hip[0] - 4, hip[1]), (GX - 3 + fb, GY - 3), TROUS_B, kb)
+    ba = P.get("back", ((48, 72), (44, 86), "down"))
+    s_arm(back, T(50, 56), T(*ba[0]), T(*ba[1]), CLOTH_B, GLOVE_B, ba[2])
+    if P.get("scythe_back"): scythe(back, *T(*P["hand"]), P["ang"], fire)
+    s_leg(body, (hip[0] + 4, hip[1]), (GX + 3 + ff, GY - 3), TROUS, kf)
+    # the long coat: narrow bony shoulders, wide ragged hem
+    ell(body, *T(61, 56), 15, 7, CLOTH.mid)
+    poly(body, [T(46, 56), T(76, 56), T(86, 98), T(36, 98)], CLOTH.mid)
+    for x in range(int(T(36, 0)[0]), int(T(87, 0)[0])):             # torn hem: uneven tatters
+        L = (x * 7 + 3) % 6
+        for y in range(int(T(0, 98)[1]), int(T(0, 98)[1]) + L): put(body, x, y, CLOTH.mid)
+        if L == 0: erase(body, x, T(0, 97)[1])
+    for (x0, y0, w, h, rp) in ((44, 64, 8, 7, PATCH_R), (66, 82, 9, 8, PATCH_B)):  # patches with big stitches
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w): put(body, *T(x, y), rp.mid)
+        for k in range(0, w, 2): put(body, *T(x0 + k, y0 - 1), "#e8d0a0"); put(body, *T(x0 + k, y0 + h), "#e8d0a0")
+    for x in range(46, 80):                                           # rope belt with a knot and loose ends
+        put(body, *T(x, 74), ROPE_C.mid); put(body, *T(x, 75), ROPE_C.mid)
+    for k in range(6): put(body, *T(70 + (k % 2), 76 + k), ROPE_C.mid); put(body, *T(73, 76 + k), ROPE_C.mid)
+    line(body, *T(58, 58), *T(60, 96), CLOTH.lo)                      # coat fold
+    for k in range(9): straw_tuft(body, *T(38 + k * 6, 100 + (k * 5) % 4), 3, 0, 1, k)      # straw under the hem
+    # head + hat
+    hd = P.get("head", (0, 0))
+    nx, ny = T(64 + hd[0], 50 + hd[1])
+    sx, sy = int(nx) - SACK_NECK[0], int(ny) - SACK_NECK[1]
+    straw_tuft(body, nx - 4, ny + 1, 7, 0, 1, 3)
+    pmap(body, SACK_MAP, sack_cm(fire, P.get("eyes", "open")), sx, sy)
+    if P.get("hat", True):
+        pmap(body, HAT_MAP, HAT_CM, sx - 4 + P.get("hat_dx", 0), sy - 16 + P.get("hat_dy", 0))
+    if P.get("crow", "sit") == "sit":
+        pmap(body, CROW_SIT, CROW_CM, *map(int, T(40, 42 - (f % 2))))
     # front arm + scythe
-    hx, hy = pose["hand"]; hy += bob
-    scythe(S, hx, hy, pose["ang"])
-    thick(S, 58, 40 + bob, hx, hy, [COAT["hi"], COAT["mid"], COAT["edge"]])
-    for k in range(4): line(S, hx, hy, hx + 3, hy - 2 + k, STRAW[k % 4])
+    if P.get("hand") and not P.get("scythe_back") and P.get("scythe", True): scythe(front, *T(*P["hand"]), P["ang"], fire)
+    if P.get("hand"):
+        el = P.get("elbow") or ((72 + P["hand"][0]) / 2 + 3, (56 + P["hand"][1]) / 2 + 4)
+        s_arm(front, T(72, 56), T(*el), T(*P["hand"]), CLOTH, GLOVE, P.get("kind", "grip"))
+    for (mp, at, cm) in P.get("extra", ()): pmap(front, mp, cm, *at)
+    return back, body, front
+
+
+FIRE_SPOTS = ((50, 16, 7), (60, 22, 5), (46, 56, 6), (76, 58, 5), (40, 100, 6), (54, 102, 7), (70, 102, 5), (82, 96, 4), (62, 76, 4))
+
+
+def s_render(P, fire=False, f=0):
+    back, body, front = s_layers(P, fire, f)
+    img = new(W, H); ground_shadow(img, 64, 120, 26, 5)
+    img.alpha_composite(finish([back, body, front], S_RAMPS, FIRE_RIM if fire else None))
     if fire:
-        for x, y, h in ((44, 4, 7), (52, 6, 5), (38, 36, 6), (62, 37, 5), (33, 70, 6), (47, 71, 7), (60, 70, 5), (66, 62, 4)):
-            flame(S, x, y + bob, h, f * 1.3 + x)
-        for y in range(36, 70, 3):                                             # glowing embers in the coat
-            put(S, 40 + (y * 7) % 20, y + bob, "#feae34")
-    return outline(S)
+        lx, by = P.get("lean", 0), P.get("bob", 0)
+        for k, (x, y, h) in enumerate(FIRE_SPOTS):
+            flame(img, x + lx, y + by, h, f * 1.3 + x)
+        for y in range(60, 96, 4): put(img, 44 + lx + (y * 7) % 30, y + by, "#feae34")
+    for (mp, at, cm) in P.get("over", ()): pmap(img, mp, cm, *at)
+    return img
 
 
-POSES = {
-    "idle": [dict(bob=0, hand=(64, 50), ang=-80, back_hand=(32, 52)), dict(bob=1, hand=(64, 51), ang=-80, back_hand=(32, 53))],
-    "walk": [dict(bob=0, legs=(-4, 3), hand=(65, 50), ang=-75, back_hand=(33, 50)),
-             dict(bob=-1, legs=(0, 0), hand=(64, 49), ang=-80, back_hand=(32, 51)),
-             dict(bob=0, legs=(3, -4), hand=(63, 50), ang=-85, back_hand=(31, 53)),
-             dict(bob=-1, legs=(0, 0), hand=(64, 49), ang=-80, back_hand=(32, 51))],
-    "attack_sweep": [dict(bob=0, legs=(-2, 2), hand=(46, 30), ang=-150, back_hand=(30, 46)),      # wind-up behind the head
-                     dict(bob=1, legs=(-4, 5), hand=(52, 26), ang=-120, back_hand=(30, 44)),
-                     dict(bob=2, legs=(-5, 6), hand=(72, 56), ang=10, back_hand=(36, 54)),         # the sweep, low and wide
-                     dict(bob=1, legs=(-3, 4), hand=(68, 60), ang=60, back_hand=(34, 54))],
-    "attack_summon": [dict(bob=0, hand=(66, 40), ang=-80, back_hand=(28, 38), crow=True),        # arms raised, crow leaves
-                      dict(bob=-1, hand=(68, 32), ang=-85, back_hand=(26, 30), crow=False),
-                      dict(bob=-2, hand=(69, 28), ang=-88, back_hand=(25, 26), crow=False)],
-}
-MS = {"idle": [500, 500], "walk": [180] * 4, "attack_sweep": [300, 200, 90, 220], "attack_summon": [220, 160, 400]}
+WALK_F = [7, 3, -3, -7, -3, 3]
+WALK_L = [0, 0, 0, 0, 4, 4]
+CROWS_BURST = [(CROW_FLY, (14, 8), CROW_CM), (CROW_FLY, (92, 4), CROW_CM), (CROW_FLY, (30, 26), CROW_CM),
+               (CROW_FLY, (100, 30), CROW_CM), (CROW_FLY, (58, 0), CROW_CM)]
 
 
-def summon_burst(img, f):
-    """crows bursting out of the raised arms (drawn on the summon frames)."""
-    for k in range(2 + f * 2):
-        x = 22 + (k * 13) % 50; y = 10 + (k * 7) % 22
-        for a, b in ((0, 0), (-1, 0), (1, -1), (-2, -1), (2, -1)): put(img, x + a, y + b, "#24203a")
-        put(img, x + 1, y, "#ff4a4a")
+def s_pose(anim, i):
+    if anim == "idle":
+        b = [0, 0, 1, 1][i]
+        return dict(bob=b, hand=(80, 74), ang=-82, head=(0, [0, 0, 1, 1][i]), hat_dx=[0, 0, 0, 1][i])
+    if anim == "walk":
+        j = (i + 3) % 6; sw = -WALK_F[i] * .6
+        return dict(bob=[1, 0, -1, 1, 0, -1][i], lean=1, feet=(WALK_F[j], WALK_F[i]), lift=(WALK_L[j], WALK_L[i]),
+                    hand=(80 + sw, 74), ang=-78 + sw, back=((48 - sw * .4, 72), (44 - sw, 85), "down"),
+                    head=(0, [0, 1, 0, 0, 1, 0][i]))
+    if anim == "attack_sweep":
+        return [
+            dict(lean=-2, feet=(-7, 6), hand=(70, 42), ang=-130, scythe_back=True, back=((46, 70), (40, 80), "down")),
+            dict(lean=-4, bob=-1, feet=(-8, 7), hand=(60, 32), ang=-165, scythe_back=True, elbow=(70, 40),
+                 back=((44, 66), (36, 74), "down"), head=(-1, 0)),
+            dict(lean=6, bob=2, feet=(-10, 10), hand=(78, 74), ang=40, elbow=(80, 62), back=((46, 64), (36, 60), "claw")),
+            dict(lean=4, bob=2, feet=(-9, 9), hand=(80, 78), ang=35, elbow=(80, 66), back=((46, 66), (38, 66), "claw")),
+            dict(lean=1, feet=(-6, 6), hand=(84, 74), ang=-60),
+        ][i]
+    if anim == "attack_summon":
+        return [
+            dict(lean=-1, hand=(88, 58), ang=-80, back=((40, 56), (30, 50), "claw")),
+            dict(lean=-2, bob=-1, hand=(90, 36), ang=-86, elbow=(86, 48), back=((40, 42), (32, 28), "claw"), crow="gone",
+                 extra=[(CROW_FLY, (30, 2), CROW_CM)]),
+            dict(lean=-2, bob=-2, hand=(90, 32), ang=-88, elbow=(86, 44), back=((40, 38), (32, 22), "claw"), crow="gone",
+                 eyes="open", over=CROWS_BURST),
+            dict(lean=-1, hand=(88, 56), ang=-82, back=((42, 58), (34, 62), "claw"), crow="gone"),
+            dict(hand=(80, 74), ang=-82, crow="gone"),
+        ][i]
+    raise KeyError(anim)
 
 
-def death(i, fire):
-    base = body(POSES["idle"][0], fire)
-    if i == 0: return hurt(base)
-    sq = [1, 0.75, 0.5, 0.28, 0.15][i]
-    h = max(1, int(96 * sq)); part = base.resize((96, h), 0)
-    out = new(96, 96); out.alpha_composite(part, (0, 91 - h))
-    if i >= 3: out.putalpha(out.split()[3].point(lambda p: int(p * (0.7 if i == 3 else 0.5))))
-    for k in range(10 + i * 8):                                       # straw pile and scatter
-        x = 30 + (k * 17) % 38; y = 84 + (k * 5) % 7
-        line(out, x, y, x + 3 - (k % 3), y - 1 - (k % 2), STRAW[k % 4])
-    hat_x, hat_y = [0, 54, 60, 64, 66][i], [0, 74, 82, 86, 87][i]   # the hat falls last
-    if i:
-        for x in range(hat_x - 8, hat_x + 9): put(out, x, hat_y, "#2a1e14")
-        for y in range(hat_y - 5, hat_y):
-            for x in range(hat_x - 4, hat_x + 5): put(out, x, y, "#3a2a1e")
+S_MS = {"idle": [420, 340, 420, 340], "walk": [130] * 6, "attack_sweep": [240, 220, 110, 170, 200],
+        "attack_summon": [220, 220, 160, 180, 200]}
+
+
+def s_death(i, fire):
+    """straw bursts, he buckles, folds into an empty coat on a heap of straw; the crow lands and flies off
+    with his hat."""
+    if i == 0:
+        P = dict(lean=-5, bob=1, hand=(88, 60), ang=-40, back=((42, 58), (34, 50), "claw"), crow="gone",
+                 head=(-2, 0), extra=[(CROW_FLY, (36, 0), CROW_CM)])
+        img = s_render(P, fire, i)
+        for k in range(8): straw_tuft(img, 62 + (k % 4) * 4, 66 + (k // 4) * 6, 4, 1 - (k % 3), -1, k)
+        return img
+    if i == 1:
+        P = dict(lean=-2, bob=14, feet=(-6, 8), hand=(86, 84), ang=30, back=((46, 76), (42, 92), "down"), crow="gone",
+                 head=(2, 3), eyes="open")
+        img = s_render(P, fire, i)
+        for k in range(10): straw_tuft(img, 48 + k * 3, 92 + (k % 3) * 3, 3, (k % 3) - 1, 1, k)
+        return img
+    if i == 2:
+        P = dict(lean=2, bob=20, feet=(-4, 10), hand=None, scythe=False, back=((48, 82), (46, 96), "down"), crow="gone",
+                 head=(6, 8), eyes="shut", hat_dx=2, hat_dy=1)
+        img = s_render(P, fire, i)
+        heap(img, i, fire, scythe_at=(96, 112))
+        return img
+    img = new(W, H); ground_shadow(img, 64, 120, 30, 5)
+    L = new(W, H)
+    poly(L, [(34, 120), (40, 106), (56, 100), (74, 102), (90, 110), (96, 120)], CLOTH.mid)    # the empty coat
+    for x in range(36, 95):
+        if (x * 7) % 6 < 2: erase(L, x, 119)
+    for x0, y0, rp in ((46, 108, PATCH_R), (76, 110, PATCH_B)):
+        for y in range(y0, y0 + 4):
+            for x in range(x0, x0 + 6): put(L, x, y, rp.mid)
+    for k in range(5): limb(L, [(40 + k, 112), (30 + k * 2, 117)], [5, 5], CLOTH.mid) if k == 0 else None   # an empty sleeve
+    limb(L, [(88, 112), (100, 118)], [5, 5], CLOTH.mid)
+    pmap(L, SACK_MAP, sack_cm(fire, "shut"), 50, 80)                   # the head sits on top of the heap
+    hat = new(W, H)
+    hx, hy = [(65, 46), (65, 82), (65, 82), (65, 82), (0, 0)][i - 3]   # the hat drops back onto the head
+    if i < 7:
+        pmap(hat, HAT_MAP, HAT_CM, hx - 20, hy - 18)
+    sc = new(W, H); scythe(sc, 98, 114, -8)
+    img.alpha_composite(finish([sc, L, hat], S_RAMPS))
+    heap(img, i, fire)
+    if i == 5: pmap(img, CROW_FLY, CROW_CM, 70, 34)                    # the crow comes back...
+    if i == 6: pmap(img, CROW_SIT, CROW_CM, 60, 50)                    # ...lands on the hat...
+    if i == 7:                                                          # ...and makes off with it
+        flying = new(W, H); pmap(flying, HAT_MAP, HAT_CM, 70, 22); img.alpha_composite(finish([flying], S_RAMPS))
+        pmap(img, CROW_FLY, CROW_CM, 84, 12)
     if fire:
-        for k in range(3 + i): flame(out, 36 + k * 7, 88, 4 + (k + i) % 4, i + k)
+        for k in range(4 + i % 3): flame(img, 40 + k * 9, 116 - (k % 2) * 4, 5 + (k + i) % 5, i + k)
+    return img
+
+
+def erase(img, x, y):
+    x, y = int(x), int(y)
+    if 0 <= x < img.width and 0 <= y < img.height: img.putpixel((x, y), (0, 0, 0, 0))
+
+
+def rot_cw(rows):
+    w = len(rows[0]); return ["".join(rows[len(rows) - 1 - y][x] for y in range(len(rows))) for x in range(w)]
+
+
+def heap(img, i, fire, scythe_at=None):
+    """loose straw piling up on the ground."""
+    n = 10 + i * 6
+    for k in range(n):
+        x = 34 + (k * 17) % 60; y = 114 + (k * 5) % 6
+        line(img, x, y, x + 3 - (k % 4), y - 1 - (k % 2), STRAWC[k % 4])
+    if scythe_at:
+        sc = new(W, H); scythe(sc, scythe_at[0], scythe_at[1], -20); img.alpha_composite(finish([sc], S_RAMPS))
+
+
+def s_flash(img):
+    out = img.copy(); px = out.load(); lc = rgba(OUTLINE)[:3]
+    for y in range(out.height):
+        for x in range(out.width):
+            r, g, b, a = px[x, y]
+            if a > 200 and (r, g, b) != lc: px[x, y] = ((r * 3 + 510) // 5, (g * 3 + 510) // 5, (b * 3 + 510) // 5, a)
     return out
 
 
 def boss_frames(fire):
     S, A = {}, {}
     key = "boss_scarecrow_lord" + ("_p2" if fire else "")
-    for anim, poses in POSES.items():
+    for anim, n in (("idle", 4), ("walk", 6), ("attack_sweep", 5), ("attack_summon", 5)):
         names = []
-        for i, p in enumerate(poses):
-            im = body(p, fire, i)
-            if anim == "attack_summon" and i: summon_burst(im, i)
-            n = f"{key}_{anim}_{i}"; S[n] = im; names.append(n)
-        A[f"{key}_{anim}"] = dict(frames=names, ms=MS[anim], loop=anim in ("idle", "walk"))
-    S[f"{key}_hurt_0"] = hurt(S[f"{key}_idle_0"]); A[f"{key}_hurt"] = dict(frames=[f"{key}_hurt_0"], ms=[100], loop=False)
+        for i in range(n):
+            nm = f"{key}_{anim}_{i}"; S[nm] = s_render(s_pose(anim, i), fire, i); names.append(nm)
+        A[f"{key}_{anim}"] = dict(frames=names, ms=S_MS[anim], loop=anim in ("idle", "walk"))
+    hp = dict(lean=-4, bob=1, hand=(86, 66), ang=-50, back=((44, 62), (36, 66), "claw"), head=(-2, 1), eyes="shut")
+    S[f"{key}_hurt_0"] = s_flash(s_render(hp, fire)); A[f"{key}_hurt"] = dict(frames=[f"{key}_hurt_0"], ms=[100], loop=False)
     names = []
-    for i in range(5):
-        n = f"{key}_death_{i}"; S[n] = death(i, fire); names.append(n)
-    A[f"{key}_death"] = dict(frames=names, ms=[120, 160, 180, 220, 600], loop=False)
+    for i in range(8):
+        n = f"{key}_death_{i}"; S[n] = s_death(i, fire); names.append(n)
+    A[f"{key}_death"] = dict(frames=names, ms=[160, 200, 220, 260, 300, 260, 360, 700], loop=False)
     return S, A
 
 

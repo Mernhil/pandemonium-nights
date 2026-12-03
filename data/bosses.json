@@ -8,7 +8,7 @@
       "art_phase_two": "boss_scarecrow_lord_p2",
       "ground_offset": [
         0,
-        -42
+        -56
       ],
       "tune_health": 1200,
       "tune_speed": 26,
@@ -68,7 +68,7 @@
       "art_phase_two": "boss_doorman_p2",
       "ground_offset": [
         0,
-        -42
+        -56
       ],
       "tune_health": 1500,
       "tune_speed": 24,

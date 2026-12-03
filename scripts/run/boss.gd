@@ -22,6 +22,7 @@ var phase_two := false
 var _state := State.CHASE
 var _t := 0.0  # time left in the current state
 var _windup := 0.0
+var _recover := 0.4  # length of the recovery after a hit (frames 2 -> 3 -> 4)
 var _sweep_cd := 2.0
 var _summon_cd := 4.0
 var _facing := 1.0
@@ -92,6 +93,7 @@ func _process(delta: float) -> void:
 			if _t <= 0.0:
 				_sweep_hit()
 		State.SWEEP_RECOVER:
+			e.sprite.frame = _recover_frame()
 			if _t <= 0.0:
 				_telegraph.visible = false
 				_state = State.CHASE
@@ -99,6 +101,13 @@ func _process(delta: float) -> void:
 			e.sprite.frame = 0 if _t > _windup / 2.0 else 1
 			if _t <= 0.0:
 				_summon_dive()
+
+
+## Attack art has 5 frames: 0-1 wind-up, 2 hit, 3 recovery, 4 settle. During the recovery after a hit
+## (`_recover` seconds) this walks frames 2 -> 3 -> 4.
+func _recover_frame() -> int:
+	var k := 1.0 - _t / maxf(_recover, 0.01)
+	return 2 if k < 0.3 else (3 if k < 0.65 else 4)
 
 
 func _start_sweep() -> void:
@@ -127,7 +136,8 @@ func _sweep_hit() -> void:
 	var a := _attack("sweep")
 	e.sprite.frame = 2
 	_state = State.SWEEP_RECOVER
-	_t = 0.3
+	_recover = 0.4
+	_t = _recover
 	_sweep_cd = float(a["tune_cooldown"]) * _p2("tune_cooldown_multiplier")
 	var slash := AnimatedSprite2D.new()
 	slash.sprite_frames = GameData.sprite_frames("fx_boss_sweep")
@@ -142,9 +152,6 @@ func _sweep_hit() -> void:
 	var center := e.pos + Vector2(c.x * _facing, c.y)
 	if _in_ellipse(player.position, center, r):
 		player.take_damage(float(a["tune_damage"]) * GameState.diff("tune_boss_damage"))
-	get_tree().create_timer(0.15, false).timeout.connect(func() -> void:
-		if _state == State.SWEEP_RECOVER:
-			e.sprite.frame = 3)
 
 
 func _start_summon() -> void:
@@ -186,7 +193,8 @@ func _summon_dive() -> void:
 	_circles.clear()
 	_summon_cd = float(a["tune_cooldown"]) * _p2("tune_cooldown_multiplier")
 	_state = State.SWEEP_RECOVER  # same short recovery, then chase
-	_t = 0.35
+	_recover = 0.45
+	_t = _recover
 
 
 func _drop_patches(delta: float) -> void:

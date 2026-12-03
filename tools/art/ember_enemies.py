@@ -4,8 +4,7 @@ enemy_gutter_ghoul  48x44, feet (24, 39)     walk 4, hurt 1, death 4      swarm 
 enemy_neon_moth     32x32, shadow (16, 28)   walk 4 (flap), hurt, death 4 fast flyer
 enemy_smog_wraith   32x32, shadow (16, 28)   walk 4 (billow), hurt, death 4  slow floater, drops smog
 enemy_bouncer       64x64, feet (32, 58)     walk 4, plant 1, charge 2, hurt, death 4   elite
-boss_doorman        96x96, feet (48, 90)     idle 2, walk 4, attack_lash 3, attack_slam 3, attack_toss 3,
-                                             attack_summon 3, hurt 1, death 5   (boss_doorman_p2: phase 2)
+boss_doorman        128x128, feet (64, 120): see doorman_art.py
 fx_telegraph_line   32x12 loop (2), segment tiled along x by code, centre-left origin
 fx_rope_lash        32x12 one-shot (3), segment, centre-left origin
 fx_ring_piece       12x8 loop (2): one piece of the door-slam shockwave ring
@@ -18,6 +17,7 @@ import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import new, put, outline, line, blob, poly, halo
 from heroes import hurt
+from doorman_art import build_doorman
 
 NEON_PINK = ["#ffe0f0", "#ff5fb4", "#c22a7a"]
 NEON_CYAN = ["#e0ffff", "#3fe0f0", "#1a8aa0"]
@@ -176,99 +176,7 @@ def bouncer(pose, i=0):
     return img
 
 
-# ------------------------------------------------------------------ BOSS: THE DOORMAN OF HELL
-COAT = ["#8a2a40", "#6a1e32", "#4a1424", "#2e0c16"]
-COAT2 = ["#a8203a", "#7a1428", "#561020", "#300810"]
-
-
-def doorman(pose, i=0, p2=False):
-    W, H = 96, 96; img = new(W, H); shadow(img, 48, 90, 26, 6)
-    b = new(W, H)
-    coat = COAT2 if p2 else COAT
-    bob = {"idle": [0, 1][i % 2], "walk": [0, 2, 0, 2][i % 4]}.get(pose, 0)
-    step = [6, 0, -6, 0][i % 4] if pose == "walk" else 0
-    # the club door strapped on his back (behind him), its neon sign on top
-    for y in range(20 + bob, 66 + bob):
-        for x in range(22, 40): put(b, x, y, "#3a2418" if (x + y) % 9 else "#2a1810")
-    for x in range(22, 40): put(b, x, 20 + bob, "#5a3a24"); put(b, x, 42 + bob, "#24140c")
-    put(b, 36, 44 + bob, "#feae34")
-    sign = NEON_PINK if not p2 else ["#ffd0a0", "#ff7a2a", "#a8401c"]
-    for x in range(20, 42):
-        for y in range(10 + bob, 18 + bob): put(b, x, y, "#1e1822")
-    for x in range(22, 40, 2): put(b, x, 13 + bob, sign[1]); put(b, x + 1, 14 + bob, sign[1])
-    if p2:
-        line(b, 28, 10 + bob, 33, 18 + bob, "#0e0e12")                                                     # cracked sign
-        put(b, 31, 9 + bob, "#fee761"); put(b, 34, 8 + bob, "#ffffff")
-    # legs
-    stroke(b, 44, 64, 42 + step, 88, 9, "#22222a"); stroke(b, 54, 64, 56 - step, 88, 9, "#18181e")
-    for fx in (42 + step, 56 - step):
-        for x in range(fx - 5, fx + 7): put(b, x, 89, "#0e0e12"); put(b, x, 88, "#2a2a32"); put(b, x, 87, "#2a2a32")
-    # long doorman coat with gold buttons and epaulettes
-    poly(b, [(36, 32 + bob), (62, 32 + bob), (66, 74 + bob), (32, 74 + bob)], coat[1])
-    poly(b, [(36, 32 + bob), (44, 32 + bob), (40, 74 + bob), (32, 74 + bob)], coat[2])
-    poly(b, [(56, 32 + bob), (62, 32 + bob), (66, 74 + bob), (60, 74 + bob)], coat[0])
-    for x in range(32, 67): put(b, x, 74 + bob, coat[3]); put(b, x, 73 + bob, "#feae34" if x % 3 == 0 else coat[2])
-    for y in range(38, 70, 7): put(b, 51, y + bob, "#fee761"); put(b, 51, y + bob + 1, "#c27a1a")
-    for x in range(34, 42): put(b, x, 31 + bob, "#feae34"); put(b, x + 22, 31 + bob, "#feae34")
-    if p2:
-        for (x, y) in ((40, 60), (58, 50), (44, 70)):                                                        # torn, glowing seams
-            line(b, x, y + bob, x + 4, y + 3 + bob, "#ff7a2a")
-    # head: big, horned, doorman cap, glowing eyes
-    hx, hy = 52, 22 + bob
-    if pose == "attack_slam" and i == 1: hy -= 4
-    blob(b, hx, hy, 10, 9, ["#e05a4a", "#b03a34", "#7a2228", "#4a141c"])
-    for x in range(hx - 11, hx + 11): put(b, x, hy - 7, "#1e1822"); put(b, x, hy - 8, "#2a2430")             # cap
-    for x in range(hx - 8, hx + 9):
-        for y in range(hy - 14, hy - 8): put(b, x, y, coat[1] if y > hy - 13 else coat[0])
-    for x in range(hx - 3, hx + 4): put(b, x, hy - 11, "#feae34")                                            # cap badge
-    stroke(b, hx - 7, hy - 12, hx - 13, hy - 22, 3, "#e8dcc0"); stroke(b, hx + 7, hy - 12, hx + 12, hy - 22, 3, "#e8dcc0")
-    for x in range(hx, hx + 9): put(b, x, hy - 4, "#4a141c")                       # heavy brow
-    put(b, hx + 9, hy + 1, "#7a2228"); put(b, hx + 10, hy + 1, "#7a2228")          # nose
-    for x in range(hx - 6, hx + 8):                                                 # dark beard under the jaw
-        for y in range(hy + 6, hy + 10 - abs(x - hx) // 4): put(b, x, y, "#2e0c16" if (x + y) % 3 else "#4a141c")
-    eye = "#fee761" if not p2 else "#ffffff"
-    for ex in (hx + 1, hx + 6): put(b, ex, hy - 2, eye); put(b, ex + 1, hy - 2, eye)
-    for x in range(hx - 1, hx + 9): put(b, x, hy + 4, "#4a141c")
-    put(b, hx + 2, hy + 5, "#e8edf4"); put(b, hx + 6, hy + 5, "#e8edf4")
-    # arms per pose; the velvet rope in the right hand
-    rope = ["#a8203a", "#7a1428"]
-    if pose == "attack_lash":
-        a = [-1.9, -0.6, 0.25][i]
-        ex, ey = 60 + math.cos(a) * 16, 38 + bob + math.sin(a) * 16
-        stroke(b, 60, 36 + bob, ex, ey, 7, coat[0]); fist(b, ex, ey, 4, "#b03a34")
-        rx, ry = ex + math.cos(a) * 22, ey + math.sin(a) * 22
-        stroke(b, ex, ey, rx, ry, 2, rope[0])
-        stroke(b, 40, 36 + bob, 36, 56 + bob, 7, coat[2]); fist(b, 36, 58 + bob, 4, "#7a2228")
-    elif pose == "attack_slam":
-        up = [10, 26, 0][i]
-        for sx in (40, 62):
-            stroke(b, sx, 36 + bob, sx + (4 if sx > 50 else -4), 36 - up + bob + (24 if i == 2 else 0), 7, coat[1])
-            fist(b, sx + (4 if sx > 50 else -4), 36 - up + bob + (24 if i == 2 else 0), 5, "#b03a34")
-    elif pose == "attack_toss":
-        a = [(-2.4), (-1.6), (-0.2)][i]
-        ex, ey = 58 + math.cos(a) * 18, 36 + bob + math.sin(a) * 18
-        stroke(b, 58, 36 + bob, ex, ey, 7, coat[0]); fist(b, ex, ey, 5, "#b03a34")
-        if i < 2:                                                       # a car held overhead
-            for y in range(int(ey) - 14, int(ey) - 4):
-                for x in range(int(ex) - 14, int(ex) + 14): put(b, x, y, "#3a5a8a" if y > int(ey) - 10 else "#6a8aa8")
-        stroke(b, 40, 36 + bob, 36, 56 + bob, 7, coat[2]); fist(b, 36, 58 + bob, 4, "#7a2228")
-    elif pose == "attack_summon":
-        up = [6, 14, 18][i]
-        stroke(b, 62, 36 + bob, 72, 30 - up + bob, 7, coat[0]); fist(b, 72, 30 - up + bob, 5, "#b03a34")
-        for k in range(i + 1): put(b, 74 + k * 2, 24 - up + bob - k, "#fee761")                             # snapping fingers
-        stroke(b, 40, 36 + bob, 36, 56 + bob, 7, coat[2]); fist(b, 36, 58 + bob, 4, "#7a2228")
-    else:
-        sw = [2, 0, -2, 0][i % 4] if pose == "walk" else 0
-        stroke(b, 62, 36 + bob, 66 + sw, 58 + bob, 7, coat[0]); fist(b, 66 + sw, 60 + bob, 5, "#b03a34")
-        stroke(b, 40, 36 + bob, 36 - sw, 56 + bob, 7, coat[2]); fist(b, 36 - sw, 58 + bob, 4, "#7a2228")
-        for k in range(6): put(b, 66 + sw + (k % 2), 64 + bob + k * 3, rope[k % 2]); put(b, 67 + sw, 65 + bob + k * 3, rope[1])   # coiled rope hanging
-    img.alpha_composite(outline(b))
-    return img
-
-
-def doorman_death(i, p2):
-    base = doorman("idle", 0, p2)
-    return fade(base, (i + 1) / 6)
+# BOSS: THE DOORMAN OF HELL lives in doorman_art.py (128x128 since the creature art pass).
 
 
 # ------------------------------------------------------------------ effects
@@ -395,13 +303,7 @@ def build_ember_enemies():
     anim("enemy_bouncer_charge", [bouncer("charge", 0), bouncer("charge", 1)], [80, 80])
     anim("enemy_bouncer_hurt", [hurt(walk[0])], [100], False)
     anim("enemy_bouncer_death", [fade(walk[0], (k + 1) / 5) for k in range(4)], [110] * 4, False)
-    for key, p2 in (("boss_doorman", False), ("boss_doorman_p2", True)):
-        anim(f"{key}_idle", [doorman("idle", i, p2) for i in range(2)], [400, 400])
-        anim(f"{key}_walk", [doorman("walk", i, p2) for i in range(4)], [160] * 4)
-        for atk in ("attack_lash", "attack_slam", "attack_toss", "attack_summon"):
-            anim(f"{key}_{atk}", [doorman(atk, i, p2) for i in range(3)], [200, 160, 260], False)
-        anim(f"{key}_hurt", [hurt(doorman("idle", 0, p2))], [100], False)
-        anim(f"{key}_death", [doorman_death(k, p2) for k in range(5)], [140] * 5, False)
+    build_doorman(anim)
     anim("fx_telegraph_line", [telegraph_line(f) for f in range(2)], [120, 120])
     anim("fx_rope_lash", [rope_lash(f) for f in range(3)], [60, 60, 90], False)
     anim("fx_ring_piece", [ring_piece(f) for f in range(2)], [80, 80])
@@ -420,8 +322,8 @@ if __name__ == "__main__":
     rows = [["enemy_gutter_ghoul_walk_0", "enemy_gutter_ghoul_walk_1", "enemy_gutter_ghoul_walk_2", "enemy_neon_moth_walk_0",
              "enemy_neon_moth_walk_2", "enemy_smog_wraith_walk_0", "enemy_smog_wraith_walk_1", "prop_sewer_grate", "prop_cursed_atm_idle_0", "prop_neon_chapel_idle_0"],
             ["enemy_bouncer_walk_0", "enemy_bouncer_walk_1", "enemy_bouncer_plant_0", "enemy_bouncer_charge_0", "enemy_bouncer_death_1"],
-            ["boss_doorman_idle_0", "boss_doorman_walk_1", "boss_doorman_attack_lash_2", "boss_doorman_attack_slam_1", "boss_doorman_attack_toss_1"],
-            ["boss_doorman_attack_summon_2", "boss_doorman_p2_idle_0", "boss_doorman_p2_attack_lash_1", "fx_telegraph_line_0", "fx_rope_lash_0",
+            ["boss_doorman_idle_0", "boss_doorman_walk_1", "boss_doorman_attack_lash_2"],
+            ["fx_telegraph_line_0", "fx_rope_lash_0",
              "fx_ring_piece_0", "fx_smog_patch_0", "fx_neon_laser_0", "fx_sign_sparks_2"]]
     sheet = Image.new("RGBA", (640, 360), (40, 40, 52, 255))
     y = 4
