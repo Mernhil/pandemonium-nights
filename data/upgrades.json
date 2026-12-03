@@ -482,7 +482,7 @@
           "tune_evolve_sp": 5,
           "tune_evolve_materials": 12,
           "tune_cap_materials": 8,
-          "summary": "A small sun hovers over you and charges up with every kill (it grows and brightens), while the phoenix shoots your fireballs. Every kill builds Heat; at full Heat the sun goes Supernova: a burst across the whole screen plus a meteor storm, then Heat resets. Phoenix, Scorch and Meteors all work through the sun.",
+          "summary": "A small sun hovers over you and charges up with every kill (grey when empty, full colour when charged), while the phoenix shoots your fireballs. Every kill builds Heat; at full Heat the sun goes Supernova: a burst across the whole screen plus a meteor storm, then Heat resets. Phoenix, Scorch and Meteors all work through the sun.",
           "levels": [
             {
               "text": "x% fireball damage and area",

@@ -88,7 +88,7 @@ The Mage starts on the Arcane trunk (Rune Bolt → Arcane I → Arcane II → Ar
 | Fire subclass: companion | A token | A phoenix that flies around and attacks on its own |
 | Fire subclass: zone | A token | A trail of scorched ground that burns |
 | Fire subclass: barrage | A token | A meteor shower on the densest group |
-| Living Sun (Fire final class) | Line and all subclasses at max | Chosen 30 Nov: a hovering sun charges with kills (Heat) and at full Heat goes Supernova (screen burst + meteor storm). 3 Dec: the phoenix shoots the fireballs, not the sun; the sun shows its charge by size and brightness |
+| Living Sun (Fire final class) | Line and all subclasses at max | Chosen 30 Nov: a hovering sun charges with kills (Heat) and at full Heat goes Supernova (screen burst + meteor storm). 3 Dec: the phoenix shoots the fireballs, not the sun; the sun shows its charge by colour (grey empty, full colour charged) |
 | Necromancy I–III (family line) | Arcane II | Kills raise minions |
 | Necromancy subclasses: Doctor, Poison, Ghost | A token each | A big stitched summon (Frankenstein style); thrown poison flasks that leave debuffing zones; a wandering portal whose ghosts swarm enemies for tick damage |
 | Lich King (final class) | Line and all subclasses at max | Chosen 30 Nov: a phylactery stores life drained by the beams; on death you become a ghost commanding the army and revive if they kill enough in time |

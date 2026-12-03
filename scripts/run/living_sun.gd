@@ -1,13 +1,14 @@
 class_name LivingSun
 extends Node2D
-## Fire final class. A sun hovers over the hero and charges up (it grows and brightens) as kills build Heat;
-## the phoenix shoots the fireballs. At full
+## Fire final class. A sun hovers over the hero and charges up as kills build Heat (grey when empty, its own
+## colours when full); the phoenix shoots the fireballs. At full
 ## Heat the sun goes Supernova: a burst around the hero and a meteor storm, then Heat resets.
 ##   L3 the Phoenix dives out of the sun as a comet (Phoenix asks for sun_origin())
 ##   L5 explosions light a ring of solar flares (Fireball asks flares())
 ##   L6 Supernova leaves a second sun for 10 s (the Fireball casts from both)
 
 const PART := "fire_final"
+const CHARGE_SHADER := preload("res://scripts/run/sun_charge.gdshader")
 
 var combat: Combat
 var heat := 0.0
@@ -31,6 +32,9 @@ func _ready() -> void:
 func _make_sun() -> AnimatedSprite2D:
 	var s := AnimatedSprite2D.new()
 	s.sprite_frames = GameData.sprite_frames("fx_living_sun")
+	var mat := ShaderMaterial.new()
+	mat.shader = CHARGE_SHADER
+	s.material = mat
 	s.play("idle")
 	s.animation_finished.connect(func() -> void: s.play("idle"))
 	add_child(s)
@@ -61,11 +65,9 @@ func flares() -> bool:
 func _process(delta: float) -> void:
 	_bob += delta * 2.0
 	var player := combat.player
-	_sun.position = player.position + Vector2(-10, _m(1, "tune_height") + sin(_bob) * 2.0)
-	# the sun shows its charge: small and dim when empty, full size and blazing at full Heat
-	var k := heat_ratio()
-	_sun.scale = Vector2.ONE * lerpf(0.45, 1.15, k)
-	_sun.modulate = Color(0.55, 0.45, 0.4, 0.75).lerp(Color(1.4, 1.25, 1.0, 1.0), k)
+	_sun.position = player.position + Vector2(0, _m(1, "tune_height") + sin(_bob) * 2.0)
+	# the sun shows its charge only by colour: grey when empty, its own colours when full (user, 3 Dec 2026)
+	(_sun.material as ShaderMaterial).set_shader_parameter("charge", heat_ratio())
 	if _second != null:
 		_second.position = player.position + Vector2(14, _m(1, "tune_height") - 6.0 + cos(_bob) * 2.0)
 		_second_left -= delta
