@@ -1,24 +1,34 @@
-[gd_resource type="SpriteFrames" load_steps=20 format=3]
+[gd_resource type="SpriteFrames" load_steps=30 format=3]
 
 [ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_summon_0.png" id="1_74735"]
 [ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_summon_1.png" id="2_21847"]
 [ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_summon_2.png" id="3_28726"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_sweep_0.png" id="4_06146"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_sweep_1.png" id="5_78177"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_sweep_2.png" id="6_69095"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_sweep_3.png" id="7_05515"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_0.png" id="8_71445"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_1.png" id="9_36025"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_2.png" id="10_39598"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_3.png" id="11_20869"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_4.png" id="12_77331"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_hurt_0.png" id="13_66739"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_idle_0.png" id="14_38784"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_idle_1.png" id="15_60842"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_0.png" id="16_91084"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_1.png" id="17_86680"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_2.png" id="18_04189"]
-[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_3.png" id="19_26573"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_summon_3.png" id="4_11009"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_summon_4.png" id="5_97129"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_sweep_0.png" id="6_06146"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_sweep_1.png" id="7_78177"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_sweep_2.png" id="8_69095"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_sweep_3.png" id="9_05515"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_attack_sweep_4.png" id="10_26975"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_0.png" id="11_71445"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_1.png" id="12_36025"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_2.png" id="13_39598"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_3.png" id="14_20869"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_4.png" id="15_77331"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_5.png" id="16_80618"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_6.png" id="17_17044"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_death_7.png" id="18_31225"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_hurt_0.png" id="19_66739"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_idle_0.png" id="20_38784"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_idle_1.png" id="21_60842"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_idle_2.png" id="22_52699"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_idle_3.png" id="23_91199"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_0.png" id="24_91084"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_1.png" id="25_86680"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_2.png" id="26_04189"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_3.png" id="27_26573"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_4.png" id="28_40194"]
+[ext_resource type="Texture2D" path="res://art/boss_scarecrow_lord/boss_scarecrow_lord_walk_5.png" id="29_45669"]
 
 [resource]
 animations = [{
@@ -27,56 +37,80 @@ animations = [{
 "texture": ExtResource("1_74735")
 },
 {
-"duration": 1.60,
+"duration": 2.20,
 "texture": ExtResource("2_21847")
 },
 {
-"duration": 4.00,
+"duration": 1.60,
 "texture": ExtResource("3_28726")
+},
+{
+"duration": 1.80,
+"texture": ExtResource("4_11009")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("5_97129")
 }],
 "loop": false,
 "name": &"attack_summon",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 3.00,
-"texture": ExtResource("4_06146")
-},
-{
-"duration": 2.00,
-"texture": ExtResource("5_78177")
-},
-{
-"duration": 0.90,
-"texture": ExtResource("6_69095")
+"duration": 2.40,
+"texture": ExtResource("6_06146")
 },
 {
 "duration": 2.20,
-"texture": ExtResource("7_05515")
+"texture": ExtResource("7_78177")
+},
+{
+"duration": 1.10,
+"texture": ExtResource("8_69095")
+},
+{
+"duration": 1.70,
+"texture": ExtResource("9_05515")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("10_26975")
 }],
 "loop": false,
 "name": &"attack_sweep",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.20,
-"texture": ExtResource("8_71445")
-},
-{
 "duration": 1.60,
-"texture": ExtResource("9_36025")
+"texture": ExtResource("11_71445")
 },
 {
-"duration": 1.80,
-"texture": ExtResource("10_39598")
+"duration": 2.00,
+"texture": ExtResource("12_36025")
 },
 {
 "duration": 2.20,
-"texture": ExtResource("11_20869")
+"texture": ExtResource("13_39598")
 },
 {
-"duration": 6.00,
-"texture": ExtResource("12_77331")
+"duration": 2.60,
+"texture": ExtResource("14_20869")
+},
+{
+"duration": 3.00,
+"texture": ExtResource("15_77331")
+},
+{
+"duration": 2.60,
+"texture": ExtResource("16_80618")
+},
+{
+"duration": 3.60,
+"texture": ExtResource("17_17044")
+},
+{
+"duration": 7.00,
+"texture": ExtResource("18_31225")
 }],
 "loop": false,
 "name": &"death",
@@ -84,39 +118,55 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.00,
-"texture": ExtResource("13_66739")
+"texture": ExtResource("19_66739")
 }],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 5.00,
-"texture": ExtResource("14_38784")
+"duration": 4.20,
+"texture": ExtResource("20_38784")
 },
 {
-"duration": 5.00,
-"texture": ExtResource("15_60842")
+"duration": 3.40,
+"texture": ExtResource("21_60842")
+},
+{
+"duration": 4.20,
+"texture": ExtResource("22_52699")
+},
+{
+"duration": 3.40,
+"texture": ExtResource("23_91199")
 }],
 "loop": true,
 "name": &"idle",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.80,
-"texture": ExtResource("16_91084")
+"duration": 1.30,
+"texture": ExtResource("24_91084")
 },
 {
-"duration": 1.80,
-"texture": ExtResource("17_86680")
+"duration": 1.30,
+"texture": ExtResource("25_86680")
 },
 {
-"duration": 1.80,
-"texture": ExtResource("18_04189")
+"duration": 1.30,
+"texture": ExtResource("26_04189")
 },
 {
-"duration": 1.80,
-"texture": ExtResource("19_26573")
+"duration": 1.30,
+"texture": ExtResource("27_26573")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("28_40194")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("29_45669")
 }],
 "loop": true,
 "name": &"walk",

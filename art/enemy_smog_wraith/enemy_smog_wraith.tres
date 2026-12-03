@@ -1,32 +1,44 @@
-[gd_resource type="SpriteFrames" load_steps=10 format=3]
+[gd_resource type="SpriteFrames" load_steps=14 format=3]
 
 [ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_death_0.png" id="1_97227"]
 [ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_death_1.png" id="2_78725"]
 [ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_death_2.png" id="3_65611"]
 [ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_death_3.png" id="4_39491"]
-[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_hurt_0.png" id="5_82238"]
-[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_0.png" id="6_79681"]
-[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_1.png" id="7_80408"]
-[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_2.png" id="8_06332"]
-[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_3.png" id="9_23585"]
+[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_death_4.png" id="5_78570"]
+[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_death_5.png" id="6_40654"]
+[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_hurt_0.png" id="7_82238"]
+[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_0.png" id="8_79681"]
+[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_1.png" id="9_80408"]
+[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_2.png" id="10_06332"]
+[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_3.png" id="11_23585"]
+[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_4.png" id="12_60808"]
+[ext_resource type="Texture2D" path="res://art/enemy_smog_wraith/enemy_smog_wraith_walk_5.png" id="13_71414"]
 
 [resource]
 animations = [{
 "frames": [{
-"duration": 0.90,
+"duration": 1.20,
 "texture": ExtResource("1_97227")
 },
 {
-"duration": 0.90,
+"duration": 1.00,
 "texture": ExtResource("2_78725")
 },
 {
-"duration": 0.90,
+"duration": 1.10,
 "texture": ExtResource("3_65611")
 },
 {
-"duration": 0.90,
+"duration": 1.20,
 "texture": ExtResource("4_39491")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("5_78570")
+},
+{
+"duration": 2.20,
+"texture": ExtResource("6_40654")
 }],
 "loop": false,
 "name": &"death",
@@ -34,27 +46,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.00,
-"texture": ExtResource("5_82238")
+"texture": ExtResource("7_82238")
 }],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.60,
-"texture": ExtResource("6_79681")
+"duration": 1.30,
+"texture": ExtResource("8_79681")
 },
 {
-"duration": 1.60,
-"texture": ExtResource("7_80408")
+"duration": 1.30,
+"texture": ExtResource("9_80408")
 },
 {
-"duration": 1.60,
-"texture": ExtResource("8_06332")
+"duration": 1.30,
+"texture": ExtResource("10_06332")
 },
 {
-"duration": 1.60,
-"texture": ExtResource("9_23585")
+"duration": 1.30,
+"texture": ExtResource("11_23585")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("12_60808")
+},
+{
+"duration": 1.30,
+"texture": ExtResource("13_71414")
 }],
 "loop": true,
 "name": &"walk",

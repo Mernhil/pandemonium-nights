@@ -233,7 +233,6 @@ ENEMIES = {
     "enemy_peasant": (peasant, peasant_death, [180] * 4, [120, 120, 140, 200]),
     "enemy_crow": (crow, crow_death, [90] * 4, [90, 110, 130, 160]),
     "enemy_wisp": (wisp, wisp_death, [110] * 4, [70, 80, 90, 110]),
-    "enemy_scarecrow_elite": (scarecrow, scarecrow_death, [120, 140, 140, 120], [140, 160, 180, 260]),
 }
 
 

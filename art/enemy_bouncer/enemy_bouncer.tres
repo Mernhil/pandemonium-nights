@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=13 format=3]
+[gd_resource type="SpriteFrames" load_steps=18 format=3]
 
 [ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_charge_0.png" id="1_26731"]
 [ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_charge_1.png" id="2_57161"]
@@ -6,12 +6,17 @@
 [ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_death_1.png" id="4_59758"]
 [ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_death_2.png" id="5_40902"]
 [ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_death_3.png" id="6_93249"]
-[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_hurt_0.png" id="7_65129"]
-[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_plant_0.png" id="8_30895"]
-[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_0.png" id="9_19859"]
-[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_1.png" id="10_76459"]
-[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_2.png" id="11_24111"]
-[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_3.png" id="12_59571"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_death_4.png" id="7_07390"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_death_5.png" id="8_85067"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_hurt_0.png" id="9_65129"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_plant_0.png" id="10_30895"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_plant_1.png" id="11_23566"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_0.png" id="12_19859"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_1.png" id="13_76459"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_2.png" id="14_24111"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_3.png" id="15_59571"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_4.png" id="16_47189"]
+[ext_resource type="Texture2D" path="res://art/enemy_bouncer/enemy_bouncer_walk_5.png" id="17_80414"]
 
 [resource]
 animations = [{
@@ -28,7 +33,7 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.10,
+"duration": 0.90,
 "texture": ExtResource("3_20501")
 },
 {
@@ -36,12 +41,20 @@ animations = [{
 "texture": ExtResource("4_59758")
 },
 {
-"duration": 1.10,
+"duration": 1.00,
 "texture": ExtResource("5_40902")
 },
 {
-"duration": 1.10,
+"duration": 1.40,
 "texture": ExtResource("6_93249")
+},
+{
+"duration": 2.60,
+"texture": ExtResource("7_07390")
+},
+{
+"duration": 2.20,
+"texture": ExtResource("8_85067")
 }],
 "loop": false,
 "name": &"death",
@@ -49,35 +62,47 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.00,
-"texture": ExtResource("7_65129")
+"texture": ExtResource("9_65129")
 }],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.00,
-"texture": ExtResource("8_30895")
+"duration": 1.60,
+"texture": ExtResource("10_30895")
+},
+{
+"duration": 2.00,
+"texture": ExtResource("11_23566")
 }],
 "loop": false,
 "name": &"plant",
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.50,
-"texture": ExtResource("9_19859")
+"duration": 1.15,
+"texture": ExtResource("12_19859")
 },
 {
-"duration": 1.50,
-"texture": ExtResource("10_76459")
+"duration": 1.15,
+"texture": ExtResource("13_76459")
 },
 {
-"duration": 1.50,
-"texture": ExtResource("11_24111")
+"duration": 1.15,
+"texture": ExtResource("14_24111")
 },
 {
-"duration": 1.50,
-"texture": ExtResource("12_59571")
+"duration": 1.15,
+"texture": ExtResource("15_59571")
+},
+{
+"duration": 1.15,
+"texture": ExtResource("16_47189")
+},
+{
+"duration": 1.15,
+"texture": ExtResource("17_80414")
 }],
 "loop": true,
 "name": &"walk",

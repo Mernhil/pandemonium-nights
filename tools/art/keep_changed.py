@@ -6,6 +6,7 @@ The generators write every file again: PNGs re-encode, .tres and index.json get 
 and a few generators place random sparkles. This keeps:
   - PNGs whose pixels changed (colour or transparency), except in the skipped folders;
   - every new file (new folders: PNGs and their .tres);
+  - .tres files whose text changed (new frames or timings), line endings ignored;
   - art/index.json;
 removes the files of keys the generators no longer make, and puts everything else back as committed. Text files are written with LF line endings.
 Run the Godot import and tools/art/make_tileset.gd afterwards if tiles changed, then the validator.
@@ -32,6 +33,12 @@ def pixels_differ(path):
                 or ImageChops.difference(old.getchannel("A"), new.getchannel("A")).getbbox())
 
 
+def text_differs(path):
+    crlf, lf = bytes([13, 10]), bytes([10])
+    old = git("show", "HEAD:" + path, binary=True).replace(crlf, lf)
+    return old != open(path, "rb").read().replace(crlf, lf)
+
+
 def main():
     keep, gone = [], []
     for line in git("status", "--porcelain", "--untracked-files=all", "art").splitlines():
@@ -43,6 +50,8 @@ def main():
             keep.append(path)                                   # new file: PNG, .tres, .import
         elif path.endswith(".png") and path.split("/")[1] not in SKIP and pixels_differ(path):
             keep.append(path)
+        elif path.endswith(".tres") and not path.startswith("art/tiles/") and os.path.exists(path) and text_differs(path):
+            keep.append(path)                                   # frame lists or timings changed
     keep = [p for p in keep if not p.endswith(".import")]
     keep.append("art/index.json")
     tmp = tempfile.mkdtemp()

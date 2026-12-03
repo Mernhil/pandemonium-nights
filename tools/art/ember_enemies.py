@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import new, put, outline, line, blob, poly, halo
 from heroes import hurt
 from doorman_art import build_doorman
+from creatures import build_elites_street
 
 NEON_PINK = ["#ffe0f0", "#ff5fb4", "#c22a7a"]
 NEON_CYAN = ["#e0ffff", "#3fe0f0", "#1a8aa0"]
@@ -291,18 +292,7 @@ def build_ember_enemies():
         for n, im in zip(names, frames): S[n] = im
         A[key] = dict(frames=names, ms=ms, loop=loop)
 
-    for key, fn, dfn, wms in (("enemy_gutter_ghoul", ghoul, None, [140] * 4), ("enemy_neon_moth", moth, None, [70] * 4),
-                              ("enemy_smog_wraith", wraith, None, [160] * 4)):
-        walk = [fn(i) for i in range(4)]
-        anim(f"{key}_walk", walk, wms)
-        anim(f"{key}_hurt", [hurt(walk[0])], [100], False)
-        anim(f"{key}_death", [fade(walk[0], (k + 1) / 5) for k in range(4)], [90] * 4, False)
-    walk = [bouncer("walk", i) for i in range(4)]
-    anim("enemy_bouncer_walk", walk, [150] * 4)
-    anim("enemy_bouncer_plant", [bouncer("plant")], [100], False)
-    anim("enemy_bouncer_charge", [bouncer("charge", 0), bouncer("charge", 1)], [80, 80])
-    anim("enemy_bouncer_hurt", [hurt(walk[0])], [100], False)
-    anim("enemy_bouncer_death", [fade(walk[0], (k + 1) / 5) for k in range(4)], [110] * 4, False)
+    build_elites_street(S, A)          # creature art pass: creatures.py
     build_doorman(anim)
     anim("fx_telegraph_line", [telegraph_line(f) for f in range(2)], [120, 120])
     anim("fx_rope_lash", [rope_lash(f) for f in range(3)], [60, 60, 90], False)
