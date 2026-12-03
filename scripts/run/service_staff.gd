@@ -194,7 +194,7 @@ func _tick_plates(delta: float) -> void:
 		if hit_one == null:
 			continue
 		var dmg := _m("service_2", 1, "tune_damage") * GameState.weapon_pct("plate_damage") * GameState.weapon_pct("damage") * float(p["mult"])
-		var killed := combat.hit(hit_one, dmg, "plate", "fx_burn", true)
+		var killed := combat.hit(hit_one, dmg, "plate", "fx_plate_shatter", true)
 		if GameState.has("service_2", 3) and not p["bounced"] and float(p["mult"]) >= 1.0:
 			var next := combat.enemies.nearest(hit_one.pos, 80.0, [hit_one])
 			if next:
@@ -225,7 +225,7 @@ func _tick_banquet(delta: float) -> void:
 	if float(_banquet["left"]) <= 0.0:
 		if GameState.has("service_3", 6):
 			var r := float(_banquet["r"])
-			combat.area(_banquet["pos"], r, _m("service_3", 6, "tune_damage") * GameState.weapon_pct("damage"), "banquet", "fx_fire_explosion", r / 20.0, true)
+			combat.area(_banquet["pos"], r, _m("service_3", 6, "tune_damage") * GameState.weapon_pct("damage"), "banquet", "fx_wine_explosion", r / 20.0, true)
 			combat.sfx.play("mage_fire_explosion", -10.0)
 		ring.queue_free()
 		(_banquet["table"] as Node).queue_free()
@@ -317,7 +317,7 @@ func _tick_bottles(delta: float) -> void:
 		s.queue_free()
 		var mult := float(b["mult"])
 		var r := _m(p, 1, "tune_radius") * GameState.spct(p, "size") * GameState.pct("area_pct") * (1.5 if mult > 1.0 else 1.0)
-		combat.area(b["to"], r, _m(p, 1, "tune_damage") * GameState.spct(p, "damage") * mult, "bottle", "fx_fire_explosion", r / 22.0, true)
+		combat.area(b["to"], r, _m(p, 1, "tune_damage") * GameState.spct(p, "damage") * mult, "bottle", "fx_wine_explosion", r / 22.0, true)
 		combat.sfx.play("mage_flask_shatter", -12.0)
 		if GameState.has(p, 5):
 			pools.open_pool(b["to"], _m(p, 5, "tune_scale") * (1.5 if mult > 1.0 else 1.0), _m(p, 5, "tune_life"), 1.0, 0)

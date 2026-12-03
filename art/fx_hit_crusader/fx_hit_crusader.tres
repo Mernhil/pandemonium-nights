@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hit_crusader/fx_hit_crusader_0.png" id="1_64194"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_crusader/fx_hit_crusader_1.png" id="2_64787"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_crusader/fx_hit_crusader_2.png" id="3_40766"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_crusader/fx_hit_crusader_3.png" id="4_00724"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_crusader/fx_hit_crusader_4.png" id="5_01587"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_crusader/fx_hit_crusader_5.png" id="6_92013"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_crusader/fx_hit_crusader_6.png" id="7_60164"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_64194")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_64787")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_40766")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_00724")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_01587")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_92013")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_60164")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

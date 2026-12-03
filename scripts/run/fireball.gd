@@ -117,7 +117,7 @@ func _tick_balls(delta: float) -> void:
 			if GameState.has("fire_3", 3):
 				_explode(ground, float(b["damage"]), _m("fire_3", 3, "tune_area"), false, 0)
 			elif not touched.is_empty():
-				combat.hit(touched[0], float(b["damage"]), "explosion", "fx_fire_explosion", true)
+				combat.hit(touched[0], float(b["damage"]), "explosion", "fx_mage_fire_explosion", true)
 			continue
 		_explode(ground, float(b["damage"]), _radius() * (_m("fire_3", 6, "tune_scale") if b["giant"] else 1.0), true, 0,
 			int(_m("fire_3", 6, "tune_small")) if b["giant"] else -1)
@@ -130,7 +130,7 @@ func _explode(at: Vector2, damage: float, radius: float, primary: bool, depth: i
 		var m := GameData.mech("fire_final", 5)
 		for k in int(m["tune_flares"]):
 			scorch.call("add_patch", at + Vector2.from_angle(TAU * k / float(m["tune_flares"]) + randf()) * float(m["tune_ring"]), "fx_solar_flare")
-	var killed := combat.area(at, radius, damage, "explosion", "fx_fire_explosion", radius / 24.0, true)
+	var killed := combat.area(at, radius, damage, "explosion", "fx_mage_fire_explosion", radius / 24.0, true)
 	if GameState.has("fire_1", 3):
 		var push := _m("fire_1", 3, "tune_push")
 		for e in enemies.query_circle(at, radius):

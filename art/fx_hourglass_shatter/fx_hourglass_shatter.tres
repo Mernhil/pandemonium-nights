@@ -1,0 +1,69 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_0.png" id="1_83826"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_1.png" id="2_46222"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_10.png" id="3_50795"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_11.png" id="4_66854"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_2.png" id="5_39315"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_3.png" id="6_47453"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_4.png" id="7_38518"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_5.png" id="8_48933"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_6.png" id="9_43669"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_7.png" id="10_32170"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_8.png" id="11_85447"]
+[ext_resource type="Texture2D" path="res://art/fx_hourglass_shatter/fx_hourglass_shatter_9.png" id="12_64194"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.67,
+"texture": ExtResource("1_83826")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("2_46222")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("5_39315")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("6_47453")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("7_38518")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("8_48933")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("9_43669")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("10_32170")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("11_85447")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("12_64194")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("3_50795")
+},
+{
+"duration": 0.67,
+"texture": ExtResource("4_66854")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

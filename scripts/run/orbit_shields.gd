@@ -163,7 +163,7 @@ func _try_block() -> bool:
 			combat.sfx.play("ui_confirm", -10.0)
 			if GameState.has("bastion_2", 3):
 				var r := _m("bastion_2", 3, "tune_radius") * GameState.pct("area_pct")
-				combat.area(player.position, r, _m("bastion_2", 3, "tune_damage") * GameState.weapon_pct("damage"), "shield", "fx_mark_burst", r / 16.0)
+				combat.area(player.position, r, _m("bastion_2", 3, "tune_damage") * GameState.weapon_pct("damage"), "shield", "fx_holy_burst", r / 24.0)
 			if GameState.has("bastion_2", 6):
 				if _bonus_left <= 0.0:
 					GameState.add_mods({"damage_pct": _m("bastion_2", 6, "tune_bonus")})

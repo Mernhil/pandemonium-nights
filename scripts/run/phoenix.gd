@@ -95,14 +95,14 @@ func _strike(e: EnemyManager.Enemy) -> void:
 	if GameState.has(PART, 3):
 		var r := _m(3, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct")
 		combat.hit(e, damage, "phoenix", "", true)
-		combat.area(e.pos, r, damage * _m(3, "tune_ratio"), "phoenix", "fx_fire_explosion", r / 24.0, true)
+		combat.area(e.pos, r, damage * _m(3, "tune_ratio"), "phoenix", "fx_mage_fire_explosion", r / 24.0, true)
 	else:
-		combat.hit(e, damage, "phoenix", "fx_fire_explosion", true)
+		combat.hit(e, damage, "phoenix", "fx_mage_fire_explosion", true)
 
 
 func _rebirth() -> void:
 	var r := _m(6, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct")
-	combat.area(_sprite.position - FLY_HEIGHT, r, _m(6, "tune_damage") * GameState.spct(PART, "damage"), "phoenix", "fx_fire_explosion", r / 24.0, true)
+	combat.area(_sprite.position - FLY_HEIGHT, r, _m(6, "tune_damage") * GameState.spct(PART, "damage"), "phoenix", "fx_mage_fire_explosion", r / 24.0, true)
 	combat.sfx.play("mage_fire_explosion", -6.0)
 	# Reborn from the ashes: a short flash.
 	_sprite.modulate = Color(3, 2, 1)

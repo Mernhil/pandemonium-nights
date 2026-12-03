@@ -1,0 +1,15 @@
+{
+  "_doc": "Impact effect per damage source, played by Combat.hit when the attack has no impact art of its own (at most one spark per enemy every min_gap seconds, so damage over time does not flood). Colours follow the hero line: holy gold (Radiance), molten gold (Crusader), silver blue (Bastion), green (Necromancy), orange (Mage Fire), crimson (Hellfire), wine and gold (Service), teal and brass (Timekeeping).",
+  "min_gap": 0.15,
+  "sparks": {
+    "cleave": "fx_hit_holy", "band": "fx_hit_holy", "wave": "fx_hit_holy", "radiance_3": "fx_hit_holy",
+    "slam": "fx_hit_crusader", "charge": "fx_hit_crusader", "hammer": "fx_hit_crusader", "banner": "fx_hit_crusader", "crusader_final": "fx_hit_crusader",
+    "shield": "fx_hit_bastion", "guardian": "fx_hit_bastion", "aura": "fx_hit_bastion", "judgment": "fx_hit_bastion",
+    "beam": "fx_hit_necro", "eaten": "fx_hit_necro", "ghost": "fx_hit_necro", "poison": "fx_hit_necro", "minion": "fx_hit_necro",
+    "skeleton": "fx_hit_necro", "brute": "fx_hit_necro", "doctor": "fx_hit_necro", "colossus": "fx_hit_necro",
+    "phoenix": "fx_hit_fire", "scorch": "fx_hit_fire", "meteor": "fx_hit_fire", "explosion": "fx_hit_fire", "sun": "fx_hit_fire", "supernova": "fx_hit_fire",
+    "hellfire": "fx_hit_hellfire",
+    "imp": "fx_hit_service", "footman": "fx_hit_service", "plate": "fx_hit_service", "banquet": "fx_hit_service", "bottle": "fx_hit_service",
+    "watch": "fx_hit_time", "stored": "fx_hit_time", "resume": "fx_hit_time", "rewind": "fx_hit_time", "hourglass": "fx_hit_time", "chime": "fx_hit_time"
+  }
+}

@@ -1,7 +1,8 @@
 """Effects from pixelfx (github.com/patch-gg/pixelfx, MIT, see CREDITS.md), recoloured and trimmed for the game.
 
 Only visual effects come from pixelfx (characters, enemies, tiles and props stay in our own generators).
-tools/art/pixelfx_effects.json lists them: our key -> pixelfx id, options (palette, seed...), fps and frame range.
+tools/art/pixelfx_effects.json lists them: our key -> pixelfx id, options (palette, seed...), fps and frame range;
+"crop": [w, h] keeps only that box round the pivot; "recolor": [dark .. bright] maps every pixel by brightness.
 Exported sheets are cached in tools/art/pixelfx_cache/ (committed), so build_art works without Node or the
 pixelfx checkout. To (re)export after changing the list:
     py -3 tools/art/pixelfx_import.py --refresh        (needs Node and a checkout at ../_vendor/pixelfx,
@@ -50,8 +51,23 @@ def frames_of(key, cfg):
         c = Image.new("RGBA", (hw * 2, hh * 2), (0, 0, 0, 0))
         c.alpha_composite(im.crop((px - hw, py - hh, px + hw, py + hh)) if px - hw >= 0 and py - hh >= 0 else _safe_crop(im, px, py, hw, hh))
         out.append(c)
+    if cfg.get("recolor"):                                           # some effects draw fixed fire colours: map by brightness
+        out = [recolor(c, cfg["recolor"]) for c in out]
+    if cfg.get("crop"):                                              # keep only the middle (pivot stays centred)
+        cw, ch = cfg["crop"]; out = [_safe_crop(c, c.width // 2, c.height // 2, cw // 2, ch // 2) for c in out]
     ms = [max(30, int(f["duration"] * cfg.get("step", 1))) for f in fr]
     return out, ms
+
+
+def recolor(im, ramp):
+    """every pixel takes the ramp colour (dark to bright) at its brightness; alpha is kept."""
+    cols = [tuple(int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) for h in ramp]
+    out = im.copy(); px = out.load(); n = len(cols) - 1
+    for y in range(out.height):
+        for x in range(out.width):
+            r, g, b, a = px[x, y]
+            if a: px[x, y] = cols[min(n, int((0.3 * r + 0.55 * g + 0.15 * b) / 256 * (n + 1)))] + (a,)
+    return out
 
 
 def _safe_crop(im, px, py, hw, hh):

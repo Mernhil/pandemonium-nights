@@ -153,10 +153,10 @@ func _on_pool_end(p: Dictionary) -> void:
 	var r := radii(float(p["scale"])).x
 	if GameState.has("hellfire_pool", 6):
 		combat.area(p["pos"], r * _m("hellfire_pool", 6, "tune_radius_mult"), _m("hellfire_pool", 6, "tune_damage") * GameState.weapon_pct("damage"),
-			"hellfire", "fx_fire_explosion", r / 24.0, true)
+			"hellfire", "fx_hellfire_explosion", r / 24.0, true)
 	if p["inferno"] and GameState.has("hellfire_3", 6):
 		combat.area(p["pos"], r * 1.3, _m("hellfire_3", 6, "tune_damage") * GameState.weapon_pct("inferno_damage") * GameState.weapon_pct("damage"),
-			"hellfire", "fx_fire_explosion", r / 18.0, true)
+			"hellfire", "fx_hellfire_explosion", r / 18.0, true)
 
 
 func _merge() -> void:

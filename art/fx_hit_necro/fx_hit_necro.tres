@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hit_necro/fx_hit_necro_0.png" id="1_93076"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_necro/fx_hit_necro_1.png" id="2_10245"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_necro/fx_hit_necro_2.png" id="3_04513"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_necro/fx_hit_necro_3.png" id="4_86268"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_necro/fx_hit_necro_4.png" id="5_34917"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_necro/fx_hit_necro_5.png" id="6_33582"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_necro/fx_hit_necro_6.png" id="7_26239"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_93076")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_10245")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_04513")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_86268")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_34917")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_33582")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_26239")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

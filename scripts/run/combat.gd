@@ -11,6 +11,8 @@ var player: Player
 var scorch: Node  # ScorchTrail; set when the Scorch subclass is working (fire bonus on scorched ground)
 var _burns: Array[Dictionary] = []  # {e, serial, dps, left, source}
 var _burn_tick := 0.0
+var _spark_at: Dictionary = {}  # enemy -> time of its last hit spark (data/hit_sparks.json)
+var _now := 0.0
 
 
 ## Hits one enemy. amount is before boons. Returns true when it died from this hit.
@@ -24,6 +26,8 @@ func hit(e: EnemyManager.Enemy, amount: float, source: String, impact_art := "",
 		numbers.show_number(e.center() + Vector2(0, -8), amount)
 	if impact_art != "":
 		fx.play(impact_art, e.center())
+	else:
+		_spark(e, source)
 	enemies.damage(e, amount, source)
 	return e.dying
 
@@ -77,3 +81,19 @@ func _process(delta: float) -> void:
 			_burns.remove_at(i)
 		elif tick:
 			hit(e, float(b["dps"]) * 0.25, b["source"], "", true, false)
+
+
+## A hit with no impact art of its own gets its line's spark (data/hit_sparks.json), at most one per
+## enemy every min_gap seconds so damage over time does not flood the screen.
+func _spark(e: EnemyManager.Enemy, source: String) -> void:
+	var cfg := GameData.file("hit_sparks")
+	var art := String(cfg.get("sparks", {}).get(source, ""))
+	if art == "":
+		return
+	_now = Time.get_ticks_msec() / 1000.0
+	if _now - float(_spark_at.get(e, -1.0)) < float(cfg.get("min_gap", 0.15)):
+		return
+	if _spark_at.size() > 512:
+		_spark_at.clear()
+	_spark_at[e] = _now
+	fx.play(art, e.center() + Vector2(randf_range(-3, 3), randf_range(-3, 3)))

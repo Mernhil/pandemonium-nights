@@ -268,7 +268,7 @@ func _resume() -> void:
 		for s in _stopped:
 			var e: EnemyManager.Enemy = s["e"]
 			if not e.dying and e.serial == int(s["serial"]):
-				combat.hit(e, dmg, "resume", "fx_burn", true)
+				combat.hit(e, dmg, "resume", "fx_hit_time", true)
 	_stopped.clear()
 
 
@@ -325,7 +325,7 @@ func _tick_rewind(delta: float) -> void:
 		get_tree().create_timer(_m(p, 3, "tune_time")).timeout.connect(func() -> void: player.ghost = false)
 	if GameState.has(p, 6):
 		var r := _m(p, 6, "tune_radius") * GameState.pct("area_pct")
-		combat.area(player.position, r, _m(p, 6, "tune_damage"), "rewind", "fx_fire_explosion", r / 22.0, true)
+		combat.area(player.position, r, _m(p, 6, "tune_damage"), "rewind", "fx_rewind_burst", r / 22.0, true)
 
 
 # --- Hourglass ------------------------------------------------------------------------------
@@ -357,7 +357,7 @@ func _tick_glasses(delta: float) -> void:
 		g["left"] = float(g["left"]) - delta
 		if float(g["left"]) <= 0.0:
 			if GameState.has(p, 6):
-				combat.area(g["pos"], float(g["r"]), _m(p, 6, "tune_damage") * GameState.spct(p, "damage"), "hourglass", "fx_time_burst", float(g["r"]) / 16.0, true)
+				combat.area(g["pos"], float(g["r"]), _m(p, 6, "tune_damage") * GameState.spct(p, "damage"), "hourglass", "fx_hourglass_shatter", float(g["r"]) / 16.0, true)
 			(g["zone"] as Node).queue_free()
 			(g["glass"] as Node).queue_free()
 			_glasses.remove_at(i)

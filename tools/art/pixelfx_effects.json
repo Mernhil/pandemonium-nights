@@ -104,6 +104,421 @@
           "#ffffff"
         ]
       }
+    },
+    "fx_hit_holy": {
+      "id": "impacts/hit-spark",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#2a1712",
+          "#7a4a10",
+          "#c27a1a",
+          "#feae34",
+          "#fee761",
+          "#fff6c8",
+          "#ffffff"
+        ],
+        "height": 0,
+        "seed": 3
+      },
+      "to": 7,
+      "crop": [
+        48,
+        32
+      ]
+    },
+    "fx_hit_crusader": {
+      "id": "impacts/hit-spark",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#2a0e08",
+          "#7a2a10",
+          "#c4501a",
+          "#f7a622",
+          "#ffd84a",
+          "#fff2b0",
+          "#ffffff"
+        ],
+        "height": 0,
+        "seed": 4
+      },
+      "to": 7,
+      "crop": [
+        48,
+        32
+      ]
+    },
+    "fx_hit_bastion": {
+      "id": "impacts/hit-spark",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#0e1628",
+          "#24385e",
+          "#3e6aa0",
+          "#78a8d8",
+          "#b8d8f4",
+          "#e8f4ff",
+          "#ffffff"
+        ],
+        "height": 0,
+        "seed": 5
+      },
+      "to": 7,
+      "crop": [
+        48,
+        32
+      ]
+    },
+    "fx_hit_hellfire": {
+      "id": "impacts/hit-spark",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#000000",
+          "#2a0610",
+          "#6a0a1c",
+          "#b8102e",
+          "#e8243c",
+          "#ff6a7a",
+          "#ffe0e6"
+        ],
+        "height": 0,
+        "seed": 6
+      },
+      "to": 7,
+      "crop": [
+        48,
+        32
+      ]
+    },
+    "fx_hit_service": {
+      "id": "impacts/hit-spark",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#1a0612",
+          "#4a0e2a",
+          "#8a1a46",
+          "#c43a5e",
+          "#f0b232",
+          "#ffe08a",
+          "#ffffff"
+        ],
+        "height": 0,
+        "seed": 7
+      },
+      "to": 7,
+      "crop": [
+        48,
+        32
+      ]
+    },
+    "fx_hit_time": {
+      "id": "impacts/hit-spark",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#06161a",
+          "#0e3a40",
+          "#1a7a7a",
+          "#3cc4b4",
+          "#c8a040",
+          "#f4e0a0",
+          "#ffffff"
+        ],
+        "height": 0,
+        "seed": 8
+      },
+      "to": 7,
+      "crop": [
+        48,
+        32
+      ]
+    },
+    "fx_hit_necro": {
+      "id": "impacts/hit-spark",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#06140a",
+          "#123a1c",
+          "#1d6a3c",
+          "#3cc46a",
+          "#7dff9a",
+          "#d0ffd8",
+          "#ffffff"
+        ],
+        "height": 0,
+        "seed": 9
+      },
+      "to": 7,
+      "crop": [
+        48,
+        32
+      ]
+    },
+    "fx_hit_fire": {
+      "id": "impacts/hit-spark",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#4a1712",
+          "#c9281f",
+          "#f2561d",
+          "#ff8a2a",
+          "#ffe26b",
+          "#fff3a6",
+          "#ffffff"
+        ],
+        "height": 0,
+        "seed": 10
+      },
+      "to": 7,
+      "crop": [
+        48,
+        32
+      ]
+    },
+    "fx_mage_fire_explosion": {
+      "id": "explosions/small-explosion",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#4a1712",
+          "#c9281f",
+          "#f2561d",
+          "#ff8a2a",
+          "#ffe26b",
+          "#ffe26b",
+          "#fff3a6",
+          "#ffffff"
+        ],
+        "size": 1,
+        "seed": 7
+      },
+      "to": 22,
+      "step": 2,
+      "crop": [
+        96,
+        96
+      ]
+    },
+    "fx_hellfire_explosion": {
+      "id": "explosions/small-explosion",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#000000",
+          "#14020a",
+          "#3a0614",
+          "#7a0a22",
+          "#b8102e",
+          "#e8243c",
+          "#ff6a7a",
+          "#ffe0e6"
+        ],
+        "stone": "#1a0a0e",
+        "size": 1,
+        "seed": 12
+      },
+      "to": 22,
+      "step": 2,
+      "crop": [
+        96,
+        96
+      ],
+      "recolor": [
+        "#000000",
+        "#14020a",
+        "#3a0614",
+        "#6a0a1c",
+        "#a8102a",
+        "#d8203a",
+        "#ff4a5a",
+        "#ffa0b0",
+        "#ffe8ee"
+      ]
+    },
+    "fx_wine_explosion": {
+      "id": "explosions/small-explosion",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#12040e",
+          "#3a0a28",
+          "#6a1446",
+          "#9a2260",
+          "#c8487a",
+          "#f0b232",
+          "#ffe08a",
+          "#fff8e0"
+        ],
+        "stone": "#3a1a2a",
+        "size": 1,
+        "seed": 21
+      },
+      "to": 22,
+      "step": 2,
+      "crop": [
+        96,
+        96
+      ],
+      "recolor": [
+        "#12040e",
+        "#2e0820",
+        "#4e1038",
+        "#7a1a50",
+        "#a8306a",
+        "#d0507a",
+        "#f0b232",
+        "#ffe08a",
+        "#fff8e0"
+      ]
+    },
+    "fx_rewind_burst": {
+      "id": "arcane/mana-burst",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#06161a",
+          "#0e3a40",
+          "#1a7a7a",
+          "#3cc4b4",
+          "#c8a040",
+          "#f4e0a0",
+          "#ffffff"
+        ],
+        "seed": 9
+      },
+      "to": 22,
+      "step": 2,
+      "crop": [
+        96,
+        96
+      ]
+    },
+    "fx_hourglass_shatter": {
+      "id": "impacts/crit-hit",
+      "fps": 15,
+      "opts": {
+        "palette": [
+          "#06161a",
+          "#0e3a40",
+          "#1a7a7a",
+          "#3cc4b4",
+          "#c8a040",
+          "#c8a040",
+          "#f4e0a0",
+          "#ffffff"
+        ],
+        "height": 0,
+        "seed": 5
+      },
+      "to": 12,
+      "crop": [
+        96,
+        64
+      ]
+    },
+    "fx_holy_burst": {
+      "id": "impacts/shield-block",
+      "fps": 15,
+      "opts": {
+        "palette": [
+          "#0e1628",
+          "#24385e",
+          "#3e6aa0",
+          "#78a8d8",
+          "#b8d8f4",
+          "#e8f4ff",
+          "#f4faff",
+          "#ffffff"
+        ],
+        "sparks": [
+          "#ffffff",
+          "#e8f4ff",
+          "#b8d8f4",
+          "#78a8d8"
+        ],
+        "seed": 12
+      },
+      "to": 14,
+      "crop": [
+        56,
+        56
+      ]
+    },
+    "fx_slam_shockwave": {
+      "id": "impacts/ground-slam",
+      "fps": 15,
+      "to": 18,
+      "opts": {
+        "palette": [
+          "#2a0e08",
+          "#7a2a10",
+          "#c4501a",
+          "#f7a622",
+          "#ffd84a",
+          "#fff2b0",
+          "#ffffff"
+        ],
+        "stone": "#5a4a3a",
+        "reach": 40,
+        "seed": 5
+      },
+      "crop": [
+        96,
+        80
+      ]
+    },
+    "fx_hammer_impact": {
+      "id": "holy/smite",
+      "fps": 15,
+      "opts": {
+        "palette": [
+          "#2a1712",
+          "#7a4a10",
+          "#c27a1a",
+          "#feae34",
+          "#fee761",
+          "#fff6c8",
+          "#fffbe0",
+          "#ffffff"
+        ],
+        "stone": "#5a4a3a",
+        "seed": 9
+      },
+      "to": 26,
+      "step": 2,
+      "crop": [
+        72,
+        96
+      ]
+    },
+    "fx_plate_shatter": {
+      "id": "impacts/crit-hit",
+      "fps": 20,
+      "opts": {
+        "palette": [
+          "#2a0510",
+          "#6a1a3a",
+          "#a89cb0",
+          "#d8d0e0",
+          "#f0b232",
+          "#ffe08a",
+          "#ffffff",
+          "#ffffff"
+        ],
+        "height": 0,
+        "seed": 8
+      },
+      "to": 12,
+      "crop": [
+        64,
+        48
+      ]
     }
   }
 }

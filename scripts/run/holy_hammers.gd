@@ -54,8 +54,8 @@ func drop_on(at: Vector2, n: int) -> void:
 
 func _impact(at: Vector2, giant: bool) -> void:
 	var r := _m(1, "tune_radius") * GameState.spct(PART, "size") * GameState.pct("area_pct") * (_m(6, "tune_scale") if giant else 1.0)
-	var wave := combat.sprite("fx_shockwave", at, ground_layer, 1)
-	wave.scale = Vector2.ONE * (r / 40.0)
+	var wave := combat.sprite("fx_hammer_impact", at, ground_layer, 1)
+	wave.scale = Vector2.ONE * (r / 32.0)
 	wave.animation_finished.connect(wave.queue_free)
 	combat.sfx.play("paladin_holy_cleave", -8.0)
 	for e in combat.enemies.query_circle(at, r):

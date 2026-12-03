@@ -83,7 +83,7 @@ func _on_minion_died(m: Minions.Minion) -> void:
 			combat.enemies.taunts.remove_at(i)
 	if GameState.has("bastion_guardian", 6):
 		var r := _m("bastion_guardian", 6, "tune_radius")
-		combat.area(m.pos, r, _m("bastion_guardian", 6, "tune_damage"), "guardian", "fx_mark_burst", r / 16.0)
+		combat.area(m.pos, r, _m("bastion_guardian", 6, "tune_damage"), "guardian", "fx_holy_burst", r / 24.0)
 	_guardian = null
 	_guardian_left = _m("bastion_guardian", 1, "tune_revive")
 

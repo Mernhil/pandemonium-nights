@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hit_bastion/fx_hit_bastion_0.png" id="1_16973"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_bastion/fx_hit_bastion_1.png" id="2_40960"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_bastion/fx_hit_bastion_2.png" id="3_79547"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_bastion/fx_hit_bastion_3.png" id="4_11386"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_bastion/fx_hit_bastion_4.png" id="5_78662"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_bastion/fx_hit_bastion_5.png" id="6_12816"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_bastion/fx_hit_bastion_6.png" id="7_90899"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_16973")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_40960")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_79547")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_11386")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_78662")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_12816")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_90899")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]

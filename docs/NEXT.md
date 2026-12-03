@@ -100,6 +100,15 @@ heroes. Bosses first. The plan is in `docs/plan_entity_art.md`.
 
 After the creature art pass: every attack gets its own effects. The plan is in `docs/plan_attack_fx.md`.
 
+- Phase 1 done (3 Dec 2026): shared effects split. Mage fire uses `fx_mage_fire_explosion`; Hellfire pools use
+  `fx_hellfire_explosion` (crimson and black); banquet and bottles use `fx_wine_explosion`; Rewind uses
+  `fx_rewind_burst`; the hourglass uses `fx_hourglass_shatter`; plates use `fx_plate_shatter`; Bastion shields
+  and the Guardian use `fx_holy_burst`; the hammer slam uses `fx_slam_shockwave`; Holy Hammers use `fx_hammer_impact`.
+  Every hit without its own impact art now plays its line's spark (`fx_hit_<holy / crusader / bastion / necro /
+  fire / hellfire / service / time>`), chosen by damage source in `data/hit_sparks.json` (one spark per enemy
+  every 0.15 s). All come from pixelfx; `pixelfx_effects.json` gained `crop` and `recolor` (by brightness).
+  Preview sheets: `tools/art/fx_sheet.py`, `docs/previews/fx_p1_*.png`.
+
 ## Phase 3: Poker demon (next hero, becomes the starting hero)
 
 1. **4-line trees.** The tree screen, the Skill Tree Designer artifact and the tree data must handle

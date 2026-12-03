@@ -206,8 +206,8 @@ func _shelter(on: bool) -> void:
 
 
 func _ring(at: Vector2, r: float, damage: float) -> void:
-	var s := combat.sprite("fx_shockwave", at, ground_layer, 1)
-	s.scale = Vector2.ONE * (r / 40.0)
+	var s := combat.sprite("fx_slam_shockwave", at, ground_layer, 1)
+	s.scale = Vector2.ONE * (r / 44.0)
 	s.animation_finished.connect(s.queue_free)
 	combat.sfx.play("paladin_holy_cleave", -6.0)
 	for e in enemies.query_circle(at, r):

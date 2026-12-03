@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_hit_time/fx_hit_time_0.png" id="1_48599"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_time/fx_hit_time_1.png" id="2_13412"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_time/fx_hit_time_2.png" id="3_04241"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_time/fx_hit_time_3.png" id="4_47929"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_time/fx_hit_time_4.png" id="5_33013"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_time/fx_hit_time_5.png" id="6_74386"]
+[ext_resource type="Texture2D" path="res://art/fx_hit_time/fx_hit_time_6.png" id="7_22924"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.50,
+"texture": ExtResource("1_48599")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("2_13412")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("3_04241")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("4_47929")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("5_33013")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("6_74386")
+},
+{
+"duration": 0.50,
+"texture": ExtResource("7_22924")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
