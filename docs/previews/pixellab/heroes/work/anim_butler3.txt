@@ -1,0 +1,12 @@
+bu idle 9b34c3ba-2dcd-4427-8875-0c6b53727ed6
+bu walk 4afef0ac-e409-4873-9d02-68b9830c3b7c
+bu attack 68147b13-dfda-4ab0-a2de-91d075021850
+se idle 9d8850ce-4b7b-4204-9c5f-c6271bef68b0
+se walk 870ff740-2ab5-4901-866d-96cfcc101244
+se attack 1614b01e-78f6-4b63-9a06-e2578e1fcb9b
+ti idle 167add30-71fb-43fc-8177-e6069b691a6f
+ti walk 3d507e8e-464c-43a1-a362-e922fff40686
+ti attack f9aa34bd-b3aa-4652-bc79-eeae6dc1992f
+lo idle d3de5cb7-4b21-42ac-9111-86b6d78dfb01
+lo walk 5f1e40bb-88ad-4e85-a921-a713de61b286
+lo attack 99f3dff9-d900-4f87-af5e-dbe4f527b410

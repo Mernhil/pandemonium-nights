@@ -22,7 +22,8 @@ Art is made by Claude Code with the Python generators in `tools/art/` (since 30 
 `tools/art/pixelfx_import.py` and `tools/art/pixelfx_effects.json` (credited in `CREDITS.md`); characters,
 enemies, tiles and props come from our own generators, except creatures the user chose to draw with
 **PixelLab** (pixellab.ai, the user's paid subscription; since 3 Dec 2026: the two bosses and both their phases,
-the two elites and the six Ember Street and meadow enemies): their frames are source PNGs in `tools/art/pixellab/<key>/`, named like the generator's frames, and
+the two elites, the six Ember Street and meadow enemies, and the 11 Mage and Paladin hero bodies; the Demon Butlers
+stay code-drawn): their frames are source PNGs in `tools/art/pixellab/<key>/`, named like the generator's frames, and
 `tools/art/pixellab_import.py` swaps them in during `build_art.py` (the generator still sets frame lists and
 timings). PixelLab calls cost the user money: only on the user's yes, within the cap they set, and report the
 balance after each try. Images: `create_image_pro_flash` (one image, 5 generations), one try per creature; the

@@ -1,0 +1,11 @@
+mage upload:6406302d-7d2b-4dd9-99b8-16c638403829
+mage_fire upload:7f96d46d-8ea9-406b-9b3e-f17eaf17e053
+mage_necro upload:07037f1d-d24b-4121-bf06-f6ad2c6006ef
+mage_sun upload:e223e11b-e9f5-45c5-954c-2c97865c339b
+mage_lich upload:cf27a941-ebb9-4a70-a2a3-f1d4d1564cda
+mage_lich_ghost upload:a2529112-341f-4940-bdfa-3ff09f0c903e
+paladin upload:34b3bb28-b9da-474b-8544-9a348bb97109
+paladin_bastion upload:a519c7c2-83da-42e6-bd76-7692f6b4f32e
+paladin_crusader upload:60292928-8d63-4791-ab8f-f0d4c5af0985
+paladin_dawnbreaker upload:c192bda3-bd35-4ba4-9d3a-ad77f288ae02
+paladin_saint upload:fab7e1e0-596f-41ee-8b23-acfac7fffeef

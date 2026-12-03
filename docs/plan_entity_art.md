@@ -67,3 +67,17 @@ the feet at (32, 64) and `ground_offset` (0, −29); `creatures.py` still draws 
 Weak spots: the peasant's walk barely moves, the scarecrow does not hop, the bouncer's charge arm touches the
 right edge. Sources: `tools/art/pixellab/<key>/`; previews, video and scripts: `docs/previews/pixellab/elites/`.
 97 generations in this phase (1034.3 → 937.3).
+
+## PixelLab phase 3: heroes (3 Dec 2026)
+
+`mage`, `mage_fire`, `mage_necro`, `mage_sun`, `mage_lich`, `mage_lich_ghost`, `paladin`, `paladin_bastion`,
+`paladin_crusader`, `paladin_dawnbreaker`, `paladin_saint` are PixelLab bodies (approved by the user one by one).
+32×32 Pro Flash stills, one try each, placed on the 48×44 frame with the feet at (24, 39) → `animate_image`
+(4 frames, one try each, 42 calls): idle 2, walk 4, attack 3 for the Mage line, plus `attack_up`/`attack_down`
+for the Paladins, ghost idle + walk only. Prompts describe only the body's motion. Frames picked per animation in
+`docs/previews/pixellab/heroes/work/assemble_heroes.py` (the ones with the biggest added slash arcs left out where
+possible); floating extras removed, hurt = white flash of idle 0, ground shadow local. Holy Cleave still sits on the
+new Paladin shoulder. The Demon Butler line was dropped after failed tries and stays code-drawn.
+Open: the Mage walk's staff drops in its last 2 frames; accessory layers (`*_acc_*`) are still the old drawings and
+do not yet fit the new bodies (user to choose: redraw in code / PixelLab / hide). Review page and sheets:
+`docs/previews/pixellab/heroes/`.

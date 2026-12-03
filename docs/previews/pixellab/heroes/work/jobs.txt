@@ -1,0 +1,16 @@
+mage 93f96f29-9893-478a-a12c-82f19c839dcb
+mage_fire beb336a8-d0d0-4625-8b27-c876b9c51a52
+mage_necro b00a75be-789e-47b7-8313-55cd5544c5d8
+mage_sun 9087ab50-4ed7-44ab-ac84-b63cdd2aa410
+mage_lich e2ea9691-dcb3-4f7a-9f58-94fae63c53f2
+mage_lich_ghost c6c69110-261c-44c8-8246-465ee40bf0d1
+paladin 311b72d3-4969-450b-a4a4-2ee1543daea5
+paladin_bastion 78c5bcbf-ddbd-48ca-93e9-2a72de20bb97
+paladin_crusader 1e1cd7ba-26d8-4136-8ba6-b78da514a2fa
+paladin_dawnbreaker 91d35596-230f-48eb-9ef3-ef3c0acb0fb7
+paladin_saint 124261fc-a6e1-4b8f-8b0d-ac98ce35a686
+demon_butler 281c81d0-7aa3-4b32-892c-70f69b5391c8
+demon_butler_service 112ebc79-2b61-4c2a-8a2a-48a272691a25
+demon_butler_time 7b47a60e-0f5b-49ed-b50d-d6d7c20ac149
+demon_butler_lord 6e11f29d-59e3-4bd9-a700-b2be821b51ea
+demon_butler_master 96c0d9de-b751-4f44-b790-f0524c82f924

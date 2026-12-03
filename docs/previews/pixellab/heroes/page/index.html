@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero animations review</title>
+<style>
+/* VOICE clinical review sheet. IDEA a sprite test bench. PICTURE the playing sprites themselves.
+   COLOUR night ground #24222c like the game, white text, amber accent. TYPE Silkscreen titles + Inter. LAYOUT one row per hero. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Silkscreen&display=swap');
+:root{color-scheme:dark;--bg:#24222c;--ink:#eeeaf4;--mut:#a7a2b6;--acc:#ffb547;--cell:#34323e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}
+h1{font:400 clamp(24px,4vw,36px)/1.1 Silkscreen,monospace;margin:0 0 6px}
+p{margin:0 0 6px;color:var(--mut);max-width:70ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid #3c3948}
+.row h2{flex:0 0 170px;font:600 15px/1.3 Inter,sans-serif;margin:8px 0}
+figure{margin:0;background:var(--cell);border-radius:6px;padding:6px 6px 4px;text-align:center}
+canvas{display:block;width:144px;height:132px;image-rendering:pixelated}
+figcaption{font-size:13px;color:var(--mut)}
+.note{color:var(--acc)}
+label{font-size:14px;color:var(--mut)}
+</style></head><body>
+<div class="band">
+<h1>Hero animations</h1>
+<p>11 PixelLab bodies, frames as they now stand in the game (3× size, ground shadow included). Idle and walk loop; attacks play once, then pause.</p>
+<p class="note">Mage walk is the test animation: the staff drops in its last 2 frames (open question).</p>
+<label>Speed <input id="sp" type="range" min="60" max="300" value="150" step="10"> <span id="spv">150</span> ms per frame</label>
+<div id="list"></div>
+</div>
+<script>
+{
+const M={"mage":{"idle":[0,2],"walk":[2,4],"attack":[6,3]},"mage_fire":{"idle":[0,2],"walk":[2,4],"attack":[6,3]},"mage_necro":{"idle":[0,2],"walk":[2,4],"attack":[6,3]},"mage_sun":{"idle":[0,2],"walk":[2,4],"attack":[6,3]},"mage_lich":{"idle":[0,2],"walk":[2,4],"attack":[6,3]},"mage_lich_ghost":{"idle":[0,2],"walk":[2,4]},"paladin":{"idle":[0,2],"walk":[2,4],"attack":[6,3],"attack_up":[9,3],"attack_down":[12,3]},"paladin_bastion":{"idle":[0,2],"walk":[2,4],"attack":[6,3],"attack_up":[9,3],"attack_down":[12,3]},"paladin_crusader":{"idle":[0,2],"walk":[2,4],"attack":[6,3],"attack_up":[9,3],"attack_down":[12,3]},"paladin_dawnbreaker":{"idle":[0,2],"walk":[2,4],"attack":[6,3],"attack_up":[9,3],"attack_down":[12,3]},"paladin_saint":{"idle":[0,2],"walk":[2,4],"attack":[6,3],"attack_up":[9,3],"attack_down":[12,3]}};
+const keys=Object.keys(M),list=document.getElementById('list'),cv=[];
+list.innerHTML=keys.map((k,r)=>`<div class="row"><h2>${k}</h2>`+Object.entries(M[k]).map(([a,[c,n]])=>`<figure><canvas width="48" height="44" data-r="${r}" data-c="${c}" data-n="${n}" data-loop="${a=='idle'||a=='walk'?1:0}"></canvas><figcaption>${a} (${n})</figcaption></figure>`).join('')+'</div>').join('');
+const img=new Image();img.src='sheet.png';
+let t=0,ms=150;const sp=document.getElementById('sp'),spv=document.getElementById('spv');
+sp.oninput=()=>{ms=+sp.value;spv.textContent=ms};
+const cs=[...document.querySelectorAll('canvas')];
+function tick(){
+  for(const c of cs){const n=+c.dataset.n,loop=c.dataset.loop=='1';let i=loop?t%n:Math.min(t%(n+3),n-1);
+    const g=c.getContext('2d');g.clearRect(0,0,48,44);g.drawImage(img,(+c.dataset.c+i)*48,c.dataset.r*44,48,44,0,0,48,44)}
+  t++;setTimeout(tick,ms)}
+img.onload=tick;
+}
+</script></body></html>
