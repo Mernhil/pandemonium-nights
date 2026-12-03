@@ -47,8 +47,7 @@ func drop_on(at: Vector2, n: int) -> void:
 	for k in n:
 		var giant := GameState.has(PART, 6) and k == n - 1
 		var to := at if k == 0 else at + Vector2(randf_range(-spread, spread), randf_range(-spread, spread) * 0.6)
-		var s := combat.sprite("fx_holy_hammer", to + Vector2(0, -110), self, 0)
-		s.scale = Vector2.ONE * (_m(6, "tune_scale") if giant else 1.0)
+		var s := combat.sprite(GameData.sized("fx_holy_hammer", _m(6, "tune_scale") if giant else 1.0), to + Vector2(0, -110), self, 0)
 		_falling.append({"to": to, "t": -0.12 * k, "giant": giant, "sprite": s})
 
 

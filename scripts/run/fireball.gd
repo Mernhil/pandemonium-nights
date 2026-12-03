@@ -98,8 +98,7 @@ func _cast(giant: bool) -> void:
 
 
 func _spawn_ball(pos: Vector2, vel: Vector2, life: float, damage: float, scale_k: float, small: bool, giant: bool) -> void:
-	var s := combat.sprite("fx_fireball", pos, self, 0)
-	s.scale = Vector2.ONE * scale_k
+	var s := combat.sprite(GameData.sized("fx_fireball", scale_k), pos, self, 0)
 	s.rotation = vel.angle()
 	_balls.append({"pos": pos, "vel": vel, "life": life, "age": 0.0, "damage": damage, "small": small, "giant": giant,
 		"sprite": s, "hit_radius": 6.0 * scale_k})

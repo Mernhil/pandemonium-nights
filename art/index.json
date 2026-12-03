@@ -459,6 +459,42 @@
    "default"
   ]
  },
+ "fx_fireball_s120": {
+  "tres": "res://art/fx_fireball_s120/fx_fireball_s120.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fireball_s150": {
+  "tres": "res://art/fx_fireball_s150/fx_fireball_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fireball_s180": {
+  "tres": "res://art/fx_fireball_s180/fx_fireball_s180.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fireball_s60": {
+  "tres": "res://art/fx_fireball_s60/fx_fireball_s60.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fireball_s75": {
+  "tres": "res://art/fx_fireball_s75/fx_fireball_s75.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_fireball_s90": {
+  "tres": "res://art/fx_fireball_s90/fx_fireball_s90.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_flask_green": {
   "tres": "res://art/fx_flask_green/fx_flask_green.tres",
   "animations": [
@@ -657,6 +693,12 @@
    "default"
   ]
  },
+ "fx_holy_hammer_s180": {
+  "tres": "res://art/fx_holy_hammer_s180/fx_holy_hammer_s180.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_hourglass": {
   "tres": "res://art/fx_hourglass/fx_hourglass.tres",
   "animations": [
@@ -730,6 +772,12 @@
    "default"
   ]
  },
+ "fx_meteor_fall_s160": {
+  "tres": "res://art/fx_meteor_fall_s160/fx_meteor_fall_s160.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_meteor_impact": {
   "tres": "res://art/fx_meteor_impact/fx_meteor_impact.tres",
   "animations": [
@@ -744,6 +792,18 @@
  },
  "fx_necro_beam_hit": {
   "tres": "res://art/fx_necro_beam_hit/fx_necro_beam_hit.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_s120": {
+  "tres": "res://art/fx_necro_beam_s120/fx_necro_beam_s120.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_necro_beam_s140": {
+  "tres": "res://art/fx_necro_beam_s140/fx_necro_beam_s140.tres",
   "animations": [
    "default"
   ]
@@ -798,6 +858,12 @@
  },
  "fx_plate": {
   "tres": "res://art/fx_plate/fx_plate.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_plate_s60": {
+  "tres": "res://art/fx_plate_s60/fx_plate_s60.tres",
   "animations": [
    "default"
   ]
@@ -862,14 +928,122 @@
    "default"
   ]
  },
+ "fx_rune_bolt_s125": {
+  "tres": "res://art/fx_rune_bolt_s125/fx_rune_bolt_s125.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_s150": {
+  "tres": "res://art/fx_rune_bolt_s150/fx_rune_bolt_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_s180": {
+  "tres": "res://art/fx_rune_bolt_s180/fx_rune_bolt_s180.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_s225": {
+  "tres": "res://art/fx_rune_bolt_s225/fx_rune_bolt_s225.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_s275": {
+  "tres": "res://art/fx_rune_bolt_s275/fx_rune_bolt_s275.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_s340": {
+  "tres": "res://art/fx_rune_bolt_s340/fx_rune_bolt_s340.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_rune_bolt_t2": {
   "tres": "res://art/fx_rune_bolt_t2/fx_rune_bolt_t2.tres",
   "animations": [
    "default"
   ]
  },
+ "fx_rune_bolt_t2_s125": {
+  "tres": "res://art/fx_rune_bolt_t2_s125/fx_rune_bolt_t2_s125.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t2_s150": {
+  "tres": "res://art/fx_rune_bolt_t2_s150/fx_rune_bolt_t2_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t2_s180": {
+  "tres": "res://art/fx_rune_bolt_t2_s180/fx_rune_bolt_t2_s180.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t2_s225": {
+  "tres": "res://art/fx_rune_bolt_t2_s225/fx_rune_bolt_t2_s225.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t2_s275": {
+  "tres": "res://art/fx_rune_bolt_t2_s275/fx_rune_bolt_t2_s275.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t2_s340": {
+  "tres": "res://art/fx_rune_bolt_t2_s340/fx_rune_bolt_t2_s340.tres",
+  "animations": [
+   "default"
+  ]
+ },
  "fx_rune_bolt_t3": {
   "tres": "res://art/fx_rune_bolt_t3/fx_rune_bolt_t3.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t3_s125": {
+  "tres": "res://art/fx_rune_bolt_t3_s125/fx_rune_bolt_t3_s125.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t3_s150": {
+  "tres": "res://art/fx_rune_bolt_t3_s150/fx_rune_bolt_t3_s150.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t3_s180": {
+  "tres": "res://art/fx_rune_bolt_t3_s180/fx_rune_bolt_t3_s180.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t3_s225": {
+  "tres": "res://art/fx_rune_bolt_t3_s225/fx_rune_bolt_t3_s225.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t3_s275": {
+  "tres": "res://art/fx_rune_bolt_t3_s275/fx_rune_bolt_t3_s275.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_rune_bolt_t3_s340": {
+  "tres": "res://art/fx_rune_bolt_t3_s340/fx_rune_bolt_t3_s340.tres",
   "animations": [
    "default"
   ]
@@ -1032,6 +1206,12 @@
  },
  "fx_wine_bottle": {
   "tres": "res://art/fx_wine_bottle/fx_wine_bottle.tres",
+  "animations": [
+   "default"
+  ]
+ },
+ "fx_wine_bottle_s150": {
+  "tres": "res://art/fx_wine_bottle_s150/fx_wine_bottle_s150.tres",
   "animations": [
    "default"
   ]

@@ -279,8 +279,8 @@ func _clear_lasers() -> void:
 
 # --- Helpers --------------------------------------------------------------------------------
 
-## A line of segments from `from` along `dir`; half_width scales the art across.
-func _line(art: String, from: Vector2, dir: Vector2, length: float, half_width: float, seg := SEG) -> Node2D:
+## A line of segments from `from` along `dir`; the art is drawn at the width it shows (rope 7 px, laser 8 px).
+func _line(art: String, from: Vector2, dir: Vector2, length: float, _half_width: float, seg := SEG) -> Node2D:
 	var root := Node2D.new()
 	root.position = from
 	root.rotation = dir.angle()
@@ -292,7 +292,7 @@ func _line(art: String, from: Vector2, dir: Vector2, length: float, half_width: 
 		s.centered = false
 		s.offset = Vector2(0, -tall / 2.0)
 		s.position = Vector2(k * seg, 0)
-		s.scale.y = half_width * 2.0 / tall * (1.0 if art != "fx_rope_lash" else 0.6)
+		s.position.x = minf(k * seg, maxf(0.0, length - seg))  # drawn at its width (half_width), never stretched
 		s.play("default")
 		root.add_child(s)
 	return root

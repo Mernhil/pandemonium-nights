@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_plate_s60/fx_plate_s60_0.png" id="1_54939"]
+[ext_resource type="Texture2D" path="res://art/fx_plate_s60/fx_plate_s60_1.png" id="2_37809"]
+[ext_resource type="Texture2D" path="res://art/fx_plate_s60/fx_plate_s60_2.png" id="3_42156"]
+[ext_resource type="Texture2D" path="res://art/fx_plate_s60/fx_plate_s60_3.png" id="4_03461"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.60,
+"texture": ExtResource("1_54939")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("2_37809")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("3_42156")
+},
+{
+"duration": 0.60,
+"texture": ExtResource("4_03461")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_fireball_s120/fx_fireball_s120_0.png" id="1_23124"]
+[ext_resource type="Texture2D" path="res://art/fx_fireball_s120/fx_fireball_s120_1.png" id="2_10846"]
+[ext_resource type="Texture2D" path="res://art/fx_fireball_s120/fx_fireball_s120_2.png" id="3_69368"]
+[ext_resource type="Texture2D" path="res://art/fx_fireball_s120/fx_fireball_s120_3.png" id="4_35292"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.70,
+"texture": ExtResource("1_23124")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("2_10846")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("3_69368")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("4_35292")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

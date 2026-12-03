@@ -127,8 +127,7 @@ func charge_slam(at: Vector2) -> void:
 	var r := _radius() * _m("crusader_final", 5, "tune_radius_mult")
 	var damage := _damage() * _m("crusader_final", 5, "tune_damage_mult")
 	_ring(at, r, damage)
-	var big := combat.sprite("fx_dawn_slam", at, get_parent(), 2)
-	big.scale = Vector2.ONE * combat.fx.fit("fx_dawn_slam", r)
+	var big := combat.sprite(GameData.sized("fx_dawn_slam", combat.fx.fit("fx_dawn_slam", r)), at, get_parent(), 2)
 	big.animation_finished.connect(big.queue_free)
 	combat.sfx.play("boss_sweep", -4.0)
 	_crater(at, minf(r * _m("crusader_final", 1, "tune_crater_size"), _m("crusader_final", 1, "tune_crater_max"))
@@ -206,8 +205,7 @@ func _shelter(on: bool) -> void:
 
 
 func _ring(at: Vector2, r: float, damage: float) -> void:
-	var s := combat.sprite("fx_slam_shockwave", at, ground_layer, 1)
-	s.scale = Vector2.ONE * combat.fx.fit("fx_slam_shockwave", r)
+	var s := combat.sprite(GameData.sized("fx_slam_shockwave", combat.fx.fit("fx_slam_shockwave", r)), at, ground_layer, 1)
 	s.animation_finished.connect(s.queue_free)
 	combat.sfx.play("paladin_holy_cleave", -6.0)
 	for e in enemies.query_circle(at, r):

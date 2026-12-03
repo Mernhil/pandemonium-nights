@@ -1,0 +1,24 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_holy_hammer_s180/fx_holy_hammer_s180_0.png" id="1_94109"]
+[ext_resource type="Texture2D" path="res://art/fx_holy_hammer_s180/fx_holy_hammer_s180_1.png" id="2_29847"]
+[ext_resource type="Texture2D" path="res://art/fx_holy_hammer_s180/fx_holy_hammer_s180_2.png" id="3_85879"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.80,
+"texture": ExtResource("1_94109")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("2_29847")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("3_85879")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

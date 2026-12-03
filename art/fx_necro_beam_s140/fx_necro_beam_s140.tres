@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_necro_beam_s140/fx_necro_beam_s140_0.png" id="1_55428"]
+[ext_resource type="Texture2D" path="res://art/fx_necro_beam_s140/fx_necro_beam_s140_1.png" id="2_72880"]
+[ext_resource type="Texture2D" path="res://art/fx_necro_beam_s140/fx_necro_beam_s140_2.png" id="3_02223"]
+[ext_resource type="Texture2D" path="res://art/fx_necro_beam_s140/fx_necro_beam_s140_3.png" id="4_92653"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.70,
+"texture": ExtResource("1_55428")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("2_72880")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("3_02223")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("4_92653")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

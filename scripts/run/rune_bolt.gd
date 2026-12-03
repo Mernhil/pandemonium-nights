@@ -106,7 +106,7 @@ func _fire_one(big: bool) -> void:
 		size *= float(m["tune_scale"])
 		damage *= float(m["tune_damage_mult"])
 	_launch({
-		"kind": "bolt", "art": _bolt_art(), "pos": origin, "vel": dir * float(def["tune_projectile_speed"]) * GameState.weapon_pct("speed"),
+		"kind": "bolt", "art": GameData.sized(_bolt_art(), size), "pos": origin, "vel": dir * float(def["tune_projectile_speed"]) * GameState.weapon_pct("speed"),
 		"target": target, "serial": target.serial, "age": 0.0, "life": float(def["tune_lifetime"]),
 		"pierce": int(def["tune_pierce"]) + GameState.weapon_add("pierce"), "hit": [],
 		"radius": float(def["tune_hit_radius"]) * size, "scale": size, "damage": damage, "big": big, "homing": false,  # straight shots (user, 3 Dec 2026)
@@ -118,7 +118,7 @@ func _launch(shot: Dictionary) -> void:
 	var s := _take_sprite(shot["art"])
 	s.position = shot["pos"]
 	s.rotation = (shot["vel"] as Vector2).angle()
-	s.scale = Vector2.ONE * float(shot["scale"])
+	s.scale = Vector2.ONE  # the art key is already the bolt drawn at its size
 	shot["sprite"] = s
 	_shots.append(shot)
 

@@ -54,6 +54,8 @@ def main():
             keep.append(path)                                   # frame lists or timings changed
     keep = [p for p in keep if not p.endswith(".import")]
     keep.append("art/index.json")
+    if os.path.exists("art/fx_sizes.json") and "art/fx_sizes.json" not in keep:
+        keep.append("art/fx_sizes.json")                        # effect sizes (fx_unify.py)
     tmp = tempfile.mkdtemp()
     for p in keep:
         shutil.copy(p, os.path.join(tmp, p.replace("/", "__")))

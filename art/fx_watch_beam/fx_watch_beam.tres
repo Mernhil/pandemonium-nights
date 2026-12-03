@@ -1,8 +1,9 @@
-[gd_resource type="SpriteFrames" load_steps=4 format=3]
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
 
 [ext_resource type="Texture2D" path="res://art/fx_watch_beam/fx_watch_beam_0.png" id="1_72847"]
 [ext_resource type="Texture2D" path="res://art/fx_watch_beam/fx_watch_beam_1.png" id="2_25893"]
 [ext_resource type="Texture2D" path="res://art/fx_watch_beam/fx_watch_beam_2.png" id="3_42775"]
+[ext_resource type="Texture2D" path="res://art/fx_watch_beam/fx_watch_beam_3.png" id="4_88069"]
 
 [resource]
 animations = [{
@@ -17,6 +18,10 @@ animations = [{
 {
 "duration": 0.80,
 "texture": ExtResource("3_42775")
+},
+{
+"duration": 0.80,
+"texture": ExtResource("4_88069")
 }],
 "loop": true,
 "name": &"default",

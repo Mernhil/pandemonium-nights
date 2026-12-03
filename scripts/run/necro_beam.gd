@@ -118,9 +118,10 @@ func _draw_rays() -> void:
 		var to := e.center() - origin
 		var n := int(ceil(to.length() / SEGMENT))
 		var segs: Array = r["segments"]
+		var frames := GameData.sprite_frames(GameData.sized("fx_necro_beam", width))  # drawn at that width
 		while segs.size() < n:
 			var s := AnimatedSprite2D.new()
-			s.sprite_frames = GameData.sprite_frames("fx_necro_beam")
+			s.sprite_frames = frames
 			s.centered = false
 			s.offset = Vector2(0, -6)  # centre-left origin
 			s.play("default")
@@ -129,11 +130,14 @@ func _draw_rays() -> void:
 		for i in segs.size():
 			var s: AnimatedSprite2D = segs[i]
 			s.visible = i < n
-			s.position = Vector2(i * SEGMENT, 0)
+			if s.sprite_frames != frames:
+				s.sprite_frames = frames
+				s.play("default")
+			s.position = Vector2(minf(i * SEGMENT, maxf(0.0, to.length() - SEGMENT)), 0)  # never stretched
 		root.visible = true
 		root.position = origin
 		root.rotation = to.angle()
-		root.scale = Vector2(to.length() / (n * SEGMENT), width)
+		root.scale = Vector2.ONE  # drawn at its width (GameData.sized), segments end at the target
 		hit.visible = true
 		hit.position = e.center()
 

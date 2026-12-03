@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx_rune_bolt_s225/fx_rune_bolt_s225_0.png" id="1_84700"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_bolt_s225/fx_rune_bolt_s225_1.png" id="2_92860"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_bolt_s225/fx_rune_bolt_s225_2.png" id="3_09986"]
+[ext_resource type="Texture2D" path="res://art/fx_rune_bolt_s225/fx_rune_bolt_s225_3.png" id="4_31220"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.70,
+"texture": ExtResource("1_84700")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("2_92860")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("3_09986")
+},
+{
+"duration": 0.70,
+"texture": ExtResource("4_31220")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

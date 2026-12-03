@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 		f["t"] = float(f["t"]) + delta / fall
 		var s: AnimatedSprite2D = f["sprite"]
 		var k := clampf(float(f["t"]), 0.0, 1.0)
-		s.position = (f["target"] as Vector2) + FALL_FROM * (1.0 - k) - ROCK_OFFSET * s.scale.x
+		s.position = (f["target"] as Vector2) + FALL_FROM * (1.0 - k) - ROCK_OFFSET * float(f.get("k", 1.0))
 		if float(f["t"]) >= 1.0:
 			_falling.remove_at(i)
 			s.queue_free()
@@ -58,17 +58,16 @@ func _shower() -> void:
 
 
 func _start_fall(at: Vector2, giant: bool) -> void:
-	var s := combat.sprite("fx_meteor_fall", at + FALL_FROM, self, 0)
-	s.scale = Vector2.ONE * (_m(6, "tune_scale") if giant else 1.0)
-	_falling.append({"target": at, "t": 0.0, "giant": giant, "sprite": s})
+	var k := _m(6, "tune_scale") if giant else 1.0
+	var s := combat.sprite(GameData.sized("fx_meteor_fall", k), at + FALL_FROM, self, 0)  # drawn at that size
+	_falling.append({"target": at, "t": 0.0, "giant": giant, "sprite": s, "k": k})
 
 
 func _impact(at: Vector2, giant: bool) -> void:
 	var scale_k := _m(6, "tune_scale") if giant else 1.0
 	var r := _m(1, "tune_area") * GameState.spct(PART, "size") * GameState.pct("area_pct") * scale_k
 	var damage := _m(1, "tune_damage") * GameState.spct(PART, "damage") * (_m(6, "tune_damage_mult") if giant else 1.0)
-	var s := combat.sprite("fx_meteor_blast", at, get_parent(), -1)
-	s.scale = Vector2.ONE * combat.fx.fit("fx_meteor_blast", r)  # the blast you see = the area hit
+	var s := combat.sprite(GameData.sized("fx_meteor_blast", combat.fx.fit("fx_meteor_blast", r)), at, get_parent(), -1)  # the blast you see = the area hit
 	s.animation_finished.connect(s.queue_free)
 	combat.sfx.play("mage_fire_explosion", -8.0)
 	for e in combat.enemies.query_circle(at, r):

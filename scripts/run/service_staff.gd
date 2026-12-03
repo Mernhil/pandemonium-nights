@@ -170,8 +170,7 @@ func _throw_plate(m: Minions.Minion) -> void:
 
 
 func _plate(from: Vector2, to: Vector2, mult: float, bounced: bool) -> void:
-	var s := combat.sprite("fx_plate", from, self, 0)
-	s.scale = Vector2.ONE * (0.6 if mult < 1.0 else 1.0)
+	var s := combat.sprite(GameData.sized("fx_plate", 0.6 if mult < 1.0 else 1.0), from, self, 0)  # drawn at that size
 	var speed := _m("service_2", 1, "tune_speed") * GameState.weapon_pct("speed")
 	_plates.append({"pos": from, "vel": (to - from).normalized() * speed, "sprite": s, "left": 1.2, "bounced": bounced, "mult": mult})
 
@@ -297,9 +296,7 @@ func _sommelier_throw() -> void:
 
 
 func _lob(from: Vector2, to: Vector2, mult: float) -> void:
-	var s := combat.sprite("fx_wine_bottle", from, self, 2)
-	if mult > 1.0:
-		s.scale = Vector2.ONE * 1.5
+	var s := combat.sprite(GameData.sized("fx_wine_bottle", 1.5 if mult > 1.0 else 1.0), from, self, 2)  # drawn at that size
 	_bottles.append({"from": from, "to": to, "t": 0.0, "sprite": s, "mult": mult})
 
 

@@ -129,7 +129,7 @@ func _draw_rays() -> void:
 		var segs: Array = r["segments"]
 		while segs.size() < n:
 			var s := AnimatedSprite2D.new()
-			s.sprite_frames = GameData.sprite_frames("fx_watch_beam")
+			s.sprite_frames = GameData.sprite_frames(GameData.sized("fx_watch_beam", 1.0))
 			s.centered = false
 			s.offset = Vector2(0, -6)  # 16x12, centre-left origin
 			s.play("default")
@@ -138,11 +138,11 @@ func _draw_rays() -> void:
 		for i in segs.size():
 			var s: AnimatedSprite2D = segs[i]
 			s.visible = i < n
-			s.position = Vector2(i * SEGMENT, 0)
+			s.position = Vector2(minf(i * SEGMENT, maxf(0.0, to.length() - SEGMENT)), 0)  # never stretched
 		root.visible = true
 		root.position = origin
 		root.rotation = to.angle()
-		root.scale = Vector2(to.length() / (n * SEGMENT), 1.0)
+		root.scale = Vector2.ONE  # segments end at the target, never stretched
 		hit.visible = true
 		hit.position = e.center()
 

@@ -45,16 +45,18 @@ func _line_level(line: String) -> int:
 	return int(_line_lv.get(line, 0))
 
 
-## Scale that makes an area effect as big as the area it damages: its frame (whole effect, half width)
-## covers `radius` * 1.2, so the blast you see is the blast that hits (user, 3 Dec 2026).
+## Size that makes an area effect as big as the area it damages: its frame (whole effect, half width)
+## covers `radius` * 1.2, so the blast you see is the blast that hits (user, 3 Dec 2026). play() turns
+## it into the nearest pre-drawn size (GameData.sized), so nothing is scaled.
 func fit(art_key: String, radius: float) -> float:
 	if not _half_w.has(art_key):
 		var tex := GameData.sprite_frames(art_key).get_frame_texture("default", 0)
 		_half_w[art_key] = maxf(4.0, tex.get_width() / 2.0) if tex != null else 24.0
-	return minf(radius * 1.2 / float(_half_w[art_key]), 1.25)  # never blown up into big blocks
+	return radius * 1.2 / float(_half_w[art_key])
 
 
 func _play(art_key: String, pos: Vector2, scale_by: float = 1.0) -> void:
+	art_key = GameData.sized(art_key, scale_by)  # drawn at that size, never scaled
 	var list: Array = _free.get(art_key, [])
 	var s: AnimatedSprite2D
 	if list.is_empty():
@@ -65,7 +67,7 @@ func _play(art_key: String, pos: Vector2, scale_by: float = 1.0) -> void:
 	else:
 		s = list.pop_back()
 	s.position = pos
-	s.scale = Vector2.ONE * scale_by
+	s.scale = Vector2.ONE
 	s.visible = true
 	s.play("default")
 	s.frame = 0

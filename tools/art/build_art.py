@@ -31,6 +31,7 @@ from pixelfx_import import build_pixelfx
 from summons import build_summons
 from pixellab_import import override as pixellab_override
 from vivid import apply as vivid_apply
+from fx_unify import build_fx_unify
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ART = os.path.join(ROOT, "art")
@@ -82,6 +83,10 @@ def main():
     S, A = {}, {}
     for fn in (build_all, build_fx, build_tiers, build_variants, build_enemies, build_boss, build_decor, build_hud, build_mage_tree, build_hub, build_world, build_events, build_final_classes, build_extras, build_details, build_paladin_tree, build_butler_tree, build_dash, build_city, build_ember_enemies, build_pixelfx, build_summons):
         s, a = fn(); S.update(s); A.update(a)
+    s, a, fx_sizes = build_fx_unify()                      # one method for every effect: replaces the old versions
+    for k in a:
+        for fr in A.pop(k, {}).get("frames", []): S.pop(fr, None)
+    S.update(s); A.update(a)
     S = {k: v for k, v in S.items() if "_acc_" not in k}   # subclass accessory layers removed (user, 3 Dec 2026)
     A = {k: v for k, v in A.items() if "_acc_" not in k}
     print(f"{pixellab_override(S)} frames from PixelLab (tools/art/pixellab/)")
@@ -109,6 +114,7 @@ def main():
         with open(os.path.join(ART, key, key + ".tres"), "w") as fh: fh.write(tres(key, anims, files))
     index = {k: {"tres": f"res://art/{k}/{k}.tres", "animations": sorted(v)} for k, v in sorted(groups.items())}
     with open(os.path.join(ART, "index.json"), "w") as fh: json.dump(index, fh, indent=1)
+    with open(os.path.join(ART, "fx_sizes.json"), "w") as fh: json.dump(fx_sizes, fh, indent=1)
     print(f"{len(S)} sprites, {len(groups)} SpriteFrames -> {ART}")
 
 

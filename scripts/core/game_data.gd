@@ -84,6 +84,25 @@ static func jackpots() -> Array:
 	return file("boons")["jackpots"]
 
 
+## The art key of `art_key` drawn at the size nearest `scale` (art/fx_sizes.json, written by build_art):
+## effects are drawn at every size they show at and never scaled (docs/plan_fx_unify.md).
+static var _fx_sizes: Dictionary = {}
+
+
+static func sized(art_key: String, scale: float) -> String:
+	if _fx_sizes.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://art/fx_sizes.json"))
+		_fx_sizes = parsed if parsed is Dictionary else {"": []}
+	var list: Array = _fx_sizes.get(art_key, [])
+	if list.is_empty():
+		return art_key
+	var best := 1.0
+	for s: Variant in list:
+		if absf(log(float(s)) - log(scale)) < absf(log(best) - log(scale)):
+			best = float(s)
+	return art_key if is_equal_approx(best, 1.0) else "%s_s%d" % [art_key, roundi(best * 100.0)]
+
+
 static func sprite_frames(art_key: String) -> SpriteFrames:
 	return load("res://art/%s/%s.tres" % [art_key, art_key]) as SpriteFrames
 
